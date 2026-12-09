@@ -4,8 +4,9 @@ Claude Code 가 GitHub 이슈를 등록하고 처리하는 순서를 정한 문�
 
 - `/issue-new <상황 또는 파일>`: 요청을 **에픽** 하나와 **하위 이슈**들로 나눠 GitHub 에 등록한다.
 - `/issue <번호>`: 하위 이슈 하나를 **before → 분기 → after** 순서로 처리한다. 브랜치를 만들고, 구현하고, 리뷰하고, PR 을 올리고, 머지하고, 회고한다.
+- `/structure`: 코드 전체를 훑어 **깊게 만들 후보**를 찾아 보고서로 보여 준다. 코드는 고치지 않는다. 마일스톤을 마칠 때도 함께 돌린다.
 
-진행 상황은 이슈마다 `work_history/` 의 기록 파일 하나에 쌓이고, GitHub 프로젝트(칸반보드, WBS, 대시보드)에 상태와 날짜가 들어간다.
+진행 상황은 이슈마다 `work_history/` 의 기록 파일 하나에 쌓이고(`scripts/work_history.py` 로 고친다), GitHub 프로젝트(칸반보드, WBS, 대시보드)에 상태와 날짜가 들어간다.
 
 ## 워크플로우
 
@@ -66,7 +67,21 @@ flowchart TD
 | `CHORE` | 환경·설정 |
 | `RESEARCH` | 조사 |
 
-단계마다 하는 일과 끝난 상태는 [docs/issue-workflow/README.md](docs/issue-workflow/README.md) 와 [registration.md](docs/issue-workflow/registration.md) 에, 멈추는 곳과 되돌아가는 길까지 그린 자세한 그림은 [docs/diagrams/](docs/diagrams/) 에 있다.
+### 구조 점검: `/structure`
+
+```mermaid
+flowchart LR
+  S1["읽기<br/>코드 전체와 git log"] --> S2["후보 찾기"] --> S3["걸러내기<br/>삭제 시험 · 추천 강도"] --> S4["보고서"] --> S5{{"후보 선택"}}
+  S5 -->|고름| S6{{"모양 정하기<br/>대화"}} --> S7["이슈 등록<br/>REFACTOR"]
+  S5 -.->|고르지 않음| S8(["끝"])
+
+  classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
+  class S5,S6 wait
+```
+
+등록한 `REFACTOR` 이슈는 다음 마일스톤을 시작하기 전에 처리한다.
+
+단계마다 하는 일과 끝난 상태는 [docs/issue-workflow/README.md](docs/issue-workflow/README.md) 와 [registration.md](docs/issue-workflow/registration.md), [structure-review.md](docs/issue-workflow/structure-review.md) 에, 멈추는 곳과 되돌아가는 길까지 그린 자세한 그림은 [docs/diagrams/](docs/diagrams/) 에 있다.
 
 ## 들어 있는 것
 
@@ -78,10 +93,13 @@ flowchart TD
 | `docs/issue-workflow/brainstorming.md` | before 6단계: 이슈대로 진행해도 되는지 검증 |
 | `docs/issue-workflow/categories.md` | 이슈 카테고리 일곱 개의 단계 |
 | `docs/issue-workflow/code-review.md` | 코드 리뷰, 리뷰 검증, 반영 |
-| `docs/diagrams/` | 처리와 등록의 흐름 그림 (Mermaid. GitHub 과 대부분의 마크다운 편집기에서 그려진다) |
+| `docs/issue-workflow/structure-review.md` | 구조 점검 순서, 후보를 찾는 기준, 보고서 양식 |
+| `docs/diagrams/` | 처리, 등록, 구조 점검의 흐름 그림 (Mermaid. GitHub 과 대부분의 마크다운 편집기에서 그려진다) |
 | `work_history/README.md` | 기록 파일 양식과 공통코드 |
 | `scripts/project-status.sh` | GitHub 프로젝트에 상태와 날짜를 넣는 스크립트 |
-| `.claude/skills/issue/`, `.claude/skills/issue-new/` | `/issue`, `/issue-new` 명령 |
+| `scripts/work_history.py` | 기록 파일에 이력, 중단, 재개, 머리말 칸을 넣는 스크립트 |
+| `scripts/tests/` | `work_history.py` 의 테스트 (`python3 -m pytest scripts/tests`). 복사하지 않아도 된다 |
+| `.claude/skills/issue/`, `.claude/skills/issue-new/`, `.claude/skills/structure/` | `/issue`, `/issue-new`, `/structure` 명령 |
 
 ## 설치
 
@@ -89,7 +107,7 @@ flowchart TD
 
    ```bash
    cp -R <이 폴더>/{docs,work_history,scripts,.claude} <저장소>/
-   chmod +x <저장소>/scripts/project-status.sh
+   chmod +x <저장소>/scripts/project-status.sh <저장소>/scripts/work_history.py
    ```
 
 2. **`CLAUDE.md` 에 붙인다.** `CLAUDE-snippet.md` 의 내용을 저장소의 `CLAUDE.md` 에 붙이고, "이슈 워크플로우 설정" 표의 `<...>` 를 채운다. 워크플로우 문서는 프로젝트마다 다른 값을 모두 이 표에서 읽으므로, 다른 문서는 고치지 않아도 된다.
@@ -117,5 +135,6 @@ flowchart TD
 
 ## 요구하는 것
 
-- `gh` 2.80 이상 (`--parent`, `--blocked-by` 를 쓴다), `jq`, `git`
+- `gh` 2.80 이상 (`--parent`, `--blocked-by`, `blockedBy` 필드를 쓴다), `jq`, `git`
+- `python3` 3.9 이상 (`scripts/work_history.py`. 표준 라이브러리만 쓴다)
 - `gh auth` 에 `project` 범위

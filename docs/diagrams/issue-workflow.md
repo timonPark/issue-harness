@@ -42,10 +42,13 @@ flowchart TD
   A3 -->|추가 의견| A1
 
   A9 --> FINISH(["끝: 회고 제안 · 닫을 수 있는 마일스톤 알림"])
+  A7 -. "마일스톤의 마지막 이슈" .-> STRUCT(["구조 점검"])
 
   classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
   class ASK,FIXW,DATAW,CHOREW,RESW,A3 wait
 ```
+
+마일스톤의 마지막 이슈를 닫으면 구조 점검을 함께 돌린다. 그 흐름은 [structure-review.md](structure-review.md) 에 있다.
 
 ## 멈췄다 다시 시작할 때
 
