@@ -1,0 +1,119 @@
+#!/usr/bin/env bash
+# work_history 의 이슈 기록을 고친다. 양식과 규칙은 work_history/README.md.
+# 사용 (저장소 루트에서):
+#   scripts/work_history.sh append <번호> "<구간 단계. 이름>" <본문 파일 또는 ->
+#   scripts/work_history.sh pause  <번호> "<사유>"
+#   scripts/work_history.sh resume <번호>
+#   scripts/work_history.sh set    <번호> <이슈 카테고리 | 완료 시간 | PR> <값>
+# 시각은 지금 시각(YYYY-MM-DD HH:MM)이다. 표는 "## 중단" 절 안에서만 고치고,
+# 머리말의 칸은 비어 있을 때만 채운다. 앞의 이력은 바꾸지 않는다.
+# bash, awk, date 만 쓴다. 저장소의 언어와 상관없이 돈다.
+# 기록 폴더는 WORK_HISTORY_DIR 로 바꿀 수 있다 (테스트용).
+set -euo pipefail
+
+RECORD_DIR="${WORK_HISTORY_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/work_history}"
+USAGE="사용법은 scripts/work_history.sh 의 맨 위 설명을 본다"
+
+fail() { echo "$1" >&2; exit 1; }
+now_text() { date '+%Y-%m-%d %H:%M'; }
+
+find_record() {
+  [[ "$1" =~ ^[0-9]+$ ]] || fail "이슈 번호는 숫자다: $1"
+  local prefix matches=()
+  prefix=$(printf '%04d' "$((10#$1))")
+  shopt -s nullglob
+  matches=("$RECORD_DIR/$prefix"-*.md)
+  shopt -u nullglob
+  ((${#matches[@]} == 0)) && fail "#$1 의 기록 파일이 없다"
+  ((${#matches[@]} > 1)) && fail "#$1 의 기록 파일이 여럿이다"
+  echo "${matches[0]}"
+}
+
+# awk 의 결과로 파일을 바꾼다. awk 가 실패하면 파일은 그대로다.
+rewrite() {
+  local file="$1" tmp
+  shift
+  tmp=$(mktemp)
+  if awk "$@" "$file" >"$tmp"; then
+    cat "$tmp" >"$file"
+    rm -f "$tmp"
+  else
+    rm -f "$tmp"
+    exit 1
+  fi
+}
+
+# 이력 맨 아래에 `### <시각> <제목>` 항목을 덧붙인다. 본문 앞뒤의 빈 줄은 뺀다.
+append_entry() {
+  local file="$1" body
+  body=$(if [[ "$3" == "-" ]]; then cat; else cat -- "$3"; fi) || fail "본문 파일을 읽을 수 없다: $3"
+  TITLE="$2" NOW="$(now_text)" BODY="$body" rewrite "$file" '
+    { lines[NR] = $0 }
+    END {
+      n = NR; while (n > 0 && lines[n] == "") n--
+      for (i = 1; i <= n; i++) print lines[i]
+      print ""; print "### " ENVIRON["NOW"] " " ENVIRON["TITLE"]; print ""
+      m = split(ENVIRON["BODY"], b, "\n")
+      s = 1; while (s <= m && b[s] ~ /^[ \t]*$/) s++
+      e = m; while (e >= s && b[e] ~ /^[ \t]*$/) e--
+      for (i = s; i <= e; i++) print b[i]
+    }'
+}
+
+# 두 번 읽는다: 처음에는 "## 중단" 절에서 고칠 줄을 찾고, 다음에 고쳐 쓴다.
+PAUSE_SECTION='
+  function in_pause() {
+    if ($0 == "## 중단") { inside = 1; return 0 }
+    if (inside && $0 ~ /^## /) inside = 0
+    return inside
+  }'
+
+# 중단 표의 마지막 줄 다음에 `| 시각 | 사유 | |` 를 더한다.
+add_pause() {
+  REASON="$2" NOW="$(now_text)" rewrite "$1" "$PAUSE_SECTION"'
+    NR == FNR { if (in_pause() && $0 ~ /^\|/) row = FNR; next }
+    FNR == 1 { if (!row) { print "기록에 '\''## 중단'\'' 절이 없다" > "/dev/stderr"; exit 1 } }
+    { print }
+    FNR == row { print "| " ENVIRON["NOW"] " | " ENVIRON["REASON"] " | |" }' "$1"
+}
+
+# 중단 표에서 재개 시간이 빈 마지막 줄을 지금 시각으로 채운다.
+fill_resume() {
+  NOW="$(now_text)" rewrite "$1" "$PAUSE_SECTION"'
+    NR == FNR { line = $0; sub(/[ \t]+$/, "", line); if (in_pause() && line ~ /\| \|$/) row = FNR; next }
+    FNR == 1 { if (!row) { print "재개 시간이 빈 중단 줄이 없다" > "/dev/stderr"; exit 1 } }
+    FNR == row { sub(/[ \t]+$/, ""); $0 = substr($0, 1, length($0) - 3) "| " ENVIRON["NOW"] " |" }
+    { print }' "$1"
+}
+
+# 머리말 표("## 중단" 앞)의 빈 칸을 채운다. 이미 채워진 칸은 바꾸지 않는다.
+set_header() {
+  case "$2" in
+    "이슈 카테고리" | "완료 시간" | "PR") ;;
+    *) fail "채울 수 있는 칸은 이슈 카테고리, 완료 시간, PR 이다: $2" ;;
+  esac
+  CELL="$2" VALUE="$3" rewrite "$1" '
+    BEGIN { prefix = "| " ENVIRON["CELL"] " |" }
+    $0 == "## 중단" { header_done = 1 }
+    !header_done && !found && index($0, prefix) == 1 {
+      found = 1; line = $0; gsub(/[ \t]+$/, "", line)
+      if (line != prefix " |") { print "'\''" ENVIRON["CELL"] "'\'' 칸은 이미 채워져 있다: " $0 > "/dev/stderr"; failed = 1; exit 1 }
+      $0 = prefix " " ENVIRON["VALUE"] " |"
+    }
+    { print }
+    END {
+      if (failed) exit 1
+      if (!found) { print "머리말에 '\''" ENVIRON["CELL"] "'\'' 칸이 없다" > "/dev/stderr"; exit 1 }
+    }'
+}
+
+(($# >= 2)) || fail "$USAGE"
+command="$1"
+file=$(find_record "$2")
+case "$command:$#" in
+  append:4) append_entry "$file" "$3" "$4" ;;
+  pause:3) add_pause "$file" "$3" ;;
+  resume:2) fill_resume "$file" ;;
+  set:4) set_header "$file" "$3" "$4" ;;
+  *) fail "$USAGE" ;;
+esac

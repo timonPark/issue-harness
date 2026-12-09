@@ -10,7 +10,7 @@ before (공통)  이슈 읽기 → 브랜치 → work_history 기록 생성 · �
 after (공통)   테스트·검사 통과 → 커밋·푸시·PR → 사용자의 PR 확인 → 머지 → 회고 → 최종 기록 → 이슈 닫기 · 프로젝트 완료 표시 → 브랜치 정리
 ```
 
-- 단계가 끝날 때마다 `work_history/` 의 이슈 기록에 이력을 덧붙인다. 양식과 공통코드는 [work_history/README.md](work_history/README.md). 기록을 만든 뒤에는 `scripts/work_history.py` 로 고친다.
+- 단계가 끝날 때마다 `work_history/` 의 이슈 기록에 이력을 덧붙인다. 양식과 공통코드는 [work_history/README.md](work_history/README.md). 기록을 만든 뒤에는 `scripts/work_history.sh` 로 고친다.
 - 멈추고 사용자를 기다리는 곳은 넷이다: 브레인스토밍에서 사용자만 정할 수 있는 것이 나왔을 때, `FIX` 의 버그 재현, `DATA`·`RESEARCH` 의 완료 확인(사용자가 직접 한 일이 있었던 `CHORE` 도), after 의 PR 확인. 그 밖의 구간은 이어서 진행한다.
 - 이슈의 상태는 GitHub 프로젝트에 `scripts/project-status.sh` 로 넣는다: 등록하면 `todo` 와 계획한 시작일·마감일, 처리를 시작하면 `in-progress`, 닫으면 `done`.
 - 이 워크플로우가 정한 커밋, 푸시, PR, 머지, 이슈 닫기, 프로젝트 상태 변경, 브랜치 삭제는 따로 여쭙지 않고 한다.
