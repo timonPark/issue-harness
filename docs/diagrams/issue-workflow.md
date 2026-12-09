@@ -1,0 +1,83 @@
+# 이슈 처리 워크플로우 그림
+
+[이슈 처리 워크플로우](../issue-workflow/README.md)를 그림으로 옮긴 것이다. 글과 그림이 어긋나면 글을 따른다.
+
+노란 칸은 사용자를 기다리며 멈추는 곳이다.
+
+## 전체 흐름
+
+```mermaid
+flowchart TD
+  START(["/issue 번호"]) --> B1
+
+  subgraph BEFORE["before (공통)"]
+    B1["1. 이슈 식별자 받기"] --> B2["2. 이슈 읽기"]
+    B2 --> B3["3. 브랜치 생성"] --> B4["4. 체크아웃"] --> B5["5. 기록 생성 · 진행 표시"]
+    B5 --> B6["6. 브레인스토밍"] --> B7["7. 카테고리 확정"] --> B8["8. 과거 기록 확인"] --> B9["9. 플랜 작성"]
+  end
+
+  B2 -. "에픽 · 막는 이슈가 열림 · 관문에 걸림" .-> HALT(["멈추고 알림"])
+  B3 -. "커밋하지 않은 변경" .-> HALT
+  B6 -. "사용자만 정할 것" .-> ASK{{"답 대기"}}
+  ASK --> B6
+
+  B9 --> CAT{"공통코드"}
+  CAT -->|FEAT| FEAT["TDD → 검사 → 리뷰 → 검증 → 반영"]
+  CAT -->|FIX| FIXW{{"버그 재현 대기"}} --> FIX["수정 → 검사 → 리뷰 → 검증 → 반영"]
+  CAT -->|REFACTOR| REF["리팩토링 → 검사 → 리뷰 → 검증 → 반영"]
+  CAT -->|DATA| DATA["데이터패치"] --> DATAW{{"완료 확인 대기"}}
+  CAT -->|DOCS| DOCS["문서 작성"]
+  CAT -->|CHORE| CHORE["환경설정"]
+  CHORE -->|사용자가 한 일 있음| CHOREW{{"완료 확인 대기"}}
+  CAT -->|RESEARCH| RES["조사"] --> RESW{{"완료 확인 대기"}}
+
+  FEAT & FIX & REF & DATAW & DOCS & CHOREW & RESW --> A1
+  CHORE -->|사용자가 한 일 없음| A1
+
+  subgraph AFTER["after (공통)"]
+    A1["1. 테스트·검사 통과"] --> A2["2. 커밋 · 푸시 · PR"] --> A3{{"3. PR 확인 대기"}}
+    A3 -->|의견 없음| A4["4. 머지"] --> A5["5. 회고"] --> A6["6. 최종 기록"]
+    A6 --> A7["7. 이슈 닫기 · 완료 표시"] --> A8["8. 원래 브랜치로"] --> A9["9. 브랜치 삭제"]
+  end
+  A3 -->|추가 의견| A1
+
+  A9 --> FINISH(["끝: 회고 제안 · 닫을 수 있는 마일스톤 알림"])
+
+  classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
+  class ASK,FIXW,DATAW,CHOREW,RESW,A3 wait
+```
+
+## 멈췄다 다시 시작할 때
+
+```mermaid
+flowchart LR
+  CALL(["/issue 번호"]) --> HAS{"work_history 에<br/>기록 파일이 있는가"}
+  HAS -->|없음| NEW["before 1단계부터"]
+  HAS -->|있음| RESUME["중단 표에 재개 시간을 적고<br/>마지막 이력의 다음 단계부터"]
+```
+
+## 코드 리뷰 (FEAT · FIX · REFACTOR)
+
+```mermaid
+flowchart LR
+  DIFF["작업 브랜치의 변경 전체"] --> R1["Claude Code<br/>새 서브에이전트"]
+  DIFF --> R2["설정에 더한<br/>리뷰 도구"]
+  R1 & R2 --> VERIFY{"지적마다 검증<br/>사실인가 · 범위 안인가 · 문서에 맞는가"}
+  VERIFY -->|적합| APPLY["반영"]
+  VERIFY -->|부적합| SKIP["이유를 기록"]
+```
+
+리뷰 도구가 둘 이상이면 서로의 결과를 모르는 채로 동시에 돌린다.
+
+## GitHub 프로젝트의 상태
+
+```mermaid
+stateDiagram-v2
+  state "In Progress" as InProgress
+  [*] --> Todo: 등록 9단계 · 시작일과 마감일
+  Todo --> InProgress: before 5단계 · 실제 시작일
+  InProgress --> Done: after 7단계 · 실제 완료일
+  Done --> [*]
+```
+
+사용자를 기다리며 멈춘 동안에도 상태는 In Progress 그대로다. 멈춘 사유와 시간은 `work_history` 의 중단 표에 있다.

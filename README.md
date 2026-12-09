@@ -1,0 +1,121 @@
+# 이슈 워크플로우 템플릿
+
+Claude Code 가 GitHub 이슈를 등록하고 처리하는 순서를 정한 문서 묶음이다. 어느 저장소에나 복사해서 쓸 수 있다.
+
+- `/issue-new <상황 또는 파일>`: 요청을 **에픽** 하나와 **하위 이슈**들로 나눠 GitHub 에 등록한다.
+- `/issue <번호>`: 하위 이슈 하나를 **before → 분기 → after** 순서로 처리한다. 브랜치를 만들고, 구현하고, 리뷰하고, PR 을 올리고, 머지하고, 회고한다.
+
+진행 상황은 이슈마다 `work_history/` 의 기록 파일 하나에 쌓이고, GitHub 프로젝트(칸반보드, WBS, 대시보드)에 상태와 날짜가 들어간다.
+
+## 워크플로우
+
+### 이슈 등록: `/issue-new`
+
+```mermaid
+flowchart LR
+  IN(["상황 또는 파일"]) --> R1["입력 읽기"] --> R2["살피기"] --> R3["되짚기"]
+  R3 --> R4["에픽 초안"] --> R5["하위 이슈 초안"] --> R6["초안 점검"]
+  R6 --> R7{{"사용자 확인"}}
+  R7 -->|고칠 의견| R4
+  R7 -->|등록해도 됨| R8["발행"] --> R9["프로젝트 등록"] --> R10(["알림"])
+
+  classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
+  class R7 wait
+```
+
+### 이슈 처리: `/issue <번호>`
+
+```mermaid
+flowchart TD
+  START(["/issue 번호"]) --> BEFORE
+
+  subgraph BEFORE["before (공통)"]
+    direction LR
+    B1["이슈 읽기"] --> B2["브랜치"] --> B3["기록 생성 · 진행 표시"] --> B4["브레인스토밍"] --> B5["카테고리 확정"] --> B6["과거 기록 확인"] --> B7["플랜"]
+  end
+
+  BEFORE --> CAT{"공통코드 하나"}
+  CAT --> FEAT["FEAT<br/>TDD"]
+  CAT --> FIX["FIX<br/>재현 대기 → 수정"]
+  CAT --> REF["REFACTOR<br/>리팩토링"]
+  CAT --> DATA["DATA<br/>패치 → 완료 확인"]
+  CAT --> DOCS["DOCS<br/>문서 작성"]
+  CAT --> CHORE["CHORE<br/>환경설정"]
+  CAT --> RES["RESEARCH<br/>조사 → 완료 확인"]
+  FEAT & FIX & REF --> REVIEW["코드 리뷰 → 검증 → 반영"]
+  REVIEW & DATA & DOCS & CHORE & RES --> AFTER
+
+  subgraph AFTER["after (공통)"]
+    direction LR
+    A1["테스트·검사"] --> A2["커밋 · PR"] --> A3{{"PR 확인"}} --> A4["머지"] --> A5["회고"] --> A6["최종 기록"] --> A7["이슈 닫기"] --> A8["브랜치 정리"]
+  end
+
+  classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
+  class A3 wait
+```
+
+사용자를 기다리며 멈추는 곳은 넷이다: 브레인스토밍에서 사용자만 정할 수 있는 것이 나왔을 때, `FIX` 의 버그 재현, `DATA`·`RESEARCH` 의 완료 확인(사용자가 직접 한 일이 있었던 `CHORE` 도), PR 확인. 그 밖의 구간은 이어서 진행한다.
+
+| 공통코드 | 이슈 카테고리 |
+|---|---|
+| `FEAT` | 기능개발 |
+| `FIX` | 에러수정 |
+| `REFACTOR` | 리팩토링 및 기능개선 |
+| `DATA` | 데이터패치 |
+| `DOCS` | 문서작성 |
+| `CHORE` | 환경·설정 |
+| `RESEARCH` | 조사 |
+
+단계마다 하는 일과 끝난 상태는 [docs/issue-workflow/README.md](docs/issue-workflow/README.md) 와 [registration.md](docs/issue-workflow/registration.md) 에, 멈추는 곳과 되돌아가는 길까지 그린 자세한 그림은 [docs/diagrams/](docs/diagrams/) 에 있다.
+
+## 들어 있는 것
+
+| 경로 | 내용 |
+|---|---|
+| `CLAUDE-snippet.md` | 저장소의 `CLAUDE.md` 에 붙여 넣을 부분. 원칙과 **프로젝트 설정 표**가 있다 |
+| `docs/issue-workflow/README.md` | 이슈 처리 순서 (before → 분기 → after), 회고 |
+| `docs/issue-workflow/registration.md` | 이슈 등록 순서, 되짚기, 초안 점검, 에픽·하위 이슈 양식 |
+| `docs/issue-workflow/brainstorming.md` | before 6단계: 이슈대로 진행해도 되는지 검증 |
+| `docs/issue-workflow/categories.md` | 이슈 카테고리 일곱 개의 단계 |
+| `docs/issue-workflow/code-review.md` | 코드 리뷰, 리뷰 검증, 반영 |
+| `docs/diagrams/` | 처리와 등록의 흐름 그림 (Mermaid. GitHub 과 대부분의 마크다운 편집기에서 그려진다) |
+| `work_history/README.md` | 기록 파일 양식과 공통코드 |
+| `scripts/project-status.sh` | GitHub 프로젝트에 상태와 날짜를 넣는 스크립트 |
+| `.claude/skills/issue/`, `.claude/skills/issue-new/` | `/issue`, `/issue-new` 명령 |
+
+## 설치
+
+1. **복사한다.** 이 폴더의 내용을 저장소 루트에 그대로 복사한다 (`.claude` 가 숨김 폴더이므로 함께 복사되는지 확인한다).
+
+   ```bash
+   cp -R <이 폴더>/{docs,work_history,scripts,.claude} <저장소>/
+   chmod +x <저장소>/scripts/project-status.sh
+   ```
+
+2. **`CLAUDE.md` 에 붙인다.** `CLAUDE-snippet.md` 의 내용을 저장소의 `CLAUDE.md` 에 붙이고, "이슈 워크플로우 설정" 표의 `<...>` 를 채운다. 워크플로우 문서는 프로젝트마다 다른 값을 모두 이 표에서 읽으므로, 다른 문서는 고치지 않아도 된다.
+
+3. **GitHub 프로젝트를 만든다.** 프로젝트 하나를 만들고 날짜 필드 네 개를 더한 뒤 저장소에 연결한다. 상태 필드(`Status`: Todo, In Progress, Done)는 새 프로젝트에 기본으로 있다.
+
+   ```bash
+   gh auth refresh -s project
+   gh project create --owner <소유자> --title "<프로젝트 이름>"
+   for name in 시작일 마감일 "실제 시작일" "실제 완료일"; do
+     gh project field-create <프로젝트 번호> --owner <소유자> --name "$name" --data-type DATE
+   done
+   gh project link <프로젝트 번호> --owner <소유자> --repo <소유자>/<저장소>
+   ```
+
+   그다음 `scripts/project-status.sh` 맨 위의 `OWNER` 와 `PROJECT_NUMBER` 를 채운다. 칸반보드(상태로 묶기), WBS(로드맵 보기: 시작일·마감일), 대시보드(인사이트) 화면은 GitHub 웹에서 보기를 더해 만든다.
+
+4. **확인한다.** 아무 이슈 하나로 `scripts/project-status.sh <번호> todo 2026-01-01 2026-01-02` 를 돌려 프로젝트에 들어가는지 본다.
+
+## 쓰지 않아도 되는 것
+
+- **GitHub 프로젝트**: 설정 표의 "GitHub 프로젝트"를 `없음` 으로 두면 `project-status.sh` 를 부르는 단계를 건너뛴다.
+- **마일스톤**: 설정 표의 "마일스톤"을 `없음` 으로 두면 마일스톤을 붙이지 않는다.
+- **추가 리뷰 도구**: 설정 표의 "코드 리뷰 도구"에 적은 도구만 쓴다. 기본은 Claude Code 서브에이전트 하나다.
+
+## 요구하는 것
+
+- `gh` 2.80 이상 (`--parent`, `--blocked-by` 를 쓴다), `jq`, `git`
+- `gh auth` 에 `project` 범위
