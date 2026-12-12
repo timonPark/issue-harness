@@ -6,7 +6,7 @@
 | 브랜치 | issue/10-retro-questions |
 | 이슈 카테고리 | DOCS |
 | 시작 시간 | 2026-12-13 00:16 |
-| 완료 시간 | |
+| 완료 시간 | 2026-12-13 00:17 |
 | PR | https://github.com/timonPark/issue-harness/pull/16 |
 
 ## 중단
@@ -83,3 +83,18 @@ scripts/tests/work_history.test.sh → 12 passed, 0 failed. bash -n 두 스크�
 ### 2026-12-13 00:17 after 3. PR 확인
 
 사용자가 "네 머지해주세요"로 승인했다.
+
+### 2026-12-13 00:17 after 4. 머지
+
+pr view 16 → MERGEABLE. gh pr merge 16 --squash 뒤 state → MERGED. 정리는 따로 돌렸다.
+
+### 2026-12-13 00:17 after 5. 회고
+
+없음.
+
+올리지 않는 것:
+- 첫 Bash 에서 zsh 가 `--include=*.md` 를 glob 으로 풀어 grep 이 실패했다: 내 실수. 이미 알려진 셸 문법이고 따옴표로 막을 수 있다.
+
+### 2026-12-13 00:17 after 6. 최종 기록
+
+PR #16 머지. 회고 절의 거르는 세 질문과 양식의 세 답 줄·"올리지 않는 것"이 main 에 들어갔다.
