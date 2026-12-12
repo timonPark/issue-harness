@@ -5,9 +5,10 @@
 
 같은 모델이라도 이 하네스를 씌우면 매번 같은 방식으로 일하고, 한 일이 모두 기록으로 남는다.
 
-- **사람은 정해진 곳에서만 결정한다**: 사용자만 정할 수 있는 질문, 버그 재현, 완료 확인, PR 확인. 나머지는 하네스가 이어서 진행한다.
+- **사람은 정해진 곳에서만 결정한다**: 등록에서는 하위 이슈 목록과 초안 확인, 처리에서는 사용자만 정할 수 있는 질문, 버그 재현, 완료 확인, PR 확인, 구조 점검에서는 후보 선택. 나머지는 하네스가 이어서 진행한다.
 - **모든 단계가 기록된다**: 이슈마다 `work_history/` 파일 하나에 한 일, 근거, 멈춘 시간이 쌓인다. 끊겨도 이어서 한다.
 - **AI 의 리뷰도 검증한다**: 리뷰 지적은 사실인지 확인한 것만 반영하고, 더한 테스트는 실제로 실패할 수 있는지 본다.
+- **실제로 돌려 본다**: AI 나 외부 서비스처럼 바깥에 기대는 기능은 PR 전에 실제로 돌려 결과까지 본다. PR 을 확인받을 때 화면이 바뀌었는지와 어떻게 볼 수 있는지를 함께 알린다.
 - **하네스가 스스로 나아진다**: 이슈마다 회고로 일하는 환경을 고치고, 마일스톤마다 구조 점검으로 코드 구조를 다듬는다.
 - **언어와 상관없다**: 마크다운 문서와 셸 스크립트뿐이다. 프로젝트마다 다른 값은 설정 표 하나에 채운다.
 
@@ -98,7 +99,7 @@ flowchart LR
 
 | 경로 | 내용 |
 |---|---|
-| `CLAUDE-snippet.md` | 저장소의 `CLAUDE.md` 에 붙여 넣을 부분. 원칙과 **프로젝트 설정 표**가 있다 |
+| `CLAUDE-snippet.md` | 저장소의 `CLAUDE.md` 가 `@CLAUDE-snippet.md` 로 가져오는 규칙. **프로젝트 설정 표**의 양식도 있다 |
 | `docs/issue-workflow/README.md` | 이슈 처리 순서 (before → 분기 → after), 회고 |
 | `docs/issue-workflow/registration.md` | 이슈 등록 순서, 되짚기, 초안 점검, 에픽·하위 이슈 양식 |
 | `docs/issue-workflow/brainstorming.md` | before 6단계: 이슈대로 진행해도 되는지 검증 |
@@ -115,15 +116,28 @@ flowchart LR
 
 ## 설치
 
-1. **복사한다.** 아래 명령으로 `docs`, `scripts`, `.claude` 와 `work_history/README.md` 를 저장소 루트에 복사한다 (`.claude` 가 숨김 폴더이므로 함께 복사되는지 확인한다). 이 저장소의 `CLAUDE.md` 와 `work_history/` 의 이슈 기록은 복사하지 않는다.
+1. **복사한다.** 아래 명령으로 `docs`, `scripts`, `.claude`, `CLAUDE-snippet.md` 와 `work_history/README.md` 를 저장소 루트에 복사한다 (`.claude` 가 숨김 폴더이므로 함께 복사되는지 확인한다). 이 저장소의 `CLAUDE.md` 와 `work_history/` 의 이슈 기록은 복사하지 않는다.
 
    ```bash
-   cp -R <이 폴더>/{docs,scripts,.claude} <저장소>/
+   cp -R <이 폴더>/{docs,scripts,.claude,CLAUDE-snippet.md} <저장소>/
    mkdir -p <저장소>/work_history && cp <이 폴더>/work_history/README.md <저장소>/work_history/
    chmod +x <저장소>/scripts/project-status.sh <저장소>/scripts/work_history.sh
    ```
 
-2. **`CLAUDE.md` 에 붙인다.** `CLAUDE-snippet.md` 의 내용을 저장소의 `CLAUDE.md` 에 붙이고, "이슈 워크플로우 설정" 표의 `<...>` 를 채운다. 워크플로우 문서는 프로젝트마다 다른 값을 모두 이 표에서 읽으므로, 다른 문서는 고치지 않아도 된다.
+2. **`CLAUDE.md` 에서 가져온다.** 저장소의 `CLAUDE.md` 에 `@CLAUDE-snippet.md` 한 줄을 넣어 규칙을 가져온다. 그리고 `CLAUDE-snippet.md` 의 "이슈 워크플로우 설정" 절을 `CLAUDE.md` 로 옮겨 표의 `<...>` 를 채운다 (절 제목은 그대로 둔다). 워크플로우 문서는 프로젝트마다 다른 값을 모두 이 표에서 읽으므로, 다른 문서는 고치지 않아도 된다. 규칙을 붙여 넣지 않고 가져오므로, 템플릿을 업데이트할 때 `CLAUDE.md` 를 다시 맞추지 않아도 된다.
+
+   ```markdown
+   @CLAUDE-snippet.md
+
+   ### 이슈 워크플로우 설정
+
+   워크플로우 문서는 프로젝트마다 다른 값을 이 표에서 읽는다. 가져온 스니펫의 같은 표는 자리표시다.
+
+   | 항목 | 값 |
+   |---|---|
+   | 기본 브랜치 | `main` |
+   | ... | ... |
+   ```
 
 3. **GitHub 프로젝트를 만든다.** 프로젝트 하나를 만들고 날짜 필드 네 개를 더한 뒤 저장소에 연결한다. 상태 필드(`Status`: Todo, In Progress, Done)는 새 프로젝트에 기본으로 있다.
 
@@ -139,6 +153,15 @@ flowchart LR
    그다음 `scripts/project-status.sh` 맨 위의 `OWNER` 와 `PROJECT_NUMBER` 를 채운다. 칸반보드(상태로 묶기), WBS(로드맵 보기: 시작일·마감일), 대시보드(인사이트) 화면은 GitHub 웹에서 보기를 더해 만든다.
 
 4. **확인한다.** 아무 이슈 하나로 `scripts/project-status.sh <번호> todo 2026-01-01 2026-01-02` 를 돌려 프로젝트에 들어가는지 본다.
+
+## 업데이트
+
+이미 설치한 저장소에 이 템플릿의 변경을 받는다.
+
+1. 설치 1단계의 복사 명령을 다시 돌린다. `docs`, `scripts`, `.claude`, `CLAUDE-snippet.md`, `work_history/README.md` 가 새것으로 바뀐다. `CLAUDE.md` 와 `work_history/` 의 이슈 기록은 건드리지 않는다.
+2. 복사가 `scripts/project-status.sh` 를 덮어쓰므로, 맨 위의 `OWNER` 와 `PROJECT_NUMBER` 를 다시 채운다 (GitHub 프로젝트를 쓰지 않으면 건너뛴다).
+3. `git diff CLAUDE-snippet.md` 로 "이슈 워크플로우 설정" 표에 새 항목이 생겼는지 본다. 생겼으면 `CLAUDE.md` 의 표에 그 항목을 더해 채운다.
+4. `CLAUDE.md` 에 스니펫을 붙여 넣어 설치한 저장소는 한 번만 바꾼다: 붙여 넣은 규칙을 지우고 `@CLAUDE-snippet.md` 한 줄을 넣는다. 채운 설정 표는 남긴다.
 
 ## 쓰지 않아도 되는 것
 
