@@ -7,12 +7,13 @@
 | 이슈 카테고리 | DOCS |
 | 시작 시간 | 2026-12-13 00:58 |
 | 완료 시간 | |
-| PR | |
+| PR | https://github.com/timonPark/issue-harness/pull/31 |
 
 ## 중단
 
 | 중단 시간 | 중단 사유 | 재개 시간 |
 |---|---|---|
+| 2026-12-13 00:59 | after 3. PR 확인 대기 | |
 
 ## 이력
 
@@ -80,3 +81,8 @@ DOCS. 이슈에 붙은 것과 같다.
 
 scripts/tests/work_history.test.sh → 20 passed, 0 failed. bash -n 두 스크립트 → 오류 없음.
 지우거나 이름을 바꾼 파일·함수: 없음. 내놓는 것: 없음.
+
+### 2026-12-13 00:59 after 2. 커밋 · 푸시 · PR
+
+커밋하고 푸시했다. PR https://github.com/timonPark/issue-harness/pull/31
+바로잡기: DOCS 1 이력 끝 줄의 바로잡기 문장이 잘못 적혔다. before 1 이력의 "권한 대로"는 "권장한 대로"의 오타다.
