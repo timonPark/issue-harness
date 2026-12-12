@@ -18,11 +18,13 @@ flowchart TD
 
   B2 -. "에픽 · 막는 이슈가 열림 · 관문에 걸림" .-> HALT(["멈추고 알림"])
   B3 -. "커밋하지 않은 변경" .-> HALT
-  B6 -. "사용자만 정할 것" .-> ASK{{"답 대기"}}
+  B6 -. "사용자만 정할 것 · 화면의 어색한 곳" .-> ASK{{"답 대기"}}
   ASK --> B6
 
   B9 --> CAT{"공통코드"}
   CAT -->|FEAT| FEAT["TDD → 검사 → 실제 확인 → 리뷰 → 검증 → 반영"]
+  FEAT -. "되돌릴 수 없는 동작" .-> REALW{{"실제 환경 전 확인 대기"}}
+  REALW --> FEAT
   CAT -->|FIX| FIXW{{"버그 재현 대기"}} --> FIX["수정 → 검사 → 리뷰 → 검증 → 반영"]
   CAT -->|REFACTOR| REF["리팩토링 → 검사 → 리뷰 → 검증 → 반영"]
   CAT -->|DATA| DATA["데이터패치"] --> DATAW{{"완료 확인 대기"}}
@@ -46,7 +48,7 @@ flowchart TD
   A7 -. "마일스톤의 마지막 이슈" .-> STRUCT(["구조 점검"])
 
   classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
-  class ASK,FIXW,DATAW,CHOREW,RESW,A3 wait
+  class ASK,FIXW,DATAW,CHOREW,RESW,REALW,A3 wait
 ```
 
 마일스톤의 마지막 이슈를 닫으면 구조 점검을 함께 돌린다. 그 흐름은 [structure-review.md](structure-review.md) 에 있다.
