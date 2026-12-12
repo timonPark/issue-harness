@@ -149,7 +149,7 @@ flowchart LR
 ## 요구하는 것
 
 - `gh` 2.80 이상 (`--parent`, `--blocked-by`, `blockedBy` 필드를 쓴다), `jq`, `git`
+- `gh auth` 에 `project` 범위 (설정의 "GitHub 프로젝트"를 `없음` 으로 두면 필요 없다)
 - `bash`, `awk`, `date` (macOS 와 Linux 에 기본으로 있다)
 
 저장소의 언어나 프레임워크와는 상관없다. 스크립트는 셸과 위 명령만 쓰므로, 어떤 언어의 저장소에 복사해도 같은 방식으로 돈다. 이 템플릿에 더하는 도구도 특정 언어의 런타임에 기대지 않는다.
-- `gh auth` 에 `project` 범위
