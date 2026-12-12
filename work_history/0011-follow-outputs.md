@@ -6,7 +6,7 @@
 | 브랜치 | issue/11-follow-outputs |
 | 이슈 카테고리 | DOCS |
 | 시작 시간 | 2026-12-13 00:25 |
-| 완료 시간 | |
+| 완료 시간 | 2026-12-13 00:27 |
 | PR | https://github.com/timonPark/issue-harness/pull/20 |
 
 ## 중단
@@ -86,3 +86,15 @@ scripts/tests/work_history.test.sh → 12 passed, 0 failed. bash -n 두 스크�
 ### 2026-12-13 00:27 after 3. PR 확인
 
 사용자가 "네 머지하세요"로 승인했다.
+
+### 2026-12-13 00:27 after 4. 머지
+
+pr view 20 → MERGEABLE. gh pr merge 20 --squash 뒤 state → MERGED. 정리는 따로 돌렸다.
+
+### 2026-12-13 00:27 after 5. 회고
+
+없음.
+
+### 2026-12-13 00:27 after 6. 최종 기록
+
+PR #20 머지. 브레인스토밍의 내놓는 것 옮겨 적기, 리뷰 볼 것 5번, after 1단계의 옛 이름·내놓는 것 확인이 main 에 들어갔다.
