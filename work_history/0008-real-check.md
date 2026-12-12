@@ -6,7 +6,7 @@
 | 브랜치 | issue/8-real-check |
 | 이슈 카테고리 | DOCS |
 | 시작 시간 | 2026-12-13 00:34 |
-| 완료 시간 | |
+| 완료 시간 | 2026-12-13 00:36 |
 | PR | https://github.com/timonPark/issue-harness/pull/24 |
 
 ## 중단
@@ -86,3 +86,18 @@ scripts/tests/work_history.test.sh → 12 passed, 0 failed. bash -n 두 스크�
 ### 2026-12-13 00:36 after 3. PR 확인
 
 사용자가 "네 머지해주세요"로 승인했다.
+
+### 2026-12-13 00:36 after 4. 머지
+
+pr view 24 → MERGEABLE. gh pr merge 24 --squash 뒤 state → MERGED. 정리는 따로 돌렸다.
+
+### 2026-12-13 00:36 after 5. 회고
+
+없음.
+
+올리지 않는 것:
+- 이슈 본문이 문서에 없는 규칙("되돌릴 수 없는 동작은 먼저 여쭙기")을 있는 것처럼 적었다: 이미 막는다. 초안 점검 6번 "값은 문서에 있는 그대로 옮긴다"를 등록 때 지키지 않은 내 실수다.
+
+### 2026-12-13 00:36 after 6. 최종 기록
+
+PR #24 머지. FEAT 3단계 실제 확인, PR 본문 작동 증거의 예외, 그림 두 곳의 FEAT 칸이 main 에 들어갔다.
