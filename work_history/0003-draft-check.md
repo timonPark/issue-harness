@@ -6,7 +6,7 @@
 | 브랜치 | issue/3-draft-check |
 | 이슈 카테고리 | DOCS |
 | 시작 시간 | 2026-12-13 00:18 |
-| 완료 시간 | |
+| 완료 시간 | 2026-12-13 00:20 |
 | PR | https://github.com/timonPark/issue-harness/pull/17 |
 
 ## 중단
@@ -80,3 +80,15 @@ scripts/tests/work_history.test.sh → 12 passed, 0 failed. bash -n 두 스크�
 ### 2026-12-13 00:20 after 3. PR 확인
 
 사용자가 "네 머지해주세요"로 승인했다.
+
+### 2026-12-13 00:20 after 4. 머지
+
+pr view 17 → MERGEABLE. gh pr merge 17 --squash 뒤 state → MERGED. 정리는 따로 돌렸다.
+
+### 2026-12-13 00:20 after 5. 회고
+
+없음.
+
+### 2026-12-13 00:20 after 6. 최종 기록
+
+PR #17 머지. 초안 점검 9번 "조사 전의 값을 적지 않았는가"가 main 에 들어갔다.
