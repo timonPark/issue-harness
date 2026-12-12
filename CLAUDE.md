@@ -1,0 +1,39 @@
+# Issue Harness
+
+이 저장소는 이슈 하네스 **템플릿 자체**다. 여기의 문서(`docs/`, `CLAUDE-snippet.md`, `work_history/README.md`)와 스크립트(`scripts/`)를 고치면, 그것을 복사해 가는 모든 저장소에 닿는다. 소개와 설치는 [README.md](README.md).
+
+- 이 `CLAUDE.md` 와 `work_history/` 의 이슈 기록은 이 저장소의 것이다. 설치할 때 복사되지 않는다.
+- 템플릿 문서에는 특정 프로젝트의 값(도구 이름, 경로, 포트, 서비스)을 적지 않는다. 프로젝트마다 다른 값은 "설정의 '<항목>'" 으로 가리킨다.
+
+## 하네스 규칙
+
+이슈 처리, 이슈 등록, 구조 점검의 규칙은 템플릿의 스니펫을 그대로 따른다. 스니펫 안의 "이슈 워크플로우 설정" 표는 자리표시이므로, **그 표 대신 아래 "이 저장소의 설정" 표를 쓴다.**
+
+@CLAUDE-snippet.md
+
+## 이 저장소의 설정
+
+워크플로우 문서가 말하는 **설정**은 이 표다.
+
+| 항목 | 값 |
+|---|---|
+| 기본 브랜치 | `main` |
+| 먼저 읽을 문서 | `README.md`, `CLAUDE-snippet.md`, `docs/issue-workflow/`, `work_history/README.md` |
+| 용어집 | 없음 |
+| 확인하지 못한 사실 | 없음 |
+| 실행과 검사 | `scripts/tests/work_history.test.sh && bash -n scripts/work_history.sh scripts/project-status.sh` |
+| 확인용 서버 | 없음 |
+| 코드 규칙 | 이 문서의 "코드 규칙" 절 |
+| 사용자만 정하는 것 | 워크플로우에서 멈추는 곳, 사용자에게 묻는 것과 묻지 않는 것, 템플릿에 넣을 규칙과 뺄 규칙 |
+| 가장 위험한 실패 | 템플릿에 특정 프로젝트의 고유 값이 남는 것, 문서끼리(README · CLAUDE-snippet · docs · 그림) 어긋나는 것, `work_history.sh` 가 앞의 이력을 바꾸는 것 |
+| 되돌릴 수 없는 동작 | 없음 |
+| 구조 점검 범위 | `scripts/`, `scripts/tests/`, `README.md` 의 "들어 있는 것" 표 |
+| GitHub 프로젝트 | 없음 |
+| 마일스톤 | 없음 |
+| 관문 | 없음 |
+| 코드 리뷰 도구 | Claude Code 서브에이전트 |
+
+## 코드 규칙
+
+- 스크립트는 `bash`, `awk`, `date`, `gh`, `jq`, `git` 만 쓴다. 템플릿은 어떤 언어의 저장소에서도 돌아야 한다.
+- 워크플로우의 단계나 흐름을 바꾸면 `docs/diagrams/` 의 그림과 `README.md`, `CLAUDE-snippet.md` 의 요약을 함께 고친다. 글과 그림이 어긋나면 글을 따른다.

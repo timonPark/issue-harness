@@ -111,13 +111,15 @@ flowchart LR
 | `scripts/work_history.sh` | 기록 파일에 이력, 중단, 재개, 머리말 칸을 넣는 스크립트 |
 | `scripts/tests/` | `work_history.sh` 의 테스트 (`scripts/tests/work_history.test.sh`). 복사하지 않아도 된다 |
 | `.claude/skills/issue/`, `.claude/skills/issue-new/`, `.claude/skills/structure/` | `/issue`, `/issue-new`, `/structure` 명령 |
+| `CLAUDE.md`, `work_history/` 의 이슈 기록 | 이 템플릿 저장소 자체의 설정과 기록. 복사하지 않는다 |
 
 ## 설치
 
-1. **복사한다.** 이 폴더의 내용을 저장소 루트에 그대로 복사한다 (`.claude` 가 숨김 폴더이므로 함께 복사되는지 확인한다).
+1. **복사한다.** 아래 명령으로 `docs`, `scripts`, `.claude` 와 `work_history/README.md` 를 저장소 루트에 복사한다 (`.claude` 가 숨김 폴더이므로 함께 복사되는지 확인한다). 이 저장소의 `CLAUDE.md` 와 `work_history/` 의 이슈 기록은 복사하지 않는다.
 
    ```bash
-   cp -R <이 폴더>/{docs,work_history,scripts,.claude} <저장소>/
+   cp -R <이 폴더>/{docs,scripts,.claude} <저장소>/
+   mkdir -p <저장소>/work_history && cp <이 폴더>/work_history/README.md <저장소>/work_history/
    chmod +x <저장소>/scripts/project-status.sh <저장소>/scripts/work_history.sh
    ```
 
