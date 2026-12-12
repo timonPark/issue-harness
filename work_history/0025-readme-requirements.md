@@ -6,7 +6,7 @@
 | 브랜치 | issue/25-readme-requirements |
 | 이슈 카테고리 | DOCS |
 | 시작 시간 | 2026-12-13 00:37 |
-| 완료 시간 | |
+| 완료 시간 | 2026-12-13 00:39 |
 | PR | https://github.com/timonPark/issue-harness/pull/26 |
 
 ## 중단
@@ -81,3 +81,15 @@ scripts/tests/work_history.test.sh → 12 passed, 0 failed. bash -n 두 스크�
 ### 2026-12-13 00:38 after 3. PR 확인
 
 사용자가 "네 머지해주세요"로 승인했다.
+
+### 2026-12-13 00:39 after 4. 머지
+
+pr view 26 → MERGEABLE. gh pr merge 26 --squash 뒤 state → MERGED. 정리는 따로 돌렸다.
+
+### 2026-12-13 00:39 after 5. 회고
+
+없음.
+
+### 2026-12-13 00:39 after 6. 최종 기록
+
+PR #26 머지. README 요구하는 것의 project 범위 줄이 목록 안으로 들어갔다.
