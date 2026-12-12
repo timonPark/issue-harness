@@ -6,7 +6,7 @@
 | 브랜치 | issue/30-readme-update |
 | 이슈 카테고리 | DOCS |
 | 시작 시간 | 2026-12-13 00:58 |
-| 완료 시간 | |
+| 완료 시간 | 2026-12-13 01:00 |
 | PR | https://github.com/timonPark/issue-harness/pull/31 |
 
 ## 중단
@@ -90,3 +90,18 @@ scripts/tests/work_history.test.sh → 20 passed, 0 failed. bash -n 두 스크�
 ### 2026-12-13 01:00 after 3. PR 확인
 
 사용자가 "네 머지해주세요"로 승인했다.
+
+### 2026-12-13 01:00 after 4. 머지
+
+pr view 31 → MERGEABLE. gh pr merge 31 --squash 뒤 state → MERGED. 정리는 따로 돌렸다.
+
+### 2026-12-13 01:00 after 5. 회고
+
+없음.
+
+올리지 않는 것:
+- 이력 본문에 오타를 적고, 바로잡는 문장도 잘못 적어 두 번 덧붙였다: 내 실수. 되풀이될 환경 원인이 없다.
+
+### 2026-12-13 01:00 after 6. 최종 기록
+
+PR #31 머지. README 의 가져오기 설치, 업데이트 절, 첫머리 변경과 CLAUDE-snippet 안내가 main 에 들어갔다.
