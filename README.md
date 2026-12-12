@@ -47,7 +47,7 @@ flowchart TD
   end
 
   BEFORE --> CAT{"공통코드 하나"}
-  CAT --> FEAT["FEAT<br/>TDD"]
+  CAT --> FEAT["FEAT<br/>TDD → 실제 확인"]
   CAT --> FIX["FIX<br/>재현 대기 → 수정"]
   CAT --> REF["REFACTOR<br/>리팩토링"]
   CAT --> DATA["DATA<br/>패치 → 완료 확인"]

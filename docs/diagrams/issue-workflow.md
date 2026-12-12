@@ -22,7 +22,7 @@ flowchart TD
   ASK --> B6
 
   B9 --> CAT{"공통코드"}
-  CAT -->|FEAT| FEAT["TDD → 검사 → 리뷰 → 검증 → 반영"]
+  CAT -->|FEAT| FEAT["TDD → 검사 → 실제 확인 → 리뷰 → 검증 → 반영"]
   CAT -->|FIX| FIXW{{"버그 재현 대기"}} --> FIX["수정 → 검사 → 리뷰 → 검증 → 반영"]
   CAT -->|REFACTOR| REF["리팩토링 → 검사 → 리뷰 → 검증 → 반영"]
   CAT -->|DATA| DATA["데이터패치"] --> DATAW{{"완료 확인 대기"}}
