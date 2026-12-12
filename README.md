@@ -17,7 +17,7 @@
 - `/issue <번호>`: 하위 이슈 하나를 **before → 분기 → after** 순서로 처리한다. 브랜치를 만들고, 구현하고, 리뷰하고, PR 을 올리고, 머지하고, 회고한다.
 - `/structure`: 코드 전체를 훑어 **깊게 만들 후보**를 찾아 보고서로 보여 준다. 코드는 고치지 않는다. 마일스톤을 마칠 때도 함께 돌린다.
 
-진행 상황은 이슈마다 `work_history/` 의 기록 파일 하나에 쌓이고(`scripts/work_history.sh` 로 고친다), GitHub 프로젝트(칸반보드, WBS, 대시보드)에 상태와 날짜가 들어간다.
+진행 상황은 이슈마다 `work_history/` 의 기록 파일 하나에 쌓이고(`scripts/work_history.sh` 로 만들고 고친다), GitHub 프로젝트(칸반보드, WBS, 대시보드)에 상태와 날짜가 들어간다.
 
 ## 워크플로우
 
@@ -108,7 +108,7 @@ flowchart LR
 | `docs/diagrams/` | 처리, 등록, 구조 점검의 흐름 그림 (Mermaid. GitHub 과 대부분의 마크다운 편집기에서 그려진다) |
 | `work_history/README.md` | 기록 파일 양식과 공통코드 |
 | `scripts/project-status.sh` | GitHub 프로젝트에 상태와 날짜를 넣는 스크립트 |
-| `scripts/work_history.sh` | 기록 파일에 이력, 중단, 재개, 머리말 칸을 넣는 스크립트 |
+| `scripts/work_history.sh` | 기록 파일을 만들고, 이력, 중단, 재개, 머리말 칸을 넣는 스크립트 |
 | `scripts/tests/` | `work_history.sh` 의 테스트 (`scripts/tests/work_history.test.sh`). 복사하지 않아도 된다 |
 | `.claude/skills/issue/`, `.claude/skills/issue-new/`, `.claude/skills/structure/` | `/issue`, `/issue-new`, `/structure` 명령 |
 | `CLAUDE.md`, `work_history/` 의 이슈 기록 | 이 템플릿 저장소 자체의 설정과 기록. 복사하지 않는다 |

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# work_history 의 이슈 기록을 고친다. 양식과 규칙은 work_history/README.md.
+# work_history 의 이슈 기록을 만들고 고친다. 양식과 규칙은 work_history/README.md.
 # 사용 (저장소 루트에서):
+#   scripts/work_history.sh new    <번호> <영문 이름> "<이슈 제목>" <이슈 주소>
 #   scripts/work_history.sh append <번호> "<구간 단계. 이름>" <본문 파일 또는 ->
 #   scripts/work_history.sh pause  <번호> "<사유>"
 #   scripts/work_history.sh resume <번호>
@@ -17,16 +18,39 @@ USAGE="사용법은 scripts/work_history.sh 의 맨 위 설명을 본다"
 fail() { echo "$1" >&2; exit 1; }
 now_text() { date '+%Y-%m-%d %H:%M'; }
 
-find_record() {
+# 번호 4자리로 시작하는 기록 파일들을 MATCHES 에 담는다.
+records_for() {
   [[ "$1" =~ ^[0-9]+$ ]] || fail "이슈 번호는 숫자다: $1"
-  local prefix matches=()
-  prefix=$(printf '%04d' "$((10#$1))")
   shopt -s nullglob
-  matches=("$RECORD_DIR/$prefix"-*.md)
+  MATCHES=("$RECORD_DIR/$(printf '%04d' "$((10#$1))")"-*.md)
   shopt -u nullglob
-  ((${#matches[@]} == 0)) && fail "#$1 의 기록 파일이 없다"
-  ((${#matches[@]} > 1)) && fail "#$1 의 기록 파일이 여럿이다"
-  echo "${matches[0]}"
+}
+
+find_record() {
+  records_for "$1"
+  ((${#MATCHES[@]} == 0)) && fail "#$1 의 기록 파일이 없다"
+  ((${#MATCHES[@]} > 1)) && fail "#$1 의 기록 파일이 여럿이다"
+  echo "${MATCHES[0]}"
+}
+
+# work_history/README.md 의 양식대로 새 기록을 만든다. 같은 번호의 기록이 있으면 아무것도 바꾸지 않고 실패한다.
+new_record() {
+  local number="$1" name="$2" title="$3" url="$4" file
+  [[ "$name" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || fail "영문 이름은 소문자, 숫자, - 만 쓴다: $name"
+  [[ -n "$title" && -n "$url" ]] || fail "$USAGE"
+  [[ "$title" != *$'\n'* ]] || fail "이슈 제목은 한 줄이다"
+  [[ "$url" =~ ^[^[:space:]|]+$ ]] || fail "이슈 주소에는 빈칸과 | 를 쓰지 않는다: $url"
+  records_for "$number"
+  ((${#MATCHES[@]} == 0)) || fail "#$number 의 기록 파일이 이미 있다: ${MATCHES[0]}"
+  file="$RECORD_DIR/$(printf '%04d' "$((10#$number))")-$name.md"
+  # set -C: 검사 뒤에 같은 파일이 생겼어도 덮어쓰지 않는다.
+  (set -C; printf '%s\n' \
+    "# #$((10#$number)) $title" "" "| 항목 | 값 |" "|---|---|" \
+    "| 이슈 | $url |" "| 브랜치 | issue/$((10#$number))-$name |" "| 이슈 카테고리 | |" \
+    "| 시작 시간 | $(now_text) |" "| 완료 시간 | |" "| PR | |" "" \
+    "## 중단" "" "| 중단 시간 | 중단 사유 | 재개 시간 |" "|---|---|---|" "" "## 이력" >"$file") \
+    || fail "기록 파일을 만들 수 없다: $file"
+  echo "$file"
 }
 
 # awk 의 결과로 파일을 바꾼다. awk 가 실패하면 파일은 그대로다.
@@ -108,6 +132,11 @@ set_header() {
 }
 
 (($# >= 2)) || fail "$USAGE"
+if [[ "$1" == "new" ]]; then
+  (($# == 5)) || fail "$USAGE"
+  new_record "$2" "$3" "$4" "$5"
+  exit 0
+fi
 command="$1"
 file=$(find_record "$2")
 case "$command:$#" in
