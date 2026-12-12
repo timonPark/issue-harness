@@ -6,7 +6,7 @@
 | 브랜치 | issue/7-merge-wait |
 | 이슈 카테고리 | DOCS |
 | 시작 시간 | 2026-12-12 21:45 |
-| 완료 시간 | |
+| 완료 시간 | 2026-12-13 00:15 |
 | PR | https://github.com/timonPark/issue-harness/pull/15 |
 
 ## 중단
@@ -85,3 +85,17 @@ scripts/tests/work_history.test.sh → 12 passed, 0 failed. bash -n 두 스크�
 ### 2026-12-13 00:15 after 3. PR 확인
 
 사용자가 "네 머지해주세요"로 승인했다.
+
+### 2026-12-13 00:15 after 4. 머지
+
+pr view 15 → MERGEABLE (첫 확인에서 바로). gh pr merge 15 --squash 뒤 state → MERGED. 이번 이슈가 만든 규칙대로 머지와 정리를 따로 돌렸다.
+
+### 2026-12-13 00:15 after 5. 회고
+
+없음.
+
+- 멈춘 곳은 PR 확인 한 번이고, 명령을 고쳐 다시 돌린 일이 없었다.
+
+### 2026-12-13 00:15 after 6. 최종 기록
+
+PR #15 머지. after 4단계의 MERGEABLE 대기·MERGED 확인, 정리 규칙, 그림의 CONFLICTING 멈춤이 main 에 들어갔다.
