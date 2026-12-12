@@ -101,5 +101,36 @@ check "명령줄에서 번호로 기록을 찾아 차례로 고친다" \
 check "기록이 없는 번호는 실패를 알린다" \
   '"$SCRIPT" resume 8 2>&1 | grep -q "#8 의 기록 파일이 없다"'
 
+NEW="$WORK_HISTORY_DIR/0012-search-filter.md"
+"$SCRIPT" new 12 search-filter '검색 | 필터 & "정렬" \1' https://example.invalid/issues/12
+check "new 는 양식대로 기록을 만든다" \
+  '[[ "$(sed -n 1,12p "$NEW")" == "# #12 검색 | 필터 & \"정렬\" \\1"$'"'"'\n\n| 항목 | 값 |\n|---|---|\n| 이슈 | https://example.invalid/issues/12 |\n| 브랜치 | issue/12-search-filter |\n| 이슈 카테고리 | |\n'"'"'"| 시작 시간 | $TODAY "* ]] && grep -q "^| 시작 시간 | $TODAY [0-9][0-9]:[0-9][0-9] |$" "$NEW" && [[ "$(sed -n 8,18p "$NEW")" == *$'"'"' |\n| 완료 시간 | |\n| PR | |\n\n## 중단\n\n| 중단 시간 | 중단 사유 | 재개 시간 |\n|---|---|---|\n\n## 이력'"'"' ]]'
+"$SCRIPT" set 12 PR https://example.invalid/pull/13 && "$SCRIPT" pause 12 "질문의 답 대기" && "$SCRIPT" resume 12 \
+  && "$SCRIPT" append 12 "before 1. 이슈 식별자 받기" - <<<"12번."
+check "new 로 만든 기록에 set, pause, resume, append 가 돈다" \
+  'grep -q "^| PR | https://example.invalid/pull/13 |$" "$NEW" && grep -q "^| $TODAY [0-9:]* | 질문의 답 대기 | $TODAY [0-9:]* |$" "$NEW" && [[ "$(tail -1 "$NEW")" == "12번." ]]'
+
+# new 가 0 아닌 코드로 끝나고, 메시지에 $1 이 있으며, 13번 기록이 생기지 않았는지 본다.
+new_fails() {
+  local want="$1" out
+  shift
+  out=$("$SCRIPT" new "$@" 2>&1) && return 1
+  [[ "$out" == *"$want"* ]] && [[ -z "$(ls "$WORK_HISTORY_DIR" | grep "^0013")" ]]
+}
+
+BEFORE=$(cat "$NEW")
+check "기록이 이미 있으면 new 는 실패하고 파일을 그대로 둔다" \
+  '! out=$("$SCRIPT" new 12 other-name "다른 제목" x 2>&1) && [[ "$out" == *"#12 의 기록 파일이 이미 있다"* ]] && [[ "$(cat "$NEW")" == "$BEFORE" ]] && [[ ! -e "$WORK_HISTORY_DIR/0012-other-name.md" ]]'
+check "new 는 소문자·숫자·- 밖의 영문 이름을 받지 않는다" \
+  'new_fails "영문 이름" 13 Search_Sort "제목" x && new_fails "영문 이름" 13 "a/b" "제목" x'
+check "new 는 숫자가 아닌 번호를 받지 않는다" \
+  'new_fails "이슈 번호는 숫자다" abc search-sort "제목" x'
+check "new 는 빈 제목이나 빈 주소를 받지 않는다" \
+  'new_fails "사용법" 13 search-sort "" x && new_fails "사용법" 13 search-sort "제목" ""'
+check "new 는 여러 줄 제목과 빈칸·| 가 든 주소를 받지 않는다" \
+  'new_fails "한 줄" 13 search-sort $'"'"'제목\n둘째 줄'"'"' x && new_fails "이슈 주소" 13 search-sort "제목" "a|b" && new_fails "이슈 주소" 13 search-sort "제목" "a b"'
+check "new 는 인자가 모자라면 사용법을 알린다" \
+  'new_fails "사용법" 13 search-sort "제목"'
+
 echo "$passed passed, $failed failed"
 ((failed == 0))
