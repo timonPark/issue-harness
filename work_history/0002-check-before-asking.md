@@ -6,7 +6,7 @@
 | 브랜치 | issue/2-check-before-asking |
 | 이슈 카테고리 | DOCS |
 | 시작 시간 | 2026-12-13 00:27 |
-| 완료 시간 | |
+| 완료 시간 | 2026-12-13 00:29 |
 | PR | https://github.com/timonPark/issue-harness/pull/21 |
 
 ## 중단
@@ -85,3 +85,15 @@ scripts/tests/work_history.test.sh → 12 passed, 0 failed. bash -n 두 스크�
 ### 2026-12-13 00:29 after 3. PR 확인
 
 사용자가 "네 머지해주세요"로 승인했다.
+
+### 2026-12-13 00:29 after 4. 머지
+
+pr view 21 → MERGEABLE. gh pr merge 21 --squash 뒤 state → MERGED. 정리는 따로 돌렸다.
+
+### 2026-12-13 00:29 after 5. 회고
+
+없음.
+
+### 2026-12-13 00:29 after 6. 최종 기록
+
+PR #21 머지. 브레인스토밍 4번의 여쭙기 전 세 확인과 RESEARCH 1 의 직접 확인이 main 에 들어갔다.
