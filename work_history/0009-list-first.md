@@ -6,7 +6,7 @@
 | 브랜치 | issue/9-list-first |
 | 이슈 카테고리 | DOCS |
 | 시작 시간 | 2026-12-13 00:21 |
-| 완료 시간 | |
+| 완료 시간 | 2026-12-13 00:23 |
 | PR | https://github.com/timonPark/issue-harness/pull/18 |
 
 ## 중단
@@ -87,3 +87,18 @@ scripts/tests/work_history.test.sh → 12 passed, 0 failed. bash -n 두 스크�
 ### 2026-12-13 00:23 after 3. PR 확인
 
 사용자가 "네 머지해주세요"로 승인했다.
+
+### 2026-12-13 00:23 after 4. 머지
+
+pr view 18 → MERGEABLE. gh pr merge 18 --squash 뒤 state → MERGED. 정리는 따로 돌렸다.
+
+### 2026-12-13 00:23 after 5. 회고
+
+없음.
+
+올리지 않는 것:
+- 기록 파일의 제목을 이슈 제목과 다르게 지어 적었다가 sed 로 고쳤다: 내 실수. 이슈 제목은 before 2 에서 이미 읽었다.
+
+### 2026-12-13 00:23 after 6. 최종 기록
+
+PR #18 머지. 등록의 목록 먼저 확인, 범위 좁히기 원칙 두 줄, 초안 점검 10번, 그림·요약·스킬 변경이 main 에 들어갔다.
