@@ -7,12 +7,13 @@
 | 이슈 카테고리 | DOCS |
 | 시작 시간 | 2026-12-13 00:18 |
 | 완료 시간 | |
-| PR | |
+| PR | https://github.com/timonPark/issue-harness/pull/17 |
 
 ## 중단
 
 | 중단 시간 | 중단 사유 | 재개 시간 |
 |---|---|---|
+| 2026-12-13 00:18 | after 3. PR 확인 대기 | |
 
 ## 이력
 
@@ -71,3 +72,7 @@ docs/issue-workflow/registration.md 초안 점검 8번 다음에 9번 "조사 �
 ### 2026-12-13 00:18 after 1. 테스트·검사 통과
 
 scripts/tests/work_history.test.sh → 12 passed, 0 failed. bash -n 두 스크립트 → 오류 없음.
+
+### 2026-12-13 00:18 after 2. 커밋 · 푸시 · PR
+
+커밋하고 푸시했다. PR https://github.com/timonPark/issue-harness/pull/17
