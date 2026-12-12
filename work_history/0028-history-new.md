@@ -6,7 +6,7 @@
 | 브랜치 | issue/28-history-new |
 | 이슈 카테고리 | REFACTOR |
 | 시작 시간 | 2026-12-13 00:43 |
-| 완료 시간 | |
+| 완료 시간 | 2026-12-13 00:56 |
 | PR | https://github.com/timonPark/issue-harness/pull/29 |
 
 ## 중단
@@ -125,3 +125,19 @@ scripts/tests/work_history.test.sh → 20 passed, 0 failed. bash -n 두 스크�
 ### 2026-12-13 00:56 after 3. PR 확인
 
 사용자가 "네 머지해주세요"로 승인했다.
+
+### 2026-12-13 00:56 after 4. 머지
+
+pr view 29 → MERGEABLE. gh pr merge 29 --squash 뒤 state → MERGED. 정리는 따로 돌렸다.
+
+### 2026-12-13 00:56 after 5. 회고
+
+없음.
+
+올리지 않는 것:
+- 등록 때 REFACTOR 라벨이 없어 하위 이슈 만들기가 한 번 실패했다: 이미 막는다. registration.md 명령 2번이 "라벨이 없으면 만든다"고 한다. 그 단계를 건너뛴 내 실수다.
+- 이름 검사 테스트를 `;` 로 이어 거짓으로 통과했다: 내 실수. 테스트를 먼저 돌려 실패를 보는 단계에서 바로 잡혔다.
+
+### 2026-12-13 00:56 after 6. 최종 기록
+
+PR #29 머지. work_history.sh new 명령, 테스트 20개, before 5단계와 문서 변경이 main 에 들어갔다.
