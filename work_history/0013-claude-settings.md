@@ -6,7 +6,7 @@
 | 브랜치 | issue/13-claude-settings |
 | 이슈 카테고리 | CHORE |
 | 시작 시간 | 2026-12-12 12:27 |
-| 완료 시간 | |
+| 완료 시간 | 2026-12-12 21:45 |
 | PR | https://github.com/timonPark/issue-harness/pull/14 |
 
 ## 중단
@@ -85,3 +85,22 @@ scripts/tests/work_history.test.sh → 12 passed, 0 failed. bash -n scripts/work
 ### 2026-12-12 12:28 after 2. 커밋 · 푸시 · PR
 
 커밋하고 푸시했다. PR https://github.com/timonPark/issue-harness/pull/14
+
+### 2026-12-12 21:45 after 3. PR 확인
+
+사용자가 "네 머지해주세요"로 승인했다.
+
+### 2026-12-12 21:45 after 4. 머지
+
+gh pr view 14 → MERGEABLE 확인 후 gh pr merge 14 --squash. 상태 MERGED.
+
+### 2026-12-12 21:45 after 5. 회고
+
+없음.
+
+- 이번 이슈는 멈춘 곳이 PR 확인 한 번이고, 같은 명령을 다시 돌리거나 단계를 되풀이한 일이 없었다.
+- 확인하지 못한 것: CLAUDE.md 의 `@CLAUDE-snippet.md` 가져오기가 새 세션에서 읽히는지는 다음 /issue 에서 본다. 읽히지 않으면 그때 제안한다.
+
+### 2026-12-12 21:45 after 6. 최종 기록
+
+PR #14 머지. CLAUDE.md 와 README 설치 명령 변경이 main 에 들어갔다. 완료 시간을 적었다.
