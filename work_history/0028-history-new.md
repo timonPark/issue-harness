@@ -7,12 +7,13 @@
 | 이슈 카테고리 | REFACTOR |
 | 시작 시간 | 2026-12-13 00:43 |
 | 완료 시간 | |
-| PR | |
+| PR | https://github.com/timonPark/issue-harness/pull/29 |
 
 ## 중단
 
 | 중단 시간 | 중단 사유 | 재개 시간 |
 |---|---|---|
+| 2026-12-13 00:48 | after 3. PR 확인 대기 | |
 
 ## 이력
 
@@ -116,3 +117,7 @@ scripts/tests/work_history.test.sh → 17 passed, 0 failed. bash -n 두 스크�
 scripts/tests/work_history.test.sh → 20 passed, 0 failed. bash -n 두 스크립트 → 오류 없음.
 지우거나 이름을 바꾼 파일·함수: work_history/README.md 의 절 제목 "고치는 명령" → "만들고 고치는 명령". grep -rn "고치는 명령" CLAUDE.md 와 먼저 읽을 문서(README.md, CLAUDE-snippet.md, docs/issue-workflow/, work_history/README.md) → 바뀐 제목 한 곳뿐.
 내놓는 것: `work_history.sh new <번호> <영문 이름> "<이슈 제목>" <이슈 주소>` 있음 (before 5단계가 가리킴).
+
+### 2026-12-13 00:48 after 2. 커밋 · 푸시 · PR
+
+커밋하고 푸시했다. PR https://github.com/timonPark/issue-harness/pull/29
