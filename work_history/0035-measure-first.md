@@ -6,7 +6,7 @@
 | 브랜치 | issue/35-measure-first |
 | 이슈 카테고리 | DOCS |
 | 시작 시간 | 2026-12-14 08:26 |
-| 완료 시간 | |
+| 완료 시간 | 2026-12-14 08:40 |
 | PR | https://github.com/timonPark/issue-harness/pull/39 |
 
 ## 중단
@@ -93,3 +93,18 @@ scripts/tests/work_history.test.sh → 20 passed, 0 failed. bash -n 두 스크�
 ### 2026-12-14 08:39 after 3. PR 확인
 
 사용자가 "머지하세요"로 승인했다.
+
+### 2026-12-14 08:40 after 4. 머지
+
+pr view 39 → MERGEABLE. gh pr merge 39 --squash 뒤 state → MERGED.
+
+### 2026-12-14 08:40 after 5. 회고
+
+없음.
+
+올리지 않는 것:
+- PR 본문을 만들 때 쓰지 않을 `cat > /tmp/pr35.md` 를 넣어 명령이 입력을 기다리며 멈췄다: 내 실수. 문서와 상관없는 명령 실수이고, 지운 빈 파일 말고 남은 영향 없음.
+
+### 2026-12-14 08:40 after 6. 최종 기록
+
+PR #39 머지. 수치 목표가 있는 이슈의 잴 방법·이전·이후 값 규칙이 main 에 들어갔다.
