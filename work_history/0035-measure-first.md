@@ -7,12 +7,13 @@
 | 이슈 카테고리 | DOCS |
 | 시작 시간 | 2026-12-14 08:26 |
 | 완료 시간 | |
-| PR | |
+| PR | https://github.com/timonPark/issue-harness/pull/39 |
 
 ## 중단
 
 | 중단 시간 | 중단 사유 | 재개 시간 |
 |---|---|---|
+| 2026-12-14 08:30 | after 3. PR 확인 대기 | |
 
 ## 이력
 
@@ -84,3 +85,7 @@ grep "잴\|측정\|이전 값" work_history → 없음. 실제 확인 규칙을 
 scripts/tests/work_history.test.sh → 20 passed, 0 failed. bash -n 두 스크립트 → 오류 없음.
 지우거나 이름을 바꾼 파일·함수: 없음. 내놓는 것: 브레인스토밍 완료 기준의 "잴 방법" 항목 → brainstorming.md 6번에 있다.
 특정 도구 이름: 더한 문장에 없음. 단계 상자가 바뀌지 않아 그림·README·스니펫 요약은 그대로.
+
+### 2026-12-14 08:30 after 2. 커밋 · 푸시 · PR
+
+커밋하고 푸시했다. PR https://github.com/timonPark/issue-harness/pull/39
