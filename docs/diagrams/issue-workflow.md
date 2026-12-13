@@ -31,7 +31,8 @@ flowchart TD
   CAT -->|DOCS| DOCS["문서 작성"]
   CAT -->|CHORE| CHORE["환경설정"]
   CHORE -->|사용자가 한 일 있음| CHOREW{{"완료 확인 대기"}}
-  CAT -->|RESEARCH| RES["조사"] --> RESW{{"완료 확인 대기"}}
+  CAT -->|RESEARCH| RES["조사 · 탐색"] --> RESW{{"완료 확인 대기"}}
+  RES -. "탐색" .-> EXPL(["explore 브랜치에 남김<br/>PR · 머지 · 삭제 안 함"])
 
   FEAT & FIX & REF & DATAW & DOCS & CHOREW & RESW --> A1
   CHORE -->|사용자가 한 일 없음| A1
@@ -44,7 +45,7 @@ flowchart TD
   A3 -->|추가 의견| A1
   A4 -. "CONFLICTING" .-> HALT
 
-  A9 --> FINISH(["끝: 회고 제안 · 닫을 수 있는 마일스톤 알림"])
+  A9 --> FINISH(["끝: 회고 제안 · 탐색의 제안 목록 · 닫을 수 있는 마일스톤 알림"])
   A7 -. "마일스톤의 마지막 이슈" .-> STRUCT(["구조 점검"])
 
   classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
