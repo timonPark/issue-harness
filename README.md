@@ -54,7 +54,7 @@ flowchart TD
   CAT --> DATA["DATA<br/>패치 → 완료 확인"]
   CAT --> DOCS["DOCS<br/>문서 작성"]
   CAT --> CHORE["CHORE<br/>환경설정"]
-  CAT --> RES["RESEARCH<br/>조사 → 완료 확인"]
+  CAT --> RES["RESEARCH<br/>조사 · 탐색 → 완료 확인"]
   FEAT & FIX & REF --> REVIEW["코드 리뷰 → 검증 → 반영"]
   REVIEW & DATA & DOCS & CHORE & RES --> AFTER
 
