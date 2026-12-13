@@ -7,12 +7,13 @@
 | 이슈 카테고리 | DOCS |
 | 시작 시간 | 2026-12-14 08:53 |
 | 완료 시간 | |
-| PR | |
+| PR | https://github.com/timonPark/issue-harness/pull/42 |
 
 ## 중단
 
 | 중단 시간 | 중단 사유 | 재개 시간 |
 |---|---|---|
+| 2026-12-14 08:54 | after 3. PR 확인 대기 | |
 
 ## 이력
 
@@ -82,3 +83,7 @@ scripts/tests/work_history.test.sh → 20 passed, 0 failed. bash -n 두 스크�
 grep "mistakes.md" → README.md:115·119·161, docs/issue-workflow/README.md:148, work_history/README.md:32 (모두 work_history/mistakes.md).
 지우거나 이름을 바꾼 파일·함수: 없음. 내놓는 것: work_history/mistakes.md 와 항목 양식 → work_history/README.md "실수 문제집".
 채점: 없음 (ls work_history/mistakes.md → No such file or directory. 문제집이 아직 없다).
+
+### 2026-12-14 08:54 after 2. 커밋 · 푸시 · PR
+
+커밋하고 푸시했다. PR https://github.com/timonPark/issue-harness/pull/42
