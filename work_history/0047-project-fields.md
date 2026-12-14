@@ -7,12 +7,13 @@
 | Category | REFACTOR |
 | Started | 2026-12-14 10:42 |
 | Finished | |
-| PR | |
+| PR | https://github.com/timonPark/issue-harness/pull/53 |
 
 ## Pauses
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
+| 2026-12-14 10:45 | after 3. Waiting for PR review | |
 
 ## History
 
@@ -111,3 +112,7 @@ scripts/tests/work_history.test.sh → 21 passed, 0 failed. bash -n both scripts
 Renamed names (project date fields): searched CLAUDE.md and the first-read documents; the places that name the fields now use the English names (README install and update, docs README GitHub project section, registration step 9, state diagram). Remaining Korean mentions are the general idea of planned dates; #48 translates them (comment on #48).
 Output: the four field names → scripts/project-status.sh START_FIELD… and README install loop, identical.
 Hangul grep on this record → 0.
+
+### 2026-12-14 10:45 after 2. Commit · push · PR
+
+Committed and pushed. PR https://github.com/timonPark/issue-harness/pull/53
