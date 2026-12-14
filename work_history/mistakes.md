@@ -15,3 +15,11 @@
 - What should have been done: translate quotes, describe checks in words ("Hangul grep"), and run a Hangul grep on the record before each commit
 - Source: 0046-history-english.md REFACTOR 4, REFACTOR 5, after 1 (correction)
 - Rule that prevents it: epic #45 "Implementation decisions" (records of this epic are English from the start)
+
+## 3. Relied on word splitting in the zsh shell
+
+- Situation: running shell commands from the agent's shell, which is zsh. #45 registration (sub-issue creation with an argument held in a variable), #47 REFACTOR 2 (fake gh calls in a loop)
+- What was done: passed several arguments through one unquoted variable (`$3`, `$c`) and used a 0-based array index, as in bash. zsh did not split them: one issue was created without blockers and failed, and the loop ran the script with one argument
+- What should have been done: pass arguments explicitly, use a function with "$@", or run the snippet with `bash -c`
+- Source: 0047-project-fields.md REFACTOR 2; issue #45 registration (conversation)
+- Rule that prevents it: none

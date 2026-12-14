@@ -6,7 +6,7 @@
 | Branch | issue/47-project-fields |
 | Category | REFACTOR |
 | Started | 2026-12-14 10:42 |
-| Finished | |
+| Finished | 2026-12-14 10:50 |
 | PR | https://github.com/timonPark/issue-harness/pull/53 |
 
 ## Pauses
@@ -120,3 +120,21 @@ Committed and pushed. PR https://github.com/timonPark/issue-harness/pull/53
 ### 2026-12-14 10:50 after 3. PR review
 
 The user asked why the review verdict table was shown, then approved with "Yes, do that and merge". From now on review verdicts stay in the record; only unapplied findings are mentioned.
+
+### 2026-12-14 10:50 after 4. Merge
+
+pr view 53 → MERGEABLE. After gh pr merge 53 --squash, state → MERGED.
+
+### 2026-12-14 10:50 after 5. Retrospective
+
+None.
+
+Not raised:
+- zsh did not split a variable into arguments in my fake-gh loop (and earlier in #45 registration): my tool use, not the harness environment; no workflow document runs these commands. Added to the mistake book as entry 3 so recurrence is visible.
+- Showed the review verdict table at PR review; the user asked why. Not a harness rule; the agent's own reporting preference is now stored outside the repository.
+
+Mistake book: added entry 3.
+
+### 2026-12-14 10:50 after 6. Final record
+
+PR #53 merged. Project date fields and project-status.sh are English on main.
