@@ -119,5 +119,9 @@ Correction to earlier entries: lines in before 1, before 6, before 9 and REFACTO
 ### 2026-12-14 10:38 after 1. Tests and checks pass
 
 scripts/tests/work_history.test.sh → 21 passed, 0 failed. bash -n both scripts → no errors.
-Removed or renamed names: the Korean format names (header cells, ## 중단-style headings) — searched CLAUDE.md and the first-read documents for the script's literal names and set cells: none found; docs point to work_history/README.md for them. Concept words ("pauses table" in Korean) stay until #48.
+Removed or renamed names: the Korean format names (header cells and section headings) — searched CLAUDE.md and the first-read documents for the script's literal names and set cells: none found; docs point to work_history/README.md for them. Concept words ("pauses table" in Korean) stay until #48.
 Output: English record format → work_history/README.md "Format"; this record uses it.
+
+### 2026-12-14 10:38 after 1. Tests and checks pass (correction)
+
+The entry above first quoted the old Korean heading; replaced it with "section headings" so the record has no Hangul (Hangul grep → 0). Nothing else changed.
