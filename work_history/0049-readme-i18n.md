@@ -88,3 +88,42 @@ Grading: README.md is not a workflow document or rule; none.
 ### 2026-12-14 11:38 after 2. Commit · push · PR
 
 Committed and pushed. PR https://github.com/timonPark/issue-harness/pull/55
+
+### 2026-12-14 11:47 after 3. PR review (feedback)
+
+The user asked to have the translations checked by codex and agy. Ran both read-only with the same prompt (README.md as the source; identical code blocks and English names are by design):
+- codex exec --sandbox read-only: 55 s, 16 findings. Overall: ko good, zh good, ja acceptable, la needs work.
+- agy -p --mode plan: 131 s, 26 findings. Overall: ko good, zh acceptable, ja good, la needs work.
+git status after each → no changes.
+
+| Tool | File:line | Finding | Verdict | Checked / reason not valid |
+|---|---|---|---|---|
+| both | README.la.md:5 | "Claudio Code" alters the product name | valid | Line 175 keeps "Claude Code". Undeclined |
+| both | README.la.md:8,10,108 | "exemplar" used for model, draft and template | valid | Model → modulus, drafts → adumbrationes, exemplar only for template |
+| codex | README.la.md:11,21,25,114,116 | "liber" (book) used for files | valid | Files → fasciculus; "liber erratorum" kept for the mistake book |
+| agy | README.la.md:21 | "petitionem" (= PR elsewhere) used for a request | valid | → postulatum |
+| agy | README.la.md:22,107 | "ramus" for the category branch next to the git branch | valid | → divisio (branch) |
+| both | README.la.md:25 | "creatus et mutatus" agrees with Progressus | valid | → ablative creato et mutato |
+| both | README.la.md:124 | "folium" is a sheet, not a folder | valid | → directorium (folder) |
+| codex | README.la.md:158 | "aspectus viae" does not say roadmap | valid | → conspectus consilii temporalis (roadmap) |
+| both | README.la.md:168 | Reads as if the old value was the Latin word "nihil" | valid | → the earlier Korean word meaning "nihil" |
+| both | README.la.md:181 | "by default" missing | valid | → ex more praesto sunt |
+| agy | README.zh.md:5,8,10,14 | 框架 for harness collides with framework (line 183) | valid | → 工具集（harness） / harness |
+| both | README.zh.md:10,13,74 | PR 确认 vs 评审 | valid | → PR 评审 |
+| agy | README.zh.md:13 | 画面 for UI screen | valid | → 界面 |
+| agy | README.zh.md:21,108 | 史诗 unnatural for epic | valid | → Epic |
+| agy | README.zh.md:22,107 | 分支 for the category step next to git 分支 | valid | → 分类处理 |
+| agy | README.zh.md:132 | 从 CLAUDE.md 引入 reads as importing out of it | valid | → 在 CLAUDE.md 中引入 |
+| both | README.zh.md:168 | 项目 used for table items | valid | → 条目 |
+| both | README.ja.md:11 | 止まっていた時間 is a duration | valid | → 中断した時刻 |
+| codex | README.ja.md:14 | 間違い帳に積み unnatural | valid | → 記録し |
+| both | README.ja.md:108 | 言い直し means correcting oneself | valid | → 内容の復唱（play-back） |
+| codex | README.ja.md:109 | 進めてよいか asks permission | valid | → 書かれた内容のまま実施できるかの確認 |
+| agy | README.ja.md:8 | かぶせる unnatural | valid | → 適用する |
+| agy | README.ja.md:10,13,74 | PR の確認 vs レビュー; grouping with 、 | valid | → PR レビュー; ； between the three parts |
+| agy | README.ja.md:23 | redundant 一緒に | valid | removed |
+| agy | README.ja.md:132 | から取り込む reads as importing from CLAUDE.md | valid | → で取り込む |
+| agy | README.ko.md:11 | 멈춘 시간 reads as a duration | valid | → 멈춘 시각 |
+| both | README.ko.md:76,114 | 공통코드 → 카테고리 코드 | not valid | This is the project's own Korean term, from the user's original documents (ko branch). Changing the user's vocabulary is the user's call; raised to the user |
+| both | README.ko.md:79,80 | 에러수정 → 버그 수정, 기능개선 → 개선 | not valid | Same: the category names the user defined. Raised to the user |
+| agy | README.ko.md:10,13,74 | PR 확인 → PR 리뷰; grouping | not valid | "PR 확인" is the user's original term for this stop. Raised to the user |
