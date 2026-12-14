@@ -44,7 +44,7 @@ Read: README.md (Korean), the three comments on #49, CLAUDE.md, CLAUDE-snippet.m
 Play-back: README.md becomes English and follows the English docs (titles, settings item names, field names); four more READMEs say the same in Korean, Simplified Chinese, Japanese and Latin; all five start with the same language switch line and say where the Korean template lives (ko branch) and that docs/ is English.
 
 Decisions (implementation side):
-- Switch line: `English | 한국어 | 中文 | 日本語 | Latina`, the current language in bold without a link, the others linked.
+- Switch line: the five language names (English, Korean in Hangul, 中文, 日本語, Latina), the current language in bold without a link, the others linked.
 - Mermaid blocks, commands, paths, settings item names and field names stay in English in every README (the issue says only prose is translated; the names must match the English docs and scripts).
 - Update section: a new step tells installed repositories to rename their CLAUDE.md settings items to the English names (#48 comment); step 2 keeps the four old Korean field names verbatim (#47 comment), the only Korean besides the switch line in README.md.
 - "What's inside" is the English heading (CLAUDE.md Structure review scope points to it).
@@ -123,7 +123,11 @@ git status after each → no changes.
 | agy | README.ja.md:10,13,74 | PR の確認 vs レビュー; grouping with 、 | valid | → PR レビュー; ； between the three parts |
 | agy | README.ja.md:23 | redundant 一緒に | valid | removed |
 | agy | README.ja.md:132 | から取り込む reads as importing from CLAUDE.md | valid | → で取り込む |
-| agy | README.ko.md:11 | 멈춘 시간 reads as a duration | valid | → 멈춘 시각 |
-| both | README.ko.md:76,114 | 공통코드 → 카테고리 코드 | not valid | This is the project's own Korean term, from the user's original documents (ko branch). Changing the user's vocabulary is the user's call; raised to the user |
-| both | README.ko.md:79,80 | 에러수정 → 버그 수정, 기능개선 → 개선 | not valid | Same: the category names the user defined. Raised to the user |
-| agy | README.ko.md:10,13,74 | PR 확인 → PR 리뷰; grouping | not valid | "PR 확인" is the user's original term for this stop. Raised to the user |
+| agy | README.ko.md:11 | the Korean word for "time" reads as a duration | valid | → the Korean word for "point in time" |
+| both | README.ko.md:76,114 | the Korean term for "category code" (literally "common code") → a literal "category code" | not valid | This is the project's own Korean term, from the user's original documents (ko branch). Changing the user's vocabulary is the user's call; raised to the user |
+| both | README.ko.md:79,80 | the Korean category names for FIX ("error fix") and REFACTOR ("feature improvement") → "bug fix", "improvement" | not valid | Same: the category names the user defined. Raised to the user |
+| agy | README.ko.md:10,13,74 | Korean "PR check" → "PR review"; grouping | not valid | the Korean "PR check" is the user's original term for this stop. Raised to the user |
+
+### 2026-12-14 11:47 after 3. PR review (correction)
+
+The verification table and the brainstorming entry above first quoted Korean words; replaced with English descriptions so the record has no Hangul (Hangul grep → 0). Meaning unchanged. Same mistake as mistake book entry 2.
