@@ -6,7 +6,7 @@
 | Branch | issue/50-records-first |
 | Category | DOCS |
 | Started | 2026-12-14 11:49 |
-| Finished | |
+| Finished | 2026-12-14 11:52 |
 | PR | https://github.com/timonPark/issue-harness/pull/56 |
 
 ## Pauses
@@ -90,3 +90,17 @@ Committed and pushed. PR https://github.com/timonPark/issue-harness/pull/56
 ### 2026-12-14 11:52 after 3. PR review
 
 The user approved with "Yes, please merge".
+
+### 2026-12-14 11:52 after 4. Merge
+
+pr view 56 → MERGEABLE. After gh pr merge 56 --squash, state → MERGED.
+
+### 2026-12-14 11:52 after 5. Retrospective
+
+None.
+
+Nothing went wrong in this issue: the per-file checks against the ko branch (entry counts, pause rows, times, numbers, urls) passed on the first run, and the record has no Hangul. The shared instruction file plus a mechanical comparison worked well for splitting translation across subagents; #51 reuses the same instruction.
+
+### 2026-12-14 11:52 after 6. Final record
+
+PR #56 merged. Records 0002–0013 and the mistake book are English on main.
