@@ -1,130 +1,135 @@
 # Issue Harness
 
-> **Claude Code 를 위한 이슈 기반 개발 하네스.**
-> 이슈 하나를 등록부터 구현, 리뷰, 머지, 회고까지 정해진 절차로 처리하게 묶는다. 어떤 언어의 저장소에나 복사해서 붙인다.
+**English** | [한국어](README.ko.md) | [中文](README.zh.md) | [日本語](README.ja.md) | [Latina](README.la.md)
 
-같은 모델이라도 이 하네스를 씌우면 매번 같은 방식으로 일하고, 한 일이 모두 기록으로 남는다.
+> **An issue-driven development harness for Claude Code.**
+> It ties each issue to a fixed procedure from registration through implementation, review, merge and retrospective. Copy it into a repository in any language.
 
-- **사람은 정해진 곳에서만 결정한다**: 등록에서는 하위 이슈 목록과 초안 확인, 처리에서는 사용자만 정할 수 있는 질문, 버그 재현, 완료 확인, PR 확인, 구조 점검에서는 후보 선택. 나머지는 하네스가 이어서 진행한다.
-- **모든 단계가 기록된다**: 이슈마다 `work_history/` 파일 하나에 한 일, 근거, 멈춘 시간이 쌓인다. 끊겨도 이어서 한다.
-- **AI 의 리뷰도 검증한다**: 리뷰 지적은 사실인지 확인한 것만 반영하고, 더한 테스트는 실제로 실패할 수 있는지 본다.
-- **실제로 돌려 본다**: AI 나 외부 서비스처럼 바깥에 기대는 기능은 PR 전에 실제로 돌려 결과까지 본다. PR 을 확인받을 때 화면이 바뀌었는지와 어떻게 볼 수 있는지를 함께 알린다. "빠르게", "작게" 같은 수치 목표는 잴 방법부터 만들고, 같은 방법으로 잰 이전 값과 이후 값을 남긴다.
-- **하네스가 스스로 나아진다**: 이슈마다 회고로 일하는 환경을 고치고, 마일스톤마다 구조 점검으로 코드 구조를 다듬는다. 에이전트가 한 실수는 실수 문제집에 쌓아, 되풀이되는지 보고 규칙을 고친 뒤 막히는지 채점한다.
-- **언어와 상관없다**: 마크다운 문서와 셸 스크립트뿐이다. 프로젝트마다 다른 값은 설정 표 하나에 채운다.
+With this harness, the same model works the same way every time, and everything it does is recorded.
 
-## 명령
+- **People decide only at fixed points**: the sub-issue list and drafts in registration; questions only the user can answer, bug reproduction, completion checks and PR review in processing; picking candidates in the structure review. The harness carries on through everything else.
+- **Every step is recorded**: each issue gets one file in `work_history/` with what was done, why, and when it paused. Work can be picked up where it stopped.
+- **AI reviews are verified too**: only review findings confirmed as true are applied, and added tests are checked to be able to fail.
+- **It runs things for real**: features that depend on the outside, like AI or external services, are run for real before the PR and their results checked. At PR review it says whether the screen changed and how to see it. Numeric goals like "faster" or "smaller" start with a way to measure, and the before and after values measured the same way are kept.
+- **The harness improves itself**: a retrospective after each issue fixes the working environment, and a structure review at each milestone refines the code structure. The agent's mistakes go into a mistake book to see whether they recur and to grade whether rule changes block them.
+- **Language-agnostic**: only markdown documents and shell scripts. Values that differ per project go into one settings table.
 
-- `/issue-new <상황 또는 파일>`: 요청을 **에픽** 하나와 **하위 이슈**들로 나눠 GitHub 에 등록한다.
-- `/issue <번호>`: 하위 이슈 하나를 **before → 분기 → after** 순서로 처리한다. 브랜치를 만들고, 구현하고, 리뷰하고, PR 을 올리고, 머지하고, 회고한다.
-- `/structure`: 코드 전체를 훑어 **깊게 만들 후보**를 찾아 보고서로 보여 준다. 코드는 고치지 않는다. 마일스톤을 마칠 때도 함께 돌린다.
+Documents, scripts, issues, PRs and records are in English. The Korean edition of the whole template before translation is kept on the [`ko` branch](https://github.com/timonPark/issue-harness/tree/ko); later updates go only to this English edition (`main`).
 
-진행 상황은 이슈마다 `work_history/` 의 기록 파일 하나에 쌓이고(`scripts/work_history.sh` 로 만들고 고친다), GitHub 프로젝트(칸반보드, WBS, 대시보드)에 상태와 날짜가 들어간다.
+## Commands
 
-## 워크플로우
+- `/issue-new <situation or file>`: split a request into one **epic** and its **sub-issues** and register them on GitHub.
+- `/issue <number>`: process one sub-issue in the order **before → branch → after**. It creates a branch, implements, reviews, opens a PR, merges and runs a retrospective.
+- `/structure`: read the whole code, find **candidates to deepen** and show them in a report. It does not change code. It also runs at the end of each milestone.
 
-### 이슈 등록: `/issue-new`
+Progress is kept in one record file per issue in `work_history/` (created and edited with `scripts/work_history.sh`), and status and dates go into the GitHub project (board, WBS, dashboard).
+
+## Workflow
+
+### Issue registration: `/issue-new`
 
 ```mermaid
 flowchart LR
-  IN(["상황 또는 파일"]) --> R1["입력 읽기"] --> R2["살피기"] --> R3["되짚기"]
-  R3 --> R4["에픽 초안"] --> R5["하위 이슈 초안"] --> R5L{{"목록 확인<br/>(둘 이상일 때)"}} --> R6["초안 점검"]
-  R6 --> R7{{"사용자 확인"}}
-  R7 -->|고칠 의견| R4
-  R7 -->|등록해도 됨| R8["발행"] --> R9["프로젝트 등록"] --> R10(["알림"])
+  IN(["situation or file"]) --> R1["Read the input"] --> R2["Survey"] --> R3["Play back"]
+  R3 --> R4["Epic draft"] --> R5["Sub-issue drafts"] --> R5L{{"List confirmation<br/>(two or more)"}} --> R6["Draft check"]
+  R6 --> R7{{"User confirmation"}}
+  R7 -->|feedback to fix| R4
+  R7 -->|may register| R8["Publish"] --> R9["Add to the project"] --> R10(["Notify"])
 
   classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
   class R5L,R7 wait
 ```
 
-### 이슈 처리: `/issue <번호>`
+### Issue processing: `/issue <number>`
 
 ```mermaid
 flowchart TD
-  START(["/issue 번호"]) --> BEFORE
+  START(["/issue number"]) --> BEFORE
 
-  subgraph BEFORE["before (공통)"]
+  subgraph BEFORE["before (common)"]
     direction LR
-    B1["이슈 읽기"] --> B2["브랜치"] --> B3["기록 생성 · 진행 표시"] --> B4["브레인스토밍"] --> B5["카테고리 확정"] --> B6["과거 기록 확인"] --> B7["플랜"]
+    B1["Read the issue"] --> B2["Branch"] --> B3["Create the record · mark in progress"] --> B4["Brainstorming"] --> B5["Confirm the category"] --> B6["Check past records"] --> B7["Plan"]
   end
 
-  BEFORE --> CAT{"공통코드 하나"}
-  CAT --> FEAT["FEAT<br/>TDD → 실제 확인"]
-  CAT --> FIX["FIX<br/>재현 대기 → 수정"]
-  CAT --> REF["REFACTOR<br/>리팩토링"]
-  CAT --> DATA["DATA<br/>패치 → 완료 확인"]
-  CAT --> DOCS["DOCS<br/>문서 작성"]
-  CAT --> CHORE["CHORE<br/>환경설정"]
-  CAT --> RES["RESEARCH<br/>조사 · 탐색 → 완료 확인"]
-  FEAT & FIX & REF --> REVIEW["코드 리뷰 → 검증 → 반영"]
+  BEFORE --> CAT{"One category code"}
+  CAT --> FEAT["FEAT<br/>TDD → real check"]
+  CAT --> FIX["FIX<br/>wait for reproduction → fix"]
+  CAT --> REF["REFACTOR<br/>refactor"]
+  CAT --> DATA["DATA<br/>patch → completion check"]
+  CAT --> DOCS["DOCS<br/>write the documents"]
+  CAT --> CHORE["CHORE<br/>set up the environment"]
+  CAT --> RES["RESEARCH<br/>research · exploration → completion check"]
+  FEAT & FIX & REF --> REVIEW["Code review → verify → apply"]
   REVIEW & DATA & DOCS & CHORE & RES --> AFTER
 
-  subgraph AFTER["after (공통)"]
+  subgraph AFTER["after (common)"]
     direction LR
-    A1["테스트·검사"] --> A2["커밋 · PR"] --> A3{{"PR 확인"}} --> A4["머지"] --> A5["회고"] --> A6["최종 기록"] --> A7["이슈 닫기"] --> A8["브랜치 정리"]
+    A1["Tests and checks"] --> A2["Commit · PR"] --> A3{{"PR review"}} --> A4["Merge"] --> A5["Retrospective"] --> A6["Final record"] --> A7["Close the issue"] --> A8["Branch cleanup"]
   end
 
   classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
   class A3 wait
 ```
 
-사용자를 기다리며 멈추는 곳은 넷이다: 브레인스토밍에서 사용자만 정할 수 있는 것이 나왔을 때, `FIX` 의 버그 재현, `DATA`·`RESEARCH` 의 완료 확인(사용자가 직접 한 일이 있었던 `CHORE` 도), PR 확인. 그 밖의 구간은 이어서 진행한다.
+There are four places that stop and wait for the user: when brainstorming finds something only the user can decide, `FIX`'s bug reproduction, the completion check of `DATA` and `RESEARCH` (and of `CHORE` when the user did something themselves), and PR review. Everything else continues without stopping.
 
-| 공통코드 | 이슈 카테고리 |
+| Category code | Issue category |
 |---|---|
-| `FEAT` | 기능개발 |
-| `FIX` | 에러수정 |
-| `REFACTOR` | 리팩토링 및 기능개선 |
-| `DATA` | 데이터패치 |
-| `DOCS` | 문서작성 |
-| `CHORE` | 환경·설정 |
-| `RESEARCH` | 조사 |
+| `FEAT` | Feature |
+| `FIX` | Bug fix |
+| `REFACTOR` | Refactoring and improvement |
+| `DATA` | Data patch |
+| `DOCS` | Documentation |
+| `CHORE` | Environment and settings |
+| `RESEARCH` | Research |
 
-### 구조 점검: `/structure`
+### Structure review: `/structure`
 
 ```mermaid
 flowchart LR
-  S1["읽기<br/>코드 전체와 git log"] --> S2["후보 찾기"] --> S3["걸러내기<br/>삭제 시험 · 추천 강도"] --> S4["보고서"] --> S5{{"후보 선택"}}
-  S5 -->|고름| S6{{"모양 정하기<br/>대화"}} --> S7["이슈 등록<br/>REFACTOR"]
-  S5 -.->|고르지 않음| S8(["끝"])
+  S1["Read<br/>whole code and git log"] --> S2["Find candidates"] --> S3["Filter<br/>deletion test · strength"] --> S4["Report"] --> S5{{"Pick candidates"}}
+  S5 -->|picked| S6{{"Shape<br/>conversation"}} --> S7["Register issues<br/>REFACTOR"]
+  S5 -.->|none picked| S8(["End"])
 
   classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
   class S5,S6 wait
 ```
 
-등록한 `REFACTOR` 이슈는 다음 마일스톤을 시작하기 전에 처리한다.
+Registered `REFACTOR` issues are processed before the next milestone starts.
 
-단계마다 하는 일과 끝난 상태는 [docs/issue-workflow/README.md](docs/issue-workflow/README.md) 와 [registration.md](docs/issue-workflow/registration.md), [structure-review.md](docs/issue-workflow/structure-review.md) 에, 멈추는 곳과 되돌아가는 길까지 그린 자세한 그림은 [docs/diagrams/](docs/diagrams/) 에 있다.
+What each step does and when it is done are in [docs/issue-workflow/README.md](docs/issue-workflow/README.md), [registration.md](docs/issue-workflow/registration.md) and [structure-review.md](docs/issue-workflow/structure-review.md); detailed diagrams including the stops and the paths back are in [docs/diagrams/](docs/diagrams/).
 
-## 들어 있는 것
+## What's inside
 
-| 경로 | 내용 |
+| Path | Contents |
 |---|---|
-| `CLAUDE-snippet.md` | 저장소의 `CLAUDE.md` 가 `@CLAUDE-snippet.md` 로 가져오는 규칙. **프로젝트 설정 표**의 양식도 있다 |
-| `docs/issue-workflow/README.md` | 이슈 처리 순서 (before → 분기 → after), 회고 |
-| `docs/issue-workflow/registration.md` | 이슈 등록 순서, 되짚기, 초안 점검, 에픽·하위 이슈 양식 |
-| `docs/issue-workflow/brainstorming.md` | before 6단계: 이슈대로 진행해도 되는지 검증 |
-| `docs/issue-workflow/categories.md` | 이슈 카테고리 일곱 개의 단계 |
-| `docs/issue-workflow/code-review.md` | 코드 리뷰, 리뷰 검증, 반영 |
-| `docs/issue-workflow/structure-review.md` | 구조 점검 순서, 후보를 찾는 기준, 보고서 양식 |
-| `docs/diagrams/` | 처리, 등록, 구조 점검의 흐름 그림 (Mermaid. GitHub 과 대부분의 마크다운 편집기에서 그려진다) |
-| `work_history/README.md` | 기록 파일 양식과 공통코드, 실수 문제집(`mistakes.md`)의 양식 |
-| `scripts/project-status.sh` | GitHub 프로젝트에 상태와 날짜를 넣는 스크립트 |
-| `scripts/work_history.sh` | 기록 파일을 만들고, 이력, 중단, 재개, 머리말 칸을 넣는 스크립트 |
-| `scripts/tests/` | `work_history.sh` 의 테스트 (`scripts/tests/work_history.test.sh`). 복사하지 않아도 된다 |
-| `.claude/skills/issue/`, `.claude/skills/issue-new/`, `.claude/skills/structure/` | `/issue`, `/issue-new`, `/structure` 명령 |
-| `CLAUDE.md`, `work_history/` 의 이슈 기록과 `mistakes.md` | 이 템플릿 저장소 자체의 설정, 기록, 실수 문제집. 복사하지 않는다 |
+| `CLAUDE-snippet.md` | The rules the repository's `CLAUDE.md` imports with `@CLAUDE-snippet.md`. Also has the **project settings table** template |
+| `docs/issue-workflow/README.md` | Issue processing order (before → branch → after), retrospective |
+| `docs/issue-workflow/registration.md` | Issue registration order, play-back, draft check, epic and sub-issue templates |
+| `docs/issue-workflow/brainstorming.md` | before 6: checking whether the issue can be done as written |
+| `docs/issue-workflow/categories.md` | Steps of the seven issue categories |
+| `docs/issue-workflow/code-review.md` | Code review, review verification, applying |
+| `docs/issue-workflow/structure-review.md` | Structure review order, how to find candidates, report template |
+| `docs/diagrams/` | Flow diagrams of processing, registration and structure review (Mermaid; rendered by GitHub and most markdown editors) |
+| `work_history/README.md` | Record file format, category codes, and the mistake book (`mistakes.md`) format |
+| `scripts/project-status.sh` | Script that puts status and dates into the GitHub project |
+| `scripts/work_history.sh` | Script that creates record files and adds history, pauses, resumes and header cells |
+| `scripts/tests/` | Tests for `work_history.sh` (`scripts/tests/work_history.test.sh`). No need to copy |
+| `.claude/skills/issue/`, `.claude/skills/issue-new/`, `.claude/skills/structure/` | The `/issue`, `/issue-new` and `/structure` commands |
+| `README.ko.md`, `README.zh.md`, `README.ja.md`, `README.la.md` | This README in Korean, Chinese, Japanese and Latin. No need to copy |
+| `CLAUDE.md`, the issue records and `mistakes.md` in `work_history/` | This template repository's own settings, records and mistake book. Not copied |
 
-## 설치
+## Install
 
-1. **복사한다.** 아래 명령으로 `docs`, `scripts`, `.claude`, `CLAUDE-snippet.md` 와 `work_history/README.md` 를 저장소 루트에 복사한다 (`.claude` 가 숨김 폴더이므로 함께 복사되는지 확인한다). 이 저장소의 `CLAUDE.md` 와 `work_history/` 의 이슈 기록, 실수 문제집(`mistakes.md`)은 복사하지 않는다.
+1. **Copy.** Copy `docs`, `scripts`, `.claude`, `CLAUDE-snippet.md` and `work_history/README.md` to the repository root with the commands below (`.claude` is a hidden folder; check that it is copied too). Do not copy this repository's `CLAUDE.md`, the issue records in `work_history/`, or the mistake book (`mistakes.md`).
 
    ```bash
-   cp -R <이 폴더>/{docs,scripts,.claude,CLAUDE-snippet.md} <저장소>/
-   mkdir -p <저장소>/work_history && cp <이 폴더>/work_history/README.md <저장소>/work_history/
-   chmod +x <저장소>/scripts/project-status.sh <저장소>/scripts/work_history.sh
+   cp -R <this folder>/{docs,scripts,.claude,CLAUDE-snippet.md} <repository>/
+   mkdir -p <repository>/work_history && cp <this folder>/work_history/README.md <repository>/work_history/
+   chmod +x <repository>/scripts/project-status.sh <repository>/scripts/work_history.sh
    ```
 
-2. **`CLAUDE.md` 에서 가져온다.** 저장소의 `CLAUDE.md` 에 `@CLAUDE-snippet.md` 한 줄을 넣어 규칙을 가져온다. 그리고 `CLAUDE-snippet.md` 의 "Issue workflow settings" 절을 `CLAUDE.md` 로 옮겨 표의 `<...>` 를 채운다 (절 제목은 그대로 둔다). 워크플로우 문서는 프로젝트마다 다른 값을 모두 이 표에서 읽으므로, 다른 문서는 고치지 않아도 된다. 규칙을 붙여 넣지 않고 가져오므로, 템플릿을 업데이트할 때 `CLAUDE.md` 를 다시 맞추지 않아도 된다.
+2. **Import from `CLAUDE.md`.** Add the line `@CLAUDE-snippet.md` to the repository's `CLAUDE.md` to import the rules. Then move the "Issue workflow settings" section of `CLAUDE-snippet.md` into `CLAUDE.md` and fill the `<...>` in the table (keep the section title). The workflow documents read every per-project value from this table, so no other document needs changing. Because the rules are imported rather than pasted, `CLAUDE.md` does not need re-syncing when the template is updated.
 
    ```markdown
    @CLAUDE-snippet.md
@@ -139,40 +144,40 @@ flowchart LR
    | ... | ... |
    ```
 
-3. **GitHub 프로젝트를 만든다.** 프로젝트 하나를 만들고 날짜 필드 네 개를 더한 뒤 저장소에 연결한다. 상태 필드(`Status`: Todo, In Progress, Done)는 새 프로젝트에 기본으로 있다.
+3. **Create the GitHub project.** Create one project, add four date fields and link it to the repository. The status field (`Status`: Todo, In Progress, Done) exists by default in a new project.
 
    ```bash
    gh auth refresh -s project
-   gh project create --owner <소유자> --title "<프로젝트 이름>"
+   gh project create --owner <owner> --title "<project name>"
    for name in "Start date" "Target date" "Actual start" "Actual finish"; do
-     gh project field-create <프로젝트 번호> --owner <소유자> --name "$name" --data-type DATE
+     gh project field-create <project number> --owner <owner> --name "$name" --data-type DATE
    done
-   gh project link <프로젝트 번호> --owner <소유자> --repo <소유자>/<저장소>
+   gh project link <project number> --owner <owner> --repo <owner>/<repository>
    ```
 
-   그다음 `scripts/project-status.sh` 맨 위의 `OWNER` 와 `PROJECT_NUMBER` 를 채운다. 칸반보드(상태로 묶기), WBS(로드맵 보기: `Start date`·`Target date`), 대시보드(인사이트) 화면은 GitHub 웹에서 보기를 더해 만든다.
+   Then fill `OWNER` and `PROJECT_NUMBER` at the top of `scripts/project-status.sh`. The board (grouped by status), WBS (roadmap view: `Start date` · `Target date`) and dashboard (insights) views are added on the GitHub web.
 
-4. **확인한다.** 아무 이슈 하나로 `scripts/project-status.sh <번호> todo 2026-01-01 2026-01-02` 를 돌려 프로젝트에 들어가는지 본다.
+4. **Check.** Run `scripts/project-status.sh <number> todo 2026-01-01 2026-01-02` on any issue and see that it lands in the project.
 
-## 업데이트
+## Update
 
-이미 설치한 저장소에 이 템플릿의 변경을 받는다.
+Bring this template's changes into a repository where it is already installed.
 
-1. 설치 1단계의 복사 명령을 다시 돌린다. `docs`, `scripts`, `.claude`, `CLAUDE-snippet.md`, `work_history/README.md` 가 새것으로 바뀐다. `CLAUDE.md` 와 `work_history/` 의 이슈 기록, 실수 문제집(`mistakes.md`)은 건드리지 않는다.
-2. 복사가 `scripts/project-status.sh` 를 덮어쓰므로, 맨 위의 `OWNER` 와 `PROJECT_NUMBER` 를 다시 채운다 (GitHub 프로젝트를 쓰지 않으면 건너뛴다). 날짜 필드를 한국어 이름(시작일, 마감일, 실제 시작일, 실제 완료일)으로 만든 프로젝트는, GitHub 웹의 프로젝트 설정에서 필드 이름을 각각 `Start date`, `Target date`, `Actual start`, `Actual finish` 로 바꾼다. 바꾸지 않으면 스크립트가 찾지 못한 필드와 프로젝트의 필드 목록을 알리고, 이슈를 프로젝트에 넣기 전에 멈춘다. `Status` 선택지(Todo, In Progress, Done)가 없을 때도 같다.
-3. `git diff CLAUDE-snippet.md` 로 "Issue workflow settings" 표에 새 항목이 생겼는지 본다. 생겼으면 `CLAUDE.md` 의 표에 그 항목을 더해 채운다.
-4. `CLAUDE.md` 에 스니펫을 붙여 넣어 설치한 저장소는 한 번만 바꾼다: 붙여 넣은 규칙을 지우고 `@CLAUDE-snippet.md` 한 줄을 넣는다. 채운 설정 표는 남긴다.
+1. Run install step 1's copy commands again. `docs`, `scripts`, `.claude`, `CLAUDE-snippet.md` and `work_history/README.md` are replaced. `CLAUDE.md`, the issue records in `work_history/` and the mistake book (`mistakes.md`) are not touched.
+2. The copy overwrites `scripts/project-status.sh`, so fill `OWNER` and `PROJECT_NUMBER` at the top again (skip if you do not use a GitHub project). For a project whose date fields were created with the earlier Korean names (시작일, 마감일, 실제 시작일, 실제 완료일), rename them in the project settings on the GitHub web to `Start date`, `Target date`, `Actual start` and `Actual finish`. Without that, the script lists the fields it could not find and the fields the project has, and stops before adding the issue to the project. The same happens when a `Status` option (Todo, In Progress, Done) is missing.
+3. Check with `git diff CLAUDE-snippet.md` whether the "Issue workflow settings" table has new items. If so, add them to the table in `CLAUDE.md` and fill them. If your table still has the earlier Korean item names, rename them to the English names in the snippet (Default branch, Read first, Glossary, Unconfirmed facts, Run and check, Review server, Code rules, User-only decisions, Riskiest failure, Irreversible actions, Structure review scope, GitHub project, Milestones, Gates, Code review tools) and write `none` instead of the earlier word for none.
+4. A repository installed by pasting the snippet into `CLAUDE.md` changes once: delete the pasted rules and add the line `@CLAUDE-snippet.md`. Keep the filled settings table.
 
-## 쓰지 않아도 되는 것
+## Optional parts
 
-- **GitHub 프로젝트**: 설정 표의 "GitHub project"를 `none` 으로 두면 `project-status.sh` 를 부르는 단계를 건너뛴다.
-- **마일스톤**: 설정 표의 "Milestones"를 `none` 으로 두면 마일스톤을 붙이지 않는다.
-- **추가 리뷰 도구**: 설정 표의 "Code review tools"에 적은 도구만 쓴다. 기본은 Claude Code 서브에이전트 하나다.
+- **GitHub project**: set the "GitHub project" setting to `none` to skip the steps that call `project-status.sh`.
+- **Milestones**: set the "Milestones" setting to `none` to attach no milestones.
+- **More review tools**: only the tools in the "Code review tools" setting are used. The default is one Claude Code subagent.
 
-## 요구하는 것
+## Requirements
 
-- `gh` 2.80 이상 (`--parent`, `--blocked-by`, `blockedBy` 필드를 쓴다), `jq`, `git`
-- `gh auth` 에 `project` 범위 (설정의 "GitHub project"를 `none` 으로 두면 필요 없다)
-- `bash`, `awk`, `date` (macOS 와 Linux 에 기본으로 있다)
+- `gh` 2.80 or later (uses `--parent`, `--blocked-by` and the `blockedBy` field), `jq`, `git`
+- The `project` scope in `gh auth` (not needed if the "GitHub project" setting is `none`)
+- `bash`, `awk`, `date` (present by default on macOS and Linux)
 
-저장소의 언어나 프레임워크와는 상관없다. 스크립트는 셸과 위 명령만 쓰므로, 어떤 언어의 저장소에 복사해도 같은 방식으로 돈다. 이 템플릿에 더하는 도구도 특정 언어의 런타임에 기대지 않는다.
+It does not depend on the repository's language or framework. The scripts use only the shell and the commands above, so they run the same in a repository of any language. Tools added to this template do not depend on a specific language runtime either.
