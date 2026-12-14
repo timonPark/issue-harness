@@ -164,7 +164,7 @@ flowchart LR
 すでにインストールしたリポジトリにこのテンプレートの変更を取り込む。
 
 1. インストール手順 1 のコピーコマンドをもう一度実行する。`docs`、`scripts`、`.claude`、`CLAUDE-snippet.md`、`work_history/README.md` が新しくなる。`CLAUDE.md`、`work_history/` の Issue 記録、間違い帳（`mistakes.md`）には触れない。
-2. コピーで `scripts/project-status.sh` が上書きされるので、先頭の `OWNER` と `PROJECT_NUMBER` をもう一度埋める（GitHub プロジェクトを使わないなら飛ばす）。日付フィールドを以前の韓国語の名前（시작일, 마감일, 실제 시작일, 실제 완료일）で作ったプロジェクトは、GitHub の Web のプロジェクト設定で、それぞれ `Start date`、`Target date`、`Actual start`、`Actual finish` に名前を変える。変えないと、スクリプトは見つからなかったフィールドとプロジェクトのフィールド一覧を知らせ、Issue をプロジェクトに入れる前に止まる。`Status` の選択肢（Todo、In Progress、Done）がないときも同じ。
+2. コピーで `scripts/project-status.sh` が上書きされるので、先頭の `OWNER` と `PROJECT_NUMBER` をもう一度埋める（GitHub プロジェクトを使わないなら飛ばす）。日付フィールドを以前の韓国語の名前（[README.ko.md](README.ko.md) を参照）で作ったプロジェクトは、GitHub の Web のプロジェクト設定で、それぞれ `Start date`、`Target date`、`Actual start`、`Actual finish` に名前を変える。変えないと、スクリプトは見つからなかったフィールドとプロジェクトのフィールド一覧を知らせ、Issue をプロジェクトに入れる前に止まる。`Status` の選択肢（Todo、In Progress、Done）がないときも同じ。
 3. `git diff CLAUDE-snippet.md` で "Issue workflow settings" 表に新しい項目ができたか確認する。できていれば `CLAUDE.md` の表にその項目を足して埋める。表にまだ以前の韓国語の項目名があれば、スニペットの英語名（Default branch, Read first, Glossary, Unconfirmed facts, Run and check, Review server, Code rules, User-only decisions, Riskiest failure, Irreversible actions, Structure review scope, GitHub project, Milestones, Gates, Code review tools）に変え、「なし」を表す以前の書き方は `none` にする。
 4. スニペットを `CLAUDE.md` に貼り付けてインストールしたリポジトリは、一度だけ変更する：貼り付けたルールを消し、`@CLAUDE-snippet.md` の一行を入れる。埋めた設定表は残す。
 

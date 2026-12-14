@@ -1,6 +1,6 @@
 # Issue Harness
 
-**English** | [한국어](README.ko.md) | [中文](README.zh.md) | [日本語](README.ja.md) | [Latina](README.la.md)
+**English** | [Korean](README.ko.md) | [Chinese](README.zh.md) | [Japanese](README.ja.md) | [Latin](README.la.md)
 
 > **An issue-driven development harness for Claude Code.**
 > It ties each issue to a fixed procedure from registration through implementation, review, merge and retrospective. Copy it into a repository in any language.
@@ -164,7 +164,7 @@ What each step does and when it is done are in [docs/issue-workflow/README.md](d
 Bring this template's changes into a repository where it is already installed.
 
 1. Run install step 1's copy commands again. `docs`, `scripts`, `.claude`, `CLAUDE-snippet.md` and `work_history/README.md` are replaced. `CLAUDE.md`, the issue records in `work_history/` and the mistake book (`mistakes.md`) are not touched.
-2. The copy overwrites `scripts/project-status.sh`, so fill `OWNER` and `PROJECT_NUMBER` at the top again (skip if you do not use a GitHub project). For a project whose date fields were created with the earlier Korean names (시작일, 마감일, 실제 시작일, 실제 완료일), rename them in the project settings on the GitHub web to `Start date`, `Target date`, `Actual start` and `Actual finish`. Without that, the script lists the fields it could not find and the fields the project has, and stops before adding the issue to the project. The same happens when a `Status` option (Todo, In Progress, Done) is missing.
+2. The copy overwrites `scripts/project-status.sh`, so fill `OWNER` and `PROJECT_NUMBER` at the top again (skip if you do not use a GitHub project). For a project whose date fields were created with the earlier Korean names (listed in [README.ko.md](README.ko.md)), rename them in the project settings on the GitHub web to `Start date`, `Target date`, `Actual start` and `Actual finish`. Without that, the script lists the fields it could not find and the fields the project has, and stops before adding the issue to the project. The same happens when a `Status` option (Todo, In Progress, Done) is missing.
 3. Check with `git diff CLAUDE-snippet.md` whether the "Issue workflow settings" table has new items. If so, add them to the table in `CLAUDE.md` and fill them. If your table still has the earlier Korean item names, rename them to the English names in the snippet (Default branch, Read first, Glossary, Unconfirmed facts, Run and check, Review server, Code rules, User-only decisions, Riskiest failure, Irreversible actions, Structure review scope, GitHub project, Milestones, Gates, Code review tools) and write `none` instead of the earlier word for none.
 4. A repository installed by pasting the snippet into `CLAUDE.md` changes once: delete the pasted rules and add the line `@CLAUDE-snippet.md`. Keep the filled settings table.
 
