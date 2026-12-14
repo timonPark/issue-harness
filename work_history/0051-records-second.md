@@ -6,7 +6,7 @@
 | Branch | issue/51-records-second |
 | Category | DOCS |
 | Started | 2026-12-14 11:53 |
-| Finished | |
+| Finished | 2026-12-14 12:03 |
 | PR | https://github.com/timonPark/issue-harness/pull/57 |
 
 ## Pauses
@@ -89,3 +89,18 @@ Committed and pushed. PR https://github.com/timonPark/issue-harness/pull/57
 ### 2026-12-14 12:02 after 3. PR review
 
 The user approved with "Yes, please merge".
+
+### 2026-12-14 12:03 after 4. Merge
+
+pr view 57 → MERGEABLE. After gh pr merge 57 --squash, state → MERGED.
+
+### 2026-12-14 12:03 after 5. Retrospective
+
+None.
+
+Not raised:
+- One subagent named the README table "What's included" instead of "What's inside": the shared instruction did not list README headings; I fixed it before committing. Once, no grounds to recur (the records are all translated now).
+
+### 2026-12-14 12:03 after 6. Final record
+
+PR #57 merged. The whole work_history folder is English on main. Last sub-issue of epic #45.
