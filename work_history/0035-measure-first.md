@@ -1,110 +1,114 @@
-# #35 수치 목표가 있는 이슈는 잴 방법부터 만들고 이전·이후 값을 남긴다
+# #35 For an issue with a numeric goal, build the way to measure first and record before and after values
 
-| 항목 | 값 |
+| Item | Value |
 |---|---|
-| 이슈 | https://github.com/timonPark/issue-harness/issues/35 |
-| 브랜치 | issue/35-measure-first |
-| 이슈 카테고리 | DOCS |
-| 시작 시간 | 2026-12-14 08:26 |
-| 완료 시간 | 2026-12-14 08:40 |
+| Issue | https://github.com/timonPark/issue-harness/issues/35 |
+| Branch | issue/35-measure-first |
+| Category | DOCS |
+| Started | 2026-12-14 08:26 |
+| Finished | 2026-12-14 08:40 |
 | PR | https://github.com/timonPark/issue-harness/pull/39 |
 
-## 중단
+## Pauses
 
-| 중단 시간 | 중단 사유 | 재개 시간 |
+| Paused at | Reason | Resumed at |
 |---|---|---|
-| 2026-12-14 08:30 | after 3. PR 확인 대기 | 2026-12-14 08:39 |
+| 2026-12-14 08:30 | after 3. Waiting for PR review | 2026-12-14 08:39 |
 
-## 이력
+## History
 
-### 2026-12-14 08:27 before 1. 이슈 식별자 받기
+### 2026-12-14 08:27 before 1. Receive the issue identifier
 
-#35. 사용자가 "추천이슈부터 진행하세요"로 받았다. 에픽 #34 의 하위 이슈.
+#35. Received from the user with "Start with the recommended issue". A sub-issue of epic #34.
 
-### 2026-12-14 08:27 before 2. 이슈 읽기
+### 2026-12-14 08:27 before 2. Read the issue
 
-제목 "수치 목표가 있는 이슈는 잴 방법부터 만들고 이전·이후 값을 남긴다", 라벨 DOCS, 마일스톤 없음, 막는 이슈 없음, 댓글 없음, 에픽 #34.
+Title "For an issue with a numeric goal, build the way to measure first and record before and after values", label DOCS, no milestone, no blocker, no comments, epic #34.
 
-### 2026-12-14 08:27 before 3. 브랜치 생성
+### 2026-12-14 08:27 before 3. Create the branch
 
-작업 폴더 깨끗함. 원래 브랜치 main. main 최신에서 issue/35-measure-first 를 만들었다.
+Working tree clean. Original branch main. Created issue/35-measure-first from latest main.
 
-### 2026-12-14 08:27 before 4. 체크아웃
+### 2026-12-14 08:27 before 4. Check out
 
 git branch --show-current → issue/35-measure-first
 
-### 2026-12-14 08:27 before 5. 이슈 기록 생성 · 진행 표시
+### 2026-12-14 08:27 before 5. Create the record · mark in progress
 
-scripts/work_history.sh new 로 만들었다. GitHub 프로젝트 없음이라 project-status.sh 건너뜀.
+Created with scripts/work_history.sh new. The "GitHub project" setting is none, so project-status.sh is skipped.
 
-### 2026-12-14 08:27 before 6. 브레인스토밍
+### 2026-12-14 08:27 before 6. Brainstorming
 
-읽은 것: brainstorming.md, categories.md, docs/issue-workflow/README.md (after 표, 커밋·PR 본문 규칙), 에픽 #34.
+Read: brainstorming.md, categories.md, docs/issue-workflow/README.md (the after table, the commit and PR body rules), epic #34.
 
-되짚기: "빠르게/작게" 같은 수치 목표가 있는 이슈에서 엉뚱한 것을 재지 않게, 무엇을 어떤 상황에서 재는지 먼저 정하고 바꾸기 전·뒤 값을 같은 방법으로 남기게 한다. 닿는 곳: 브레인스토밍 6번 완료 기준, categories.md 공통 문단, README 의 after 3단계와 PR 본문 규칙.
+Play-back: for an issue with a numeric goal like "faster/smaller", so that the wrong thing is not measured, decide first what is measured in which situation, and record the values before and after the change with the same method. Where it touches: brainstorming step 6 done criteria, the common paragraph of categories.md, the README's after step 3 and the PR body rules.
 
-어긋남:
-- README "작동 증거에는 after 1단계에서 실제로 얻은 결과만 적는다" → 이후 값은 분기에서 다시 잰 값이거나 PR 확인에서 사용자가 잰 값이다. 이 문장에 예외를 적는다.
-- 사용자가 재는 이후 값은 after 3단계에서 받으므로 after 3 행에 부탁하는 일, after 4 에 PR 본문에 덧붙이는 일을 적는다. 멈추는 곳은 늘지 않는다.
+Mismatches:
+- README "the evidence contains only results actually obtained in after 1" → the after value is either measured again in the branch or measured by the user at PR review. Write an exception to this sentence.
+- The after value the user measures is received at after step 3, so the after 3 row gets the request, and after 4 gets adding it to the PR body. The number of stopping places does not grow.
 
-여쭐 것: 없음 (사용자가 등록에서 이후 값을 PR 확인에서 받는 방식을 정했다).
+Questions to ask: none (at registration the user decided to receive the after value at PR review).
 
-구현 방법: 규칙 본문은 categories.md 공통 문단 한 곳, 브레인스토밍과 README 는 그곳을 가리킨다. 버린 대안: 세 카테고리 절마다 단계 추가(같은 내용이 세 번).
+Implementation: the rule body lives in one place, the common paragraph of categories.md; brainstorming and the README point to it. Rejected alternative: adding a step to each of the three category sections (the same content three times).
 
-만들 것:
-- brainstorming.md 6번 완료 기준에 수치 목표 항목, 2번 되짚기에 상황 비교
-- categories.md 공통 문단 "수치 목표가 있으면 바꾸기 전에 잰다"
-- README after 3·4 와 PR 본문 "작동한다는 증거" 문장
-만들지 않을 것: 측정 스크립트, 그림·README 요약 변경 (단계 상자가 바뀌지 않음)
-완료 기준: 이슈 #35 의 완료 기준 6개
-이슈 카테고리: DOCS. 문서만 바뀐다.
+To make:
+- brainstorming.md step 6 done criteria: a numeric goal item; step 2 play-back: a situation comparison
+- categories.md common paragraph "If there is a numeric goal, measure before changing"
+- README after 3·4 and the PR body "Evidence" sentence
+Not to make: a measurement script, changes to the diagram or README summary (the step boxes do not change)
+Done criteria: the 6 done criteria of issue #35
+Category: DOCS. Only documents change.
 
-### 2026-12-14 08:27 before 7. 이슈 카테고리 확정
+### 2026-12-14 08:27 before 7. Confirm the category
 
-DOCS (이슈와 같음).
+DOCS (same as the issue).
 
-### 2026-12-14 08:27 before 8. 과거 기록 확인
+### 2026-12-14 08:27 before 8. Check past records
 
-grep "잴\|측정\|이전 값" work_history → 없음. 실제 확인 규칙을 더한 0008-real-check.md 가 같은 방식(categories.md 에 규칙, README PR 본문에 한 줄)의 본보기.
+A Korean grep for "measure\|measurement\|before value" (originally Korean) in work_history → none. 0008-real-check.md, which added the real check rule, is the model for the same approach (the rule in categories.md, one line in the README PR body).
 
-### 2026-12-14 08:27 before 9. 플랜 작성
+### 2026-12-14 08:27 before 9. Write the plan
 
-1. categories.md 공통 문단 → 확인: 수치 목표 문단이 FEAT·FIX·REFACTOR 에 걸린다고 읽힌다
-2. brainstorming.md 2번·6번 → 확인: 목표값, 무엇을, 어떤 상황, 어떤 데이터
-3. README after 3·4 행, 작동 증거 문장, PR 본문 작동한다는 증거 → 확인: grep "이후 값"
-4. 특정 도구 이름 없음 확인, 실행과 검사
+1. categories.md common paragraph → check: the numeric goal paragraph reads as applying to FEAT·FIX·REFACTOR
+2. brainstorming.md steps 2 and 6 → check: target value, what, in which situation, with which data
+3. README after 3·4 rows, the evidence sentence, the PR body Evidence → check: grep "after value" (originally Korean)
+4. Check there are no specific tool names, run and check
 
-### 2026-12-14 08:27 DOCS 1. 문서 작성
+### 2026-12-14 08:27 DOCS 1. Write the documents
 
-- categories.md: 공통 문단 "수치 목표가 있으면 바꾸기 전에 잰다" (FEAT·FIX·REFACTOR, 잴 수 있게 → 이전 값 → 같은 방법으로 이후 값, 사용자만 잴 수 있을 때 브레인스토밍 4번/after 3단계)
-- brainstorming.md: 2번 되짚기에 사용자가 수치를 겪는 상황 찾기, 6번 완료 기준에 목표값·무엇을·어떤 상황·어떤 데이터
-- README.md (docs/issue-workflow): after 3 에 재 달라는 부탁, after 4 에 받은 값을 PR 본문에 덧붙이기, 작동 증거 예외 문장, PR "작동한다는 증거"에 이전·이후 값과 잰 방법
+- categories.md: common paragraph "If there is a numeric goal, measure before changing" (FEAT·FIX·REFACTOR, make it measurable → before value → after value with the same method, when only the user can measure: brainstorming step 4 / after step 3)
+- brainstorming.md: step 2 play-back gets finding the situation in which the user experiences the number; step 6 done criteria get target value, what, in which situation, with which data
+- README.md (docs/issue-workflow): after 3 gets the request to measure, after 4 gets adding the received value to the PR body, the evidence exception sentence, and the PR "Evidence" gets the before and after values and how they were measured
 
-### 2026-12-14 08:28 after 1. 테스트·검사 통과
+### 2026-12-14 08:28 after 1. Tests and checks pass
 
-scripts/tests/work_history.test.sh → 20 passed, 0 failed. bash -n 두 스크립트 → 오류 없음.
-지우거나 이름을 바꾼 파일·함수: 없음. 내놓는 것: 브레인스토밍 완료 기준의 "잴 방법" 항목 → brainstorming.md 6번에 있다.
-특정 도구 이름: 더한 문장에 없음. 단계 상자가 바뀌지 않아 그림·README·스니펫 요약은 그대로.
+scripts/tests/work_history.test.sh → 20 passed, 0 failed. bash -n on both scripts → no errors.
+Files and functions deleted or renamed: none. Outputs: the "way to measure" item in brainstorming's done criteria → it is in brainstorming.md step 6.
+Specific tool names: none in the added sentences. The step boxes did not change, so the diagram, README and snippet summaries stay as they are.
 
-### 2026-12-14 08:30 after 2. 커밋 · 푸시 · PR
+### 2026-12-14 08:30 after 2. Commit · push · PR
 
-커밋하고 푸시했다. PR https://github.com/timonPark/issue-harness/pull/39
+Committed and pushed. PR https://github.com/timonPark/issue-harness/pull/39
 
-### 2026-12-14 08:39 after 3. PR 확인
+### 2026-12-14 08:39 after 3. PR review
 
-사용자가 "머지하세요"로 승인했다.
+The user approved with "Merge it".
 
-### 2026-12-14 08:40 after 4. 머지
+### 2026-12-14 08:40 after 4. Merge
 
-pr view 39 → MERGEABLE. gh pr merge 39 --squash 뒤 state → MERGED.
+pr view 39 → MERGEABLE. After gh pr merge 39 --squash, state → MERGED.
 
-### 2026-12-14 08:40 after 5. 회고
+### 2026-12-14 08:40 after 5. Retrospective
 
-없음.
+None.
 
-올리지 않는 것:
-- PR 본문을 만들 때 쓰지 않을 `cat > /tmp/pr35.md` 를 넣어 명령이 입력을 기다리며 멈췄다: 내 실수. 문서와 상관없는 명령 실수이고, 지운 빈 파일 말고 남은 영향 없음.
+Not raised:
+- When writing the PR body I included an unneeded `cat > /tmp/pr35.md`, and the command stopped waiting for input: my mistake. It is a command mistake unrelated to the documents, and nothing remains affected except an empty file that was deleted.
 
-### 2026-12-14 08:40 after 6. 최종 기록
+### 2026-12-14 08:40 after 6. Final record
 
-PR #39 머지. 수치 목표가 있는 이슈의 잴 방법·이전·이후 값 규칙이 main 에 들어갔다.
+PR #39 merged. The rule for the way to measure and before and after values in issues with a numeric goal is in main.
+
+### 2026-12-14 11:55 Translation
+
+Translated from Korean (#51). Original: ko branch.

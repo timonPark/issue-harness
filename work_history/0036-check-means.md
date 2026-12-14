@@ -1,105 +1,109 @@
-# #36 브레인스토밍에서 스스로 확인할 수단이 있는지 본다
+# #36 Check in brainstorming whether there are means to verify it yourself
 
-| 항목 | 값 |
+| Item | Value |
 |---|---|
-| 이슈 | https://github.com/timonPark/issue-harness/issues/36 |
-| 브랜치 | issue/36-check-means |
-| 이슈 카테고리 | DOCS |
-| 시작 시간 | 2026-12-14 08:42 |
-| 완료 시간 | 2026-12-14 08:45 |
+| Issue | https://github.com/timonPark/issue-harness/issues/36 |
+| Branch | issue/36-check-means |
+| Category | DOCS |
+| Started | 2026-12-14 08:42 |
+| Finished | 2026-12-14 08:45 |
 | PR | https://github.com/timonPark/issue-harness/pull/40 |
 
-## 중단
+## Pauses
 
-| 중단 시간 | 중단 사유 | 재개 시간 |
+| Paused at | Reason | Resumed at |
 |---|---|---|
-| 2026-12-14 08:43 | after 3. PR 확인 대기 | 2026-12-14 08:44 |
+| 2026-12-14 08:43 | after 3. Waiting for PR review | 2026-12-14 08:44 |
 
-## 이력
+## History
 
-### 2026-12-14 08:42 before 1. 이슈 식별자 받기
+### 2026-12-14 08:42 before 1. Receive the issue identifier
 
-#36. 사용자가 "네 진행하세요"로 받았다. 에픽 #34 의 하위 이슈.
+#36. Received from the user with "Yes, go ahead". A sub-issue of epic #34.
 
-### 2026-12-14 08:42 before 2. 이슈 읽기
+### 2026-12-14 08:42 before 2. Read the issue
 
-제목 "브레인스토밍에서 스스로 확인할 수단이 있는지 본다", 라벨 DOCS, 마일스톤 없음, 막는 이슈 없음, 댓글 없음, 에픽 #34.
+Title "Check in brainstorming whether there are means to verify it yourself", label DOCS, no milestone, no blocker, no comments, epic #34.
 
-### 2026-12-14 08:42 before 3. 브랜치 생성
+### 2026-12-14 08:42 before 3. Create the branch
 
-작업 폴더 깨끗함. 원래 브랜치 main. main 최신에서 issue/36-check-means 를 만들었다.
+Working tree clean. Original branch main. Created issue/36-check-means from latest main.
 
-### 2026-12-14 08:42 before 4. 체크아웃
+### 2026-12-14 08:42 before 4. Check out
 
 git branch --show-current → issue/36-check-means
 
-### 2026-12-14 08:42 before 5. 이슈 기록 생성 · 진행 표시
+### 2026-12-14 08:42 before 5. Create the record · mark in progress
 
-scripts/work_history.sh new 로 만들었다. GitHub 프로젝트 없음이라 project-status.sh 건너뜀.
+Created with scripts/work_history.sh new. The "GitHub project" setting is none, so project-status.sh is skipped.
 
-### 2026-12-14 08:42 before 6. 브레인스토밍
+### 2026-12-14 08:42 before 6. Brainstorming
 
-읽은 것: brainstorming.md (#35 머지 뒤), docs/issue-workflow/README.md 의 before 6 행과 회고 절.
+Read: brainstorming.md (after #35 was merged), the before 6 row and the retrospective section of docs/issue-workflow/README.md.
 
-되짚기: 완료 기준을 에이전트가 직접 돌려 확인할 수단(명령, 데이터, 화면 접근)이 있는지를 시작 전에 보고, 모자라면 갖추거나 사용자에게 여쭙게 한다. 닿는 곳: brainstorming.md 검증하는 것·6번, README before 6 끝난 상태.
+Play-back: before starting, check whether the agent has the means (commands, data, screen access) to run and check the done criteria itself, and if something is missing, get it or ask the user. Where it touches: brainstorming.md What to check and step 6, the README before 6 done state.
 
-어긋남:
-- 이슈의 받는 것: #35 가 먼저 머지되어 "잴 방법" 항목이 있다 → 확인 수단은 그것을 가리킨다.
-- 완료 기준 "회고와 겹치지 않는다": 회고 절은 바꾸지 않고(이슈 범위 밖), 브레인스토밍 쪽에 "회고의 정보는 시작 전에 알 수 없었던 것"이라고 적어 나눈다.
-- README before 6 의 끝난 상태에 확인 수단을 더한다 (기록 목록과 맞춤).
+Mismatches:
+- The issue's inputs: #35 was merged first, so the "way to measure" item exists → the means of verification points to it.
+- Done criterion "does not overlap with the retrospective": the retrospective section is not changed (outside the issue's scope); on the brainstorming side, write "the retrospective's information is what could not be known before starting" to separate them.
+- Add the means of verification to the README before 6 done state (aligned with the record list).
 
-여쭐 것: 없음.
-구현 방법: 검증하는 것에 항목 하나, 6번 목록에 다섯째 항목. 모자랄 때의 두 갈래는 검증하는 것 항목 안에 둔다. 버린 대안: 순서에 새 번호 단계(번호가 밀려 다른 문서의 "4번" 참조가 깨진다).
+Questions to ask: none.
+Implementation: one item in What to check, a fifth item in the step 6 list. The two branches for when something is missing go inside the What to check item. Rejected alternative: a new numbered step in the order (the numbers shift and break "step 4" references in other documents).
 
-만들 것: brainstorming.md 검증하는 것 "확인 수단", 6번 "확인 수단" 항목, README before 6 끝난 상태. 내놓는 것: 브레인스토밍 기록의 "확인 수단" 항목.
-만들지 않을 것: 회고 절 변경, 스크립트, 그림 (단계 상자 그대로).
-완료 기준: 이슈 #36 의 완료 기준 5개.
-이슈 카테고리: DOCS. 문서만 바뀐다.
+To make: brainstorming.md What to check "Means of verification", step 6 "Means of verification" item, README before 6 done state. Outputs: the "Means of verification" item in the brainstorming record.
+Not to make: changes to the retrospective section, scripts, diagrams (step boxes unchanged).
+Done criteria: the 5 done criteria of issue #36.
+Category: DOCS. Only documents change.
 
-### 2026-12-14 08:42 before 7. 이슈 카테고리 확정
+### 2026-12-14 08:42 before 7. Confirm the category
 
-DOCS (이슈와 같음).
+DOCS (same as the issue).
 
-### 2026-12-14 08:42 before 8. 과거 기록 확인
+### 2026-12-14 08:42 before 8. Check past records
 
-0035-measure-first.md: 같은 brainstorming.md 6번을 고친 바로 앞 이슈. 같은 방식(6번 항목에 한 문장, 다른 문서를 가리킴).
+0035-measure-first.md: the immediately preceding issue, which edited the same brainstorming.md step 6. Same approach (one sentence in a step 6 item, pointing to another document).
 
-### 2026-12-14 08:42 before 9. 플랜 작성
+### 2026-12-14 08:42 before 9. Write the plan
 
-1. brainstorming.md 검증하는 것·6번 → 확인: grep "확인 수단"
-2. README before 6 끝난 상태 → 확인: grep
-3. 실행과 검사
+1. brainstorming.md What to check and step 6 → check: grep "means of verification" (originally Korean)
+2. README before 6 done state → check: grep
+3. Run and check
 
-### 2026-12-14 08:43 DOCS 1. 문서 작성
+### 2026-12-14 08:43 DOCS 1. Write the documents
 
-- brainstorming.md: 검증하는 것에 "확인 수단"(직접 갖춤 → 플랜, 사용자만 → 4번 질문, 회고 "정보"와의 나눔), 6번 다섯 가지로, "확인 수단" 항목(잴 방법은 가리킴)
-- docs/issue-workflow/README.md: before 6 끝난 상태에 확인 수단
+- brainstorming.md: "Means of verification" in What to check (have it yourself → plan, only the user → step 4 question, separation from the retrospective's "information"), step 6 now has five items, the "Means of verification" item (points to the way to measure)
+- docs/issue-workflow/README.md: means of verification in the before 6 done state
 
-### 2026-12-14 08:43 after 1. 테스트·검사 통과
+### 2026-12-14 08:43 after 1. Tests and checks pass
 
-scripts/tests/work_history.test.sh → 20 passed, 0 failed. bash -n 두 스크립트 → 오류 없음.
-지우거나 이름을 바꾼 파일·함수: 없음. 내놓는 것: 브레인스토밍 기록의 "확인 수단" 항목 → brainstorming.md 6번에 있다.
-단계 상자가 바뀌지 않아 그림·README·스니펫 요약은 그대로. 특정 도구 이름 없음.
+scripts/tests/work_history.test.sh → 20 passed, 0 failed. bash -n on both scripts → no errors.
+Files and functions deleted or renamed: none. Outputs: the "Means of verification" item in the brainstorming record → it is in brainstorming.md step 6.
+The step boxes did not change, so the diagram, README and snippet summaries stay as they are. No specific tool names.
 
-### 2026-12-14 08:43 after 2. 커밋 · 푸시 · PR
+### 2026-12-14 08:43 after 2. Commit · push · PR
 
-커밋하고 푸시했다. PR https://github.com/timonPark/issue-harness/pull/40
+Committed and pushed. PR https://github.com/timonPark/issue-harness/pull/40
 
-### 2026-12-14 08:44 after 3. PR 확인
+### 2026-12-14 08:44 after 3. PR review
 
-사용자가 "네 머지하세요"로 승인했다.
+The user approved with "Yes, merge it".
 
-### 2026-12-14 08:45 after 4. 머지
+### 2026-12-14 08:45 after 4. Merge
 
-pr view 40 → MERGEABLE. gh pr merge 40 --squash 뒤 state → MERGED.
+pr view 40 → MERGEABLE. After gh pr merge 40 --squash, state → MERGED.
 
-### 2026-12-14 08:45 after 5. 회고
+### 2026-12-14 08:45 after 5. Retrospective
 
-없음.
+None.
 
-올리지 않는 것:
-- PR 본문의 "작동한다는 증거"에 grep 결과를 보기 전에 줄 수(4줄)를 적어 틀렸고, 출력(2줄)을 보고 PR 본문을 고쳤다: 내 실수. 문서(작동 증거에는 실제로 얻은 결과만 적는다)가 이미 막는다. 다만 0032-diagram-waits.md 회고에도 같은 실수(결과를 보기 전에 줄 번호를 적음)가 있어 되풀이되고 있다. 이렇게 걸러지는 실수를 모으는 일은 열린 이슈 #38(실수 문제집)이 다룬다.
+Not raised:
+- In the PR body's "Evidence" I wrote a line count (4 lines) before seeing the grep result, and it was wrong; after seeing the output (2 lines) I fixed the PR body: my mistake. The documents already prevent it (the evidence contains only results actually obtained). However, the 0032-diagram-waits.md retrospective has the same mistake (writing line numbers before seeing the result), so it is recurring. Collecting mistakes that are filtered out like this is covered by open issue #38 (mistake book).
 
-### 2026-12-14 08:45 after 6. 최종 기록
+### 2026-12-14 08:45 after 6. Final record
 
-PR #40 머지. 브레인스토밍의 확인 수단 검증이 main 에 들어갔다.
+PR #40 merged. The check for means of verification in brainstorming is in main.
+
+### 2026-12-14 11:55 Translation
+
+Translated from Korean (#51). Original: ko branch.

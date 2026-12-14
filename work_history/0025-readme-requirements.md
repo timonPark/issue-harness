@@ -1,95 +1,99 @@
-# #25 README 요구하는 것: gh auth project 범위를 목록 안으로 옮기기
+# #25 README requirements: move the gh auth project scope into the list
 
-| 항목 | 값 |
+| Item | Value |
 |---|---|
-| 이슈 | https://github.com/timonPark/issue-harness/issues/25 |
-| 브랜치 | issue/25-readme-requirements |
-| 이슈 카테고리 | DOCS |
-| 시작 시간 | 2026-12-13 00:37 |
-| 완료 시간 | 2026-12-13 00:39 |
+| Issue | https://github.com/timonPark/issue-harness/issues/25 |
+| Branch | issue/25-readme-requirements |
+| Category | DOCS |
+| Started | 2026-12-13 00:37 |
+| Finished | 2026-12-13 00:39 |
 | PR | https://github.com/timonPark/issue-harness/pull/26 |
 
-## 중단
+## Pauses
 
-| 중단 시간 | 중단 사유 | 재개 시간 |
+| Paused at | Reason | Resumed at |
 |---|---|---|
-| 2026-12-13 00:38 | after 3. PR 확인 대기 | 2026-12-13 00:38 |
+| 2026-12-13 00:38 | after 3. Waiting for PR review | 2026-12-13 00:38 |
 
-## 이력
+## History
 
-### 2026-12-13 00:38 before 1. 이슈 식별자 받기
+### 2026-12-13 00:38 before 1. Receive the issue identifier
 
-#25. 사용자가 "네 처리하세요"로 README 155행 목록 문제의 등록과 처리를 함께 지시했다. 한 줄 수정이라 에픽 없이 단독 DOCS 이슈로 등록했다.
+#25. With "Yes, go ahead", the user asked both to register and to handle the list problem at README line 155. It is a one-line change, so it was registered as a standalone DOCS issue without an epic.
 
-### 2026-12-13 00:38 before 2. 이슈 읽기
+### 2026-12-13 00:38 before 2. Read the issue
 
-제목 "README 요구하는 것: gh auth project 범위를 목록 안으로 옮기기", 라벨 DOCS, 마일스톤 없음, 막는 이슈 없음, 댓글 없음, 에픽 없음.
+Title "README requirements: move the gh auth project scope into the list", label DOCS, no milestone, no blocker, no comments, no epic.
 
-### 2026-12-13 00:38 before 3. 브랜치 생성
+### 2026-12-13 00:38 before 3. Create the branch
 
-작업 폴더 깨끗함. 원래 브랜치 main. main 최신에서 issue/25-readme-requirements 를 만들었다.
+Working tree clean. Original branch main. Created issue/25-readme-requirements from latest main.
 
-### 2026-12-13 00:38 before 4. 체크아웃
+### 2026-12-13 00:38 before 4. Check out
 
 git branch --show-current → issue/25-readme-requirements
 
-### 2026-12-13 00:38 before 5. 이슈 기록 생성 · 진행 표시
+### 2026-12-13 00:38 before 5. Create the record · mark in progress
 
-이 기록 파일을 만들었다. 설정의 "GitHub 프로젝트"가 없음이라 project-status.sh 는 건너뛴다.
+Created this record file. The "GitHub project" setting is none, so project-status.sh is skipped.
 
-### 2026-12-13 00:38 before 6. 브레인스토밍
+### 2026-12-13 00:38 before 6. Brainstorming
 
-읽은 것: README.md "요구하는 것"(149~155행)과 "쓰지 않아도 되는 것".
+Read: README.md "Requirements" (lines 149–155) and "What you can leave out".
 
-되짚기: 문단 뒤로 떨어진 목록 항목을 목록 안으로 옮긴다.
+Play-back: move the list item that ended up after the paragraph into the list.
 
-어긋남: 없음. "쓰지 않아도 되는 것"이 GitHub 프로젝트를 없음으로 둘 수 있다고 하므로, project 범위가 그때는 필요 없다고 괄호로 적어 맞춘다.
+Gaps: none. "What you can leave out" says the GitHub project can be left as none, so add in parentheses that the project scope is not needed in that case, to match.
 
-여쭐 것: 없음.
+Questions: none.
 
-- 만들 것: project 범위 줄을 gh 줄 다음으로 옮기고 괄호 설명. 내놓는 것: 없음.
-- 만들지 않을 것: 다른 절의 문장(범위 밖).
-- 완료 기준: 이슈 두 줄.
-- 이슈 카테고리: DOCS.
+- Will make: move the project scope line to after the gh line, with a note in parentheses. Outputs: none.
+- Will not make: sentences in other sections (out of scope).
+- Done criteria: the issue's two lines.
+- Category: DOCS.
 
-### 2026-12-13 00:38 before 7. 이슈 카테고리 확정
+### 2026-12-13 00:38 before 7. Confirm the category
 
-DOCS. 이슈에 붙은 것과 같다.
+DOCS. Same as the one on the issue.
 
-### 2026-12-13 00:38 before 8. 과거 기록 확인
+### 2026-12-13 00:38 before 8. Check past records
 
-0013-claude-settings.md (README 설치 절을 고침). 겹치는 작업 없음.
+0013-claude-settings.md (changed the README install section). No overlapping work.
 
-### 2026-12-13 00:38 before 9. 플랜 작성
+### 2026-12-13 00:38 before 9. Write the plan
 
-1. 항목 옮기기 → 확인: "요구하는 것" 절 끝이 문단이다
-2. 실행과 검사
+1. Move the item → verify: the "Requirements" section ends with the paragraph
+2. Run and check
 
-### 2026-12-13 00:38 DOCS 1. 문서 작성
+### 2026-12-13 00:38 DOCS 1. Write the documents
 
-README.md "요구하는 것": `gh auth` 에 `project` 범위 줄을 gh 줄 다음(152행)으로 옮기고 "설정의 GitHub 프로젝트를 없음으로 두면 필요 없다"를 붙였다. 절은 목록 세 줄 다음 문단으로 끝난다.
+README.md "Requirements": moved the `project` scope line for `gh auth` to after the gh line (line 152) and added "not needed if the GitHub project setting is none". The section ends with the paragraph after the three list lines.
 
-### 2026-12-13 00:38 after 1. 테스트·검사 통과
+### 2026-12-13 00:38 after 1. Tests and checks pass
 
-scripts/tests/work_history.test.sh → 12 passed, 0 failed. bash -n 두 스크립트 → 오류 없음.
-지우거나 이름을 바꾼 파일·함수: 없음. 내놓는 것: 없음.
+scripts/tests/work_history.test.sh → 12 passed, 0 failed. bash -n on the two scripts → no errors.
+Deleted or renamed files and functions: none. Outputs: none.
 
-### 2026-12-13 00:38 after 2. 커밋 · 푸시 · PR
+### 2026-12-13 00:38 after 2. Commit · push · PR
 
-커밋하고 푸시했다. PR https://github.com/timonPark/issue-harness/pull/26
+Committed and pushed. PR https://github.com/timonPark/issue-harness/pull/26
 
-### 2026-12-13 00:38 after 3. PR 확인
+### 2026-12-13 00:38 after 3. PR review
 
-사용자가 "네 머지해주세요"로 승인했다.
+The user approved with "Yes, please merge".
 
-### 2026-12-13 00:39 after 4. 머지
+### 2026-12-13 00:39 after 4. Merge
 
-pr view 26 → MERGEABLE. gh pr merge 26 --squash 뒤 state → MERGED. 정리는 따로 돌렸다.
+pr view 26 → MERGEABLE. After gh pr merge 26 --squash, state → MERGED. Cleanup was run separately.
 
-### 2026-12-13 00:39 after 5. 회고
+### 2026-12-13 00:39 after 5. Retrospective
 
-없음.
+None.
 
-### 2026-12-13 00:39 after 6. 최종 기록
+### 2026-12-13 00:39 after 6. Final record
 
-PR #26 머지. README 요구하는 것의 project 범위 줄이 목록 안으로 들어갔다.
+PR #26 merged. The project scope line in README Requirements is now inside the list.
+
+### 2026-12-14 11:55 Translation
+
+Translated from Korean (#51). Original: ko branch.
