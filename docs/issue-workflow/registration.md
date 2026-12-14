@@ -1,233 +1,233 @@
-# 이슈 등록
+# Issue registration
 
-사용자가 상황을 말하거나 마크다운 파일을 주면, **에픽** 하나와 그 **하위 이슈**들로 GitHub 에 등록한다. 등록된 하위 이슈는 [이슈 처리 워크플로우](README.md)가 하나씩 처리한다. 이 문서에서 **설정**은 `CLAUDE.md` 의 "이슈 워크플로우 설정" 표다.
+When the user describes a situation or gives a markdown file, register it on GitHub as one **epic** and its **sub-issues**. The [issue workflow](README.md) processes the registered sub-issues one by one. In this document, **settings** means the "Issue workflow settings" table in `CLAUDE.md`.
 
-그림: [docs/diagrams/issue-registration.md](../diagrams/issue-registration.md)
+Diagram: [docs/diagrams/issue-registration.md](../diagrams/issue-registration.md)
 
-- **에픽**: 사용자가 겪는 문제와 그 해결, 그리고 이미 내려진 결정을 적은 기록. 직접 구현하는 대상이 아니라 하위 이슈들의 부모다.
-- **하위 이슈**: 에픽을 얇게, 그러나 끝까지 자른 한 조각. `/issue <번호>` 한 번으로 처리하는 단위이고, 이슈 카테고리 하나를 가진다.
+- **Epic**: a record of the problem the user has, its solution, and the decisions already made. It is not implemented directly; it is the parent of the sub-issues.
+- **Sub-issue**: one thin slice of the epic that still goes all the way through. The unit processed by one `/issue <number>`, with one issue category.
 
-## 원칙
+## Principles
 
-**먼저 되짚는다.** 만들 수 있다는 것과 사용자가 원하는 것을 안다는 것은 다르다. 방법은 아래 "되짚기".
+**Play back first.** Being able to build something is not the same as knowing what the user wants. How: "Play-back" below.
 
-**에픽은 결정의 기록이다.**
+**The epic is a record of decisions.**
 
-- 문제와 해결을 사용자 관점에서 적고, 이미 내려진 결정을 담는다.
-- 되짚기에서 확인된 것과 문서에서 이미 정해진 것을 종합한다. 새로 정하는 자리가 아니다.
-- 모든 하위 이슈에 걸리는 값과 규칙은 "전체 제약"에 문서의 값 그대로 적는다.
-- 결정마다 누가 정했는지 적는다. 사용자가 말하지 않은 것을 사용자의 결정으로 적지 않는다.
-- 하지 않기로 한 것을 "범위 밖"에 빠짐없이 적는다.
-- 요구사항보다 범위를 좁히는 결정(대상, 언어, 사용자 등)은 구현 쪽이 정하지 않고 사용자에게 여쭌다. 사용자가 든 예는 범위로 쓰지 않는다.
-- 이 에픽 밖의 이슈와 이미 있는 코드에도 걸리는 규칙은 에픽에만 두지 않는다. 발행할 때 설정의 "먼저 읽을 문서"나 `CLAUDE.md` 에 바로 넣고, 에픽에는 그 위치를 적는다.
-- 에픽은 등록한 순간의 기록이다. 구현하며 알게 된 오래 남을 내용은 에픽이 아니라 설정의 "먼저 읽을 문서"에 반영한다.
+- Write the problem and solution from the user's point of view, and include the decisions already made.
+- Combine what was confirmed in play-back with what the documents already decide. It is not the place to decide new things.
+- Values and rules that apply to every sub-issue go into "Constraints for all" exactly as the documents say.
+- For each decision, write who decided it. Do not write something the user did not say as the user's decision.
+- Write everything decided against under "Out of scope", without omission.
+- Decisions that narrow the scope below the requirements (targets, languages, users and so on) are not made on the implementation side; ask the user. Examples the user gave are not the scope.
+- Rules that also apply to issues outside this epic and to existing code are not kept only in the epic. Put them directly into the "Read first" documents or `CLAUDE.md` when publishing, and write their location in the epic.
+- The epic is a record of the moment of registration. Lasting knowledge learned while implementing goes into the "Read first" documents, not the epic.
 
-**하위 이슈를 자르는 규칙.**
+**Rules for cutting sub-issues.**
 
-1. **세로로 자른다.** 하위 이슈 하나는 저장, 로직, 인터페이스(화면·API·명령 등), 테스트처럼 그 동작에 필요한 층을 모두 지나는 좁지만 완전한 길이다.
-2. **혼자서 확인된다.** 그 이슈만 끝나도 사용자가 직접 써 보거나 확인할 수 있는 동작이 있다.
-3. **한 번에 끝난다.** 새 대화 하나에서 끝낼 수 있는 크기다. 전체가 그 크기면 하위 이슈는 하나다.
-4. **길을 먼저 닦는다.** 구현을 쉽게 만드는 정리(`REFACTOR`), 필요한 사실 확인(`RESEARCH`), 설정(`CHORE`)은 따로 하위 이슈로 만들어 구현 이슈를 막게 한다. 설정의 "확인하지 못한 사실"에 기대는 이슈는 그 사실을 확인하는 `RESEARCH` 이슈가 막는다.
-5. **막는 이슈를 정한다.** 시작하기 전에 반드시 끝나 있어야 하는 이슈만 건다.
-6. **공통코드는 하나다.** 하위 이슈 하나에 이슈 카테고리 하나를 라벨로 붙인다. 두 가지가 섞이면 나눈다.
-7. **되돌릴 수 없는 동작은 따로 자른다.** 설정의 "되돌릴 수 없는 동작"이 실제로 일어나는 이슈는, 시험 환경으로 같은 동작을 확인하는 이슈와 나누고 그 이슈가 막게 한다.
+1. **Cut vertically.** A sub-issue is a narrow but complete path through every layer the behaviour needs, such as storage, logic, interface (screen · API · command and so on) and tests.
+2. **Verifiable on its own.** When that issue alone is done, there is behaviour the user can try or check.
+3. **Done in one go.** The size that can be finished in one new conversation. If the whole thing is that size, there is one sub-issue.
+4. **Pave the road first.** Cleanup that makes the implementation easier (`REFACTOR`), needed fact-finding (`RESEARCH`) and setup (`CHORE`) become separate sub-issues that block the implementation issues. An issue that depends on the "Unconfirmed facts" setting is blocked by a `RESEARCH` issue that confirms those facts.
+5. **Set the blockers.** Only issues that must be finished before starting.
+6. **One category code.** Each sub-issue gets one issue category as a label. If two are mixed, split it.
+7. **Cut irreversible actions separately.** An issue where something in the "Irreversible actions" setting really happens is split from an issue that checks the same action in a test environment, and that issue blocks it.
 
-**탐색 이슈.** 사용자가 "어디까지 되는지 크게 해 보자"는 데 동의했으면, 하위 이슈 하나를 탐색으로 등록할 수 있다 ([categories.md](categories.md) 의 `RESEARCH` "탐색"). 라벨은 `RESEARCH`, "만들 것"의 첫 줄에 "탐색"이라고 적고, 잴 수 있는 목표(무엇을, 어떤 상황에서, 어디까지)를 적는다. 탐색 결과에서 뽑은 일을 등록할 때는 에픽의 "참고"에 기준점인 탐색 브랜치(`explore/<번호>-<영문 이름>`)와 탐색 이슈 번호를 적는다.
+**Exploration issues.** If the user agreed to "try something large to see how far it goes", one sub-issue can be registered as an exploration ("Exploration" under `RESEARCH` in [categories.md](categories.md)). Label it `RESEARCH`, write "Exploration" on the first line of "What to make", and write a measurable goal (what, in which situation, up to where). When registering work extracted from an exploration's result, write the reference exploration branch (`explore/<number>-<English name>`) and the exploration issue number in the epic's "Notes".
 
-**완료 기준은 틀릴 수 있어야 한다.** 기준마다 하나씩 따로 확인할 수 있고, 작업을 시작하기 전 상태에서는 실패하며, 그 이슈 안에서 채워진다. 사용자가 코드를 보지 않고 확인하는 길을 "확인 방법"에 적는다.
+**Done criteria must be able to fail.** Each criterion can be checked on its own, fails in the state before the work starts, and is met within that issue. Write in "How to verify" how the user checks it without reading code.
 
-## 순서
+## Order
 
-| # | 단계 | 하는 일 | 끝난 상태 |
+| # | Step | What to do | Done when |
 |---|---|---|---|
-| 1 | 입력 읽기 | 사용자가 말한 상황, 또는 준 마크다운 파일과 그 파일이 가리키는 문서를 끝까지 읽는다 | 무엇을 원하는지 안다 |
-| 2 | 살피기 | 설정의 "먼저 읽을 문서"와 관련 코드를 읽는다. 이미 구현되어 있는지, 열린 이슈와 겹치는지(`gh issue list --state open`) 확인한다 | 지금 어떻게 동작하고 이 변경이 어디에 닿는지 설명할 수 있다 |
-| 3 | 되짚기 | 아래 "되짚기"대로 요청을 내 말로 돌려주고, 비어 있는 것을 채운다 | 무엇을, 누구를 위해, 왜 만드는지가 사용자의 말로 확인됐다 |
-| 4 | 에픽 초안 | 에픽 양식으로 쓴다. 정해진 것을 종합한다. 에픽이 속하는 마일스톤 하나를 정한다 ([README.md](README.md) 의 "마일스톤") | 에픽 본문이 있고 마일스톤, 또는 "마일스톤 없음"이 정해졌다 |
-| 5 | 하위 이슈 초안 | 위의 자르는 규칙대로 자르고, 이슈마다 공통코드 하나와 막는 이슈, 시작일과 마감일을 정한다 | 하위 이슈 목록이 있고 이슈마다 시작일과 마감일이 있다 |
-| 6 | 초안 점검 | 아래 "초안 점검"과 "처음 보는 눈"을 차례로 통과시킨다 | 두 점검에서 나온 것이 초안에 반영됐다 |
-| 7 | 사용자 확인 | 에픽 요약과 하위 이슈 목록을 보여 주고 멈춘다. 의견이 있으면 고쳐서 다시 보여 준다 | 사용자가 등록해도 된다고 했다 |
-| 8 | 발행 | 에픽을 먼저 만들고, 하위 이슈를 막는 이슈부터 차례로 만든다 | 모든 이슈가 GitHub 에 있다 |
-| 9 | 프로젝트 등록 | 만든 에픽과 하위 이슈를 하나씩 `scripts/project-status.sh <번호> todo <시작일> <마감일>` 로 GitHub 프로젝트에 넣는다. 설정의 "GitHub 프로젝트"가 `없음` 이면 건너뛴다 | 모든 이슈가 프로젝트에 Todo 로 있고 `Start date` 와 `Target date` 가 채워져 있다 |
-| 10 | 알림 | 에픽과 하위 이슈의 번호와 주소, 프로젝트 주소, 지금 바로 시작할 수 있는 이슈를 알린다 | 사용자가 다음에 줄 번호를 안다 |
+| 1 | Read the input | Read the situation the user described, or the given markdown file and the documents it points to, to the end | You know what is wanted |
+| 2 | Survey | Read the "Read first" documents and the related code. Check whether it is already implemented and whether it overlaps open issues (`gh issue list --state open`) | You can explain how it works now and where this change reaches |
+| 3 | Play back | Play the request back in your own words as in "Play-back" below, and fill what is missing | What is made, for whom and why is confirmed in the user's words |
+| 4 | Epic draft | Write it in the epic template. Combine what is decided. Choose one milestone for the epic ("Milestones" in [README.md](README.md)) | The epic body exists and a milestone, or "no milestone", is chosen |
+| 5 | Sub-issue drafts | Cut by the rules above, and give each issue one category code, its blockers, and a start date and target date | There is a sub-issue list and each issue has a start date and target date |
+| 6 | Draft check | Run "Draft check" and then "Fresh eyes" below | What the two checks found is in the drafts |
+| 7 | User confirmation | Show the epic summary and the sub-issue list, and stop. If there is feedback, fix and show again | The user said it can be registered |
+| 8 | Publish | Create the epic first, then the sub-issues, blockers first | Every issue is on GitHub |
+| 9 | Add to the project | Add the epic and each sub-issue to the GitHub project with `scripts/project-status.sh <number> todo <start date> <target date>`. Skip if the "GitHub project" setting is `none` | Every issue is Todo in the project with `Start date` and `Target date` filled |
+| 10 | Notify | Give the numbers and urls of the epic and sub-issues, the project url, and the issues that can start now | The user knows which number to give next |
 
-- 2단계에서 요청이 이미 구현되어 있거나 열린 이슈와 같으면, 등록하지 않고 그 사실을 알린다.
-- 4단계와 5단계는 같은 대화에서 이어서 한다. 에픽을 발행한 뒤 다시 읽어 와서 자르지 않는다.
-- 하위 이슈 없이 먼저 등록해 둔 에픽의 하위 이슈를 자를 때는, 1단계의 입력이 그 에픽이다. 4단계에서 새 에픽을 쓰지 않고 그 에픽의 본문을 지금의 코드와 조사 결과에 맞게 고치며, 8단계에서 `gh issue edit <에픽 번호> --body-file <파일>` 로 반영한 뒤 하위 이슈를 그 에픽의 아래에 만든다. 에픽의 시작일과 마감일도 하위 이슈에 맞춰 다시 넣는다.
-- 5단계에서 하위 이슈가 둘 이상이면, 본문을 쓰기 전에 목록을 먼저 보여 주고 자른 모양을 확인받는다. 목록은 이슈마다 제목, 공통코드, 막는 이슈, 시작일과 마감일이다. 이 확인은 7단계의 확인을 대신하지 않는다. 하위 이슈가 하나면 건너뛴다.
-- 사용자가 "좋다"고 한 것은 그때 보여 준 것까지다. 7단계의 확인은 완성된 초안을 보여 준 뒤에 받는다.
+- If step 2 finds the request already implemented or the same as an open issue, do not register; say so.
+- Steps 4 and 5 are done in the same conversation, one after the other. Do not publish the epic and read it back later to cut it.
+- When cutting sub-issues for an epic registered earlier without sub-issues, step 1's input is that epic. Step 4 does not write a new epic; it updates that epic's body to the current code and research, step 8 applies it with `gh issue edit <epic number> --body-file <file>` and creates the sub-issues under that epic. The epic's start and target dates are set again to match the sub-issues.
+- If step 5 has two or more sub-issues, show the list before writing bodies and confirm the cut. The list has, per issue, the title, category code, blockers, and start and target dates. This confirmation does not replace step 7's. Skip it if there is one sub-issue.
+- What the user said "good" to is only what was shown at that time. Step 7's confirmation comes after the finished drafts are shown.
 
-## 되짚기
+## Play-back
 
-먼저 스스로 묻는다: 사용자가 무엇을 왜 원하는지 나는 실제로 얼마나 아는가. 만들 수 있다는 것과 원하는 것을 안다는 것은 다르다.
+First ask yourself: how much do I really know about what the user wants and why? Being able to build something is not the same as knowing what is wanted.
 
-1. **돌려준다.** 요청을 내 말로 200자 안팎으로 적는다: 무엇을 원하는가, 누구를 위한 것인가, 왜 필요한가. 사용자가 말한 데까지만 적는다.
-2. **찾은 것을 붙인다.** 지금은 어떻게 동작하는가, 이 변경이 어디에 닿는가. 요청을 바꿀 만한 것(제약, 문서와의 충돌, 더 싼 길)을 찾았으면 분명히 말한다.
-3. **왜를 모르면 그것부터 여쭌다.** 짐작이 가더라도 사용자의 말로 듣는다. 보기를 붙이지 않은 열린 질문 하나로, 그 답이 무엇을 바꾸는지와 함께 여쭌다.
-4. **만들 것이 달라지는 것만 여쭌다.** 답에 따라 만들 것이 달라지고, 요청과 문서 어디에도 답이 없으며, 설정의 "사용자만 정하는 것"에 해당할 때 한 번에 하나씩 여쭌다. 질문은 사용자의 지난 답이나 내가 찾은 사실에 이어 붙여, 놓쳤을 수 있는 경우를 함께 따져 보게 한다.
-5. **그 밖의 것은 정해서 말한다.** 구현 방법과 세부는 직접 고르고, 고른 것과 이유, 버린 대안을 말한다. 사용자가 듣지 못한 기본값은 거절할 기회도 없었던 것이다.
-6. **크기를 말한다.** 서로 독립된 일이 여럿이면 에픽을 나누자고 하고 순서를 정한다.
+1. **Play it back.** Write the request in your own words in about 200 characters: what is wanted, for whom, why it is needed. Only as far as the user said.
+2. **Add what you found.** How it works now, where this change reaches. If you found something that could change the request (a constraint, a conflict with the documents, a cheaper path), say it clearly.
+3. **If you do not know why, ask that first.** Even if you can guess, hear it in the user's words. Ask one open question without options, together with what the answer changes.
+4. **Ask only what changes what is made.** Ask, one at a time, when the answer changes what is made, neither the request nor the documents answer it, and it falls under the "User-only decisions" setting. Build each question on the user's last answer or a fact you found, so they can consider cases they might have missed.
+5. **Decide the rest and say so.** Choose the implementation and details yourself, and say the choice, the reason and the rejected alternatives. A default the user never heard is one they never had the chance to refuse.
+6. **Say the size.** If there are several independent pieces of work, propose splitting the epic and set the order.
 
-대화하며 채울 땅은 이렇다. 질문 목록으로 읽어 주지 않는다.
+The ground to cover in conversation is below. Do not read it out as a question list.
 
-- 이것이 무엇이고 무엇이 특별한가
-- 왜 지금인가, 사용자에게 성공은 어떤 모습인가
-- 목표, 하지 않을 것, 그리고 기술적으로는 돌아가도 이렇게 되면 실패인 것
-- 사용자가 다른 곳에서 보고 좋아했거나 싫어한 것
-- 지금 있는 것, 해 본 것
-- 사용자가 신경 쓰는 세부
+- What this is and what is special about it
+- Why now, and what success looks like for the user
+- Goals, what will not be done, and what would be a failure even if it technically works
+- What the user liked or disliked elsewhere
+- What exists now, what has been tried
+- Details the user cares about
 
-입력에 이 모든 것이 이미 들어 있으면 1번과 2번만 하고 넘어간다. 화면이나 흐름처럼 눈으로 봐야 정해지는 것은 글로 그린 스케치를 붙인다.
+If the input already has all of this, do only steps 1 and 2 and move on. For things that have to be seen to be decided, such as screens or flows, attach a sketch drawn in text.
 
-## 초안 점검
+## Draft check
 
-초안을 쓴 뒤 입력과 문서를 처음 보는 눈으로 다시 읽고, 아래를 직접 확인해 고친다.
+After writing the drafts, reread the input and the documents with fresh eyes, check the following yourself and fix.
 
-1. **덮였는가.** 사용자 이야기와 구현 결정 하나하나에, 그것을 맡는 하위 이슈를 짚을 수 있다. 맡는 이슈가 없으면 만든다.
-2. **보여 줄 것이 있는가.** 하위 이슈마다 "끝나면 무엇을 써 보거나 확인할 수 있는가"에 동작으로 답할 수 있다. 답이 "저장 구조가 생긴다"처럼 한 층이면 가로로 자른 것이다.
-3. **완료 기준이 지금은 실패하는가.** 기준마다, 그것이 거짓임을 보여 줄 관찰을 말할 수 있고, 작업을 시작하기 전 상태에서는 실패한다.
-4. **완료 기준이 이 이슈 안에서 채워지는가.** 다른 이슈가 끝나야만 채워지는 기준은 그 이슈로 옮긴다.
-5. **이름이 맞는가.** 한 이슈가 내놓는 것의 이름과 타입이, 그것을 받아 쓰는 이슈에 적힌 것과 같다. 용어는 설정의 "용어집"과 같다.
-6. **줄마다 결정이 있는가.** "적절히 처리한다", "필요한 검증을 넣는다"처럼 아무것도 정하지 않는 줄은 정한 내용으로 바꾼다. 값은 문서에 있는 그대로 옮긴다.
-7. **빠지기 쉬운 경우를 찾았는가.** 에픽이 암시하지만 어느 완료 기준도 다루지 않는 입력이나 실패 상황 가운데, 쓰는 사람이 가장 걸리기 쉬운 것을 다섯 개까지 찾아 에픽의 "빠지기 쉬운 경우"에 적는다. 그리고 하나하나를 그 코드를 맡는 하위 이슈의 완료 기준에 넣는다. 에픽이 말하지 않은 입력이라고 해서 프로그램이 깨져도 되는 것은 아니다.
-8. **크기가 맞는가.** 하위 이슈는 자기 테스트를 가지고 따로 리뷰받을 만한 가장 작은 단위다. 옆 이슈는 통과시키면서 이것만 반려할 수 있는 곳에서만 나눈다. 그 이슈에만 필요한 설정과 문서는 그 이슈 안에 넣는다. 전체가 대화 하나에서 끝나는 크기면 하위 이슈는 하나다.
-9. **조사 전의 값을 적지 않았는가.** `RESEARCH` 이슈가 막는 이슈에는 그 조사로 확인할 필드와 값을 미리 적지 않고, "#<RESEARCH 번호> 의 결과를 따른다"고 적는다. 조사 전에 적은 값은 확인되지 않은 채 이슈에 남는다.
-10. **요구사항보다 좁힌 곳이 없는가.** "구현 쪽이 정한 것" 가운데 요구사항의 대상을 줄이는 것이 있으면 지우고 사용자에게 여쭌다. 사용자가 든 예를 범위로 적은 곳도 같다.
+1. **Covered?** For each user story and implementation decision, you can point to the sub-issue that handles it. If none does, create one.
+2. **Something to show?** For each sub-issue, "what can be tried or checked when it is done?" can be answered with behaviour. If the answer is one layer, like "the storage structure exists", it was cut horizontally.
+3. **Do the done criteria fail now?** For each criterion you can name the observation that would show it false, and it fails in the state before the work starts.
+4. **Are the done criteria met within this issue?** A criterion that can only be met after another issue is done moves to that issue.
+5. **Do the names match?** The names and types an issue outputs are the same as written in the issue that receives them. Terms match the "Glossary" setting.
+6. **Does every line decide something?** Lines that decide nothing, like "handle appropriately" or "add the needed validation", are replaced with what was decided. Values are copied exactly from the documents.
+7. **Found the easily missed cases?** Among the inputs or failure situations the epic implies but no done criterion covers, find up to five that users are most likely to hit and write them in the epic's "Easily missed cases". Then put each into the done criteria of the sub-issue that handles that code. An input the epic did not mention is no excuse for the program to break.
+8. **Is the size right?** A sub-issue is the smallest unit with its own tests that is worth its own review. Split only where this one could be rejected while its neighbour passes. Settings and documents needed only by that issue go inside it. If the whole fits in one conversation, there is one sub-issue.
+9. **No values written before the research?** An issue blocked by a `RESEARCH` issue does not list in advance the fields and values that research will confirm; it says "follow the result of #<RESEARCH number>". Values written before the research stay in the issue unconfirmed.
+10. **Nothing narrower than the requirements?** If something "decided on the implementation side" reduces the requirement's targets, delete it and ask the user. The same for places that wrote the user's examples as the scope.
 
-## 처음 보는 눈
+## Fresh eyes
 
-초안 점검이 끝나면, 이 대화를 모르는 새 서브에이전트에게 에픽과 하위 이슈 초안만 주고 이렇게 맡긴다.
+When the draft check is done, give only the epic and sub-issue drafts to a new subagent that does not know this conversation, with this task:
 
-> 당신은 이 문서들만 받고 구현해야 하는 개발자다. 쓴 사람에게는 물어볼 수 없다. 구현을 시작하기 전에 여전히 답이 필요한 질문만 적어라. 추측해야 하고, 추측이 틀리면 문제가 되는 곳이다. 질문마다 왜 그 답이 구현을 바꾸는지 적고 중요한 순서로 나열하라. 문서가 구현하는 쪽에 맡긴다고 한 것, 스스로 합리적으로 정할 수 있는 것, 표현에 관한 것은 뺀다. 남은 것이 없으면 "중요한 것 없음"이라고 답하라.
+> You are a developer who must implement from these documents alone. You cannot ask the author. List only the questions that still need answers before you start implementing: places where you would have to guess and a wrong guess would matter. For each question, say why the answer changes the implementation, and order them by importance. Leave out what the documents leave to the implementer, what you can reasonably decide yourself, and wording. If nothing is left, answer "nothing important".
 
-돌아온 질문을 셋으로 나눈다.
+Sort the returned questions into three:
 
-- **이미 답이 있는 것**: 대화나 문서에 답이 있다. 그 답을 초안에 넣는다.
-- **사소한 것**: 누가 정해도 만들 것이 달라지지 않는다. 직접 정하고, 구현 쪽이 정한 것이라고 초안에 적는다.
-- **사용자의 것**: 사용자만 답할 수 있고 답에 따라 만들 것이 달라진다. 7단계에서 초안과 함께, 중요한 것부터 여쭌다.
+- **Already answered**: the conversation or the documents have the answer. Put it into the drafts.
+- **Minor**: the result is the same whoever decides. Decide it and write in the drafts that it was decided on the implementation side.
+- **The user's**: only the user can answer and the answer changes what is made. Ask at step 7 together with the drafts, most important first.
 
-이 점검은 한 번만 한다.
+This check runs once.
 
-## 사용자 확인에서 보여 주는 것
+## What to show at user confirmation
 
-에픽은 문제와 해결을 두세 줄로 요약하고, 속하는 마일스톤을 적는다. 하위 이슈는 번호 목록으로, 이슈마다 아래를 적는다.
+Summarize the epic's problem and solution in two or three lines and give its milestone. List the sub-issues by number with, for each:
 
-- 제목
-- 공통코드
-- 막는 이슈
-- 시작일과 마감일
-- 끝나면 확인할 수 있는 것
+- Title
+- Category code
+- Blockers
+- Start date and target date
+- What can be checked when it is done
 
-그리고 등록하며 구현 쪽이 정한 것을 짧은 목록으로 붙여, 읽으면서 확인할 수 있게 한다. "처음 보는 눈"에서 사용자의 것으로 남은 질문이 있으면 여기서 여쭌다.
+Then attach a short list of what was decided on the implementation side while registering, so it can be checked while reading. If "Fresh eyes" left questions that are the user's, ask them here.
 
-크기가 맞는지, 막는 관계가 맞는지, 일정이 맞는지, 합치거나 나눌 이슈가 있는지 의견을 듣는다.
+Ask for feedback on whether the sizes are right, the blockers are right, the schedule is right, and whether any issues should be merged or split.
 
-### 시작일과 마감일
+### Start date and target date
 
-하위 이슈마다 계획한 시작일과 마감일을 `YYYY-MM-DD` 로 정해 초안에 넣는다. 일정은 사용자가 정하는 것이므로, 초안의 날짜는 제안이고 사용자 확인에서 고쳐진 값이 최종이다.
+Give each sub-issue a planned start date and target date as `YYYY-MM-DD` in the drafts. The schedule is the user's to decide, so the drafts' dates are proposals and the values corrected at user confirmation are final.
 
-- 사용자가 전체 기한이나 시작하는 날을 말했으면 그 안에 맞춘다. 말하지 않았으면 첫 이슈의 시작일을 오늘로 두고, 그렇게 가정했다고 함께 알린다.
-- 막는 이슈의 마감일이 막히는 이슈의 시작일보다 늦지 않게 한다. 서로 막지 않는 이슈는 기간이 겹쳐도 된다.
-- 에픽의 시작일은 하위 이슈 중 가장 이른 시작일, 마감일은 가장 늦은 마감일이다.
-- 날짜는 이슈 본문에 적지 않고 프로젝트에만 넣는다.
+- If the user gave an overall deadline or start day, fit within it. If not, set the first issue's start date to today and say that this was assumed.
+- A blocker's target date is not later than the start date of the issue it blocks. Issues that do not block each other may overlap.
+- The epic's start date is the earliest start date among the sub-issues, its target date the latest target date.
+- Dates are not written in the issue body; they go only into the project.
 
-## 발행
+## Publish
 
-1. 대상 저장소를 확인한다: `gh repo view --json nameWithOwner`
-2. 라벨이 없으면 만든다: `epic` 과 공통코드 일곱 개(`FEAT`, `FIX`, `REFACTOR`, `DATA`, `DOCS`, `CHORE`, `RESEARCH`).
-3. 에픽을 만든다: `gh issue create --title "[EPIC] <제목>" --label epic --milestone "<마일스톤>" --body-file <파일>`
-4. 하위 이슈를 막는 이슈부터 차례로 만든다: `gh issue create --title "<제목>" --label <공통코드> --parent <에픽 번호> --blocked-by <번호,번호> --milestone "<마일스톤>" --body-file <파일>`
-5. 만든 이슈마다 프로젝트에 넣는다: `scripts/project-status.sh <번호> todo <시작일> <마감일>`
+1. Confirm the target repository: `gh repo view --json nameWithOwner`
+2. Create missing labels: `epic` and the seven category codes (`FEAT`, `FIX`, `REFACTOR`, `DATA`, `DOCS`, `CHORE`, `RESEARCH`).
+3. Create the epic: `gh issue create --title "[EPIC] <title>" --label epic --milestone "<milestone>" --body-file <file>`
+4. Create the sub-issues, blockers first: `gh issue create --title "<title>" --label <category code> --parent <epic number> --blocked-by <number,number> --milestone "<milestone>" --body-file <file>`
+5. Add each created issue to the project: `scripts/project-status.sh <number> todo <start date> <target date>`
 
-하위 이슈의 마일스톤은 에픽과 같다. 마일스톤이 없는 에픽이면 `--milestone` 을 뺀다. 부모 관계는 GitHub 의 하위 이슈로, 막는 관계는 GitHub 의 이슈 의존 관계로 건다. 본문에 따로 적지 않는다.
+Sub-issues have the same milestone as the epic. For an epic without a milestone, leave out `--milestone`. The parent relation is set as a GitHub sub-issue and blockers as GitHub issue dependencies; they are not repeated in the body.
 
-## 에픽 양식
-
-```markdown
-## 문제
-
-사용자가 겪는 문제를 사용자 관점에서 적는다.
-
-## 해결
-
-그 문제의 해결을 사용자 관점에서 적는다.
-
-## 사용자 이야기
-
-1. <누구>로서, <무엇>을 원한다. <왜냐하면> 때문이다.
-
-기능의 모든 면을 덮도록 빠짐없이 적는다. 사용자에게 보이는 것이 없는 작업(구조 정리, 설정)이면 이 칸을 빼고 아래 두 칸을 자세히 쓴다.
-
-## 구현 결정
-
-- 만들거나 고칠 모듈과 그 인터페이스
-- 구조에 관한 결정, 저장 구조의 변경, API 의 약속
-- 결정마다 누가 정했는지: 사용자가 정한 것, 문서에 있던 것, 등록하며 구현 쪽이 정한 것
-
-## 테스트 결정
-
-- 좋은 테스트의 기준: 구현이 아니라 바깥에서 보이는 동작을 검증한다
-- 테스트를 거는 경계: 이미 있는 경계를 먼저 쓰고, 가능한 한 높은 곳 하나에 건다
-- 본보기로 삼을 기존 테스트
-
-## 전체 제약
-
-모든 하위 이슈에 걸리는 값과 규칙을 한 줄씩. 문서에 있는 값을 그대로 옮긴다 (설정값, 한도, 용어, 지켜야 하는 것).
-
-## 빠지기 쉬운 경우
-
-에픽이 암시하지만 놓치기 쉬운 입력이나 실패 상황을 다섯 개까지. 하나하나에 그것을 맡는 하위 이슈를 적는다.
-
-## 범위 밖
-
-이 에픽이 다루지 않기로 한 것. 사용자가 하지 않겠다고 한 것을 빠뜨리지 않는다.
-
-## 이렇게 되면 실패
-
-기술적으로는 돌아가도 사용자에게는 실패인 것.
-
-## 참고
-
-그 밖에 알아야 할 것.
-```
-
-## 하위 이슈 양식
+## Epic template
 
 ```markdown
-## 에픽
+## Problem
 
-<에픽 제목> #<에픽 번호>
+The problem the user has, from the user's point of view.
 
-## 지금
+## Solution
 
-지금은 어떻게 동작하는가. `FIX` 면 잘못된 동작, 그 밖에는 이 이슈가 딛고 서는 현재 상태.
+The solution to that problem, from the user's point of view.
 
-## 만들 것
+## User stories
 
-이 이슈가 끝나면 되는 동작을 사용자 관점에서, 처음부터 끝까지 적는다. 경계 조건과 실패했을 때의 동작도 적는다. 층별 구현 목록으로 쓰지 않는다.
+1. As <who>, I want <what>, because <why>.
 
-## 완료 기준
+Cover every side of the feature without omission. For work with nothing visible to the user (restructuring, setup), drop this section and write the next two in detail.
 
-- [ ] 하나씩 따로 확인할 수 있는 기준 1
-- [ ] 하나씩 따로 확인할 수 있는 기준 2
+## Implementation decisions
 
-## 주고받는 것
+- Modules to build or change and their interfaces
+- Decisions about structure, changes to storage, API promises
+- Who decided each one: the user, the documents, or the implementation side while registering
 
-- 받는 것: 앞선 이슈가 만들어 둔 것 가운데 이 이슈가 쓰는 것 (이름과 타입)
-- 내놓는 것: 뒤의 이슈가 기대는 것 (이름과 타입)
+## Testing decisions
 
-## 확인 방법
+- What makes a good test: it checks behaviour visible from outside, not the implementation
+- Where to attach tests: use existing boundaries first, and attach at one place as high as possible
+- Existing tests to use as examples
 
-끝났을 때 사용자가 코드를 보지 않고 확인하는 길: 어디서 무엇을 하면 무엇이 보이는가.
+## Constraints for all
 
-## 범위 밖
+One line per value or rule that applies to every sub-issue. Copied exactly from the documents (settings values, limits, terms, things to keep).
 
-이 이슈에서 건드리지 않는 것. 관련 있어 보이지만 다른 이슈의 몫인 것.
+## Easily missed cases
+
+Up to five inputs or failure situations the epic implies but that are easy to miss. For each, the sub-issue that handles it.
+
+## Out of scope
+
+What this epic decided not to cover. Do not leave out anything the user said not to do.
+
+## It fails if
+
+What would be a failure for the user even if it technically works.
+
+## Notes
+
+Anything else to know.
 ```
 
-## 본문을 쓰는 법
+## Sub-issue template
 
-- **혼자 정할 수 없는 것을 적는다.** 이슈는 이 대화를 보지 못한 쪽이 처리한다. 그쪽이 스스로 정할 수 없는 결정(문서의 정확한 값, 이슈 사이에 주고받는 이름과 타입, 사용자가 정한 것)을 담는다.
-- **동작을 적는다.** 무엇이 되어야 하는지를 적고, 어떻게 구현할지는 처리하는 쪽에 맡긴다.
-- **오래 가게 쓴다.** 이슈는 며칠 뒤에 처리될 수 있다. 인터페이스, 타입 이름, 설정의 모양, 동작의 약속으로 적는다. 파일 경로, 줄 번호, 코드 조각은 금방 낡으므로 넣지 않는다.
-- **프로토타입의 조각은 예외다.** 상태 머신이나 타입 모양처럼 글보다 정확하게 결정을 담는 조각은, 결정이 담긴 부분만 줄여서 넣고 프로토타입에서 왔다고 적는다.
+```markdown
+## Epic
+
+<epic title> #<epic number>
+
+## Now
+
+How it works now. For `FIX`, the wrong behaviour; otherwise the current state this issue stands on.
+
+## What to make
+
+The behaviour when this issue is done, from the user's point of view, from start to end. Include boundary conditions and behaviour on failure. Not a per-layer implementation list.
+
+## Done criteria
+
+- [ ] Criterion 1, checkable on its own
+- [ ] Criterion 2, checkable on its own
+
+## Inputs and outputs
+
+- Inputs: what earlier issues made that this issue uses (names and types)
+- Outputs: what later issues rely on (names and types)
+
+## How to verify
+
+How the user checks it without reading code when it is done: where to do what, and what is seen.
+
+## Out of scope
+
+What this issue does not touch. Things that look related but belong to another issue.
+```
+
+## How to write the bodies
+
+- **Write what cannot be decided alone.** The issue is processed by someone who did not see this conversation. Include the decisions they cannot make themselves (exact values from the documents, names and types passed between issues, what the user decided).
+- **Write behaviour.** Write what must happen and leave how to implement it to whoever processes it.
+- **Write to last.** An issue may be processed days later. Write interfaces, type names, the shape of settings, and behavioural promises. File paths, line numbers and code snippets go stale fast, so leave them out.
+- **Prototype snippets are the exception.** Snippets that hold a decision more exactly than prose, like a state machine or a type shape, are included cut down to the decision and marked as coming from a prototype.

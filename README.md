@@ -124,18 +124,18 @@ flowchart LR
    chmod +x <저장소>/scripts/project-status.sh <저장소>/scripts/work_history.sh
    ```
 
-2. **`CLAUDE.md` 에서 가져온다.** 저장소의 `CLAUDE.md` 에 `@CLAUDE-snippet.md` 한 줄을 넣어 규칙을 가져온다. 그리고 `CLAUDE-snippet.md` 의 "이슈 워크플로우 설정" 절을 `CLAUDE.md` 로 옮겨 표의 `<...>` 를 채운다 (절 제목은 그대로 둔다). 워크플로우 문서는 프로젝트마다 다른 값을 모두 이 표에서 읽으므로, 다른 문서는 고치지 않아도 된다. 규칙을 붙여 넣지 않고 가져오므로, 템플릿을 업데이트할 때 `CLAUDE.md` 를 다시 맞추지 않아도 된다.
+2. **`CLAUDE.md` 에서 가져온다.** 저장소의 `CLAUDE.md` 에 `@CLAUDE-snippet.md` 한 줄을 넣어 규칙을 가져온다. 그리고 `CLAUDE-snippet.md` 의 "Issue workflow settings" 절을 `CLAUDE.md` 로 옮겨 표의 `<...>` 를 채운다 (절 제목은 그대로 둔다). 워크플로우 문서는 프로젝트마다 다른 값을 모두 이 표에서 읽으므로, 다른 문서는 고치지 않아도 된다. 규칙을 붙여 넣지 않고 가져오므로, 템플릿을 업데이트할 때 `CLAUDE.md` 를 다시 맞추지 않아도 된다.
 
    ```markdown
    @CLAUDE-snippet.md
 
-   ### 이슈 워크플로우 설정
+   ### Issue workflow settings
 
-   워크플로우 문서는 프로젝트마다 다른 값을 이 표에서 읽는다. 가져온 스니펫의 같은 표는 자리표시다.
+   The workflow documents read every value that differs per project from this table. The same table in the imported snippet is a placeholder.
 
-   | 항목 | 값 |
+   | Item | Value |
    |---|---|
-   | 기본 브랜치 | `main` |
+   | Default branch | `main` |
    | ... | ... |
    ```
 
@@ -160,19 +160,19 @@ flowchart LR
 
 1. 설치 1단계의 복사 명령을 다시 돌린다. `docs`, `scripts`, `.claude`, `CLAUDE-snippet.md`, `work_history/README.md` 가 새것으로 바뀐다. `CLAUDE.md` 와 `work_history/` 의 이슈 기록, 실수 문제집(`mistakes.md`)은 건드리지 않는다.
 2. 복사가 `scripts/project-status.sh` 를 덮어쓰므로, 맨 위의 `OWNER` 와 `PROJECT_NUMBER` 를 다시 채운다 (GitHub 프로젝트를 쓰지 않으면 건너뛴다). 날짜 필드를 한국어 이름(시작일, 마감일, 실제 시작일, 실제 완료일)으로 만든 프로젝트는, GitHub 웹의 프로젝트 설정에서 필드 이름을 각각 `Start date`, `Target date`, `Actual start`, `Actual finish` 로 바꾼다. 바꾸지 않으면 스크립트가 찾지 못한 필드와 프로젝트의 필드 목록을 알리고, 이슈를 프로젝트에 넣기 전에 멈춘다. `Status` 선택지(Todo, In Progress, Done)가 없을 때도 같다.
-3. `git diff CLAUDE-snippet.md` 로 "이슈 워크플로우 설정" 표에 새 항목이 생겼는지 본다. 생겼으면 `CLAUDE.md` 의 표에 그 항목을 더해 채운다.
+3. `git diff CLAUDE-snippet.md` 로 "Issue workflow settings" 표에 새 항목이 생겼는지 본다. 생겼으면 `CLAUDE.md` 의 표에 그 항목을 더해 채운다.
 4. `CLAUDE.md` 에 스니펫을 붙여 넣어 설치한 저장소는 한 번만 바꾼다: 붙여 넣은 규칙을 지우고 `@CLAUDE-snippet.md` 한 줄을 넣는다. 채운 설정 표는 남긴다.
 
 ## 쓰지 않아도 되는 것
 
-- **GitHub 프로젝트**: 설정 표의 "GitHub 프로젝트"를 `없음` 으로 두면 `project-status.sh` 를 부르는 단계를 건너뛴다.
-- **마일스톤**: 설정 표의 "마일스톤"을 `없음` 으로 두면 마일스톤을 붙이지 않는다.
-- **추가 리뷰 도구**: 설정 표의 "코드 리뷰 도구"에 적은 도구만 쓴다. 기본은 Claude Code 서브에이전트 하나다.
+- **GitHub 프로젝트**: 설정 표의 "GitHub project"를 `none` 으로 두면 `project-status.sh` 를 부르는 단계를 건너뛴다.
+- **마일스톤**: 설정 표의 "Milestones"를 `none` 으로 두면 마일스톤을 붙이지 않는다.
+- **추가 리뷰 도구**: 설정 표의 "Code review tools"에 적은 도구만 쓴다. 기본은 Claude Code 서브에이전트 하나다.
 
 ## 요구하는 것
 
 - `gh` 2.80 이상 (`--parent`, `--blocked-by`, `blockedBy` 필드를 쓴다), `jq`, `git`
-- `gh auth` 에 `project` 범위 (설정의 "GitHub 프로젝트"를 `없음` 으로 두면 필요 없다)
+- `gh auth` 에 `project` 범위 (설정의 "GitHub project"를 `none` 으로 두면 필요 없다)
 - `bash`, `awk`, `date` (macOS 와 Linux 에 기본으로 있다)
 
 저장소의 언어나 프레임워크와는 상관없다. 스크립트는 셸과 위 명령만 쓰므로, 어떤 언어의 저장소에 복사해도 같은 방식으로 돈다. 이 템플릿에 더하는 도구도 특정 언어의 런타임에 기대지 않는다.

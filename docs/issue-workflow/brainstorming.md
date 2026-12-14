@@ -1,35 +1,35 @@
-# 브레인스토밍
+# Brainstorming
 
-before 6단계. 이슈에 적힌 대로 진행해도 되는지 검증한다. 이슈에 이미 이슈 카테고리가 붙어 있어도 그대로 따르지 않고 여기서 다시 본다. **설정**은 `CLAUDE.md` 의 "이슈 워크플로우 설정" 표다.
+before 6. Check whether the issue can be done as written. Even if the issue already has a category, do not just follow it; look again here. **Settings** means the "Issue workflow settings" table in `CLAUDE.md`.
 
-## 검증하는 것
+## What to check
 
-- **내용**: 이슈에 적힌 대로 만들면 되는가. 문서와 충돌하거나 빠진 경우가 있는가.
-- **범위**: 이슈 하나로 처리할 크기인가. 서로 독립된 일이 섞여 있으면 나누자고 알린다. 탐색 이슈([categories.md](categories.md) 의 `RESEARCH` "탐색")에는 걸지 않는다. 대신 되돌릴 수 없는 동작에 닿지 않는지와 잴 수 있는 목표가 있는지를 보고, 아니면 4번에서 여쭌다.
-- **이슈 카테고리**: 붙어 있는 공통코드가 실제 성격과 맞는가.
-- **확인 수단**: 완료 기준 하나하나를 내가 직접 돌려 확인할 명령, 데이터, 화면 접근이 지금 있는가. 수치 목표의 잴 방법도 확인 수단의 하나다 (6번의 완료 기준). 모자란 것이 있으면:
-  - 직접 갖출 수 있으면(시험용 데이터 만들기, 확인 명령 쓰기) 플랜에 갖추는 일을 넣는다.
-  - 사용자만 줄 수 있으면(본인 계정, 키, 실제 데이터, 실제 기기) 4번의 질문으로 여쭌다.
+- **Content**: Will building what the issue says be right? Does it conflict with the documents or miss cases?
+- **Scope**: Is it the size of one issue? If independent pieces of work are mixed, say it should be split. This does not apply to exploration issues ("Exploration" under `RESEARCH` in [categories.md](categories.md)); instead check that they do not touch irreversible actions and that they have a measurable goal, and ask in step 4 if not.
+- **Category**: Does the attached category code match what the work really is?
+- **Means of verification**: For each done criterion, do I have the command, data and screen access to run and check it myself now? The way to measure a numeric goal is one of these (the done criteria in step 6). If something is missing:
+  - If I can provide it myself (make test data, write a check command), put that work in the plan.
+  - If only the user can provide it (their account, keys, real data, a real device), ask with step 4's question.
 
-  여기서는 시작 전에 알 수 있는 모자람을 본다. 일하는 중에 처음 드러난 모자람은 회고의 "정보"가 다룬다.
+  This looks at gaps that can be known before starting. Gaps that first appear during the work are handled by the retrospective's "Information".
 
-## 순서
+## Order
 
-1. **읽는다.** 이슈가 건드리는 문서(설정의 "먼저 읽을 문서" 가운데 관련된 것)와 관련 코드를 읽는다. 지금 어떻게 동작하는지, 이 변경이 어디에 닿는지 설명할 수 있을 때까지 읽는다.
-2. **되짚는다.** 이슈를 내 말로 다시 적는다: 무엇을 원하는가, 왜 필요한가, 지금은 어떤가, 어디를 건드리는가. 사용자가 보는 화면이 바뀌는 이슈면, 사용자가 그 화면에 들어와 쓰는 순서대로 따라가 본다: 들어왔을 때 무엇이 보이는가, 무엇을 누르는가, 떠났다 돌아오면 어떤가. 어색한 곳이 있으면 이슈나 앞선 결정에 적혀 있더라도 4번에서 "이렇게 바꿔도 되겠습니까"로 여쭌다. 화면이 바뀌지 않는 이슈(화면이 없는 저장소 포함)는 따라가 보지 않는다. 수치 목표가 있는 이슈면, 사용자가 그 수치를 겪는 상황(언제, 어떤 데이터로)을 이슈에서 찾아 적는다. 재려는 상황이 그것과 다르면 3번에 적는다.
-3. **어긋남을 적는다.** 이슈가 문서와 충돌하는 곳, 더 단순한 길, 이슈가 놓친 경우.
-4. **사용자만 정할 수 있는 것을 여쭌다.** 설정의 "사용자만 정하는 것"에 관한 것만, 한 번에 하나씩, 고르는 형식이 아닌 열린 질문으로 여쭙고 멈춘다. 여쭙거나 확인을 부탁하기 전에 먼저 본다.
-   - **문서로 답이 나오는가**: 설정의 "먼저 읽을 문서", 이슈, 이미 내려진 결정으로 답이 나오면 그 답을 쓴다.
-   - **직접 확인할 수 있는가**: 부탁하려는 확인을 쓸 수 있는 도구(브라우저 등)로 직접 할 수 있으면 직접 한다.
-   - **구현 세부인가**: 구현 방법의 세부(비교 규칙, 자료 모양, 제한값 등)는 여쭙지 않는다. 구현 쪽이 판단해 처리하고 결과만 짧게 알린다.
+1. **Read.** Read the documents the issue touches (the related ones among the "Read first" setting) and the related code. Read until you can explain how it works now and where this change reaches.
+2. **Play back.** Rewrite the issue in your own words: what is wanted, why it is needed, how it is now, what it touches. If the issue changes a screen the user sees, walk through it in the order the user enters and uses it: what is visible on arrival, what they press, what happens when they leave and come back. If something feels awkward, ask in step 4 "may I change it like this?", even if the issue or an earlier decision says otherwise. Do not walk through issues that do not change a screen (including repositories without a screen). For an issue with a numeric goal, find in the issue the situation in which the user experiences that number (when, with which data) and write it down. If the situation you are about to measure differs from it, write that in step 3.
+3. **Write the mismatches.** Where the issue conflicts with the documents, simpler paths, cases the issue missed.
+4. **Ask what only the user can decide.** Only about the "User-only decisions" setting, one at a time, as an open question rather than a choice, and stop. Before asking or requesting a check, look first:
+   - **Do the documents answer it?**: If the "Read first" documents, the issue or decisions already made give the answer, use it.
+   - **Can I check it myself?**: If the check you would ask for can be done with an available tool (a browser and so on), do it yourself.
+   - **Is it an implementation detail?**: Do not ask about details of how to implement (comparison rules, data shapes, limits and so on). Decide on the implementation side and report the result briefly.
 
-   사용자에게 남기는 것은 사용자만 할 수 있는 일이다 (예: 본인 계정이나 키로 하는 실제 동작).
-5. **구현 방법을 정한다.** 직접 고르고, 고른 방법과 이유, 버린 대안을 한두 줄로 적는다.
-6. **결과를 기록한다.** 아래 다섯 가지를 이슈 기록의 이력에 적는다.
-   - 만들 것. 이슈의 "주고받는 것"에 적힌 내놓는 것을 하나씩 옮겨 적는다 (after 1단계가 이 목록으로 확인한다)
-   - 만들지 않을 것
-   - 완료 기준: 사용자가 코드를 보지 않고 확인할 수 있는 형태(화면에 보이는 것, 기록에 남는 것, 통과하는 테스트). 수치 목표(시간, 크기, 건수 따위를 어느 값까지 바꾸는 것)가 있으면 목표값과 함께 무엇을, 어떤 상황에서, 어떤 데이터로 재는지 적는다. 재는 법은 [categories.md](categories.md) 의 "수치 목표가 있으면 바꾸기 전에 잰다"
-   - 확인 수단: 완료 기준마다 확인할 방법. 모자란 것이 있었으면 그것과 처리(플랜에 넣음, 또는 4번에서 여쭘). 수치 목표의 잴 방법은 완료 기준에 적었으면 다시 적지 않고 가리킨다
-   - 판단한 이슈 카테고리와 그 이유
+   What is left to the user is what only the user can do (for example a real action with their own account or keys).
+5. **Choose the implementation.** Choose it yourself and write the choice, the reason and the rejected alternatives in one or two lines.
+6. **Record the result.** Write these five in the issue record's history.
+   - What to make. Copy each output listed in the issue's "Inputs and outputs" (after 1 checks against this list)
+   - What not to make
+   - Done criteria: in a form the user can check without reading code (what is visible on screen, what is left in records, tests that pass). With a numeric goal (changing a time, size, count and so on to some value), write the target value and what is measured, in which situation, with which data. How to measure: "If there is a numeric goal, measure before changing" in [categories.md](categories.md)
+   - Means of verification: how each done criterion is checked. If something was missing, what it was and how it was handled (put in the plan, or asked in step 4). The way to measure a numeric goal is pointed to, not repeated, if it is already in the done criteria
+   - The category judged and why
 
-4번에서 여쭐 것이 없으면 멈추지 않고 5번으로 이어 간다. 6번까지 마친 뒤 before 7단계로 간다.
+If there is nothing to ask in step 4, go on to step 5 without stopping. After step 6, go to before 7.

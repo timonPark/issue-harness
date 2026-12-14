@@ -1,81 +1,81 @@
-# 이슈 카테고리별 단계
+# Steps per issue category
 
-before 7단계에서 확정한 공통코드의 절만 수행한다. 절이 끝나면 [after](README.md#after-공통) 로 간다.
+Do only the section of the category code confirmed in before 7. When the section ends, go to [after](README.md#after-common).
 
-"테스트·검사 통과"는 `CLAUDE.md` 의 "이슈 워크플로우 설정" 표에 있는 "실행과 검사" 명령이 모두 통과한 상태다. 코드 리뷰, 리뷰 검증, 반영은 [code-review.md](code-review.md) 를 따른다. 코드를 쓰는 단계는 설정의 "코드 규칙"을 지킨다.
+"Tests and checks pass" means every command in the "Run and check" setting of the "Issue workflow settings" table in `CLAUDE.md` passes. Code review, review verification and applying follow [code-review.md](code-review.md). Steps that write code follow the "Code rules" setting.
 
-**수치 목표가 있으면 바꾸기 전에 잰다.** `FEAT`, `FIX`, `REFACTOR` 이슈의 완료 기준에 수치 목표(시간, 크기, 건수 따위를 어느 값까지 바꾸는 것)가 있으면, 절의 첫 단계 앞에서 아래를 한다. 수치 목표가 없으면 건너뛴다.
+**If there is a numeric goal, measure before changing.** If the done criteria of a `FEAT`, `FIX` or `REFACTOR` issue have a numeric goal (changing a time, size, count and so on to some value), do the following before the section's first step. Without a numeric goal, skip it.
 
-1. 브레인스토밍에서 적은 방법(무엇을, 어떤 상황에서, 어떤 데이터로)으로 잴 수 있게 만든다. 그 상황이 이슈가 말하는 사용자의 상황과 다르면 재지 않은 것과 같다 (예: 사용자는 "다시 열 때 느리다"고 했는데 "처음 켤 때"를 잰다).
-2. 바꾸기 전 값을 재서, 잰 명령이나 방법과 함께 기록에 남긴다.
-3. 절의 단계를 마치면 같은 방법으로 다시 재서 바꾼 뒤 값을 기록에 남긴다. 이 두 값이 PR 의 "작동한다는 증거"에 들어간다.
+1. Make it measurable the way brainstorming wrote down (what, in which situation, with which data). If that situation differs from the user's situation in the issue, it is as if nothing was measured (for example the user said "slow when reopening" and you measure "first launch").
+2. Measure the before value and write it in the record with the command or method used.
+3. When the section's steps are done, measure again the same way and write the after value in the record. These two values go into the PR's "Evidence".
 
-잴 방법을 직접 만들 수 없으면(사용자에게만 있는 기기나 데이터) 바꾸기 전 값은 브레인스토밍 4번의 질문으로 여쭙고, 바꾼 뒤 값은 after 3단계(PR 확인)에서 부탁한다. 그때까지 PR 의 바꾼 뒤 값은 "PR 확인에서 사용자가 잼"으로 둔다.
+If you cannot build the measurement yourself (a device or data only the user has), ask for the before value with brainstorming's step 4 question, and ask for the after value at after 3 (PR review). Until then, the PR's after value reads "measured by the user at PR review".
 
-## FEAT (기능개발)
+## FEAT (Feature)
 
-1. **TDD**: 플랜의 동작 하나마다 아래를 되풀이한다.
-   1. 그 동작을 검증하는 테스트를 쓰고, 실패하는 것을 확인한다. 화면 동작은 사용자가 보는 것(글자, 역할)으로 요소를 찾는 화면 테스트로 검증한다.
-   2. 테스트가 통과하는 가장 작은 구현을 쓴다.
-   3. 테스트가 통과하는 채로 리팩토링한다.
-2. **테스트·검사 통과**
-3. **실제 확인**: 테스트에서 가짜로 대신한 바깥 의존(AI, 외부 서비스, 외부 명령)이 있는 기능은, 실제 의존으로 이슈의 "확인 방법"대로 끝까지 돌리고 나온 결과가 맞는지까지 본다.
-   - 가짜로 본 것으로 대신할 수 없고, "확인하지 못함"으로 넘길 수 없다.
-   - 실제 확인이 설정의 "되돌릴 수 없는 동작"에 닿으면 그 칸의 규칙을 따른다: 시험 환경에서 먼저 확인하고, 실제 환경에서 돌리기 전에는 사용자에게 여쭌다.
-   - 실제 확인에 쓴 계정과 데이터는 끝나면 치운다. 사용자의 계정과 데이터를 쓰지 않는다.
-   - 바깥 의존이 없는 기능은 이 단계를 건너뛰고, 기록에 "바깥 의존 없음"이라고 적는다.
-4. **코드 리뷰**
-5. **리뷰 검증**
-6. **반영**
+1. **TDD**: repeat for each behaviour in the plan:
+   1. Write a test that checks the behaviour and see it fail. Screen behaviour is checked with screen tests that find elements by what the user sees (text, role).
+   2. Write the smallest implementation that makes the test pass.
+   3. Refactor while the test passes.
+2. **Tests and checks pass**
+3. **Real check**: for a feature with external dependencies replaced by fakes in tests (AI, external services, external commands), run it end to end with the real dependencies as in the issue's "How to verify", and check that the result is right.
+   - It cannot be replaced by what was seen with fakes, and cannot be skipped as "not checked".
+   - If the real check touches the "Irreversible actions" setting, follow that cell's rule: check in a test environment first, and ask the user before running in the real environment.
+   - Clean up the accounts and data used for the real check when done. Do not use the user's accounts and data.
+   - A feature without external dependencies skips this step and writes "no external dependency" in the record.
+4. **Code review**
+5. **Verify the review**
+6. **Apply**
 
-화면을 브라우저로 확인할 때는 설정의 "확인용 서버" 명령으로 띄우고, 끝나면 같은 명령으로 끈다. 프로세스를 이름이나 포트로 찾아 끄지 않는다.
+When checking a screen in a browser, start it with the "Review server" setting's command and stop it with the same command when done. Do not find and kill processes by name or port.
 
-## FIX (에러수정)
+## FIX (Bug fix)
 
-1. **버그 재현 대기**: 재현에 무엇이 필요한지(입력, 당시 상태, 화면이나 기록) 사용자에게 알리고 멈춘다. 사용자가 버그를 재현한 뒤 다시 부른다.
-2. **코드 수정**: 재현된 내용으로 원인을 찾아 고친다. 그 버그를 놓친 테스트 케이스를 고치거나 추가한다.
-3. **테스트·검사 통과**
-4. **코드 리뷰**
-5. **리뷰 검증**
-6. **반영**
+1. **Wait for bug reproduction**: tell the user what reproduction needs (inputs, the state at the time, the screen or records) and stop. The user calls again after reproducing the bug.
+2. **Fix the code**: find the cause from the reproduction and fix it. Fix or add the test case that missed the bug.
+3. **Tests and checks pass**
+4. **Code review**
+5. **Verify the review**
+6. **Apply**
 
-## REFACTOR (리팩토링 및 기능개선)
+## REFACTOR (Refactoring and improvement)
 
-1. **리팩토링**: 플랜대로 고친다. 시작 전에 테스트가 통과하는 것을 확인해 둔다.
-2. **테스트·검사 통과**
-3. **코드 리뷰**
-4. **리뷰 검증**
-5. **반영**
+1. **Refactor**: change as planned. Confirm the tests pass before starting.
+2. **Tests and checks pass**
+3. **Code review**
+4. **Verify the review**
+5. **Apply**
 
-## DATA (데이터패치)
+## DATA (Data patch)
 
-1. **데이터패치 수행**: before 8단계의 결과로 갈린다.
-   - 같은 종류의 패치 기록이 있으면: 그 기록에 적힌 절차대로 수행한다.
-   - 처음이면: 사용자가 하나씩 지시하는 대로 함께 수행한다. 실행한 명령, 바뀐 대상과 건수, 확인한 방법을 순서대로 기록에 남겨 다음에 그대로 따라 할 수 있게 한다.
-2. **완료 확인**: 결과를 알리고 멈춘다. 사용자가 데이터패치가 완료되었다고 말한 뒤에 after 로 간다.
+1. **Run the data patch**: depends on before 8's result.
+   - If there is a record of the same kind of patch: follow the procedure in that record.
+   - If it is the first time: do it together, following the user's instructions one at a time. Write the commands run, what changed and how many, and how it was checked, in order, so it can be followed next time.
+2. **Completion check**: report the result and stop. Go to after once the user says the data patch is complete.
 
-## DOCS (문서작성)
+## DOCS (Documentation)
 
-1. **문서 작성**: 플랜대로 문서를 쓰거나 고친다.
+1. **Write the documents**: write or change the documents as planned.
 
-## CHORE (환경·설정)
+## CHORE (Environment and settings)
 
-1. **환경설정**: 필요한 설정을 진행한다. 사용자가 직접 해야 하는 일(바깥 서비스의 키 발급, 권한 부여, 자기 PC 의 설정 등)이 있으면 무엇을 어디서 할지 알려 함께 진행한다.
-2. **완료 확인**: 1단계에 사용자가 직접 한 일이 있었을 때만, 결과를 알리고 멈춘다. 사용자가 환경설정이 완료되었다고 말한 뒤에 after 로 간다. 사용자가 할 일이 없었으면 결과를 기록하고 멈추지 않고 after 로 간다 (결과는 after 의 PR 확인에서 본다).
+1. **Set up the environment**: do the needed setup. If the user has to do something themselves (issue keys for an external service, grant permissions, set up their own machine and so on), tell them what to do where and do it together.
+2. **Completion check**: only when the user did something themselves in step 1, report the result and stop. Go to after once the user says the setup is complete. If the user had nothing to do, record the result and go to after without stopping (the result is seen at after's PR review).
 
-## RESEARCH (조사)
+## RESEARCH (Research)
 
-1. **조사**: 필요한 조사를 사용자와 함께 진행한다. 확인을 부탁하기 전에 직접 할 수 있는지 본다: 문서로 답이 나오거나 쓸 수 있는 도구로 확인할 수 있으면 직접 한다. 사용자가 할 것은 사용자만 할 수 있는 일(본인 계정이나 키로 하는 실제 동작 등)이다. 확인된 사실은 출처와 함께 기록에 남기고, 해당 문서(설정의 "확인하지 못한 사실" 등)를 고친다.
-2. **완료 확인**: 먼저 판단을 말한다: 조사를 마쳤는지, 남은 것이 무엇이고 왜 지금 더 할 수 없는지 (예: "문서에 없고 실제 환경이 없어 확인할 수 없다"). 탐색이었으면 아래 "탐색"의 제안 목록을 함께 보여 준다. 그리고 멈춘다. 사용자가 조사가 완료되었다고 말한 뒤에 after 로 간다.
+1. **Research**: do the needed research with the user. Before asking for a check, see whether you can do it yourself: if the documents answer it or an available tool can check it, do it yourself. What the user does is what only the user can do (a real action with their own account or keys and so on). Write confirmed facts in the record with sources, and fix the relevant documents (the "Unconfirmed facts" setting and so on).
+2. **Completion check**: first give your judgement: whether the research is done, what is left and why it cannot be done now (for example "not in the documents and no real environment to check"). If it was an exploration, also show the proposal list from "Exploration" below. Then stop. Go to after once the user says the research is complete.
 
-### 탐색
+### Exploration
 
-머지하지 않을 크고 과감한 시도로 "어디까지 되는가"를 증명하고, 그 결과를 기준점으로 핵심만 작게 다시 뽑는 조사다. 1단계의 조사를 이렇게 한다.
+Research that proves "how far it can go" with a large, bold attempt that will not be merged, and then uses the result as a reference point to rebuild only the core in small pieces. Step 1's research is done like this:
 
-- **언제**: 이슈 본문에 탐색이라고 적혀 있을 때만 한다 (등록에서 사용자가 동의한 것). 탐색 이슈에는 브레인스토밍의 "범위" 나누기를 걸지 않는다.
-- **되돌릴 수 있는 곳에서만**: 탐색이 설정의 "되돌릴 수 없는 동작"에 닿으면 하지 않고 브레인스토밍 4번에서 여쭌다.
-- **목표는 꼭 있다**: 잴 수 있는 목표(무엇을 어디까지)가 있어야 끝까지 간다. 본문에 없으면 브레인스토밍 4번에서 여쭌다. 맨 앞의 "수치 목표가 있으면 바꾸기 전에 잰다"대로 잴 방법과 이전 값을 먼저 남긴다.
-- **탐색 코드는 머지하지 않는다**: 작업 브랜치와 같은 기본 브랜치의 최신에서 `explore/<번호>-<영문 이름>` 브랜치를 만들어 거기서 고치고, 커밋해 푸시한다 (영문 이름은 작업 브랜치와 같다). 이 브랜치는 PR 을 만들지 않고, after 9단계에서 지우지 않는다. 테스트·검사가 통과하지 않아도 된다.
-- **결과 정리만 머지한다**: 작업 브랜치로 돌아와 기록에 결과를 적는다: 같은 방법으로 잰 이전 값과 이후 값, 효과가 컸던 변경 목록(변경마다 효과와 크기), 탐색 브랜치 이름. 이 기록이 after 대로 PR 이 되어 머지된다.
-- **제안 목록**: 완료 확인에서 "효과가 컸던 변경을 작은 이슈로 다시 뽑자"는 제안을 변경마다 한 줄로 보여 주고, after 9단계의 알림에 다시 넣는다. 이 이슈 안에서 이슈 등록을 돌리지 않는다. 사용자가 받아들인 것은 따로 [이슈 등록](registration.md)으로 만든다.
-- **기준점은 참고로만**: 뽑은 일을 등록할 때 에픽의 "참고"에 탐색 브랜치 이름을 적는다. 그 이슈를 처리하는 쪽은 그 브랜치를 읽어 참고만 하고, 그 브랜치에서 갈라지거나 cherry-pick 하지 않는다. 뽑은 이슈는 보통 이슈처럼 기본 브랜치의 최신에서 시작한다.
+- **When**: only when the issue body says it is an exploration (the user agreed at registration). Brainstorming's "Scope" splitting does not apply to exploration issues.
+- **Only where it can be undone**: if the exploration touches the "Irreversible actions" setting, do not do it; ask in brainstorming step 4.
+- **There must be a goal**: it goes to the end only with a measurable goal (what, up to where). If the body has none, ask in brainstorming step 4. As in "If there is a numeric goal, measure before changing" at the top, record the way to measure and the before value first.
+- **Exploration code is not merged**: from the same latest default branch as the work branch, create `explore/<number>-<English name>`, change things there, commit and push (the English name is the same as the work branch's). This branch gets no PR and is not deleted at after 9. Tests and checks do not have to pass.
+- **Only the summary is merged**: back on the work branch, write the result in the record: the before and after values measured the same way, the list of changes that had a large effect (effect and size of each), and the exploration branch name. This record becomes the PR and is merged as in after.
+- **Proposal list**: at the completion check, show one line per change proposing "rebuild this change that had a large effect as a small issue", and include it again in after 9's message. Registration is not run inside this issue. What the user accepts is created separately with [issue registration](registration.md).
+- **The reference point is for reference only**: when registering the extracted work, write the exploration branch name in the epic's "Notes". Whoever processes that issue only reads the branch for reference; they do not branch from it or cherry-pick from it. Extracted issues start from the latest default branch like any other issue.

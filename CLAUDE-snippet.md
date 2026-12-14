@@ -1,54 +1,58 @@
-<!-- 저장소의 CLAUDE.md 가 `@CLAUDE-snippet.md` 로 이 파일을 가져온다. "이슈 워크플로우 설정" 절은 CLAUDE.md 로 옮겨 표의 <...> 를 채운다. 자세한 것은 README 의 설치. -->
+<!-- The repository's CLAUDE.md imports this file with `@CLAUDE-snippet.md`. Move the "Issue workflow settings" section into CLAUDE.md and fill the <...> in the table. Details: the install section of README. -->
 
-## 이슈 처리
+## Language
 
-사용자가 이슈 번호를 주면(`/issue 12`, "12번 이슈 처리해 줘") [docs/issue-workflow/README.md](docs/issue-workflow/README.md) 를 읽고 그 순서대로 처리한다. 구현 작업은 이 워크플로우 안에서 한다.
+Issues, PRs, commit messages, `work_history` records and messages to the user are written in English, whatever language the user writes in.
 
-```
-before (공통)  이슈 읽기 → 브랜치 → work_history 기록 생성 · 프로젝트 진행 표시 → 브레인스토밍 → 카테고리 확정 → 과거 기록 확인 → 플랜
-분기           확정된 이슈 카테고리 하나: FEAT · FIX · REFACTOR · DATA · DOCS · CHORE · RESEARCH
-after (공통)   테스트·검사 통과 → 커밋·푸시·PR → 사용자의 PR 확인 → 머지 → 회고 → 최종 기록 → 이슈 닫기 · 프로젝트 완료 표시 → 브랜치 정리
-```
+## Issue processing
 
-- 단계가 끝날 때마다 `work_history/` 의 이슈 기록에 이력을 덧붙인다. 양식과 공통코드는 [work_history/README.md](work_history/README.md). 기록은 `scripts/work_history.sh` 로 만들고 고친다.
-- 멈추고 사용자를 기다리는 곳은 넷이다: 브레인스토밍에서 사용자만 정할 수 있는 것이 나왔을 때, `FIX` 의 버그 재현, `DATA`·`RESEARCH` 의 완료 확인(사용자가 직접 한 일이 있었던 `CHORE` 도), after 의 PR 확인. 그 밖의 구간은 이어서 진행한다.
-- 이슈의 상태는 GitHub 프로젝트에 `scripts/project-status.sh` 로 넣는다: 등록하면 `todo` 와 계획한 시작일·마감일, 처리를 시작하면 `in-progress`, 닫으면 `done`.
-- 이슈에 탐색이라고 적힌 `RESEARCH` 는 크게 시도한 코드를 `explore/<번호>-<영문 이름>` 브랜치에 남기고 머지하지 않는다. 결과 정리만 머지하고, 핵심을 작은 이슈로 다시 뽑자고 제안한다.
-- 이 워크플로우가 정한 커밋, 푸시, PR, 머지, 이슈 닫기, 프로젝트 상태 변경, 브랜치 삭제는 따로 여쭙지 않고 한다.
-
-### 이슈 등록
-
-사용자가 상황을 말하거나 마크다운 파일을 주며 이슈로 등록해 달라고 하면(`/issue-new`) **에픽** 하나와 그 **하위 이슈**들로 나눠 GitHub 에 등록한다. 순서, 원칙, 양식, 명령은 [docs/issue-workflow/registration.md](docs/issue-workflow/registration.md) 에 있다.
+When the user gives an issue number (`/issue 12`, "process issue 12"), read [docs/issue-workflow/README.md](docs/issue-workflow/README.md) and process it in that order. Implementation work happens inside this workflow.
 
 ```
-입력 읽기 → 살피기(이미 있는 구현·열린 이슈와 겹침 확인) → 되짚기 → 에픽 초안 → 하위 이슈 초안(둘 이상이면 목록 먼저 확인) → 초안 점검 → 사용자 확인 → 발행 → 프로젝트 등록 → 알림
+before (common)  read the issue → branch → create the work_history record · mark in progress in the project → brainstorming → confirm the category → check past records → plan
+branch           one confirmed issue category: FEAT · FIX · REFACTOR · DATA · DOCS · CHORE · RESEARCH
+after (common)   tests and checks pass → commit · push · PR → the user's PR review → merge → retrospective → final record → close the issue · mark done in the project → branch cleanup
 ```
 
-### 구조 점검
+- When a step ends, add a history entry to the issue record in `work_history/`. Format and category codes: [work_history/README.md](work_history/README.md). Records are created and edited with `scripts/work_history.sh`.
+- There are four places that stop and wait for the user: when brainstorming finds something only the user can decide, `FIX`'s bug reproduction, the completion check of `DATA` and `RESEARCH` (and of `CHORE` when the user did something themselves), and after's PR review. Everything else continues without stopping.
+- An issue's state goes into the GitHub project with `scripts/project-status.sh`: `todo` with the planned `Start date` and `Target date` on registration, `in-progress` when processing starts, `done` when closed.
+- A `RESEARCH` issue marked as an exploration keeps its bold code on an `explore/<number>-<English name>` branch and does not merge it. Only the summary is merged, with a proposal to rebuild the core as small issues.
+- The commits, pushes, PRs, merges, issue closing, project status changes and branch deletion that this workflow defines are done without asking.
 
-코드 전체를 훑어 깊게 만들 후보를 찾아 보고서로 보여 준다(`/structure`). 코드는 고치지 않는다. 순서, 기준, 보고서 양식은 [docs/issue-workflow/structure-review.md](docs/issue-workflow/structure-review.md) 에 있다.
+### Issue registration
 
-- 마일스톤의 마지막 이슈를 닫아 "마일스톤을 닫을 수 있게 됐다"고 알릴 때 함께 돌린다. 그리고 사용자가 원할 때 `/structure` 로 부른다.
-- 보고서를 보여 주고 사용자가 후보를 고르기를 기다린다. 고른 후보는 대화로 모양을 정한 뒤 이슈 등록으로 `REFACTOR` 이슈를 만들고, 다음 마일스톤을 시작하기 전에 처리한다.
+When the user describes a situation or gives a markdown file and asks to register it as issues (`/issue-new`), split it into one **epic** and its **sub-issues** and register them on GitHub. The order, principles, templates and commands are in [docs/issue-workflow/registration.md](docs/issue-workflow/registration.md).
 
-### 이슈 워크플로우 설정
+```
+read the input → survey (check existing implementation · overlap with open issues) → play back → epic draft → sub-issue drafts (confirm the list first if two or more) → draft check → user confirmation → publish → add to the project → notify
+```
 
-워크플로우 문서는 프로젝트마다 다른 값을 이 표에서 읽는다. 설치할 때 이 절을 저장소의 `CLAUDE.md` 로 옮겨 `<...>` 를 채운다. `CLAUDE.md` 가 이 스니펫을 `@CLAUDE-snippet.md` 로 가져오면 여기 표는 자리표시이고, `CLAUDE.md` 에 채운 표를 쓴다.
+### Structure review
 
-| 항목 | 값 |
+Read through the whole code to find candidates to deepen and show them in a report (`/structure`). It does not change code. The order, criteria and report template are in [docs/issue-workflow/structure-review.md](docs/issue-workflow/structure-review.md).
+
+- Run it together when you announce that a milestone can be closed after closing its last issue. Also run it when the user calls `/structure`.
+- Show the report and wait for the user to pick candidates. Picked candidates get their shape decided in conversation and become `REFACTOR` issues through issue registration, processed before the next milestone starts.
+
+### Issue workflow settings
+
+The workflow documents read every value that differs per project from this table. When installing, move this section into the repository's `CLAUDE.md` and fill the `<...>`. When `CLAUDE.md` imports this snippet with `@CLAUDE-snippet.md`, the table here is a placeholder and the table filled in `CLAUDE.md` is used.
+
+| Item | Value |
 |---|---|
-| 기본 브랜치 | `main` |
-| 먼저 읽을 문서 | <브레인스토밍과 등록에서 읽을 문서. 예: `README.md`, `docs/requirements.md`, `docs/design.md`> |
-| 용어집 | <이름을 지을 때 따르는 문서. 없으면 `없음`> |
-| 확인하지 못한 사실 | <아직 확인하지 못한 사실을 모아 둔 곳. `RESEARCH` 가 고친다. 없으면 `없음`> |
-| 실행과 검사 | <작업이 끝났다고 말하기 전에 모두 통과해야 하는 명령. 예: `npm test && npm run lint && npm run build`> |
-| 확인용 서버 | <화면을 브라우저로 확인할 때 서버를 띄우고 끄는 명령. 예: `scripts/dev-servers.sh start` / `stop`. 없으면 `없음`> |
-| 코드 규칙 | <리뷰가 확인할 규칙이 있는 곳. 예: 이 문서의 "코드 규칙" 절> |
-| 사용자만 정하는 것 | <답에 따라 만들 것이 달라지고 사용자만 답할 수 있는 영역. 예: 비용, 위험, 쓰는 방식> |
-| 가장 위험한 실패 | <리뷰에서 특히 볼 것. 예: 데이터 손실, 비밀 노출, 권한 밖 접근> |
-| 되돌릴 수 없는 동작 | <운영 환경 변경, 외부로 나가는 요청처럼 시험 환경에서 먼저 확인할 동작. 없으면 `없음`> |
-| 구조 점검 범위 | <구조 점검에서 읽을 소스·테스트 폴더, 읽지 않을 만들어 낸 파일, 모듈의 역할과 경계를 정한 문서. 예: `src/`, `tests/` (제외: `*.gen.ts`), `docs/design.md` 의 구성 요소 절> |
-| GitHub 프로젝트 | <프로젝트 주소. 쓰지 않으면 `없음`> |
-| 마일스톤 | <마일스톤 목록이나 그것이 정해진 문서. 쓰지 않으면 `없음`> |
-| 관문 | <먼저 닫혀야 시작할 수 있는 마일스톤. 예: "<마일스톤 B> 는 <마일스톤 A> 를 닫은 뒤". 없으면 `없음`> |
-| 코드 리뷰 도구 | Claude Code 서브에이전트 <함께 쓸 리뷰 도구가 있으면 이름과 실행 명령을 더한다> |
+| Default branch | `main` |
+| Read first | <documents read in brainstorming and registration. Example: `README.md`, `docs/requirements.md`, `docs/design.md`> |
+| Glossary | <the document names follow. `none` if there is none> |
+| Unconfirmed facts | <where facts not yet confirmed are collected. `RESEARCH` updates it. `none` if there is none> |
+| Run and check | <commands that must all pass before saying the work is done. Example: `npm test && npm run lint && npm run build`> |
+| Review server | <commands to start and stop the server for checking screens in a browser. Example: `scripts/dev-servers.sh start` / `stop`. `none` if there is none> |
+| Code rules | <where the rules the review checks are. Example: the "Code rules" section of this document> |
+| User-only decisions | <areas where the answer changes what is made and only the user can answer. Example: cost, risk, how it is used> |
+| Riskiest failure | <what the review looks at especially. Example: data loss, leaked secrets, access beyond permissions> |
+| Irreversible actions | <actions to check in a test environment first, like production changes or outgoing requests. `none` if there are none> |
+| Structure review scope | <source and test folders the structure review reads, generated files it does not read, documents that set module roles and boundaries. Example: `src/`, `tests/` (excluding `*.gen.ts`), the components section of `docs/design.md`> |
+| GitHub project | <project url. `none` if not used> |
+| Milestones | <the milestone list or the document that sets it. `none` if not used> |
+| Gates | <milestones that must close before others can start. Example: "<milestone B> after <milestone A> closes". `none` if there are none> |
+| Code review tools | Claude Code subagent <add other review tools with their name and run command> |

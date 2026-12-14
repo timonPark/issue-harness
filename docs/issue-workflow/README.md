@@ -1,173 +1,174 @@
-# 이슈 처리 워크플로우
+# Issue workflow
 
-사용자가 이슈 식별자를 주면 이 순서대로 처리한다. 이슈를 새로 등록하는 순서는 [registration.md](registration.md) 에 있다. 모든 이슈가 **before → 분기 → after** 를 지난다. before 와 after 는 모든 이슈에 똑같이 걸리고, 분기는 이슈 카테고리 하나만 지난다.
+When the user gives an issue identifier, process it in this order. The order for registering new issues is in [registration.md](registration.md). Every issue goes through **before → branch → after**. before and after apply the same way to every issue; the branch goes through one issue category only.
 
-그림: [docs/diagrams/issue-workflow.md](../diagrams/issue-workflow.md)
+Diagram: [docs/diagrams/issue-workflow.md](../diagrams/issue-workflow.md)
 
-이 문서에서 **설정**은 `CLAUDE.md` 의 "이슈 워크플로우 설정" 표다. 프로젝트마다 다른 값은 모두 그 표에서 읽는다.
+In this document, **settings** means the "Issue workflow settings" table in `CLAUDE.md`. Every value that differs per project is read from that table.
 
-## 전체에 걸리는 규칙
+## Rules for the whole workflow
 
-- **기록**: 단계가 끝날 때마다 그 이슈의 `work_history` 기록에 이력을 덧붙인 뒤 다음 단계로 간다. 양식은 [work_history/README.md](../../work_history/README.md). 기록을 만드는 일과 고치는 일(이력 덧붙이기, 중단 줄, 재개 시간, 머리말 칸)은 `scripts/work_history.sh` 로 한다. 일회용 코드로 고치지 않는다.
-- **멈추는 지점**: 아래 네 곳에서 멈추고 사용자를 기다린다. 그 밖의 구간은 이어서 진행한다.
-  - 브레인스토밍에서 사용자만 정할 수 있는 것이 나왔을 때
-  - `FIX` 의 버그 재현 대기
-  - `DATA`, `RESEARCH` 의 완료 확인, 그리고 사용자가 직접 한 일이 있었던 `CHORE` 의 완료 확인
-  - after 의 PR 확인
-- **멈출 때**: 기록의 중단 표에 중단 시간과 사유를 적고, 무엇을 기다리는지 사용자에게 한 줄로 알린다. 다시 불리면 재개 시간을 적고 멈춘 단계부터 잇는다.
-- **이어서 하기**: 받은 이슈의 기록 파일이 이미 있으면 새로 시작하지 않는다. 그 파일의 마지막 이력 다음 단계부터 잇는다.
+- **Language**: issues, PRs, commit messages, records and messages to the user are written in English.
+- **Record**: when a step ends, add a history entry to the issue's `work_history` record, then go to the next step. The format is in [work_history/README.md](../../work_history/README.md). Creating and editing records (adding history, pause rows, resume times, header cells) is done with `scripts/work_history.sh`. Do not edit them with one-off code.
+- **Stops**: stop and wait for the user at these four places. Everything else continues without stopping.
+  - When brainstorming finds something only the user can decide
+  - `FIX`: waiting for bug reproduction
+  - The completion check of `DATA` and `RESEARCH`, and of `CHORE` when the user did something themselves
+  - after: PR review
+- **When stopping**: write the pause time and reason in the record's pauses table, and tell the user in one line what you are waiting for. When called again, write the resume time and continue from the step where you stopped.
+- **Continuing**: if the issue already has a record file, do not start over. Continue from the step after the file's last history entry.
 
-## GitHub 프로젝트
+## GitHub project
 
-설정의 "GitHub 프로젝트"가 `없음` 이면 이 절과 `scripts/project-status.sh` 를 부르는 단계를 모두 건너뛴다.
+If the "GitHub project" setting is `none`, skip this section and every step that calls `scripts/project-status.sh`.
 
-이슈의 진행 상황은 설정의 GitHub 프로젝트에서 본다. 화면은 셋이고, 셋 모두 같은 값을 읽어 그린다. 그래서 화면마다 따로 입력하지 않고 아래 값만 맞춘다.
+Issue progress is seen in the GitHub project from the settings. There are three views, and all three are drawn from the same values. So nothing is entered per view; only the values below are kept right.
 
-| 화면 | 보여 주는 것 | 읽는 값 |
+| View | What it shows | Values it reads |
 |---|---|---|
-| 칸반보드 | 이슈가 지금 어느 칸에 있는가 | 상태 |
-| WBS | 에픽 아래 하위 이슈들과 일정 | 부모 이슈, 하위 이슈 진행률, 상태, `Start date`, `Target date`, `Actual start`, `Actual finish` |
-| 대시보드 | 얼마나 남았고 얼마나 끝났는가, 계획보다 늦었는가 | 상태, 라벨(공통코드), `Target date`, `Actual finish` |
+| Board | Which column an issue is in now | Status |
+| WBS | Sub-issues under an epic and their schedule | parent issue, sub-issue progress, Status, `Start date`, `Target date`, `Actual start`, `Actual finish` |
+| Dashboard | How much is left and done, and whether it is behind plan | Status, label (category code), `Target date`, `Actual finish` |
 
-날짜는 두 쌍이다. **`Start date` 와 `Target date`** 는 등록할 때 정한 계획이고, **`Actual start` 와 `Actual finish`** 는 처리하며 채워지는 결과다.
+Dates come in two pairs. **`Start date` and `Target date`** are the plan set at registration; **`Actual start` and `Actual finish`** are the results filled in during processing.
 
-값을 넣는 때는 세 번이고, 모두 `scripts/project-status.sh` 로 넣는다.
+Values are entered at three moments, always with `scripts/project-status.sh`.
 
-| 때 | 명령의 인자 | 바뀌는 값 |
+| When | Arguments | What changes |
 |---|---|---|
-| 이슈를 등록했을 때 (등록 9단계) | `<번호> todo <시작일> <마감일>` | 프로젝트에 들어가고 상태가 Todo 가 된다. `Start date` 와 `Target date` 가 채워진다 |
-| 이슈 처리를 시작했을 때 (before 5단계) | `<번호> in-progress` | 상태가 In Progress 가 되고, `Actual start` 가 비어 있으면 오늘로 채워진다 |
-| 이슈를 닫았을 때 (after 7단계) | `<번호> done` | 상태가 Done 이 되고 `Actual finish` 가 오늘로 채워진다 |
+| The issue is registered (registration step 9) | `<number> todo <start date> <target date>` | Added to the project as Todo. `Start date` and `Target date` are filled |
+| Processing starts (before 5) | `<number> in-progress` | Status becomes In Progress, and `Actual start` is filled with today if empty |
+| The issue is closed (after 7) | `<number> done` | Status becomes Done and `Actual finish` is filled with today |
 
-부모 이슈와 라벨은 이슈를 만들 때 정해지므로 따로 넣지 않는다. `Start date` 와 `Target date` 는 등록한 뒤에는 사용자가 말했을 때만 고친다. 사용자를 기다리며 멈춘 동안에도 상태는 In Progress 그대로 둔다. 멈춘 사유와 시간은 `work_history` 의 중단 표에 있다.
+Parent issue and labels are set when the issue is created, so they are not entered separately. `Start date` and `Target date` are changed after registration only when the user says so. While waiting for the user, the status stays In Progress. The reason and time of a stop are in the `work_history` pauses table.
 
-## 마일스톤
+## Milestones
 
-설정의 "마일스톤"이 `없음` 이면 이 절을 건너뛰고, 이슈에 마일스톤을 붙이지 않는다.
+If the "Milestones" setting is `none`, skip this section and do not attach milestones to issues.
 
-마일스톤은 프로그램 전체가 어디까지 왔는지를 보여 준다. 목록은 설정의 "마일스톤"에 있다.
+Milestones show how far the whole program has come. The list is in the "Milestones" setting.
 
-- **붙이는 때**: 이슈를 등록할 때 에픽에 마일스톤 하나를 정하고, 하위 이슈는 에픽과 같은 마일스톤을 붙인다. 에픽이 두 단계에 걸치면 에픽을 나눈다.
-- **붙이지 않는 것**: 마일스톤 목록에 속하지 않는 일(워크플로우 문서 손보기, 회고에서 나온 제안 등)은 마일스톤 없이 둔다.
-- **기한**: 마일스톤에는 기한을 두지 않는다. 날짜는 이슈의 시작일과 마감일에 있다.
-- **관문**: 설정의 "관문"에 적힌 마일스톤의 이슈는, 앞서 닫혀야 하는 마일스톤이 닫힌 뒤에 시작한다.
-- **닫는 것은 사용자다**: 마일스톤의 마지막 이슈를 닫으면, 그 마일스톤을 닫을 수 있게 됐다는 것과 직접 확인할 것(마일스톤 설명의 "끝나면")을 알린다. 사용자가 닫으라고 하면 닫는다: `gh api -X PATCH repos/{owner}/{repo}/milestones/<마일스톤 번호> -f state=closed`
-- **구조 점검**: 마일스톤의 마지막 이슈를 닫아 "마일스톤을 닫을 수 있게 됐다"고 알릴 때 함께 돌린다. 순서는 [structure-review.md](structure-review.md).
-- **열린 이슈 세기**: `gh issue list --milestone "<마일스톤>" --state open`
+- **When to attach**: when registering, choose one milestone for the epic; sub-issues get the same milestone as the epic. If an epic spans two milestones, split the epic.
+- **What not to attach**: work outside the milestone list (fixing workflow documents, proposals from retrospectives and so on) has no milestone.
+- **Due dates**: milestones have no due date. Dates are on the issues' `Start date` and `Target date`.
+- **Gates**: issues of a milestone listed in the "Gates" setting start only after the milestone that must close first is closed.
+- **The user closes them**: after closing the last issue of a milestone, say that the milestone can now be closed and what to check (the milestone description's "when done"). Close it when the user says so: `gh api -X PATCH repos/{owner}/{repo}/milestones/<milestone number> -f state=closed`
+- **Structure review**: run it together when you announce that a milestone can be closed after closing its last issue. The order is in [structure-review.md](structure-review.md).
+- **Counting open issues**: `gh issue list --milestone "<milestone>" --state open`
 
-## before (공통)
+## before (common)
 
-| # | 단계 | 하는 일 | 끝난 상태 |
+| # | Step | What to do | Done when |
 |---|---|---|---|
-| 1 | 이슈 식별자 받기 | 사용자가 준 번호를 확인한다 | 번호가 하나로 정해졌다 |
-| 2 | 이슈 읽기 | `gh issue view <번호> --json title,body,labels,milestone,blockedBy,comments` 로 본문, 라벨, 마일스톤, 막는 이슈, 댓글을 한 번에 읽는다 (댓글만 보는 옵션으로 읽으면 댓글이 없는 이슈는 본문도 보이지 않는다). 에픽이면 처리 대상이 아니므로 하위 이슈 번호를 여쭌다. 막는 이슈는 출력의 `blockedBy.nodes` 에서 번호와 상태(OPEN·CLOSED)를 보고, 하나라도 OPEN 이면 멈추고 알린다. 설정의 "관문"에 걸리는 마일스톤인데 앞선 마일스톤이 열려 있으면 멈추고 알린다 | 제목, 본문, 붙어 있는 이슈 카테고리를 안다 |
-| 3 | 브랜치 생성 | 작업 폴더가 깨끗한지 확인하고, 지금 브랜치를 "원래 브랜치"로 기억한다. 기본 브랜치의 최신에서 `issue/<번호>-<영문 이름>` 을 만든다 | 브랜치가 있다 |
-| 4 | 체크아웃 | 그 브랜치로 옮긴다 | `git branch --show-current` 가 그 브랜치다 |
-| 5 | 이슈 기록 생성 · 진행 표시 | `scripts/work_history.sh new <번호> <영문 이름> "<이슈 제목>" <이슈 주소>` 로 `work_history/<번호 4자리>-<영문 이름>.md` 를 만든다 (영문 이름은 3단계의 브랜치 이름과 같다. 브랜치와 시작 시간은 스크립트가 채운다). `scripts/project-status.sh <번호> in-progress` 로 프로젝트에 진행 중으로 표시한다. 부모 에픽이 있으면 에픽도 같은 명령으로 표시한다 | 파일이 있고 1~4 단계가 이력에 있다. 프로젝트에서 이 이슈가 In Progress 다 |
-| 6 | 브레인스토밍 | [brainstorming.md](brainstorming.md) 대로 이슈에 적힌 대로 진행해도 되는지 검증한다 | 만들 것, 만들지 않을 것, 완료 기준, 확인 수단이 기록에 있다 |
-| 7 | 이슈 카테고리 확정 | 브레인스토밍 결과로 공통코드 하나를 정한다. 이슈에 붙은 것과 다르면 바꾸고 이유를 적는다 | 기록 머리말에 공통코드가 있다 |
-| 8 | 과거 기록 확인 | `work_history/` 에서 같은 공통코드와 관련 낱말로 겹치는 작업을 찾는다 | 겹치는 기록의 파일 이름, 또는 "없음"이 이력에 있다 |
-| 9 | 플랜 작성 | 확정된 카테고리의 단계에 맞춰 할 일을 순서대로 적는다. 겹치는 작업이 있으면 그 기록의 절차와 결과를 바탕으로 쓴다 | 단계마다 확인 방법이 붙은 플랜이 기록에 있다 |
+| 1 | Receive the issue identifier | Confirm the number the user gave | There is exactly one number |
+| 2 | Read the issue | Read body, labels, milestone, blockers and comments at once with `gh issue view <number> --json title,body,labels,milestone,blockedBy,comments` (reading with the comments-only option hides the body of an issue without comments). If it is an epic, it is not processed; ask for a sub-issue number. Check the blockers' numbers and states (OPEN·CLOSED) in `blockedBy.nodes`; if any is OPEN, stop and say so. If the milestone is under a "Gates" setting and the earlier milestone is open, stop and say so | You know the title, body and attached issue category |
+| 3 | Create the branch | Check that the working tree is clean and remember the current branch as the "original branch". Create `issue/<number>-<English name>` from the latest default branch | The branch exists |
+| 4 | Check out | Switch to that branch | `git branch --show-current` is that branch |
+| 5 | Create the record · mark in progress | Create `work_history/<4-digit number>-<English name>.md` with `scripts/work_history.sh new <number> <English name> "<issue title>" <issue url>` (the English name is the same as in step 3's branch; the script fills the branch and start time). Mark it in progress in the project with `scripts/project-status.sh <number> in-progress`. If there is a parent epic, mark the epic the same way | The file exists and steps 1–4 are in the history. The issue is In Progress in the project |
+| 6 | Brainstorming | Check, as in [brainstorming.md](brainstorming.md), whether the issue can be done as written | What to make, what not to make, done criteria and means of verification are in the record |
+| 7 | Confirm the category | Choose one category code from the brainstorming result. If it differs from the issue's, change it and write why | The category code is in the record header |
+| 8 | Check past records | Search `work_history/` for overlapping work with the same category code and related words | File names of overlapping records, or "none", are in the history |
+| 9 | Write the plan | Write the work in order, following the confirmed category's steps. If there is overlapping work, base it on that record's procedure and results | A plan with a way to verify each step is in the record |
 
-- 영문 이름은 이슈 제목을 영어 두세 단어로 옮긴 것이다. 소문자와 숫자, `-` 만 쓰고 30자까지. 예: "검색 결과 정렬" → `search-sort`. 한글은 쓰지 않는다 (git 과 GitHub 에서 깨진 글자로 보이고, 명령마다 따옴표가 필요하다).
-- 3단계에서 작업 폴더에 커밋되지 않은 변경이 있으면 멈추고 사용자에게 알린다.
+- The English name is the issue title in two or three English words. Only lowercase letters, digits and `-`, up to 30 characters. Example: "Sort search results" → `search-sort`. No non-ASCII letters (they show as broken characters in git and GitHub and need quotes in every command).
+- If step 3 finds uncommitted changes in the working tree, stop and tell the user.
 
-## 분기
+## Branch
 
-7단계에서 확정한 공통코드의 절을 [categories.md](categories.md) 에서 찾아 그 단계만 수행한다.
+Find the section of the category code confirmed in step 7 in [categories.md](categories.md) and do only its steps.
 
-## after (공통)
+## after (common)
 
-| # | 단계 | 하는 일 | 끝난 상태 |
+| # | Step | What to do | Done when |
 |---|---|---|---|
-| 1 | 테스트·검사 통과 | 설정의 "실행과 검사" 명령을 모두 돌린다. 실패하면 고치고 다시 돌린다. 이번 이슈에서 지우거나 이름을 바꾼 파일·함수가 있으면, 그 옛 이름을 `CLAUDE.md` 와 설정의 "먼저 읽을 문서"에서 찾아(`grep -rn <옛 이름>`) 고친다. 브레인스토밍에 옮겨 적은 내놓는 것이 모두 있는지 하나씩 확인한다. 워크플로우 문서나 규칙(`CLAUDE.md`, 설정의 "코드 규칙")을 고친 이슈면 아래 "회고"의 "실수 문제집"대로 채점해 표를 기록에 남긴다 | 모두 통과했고, 옛 이름이 문서에 남아 있지 않으며, 내놓는 것이 모두 있다. 채점한 이슈면 채점 표가 기록에 있다 |
-| 2 | 커밋 · 푸시 · PR | 변경과 기록 파일을 커밋하고 푸시한다. 커밋 메시지에 바뀐 내용, 작동 증거, 지금 머지하면 생기는 위험을 적는다. PR 이 없으면 만들고, 이미 있으면 푸시만 한다. PR 주소를 기록에 적고 그 기록도 커밋해 푸시한다 | PR 주소가 이력에 있고 작업 폴더가 깨끗하다 |
-| 3 | PR 확인 | PR 주소를 사용자에게 알리고 멈춘다. 사용자가 보는 화면이 바뀌었으면 무엇이 보이는지와, 설정의 "확인용 서버" 명령으로 띄워 볼 수 있다는 것을 함께 알린다 (설정의 "확인용 서버"가 `없음` 이면 무엇이 보이는지만). 화면이 바뀌지 않았으면(화면이 없는 저장소 포함) "화면 변경 없음"이라고 알린다. 바꾼 뒤 값이 "PR 확인에서 사용자가 잼"이면, 무엇을 어떤 상황에서 재 달라는지 함께 부탁한다 | 사용자가 의견을 주었다 |
-| 4 | 추가 작업 또는 머지 | 추가 의견이 있으면 그대로 작업하고 1단계로 돌아간다. 사용자가 잰 바뀐 뒤 값을 받았으면 기록에 남기고 PR 본문의 "작동한다는 증거"에 덧붙인다. 그 밖의 의견이 없으면 3단계의 중단 기록을 커밋해 푸시한다. 그다음 `gh pr view <번호> --json mergeable` 이 `MERGEABLE` 이 될 때까지 기다린다 (푸시 직후에는 GitHub 이 계산 중이라 `UNKNOWN` 이므로, 잠시 뒤 다시 본다). `MERGEABLE` 이면 `gh pr merge <번호> --squash` 로 머지한다. `CONFLICTING` 이면 기다리지 않고 멈춰 알린다 | `gh pr view <번호> --json state` 가 `MERGED` 다 |
-| 5 | 회고 | 기본 브랜치의 최신을 받는다. 아래 "회고" 절대로 이 이슈를 처리한 과정을 돌아보고, 일하는 환경에서 고칠 점을 제안으로 기록에 덧붙인다. 멈추지 않고 6단계로 간다 | 제안 목록, 또는 "없음"이 이력에 있다 |
-| 6 | 최종 기록 | 기록에 결과와 완료 시간을 적고, 5단계의 회고 이력과 함께 기본 브랜치에 커밋해 푸시한다. 이 항목이 기록의 마지막이다 | 완료 시간이 머리말에 있다 |
-| 7 | 이슈 닫기 · 완료 표시 | `gh issue close <번호>` 로 닫고 `scripts/project-status.sh <번호> done` 으로 프로젝트에 완료로 표시한다. 이 이슈가 에픽의 마지막 열린 하위 이슈였으면 에픽도 똑같이 닫고 완료로 표시한다. 마일스톤에 열린 이슈가 더 없으면 닫지 않고 9단계의 알림에 넣고, [구조 점검](structure-review.md)을 함께 돌린다 | 이슈가 닫혔고 프로젝트에서 Done 이다 |
-| 8 | 원래 브랜치로 | 3단계에서 기억한 브랜치로 돌아간다 | 그 브랜치에 있다 |
-| 9 | 브랜치 삭제 | 작업 브랜치를 이 PC 와 GitHub 양쪽에서 지운다. 탐색 브랜치(`explore/...`, [categories.md](categories.md) 의 `RESEARCH` "탐색")는 기준점이므로 지우지 않는다. 끝났음을 알리면서 5단계의 회고 제안과, 탐색이었으면 그 제안 목록과, 닫을 수 있게 된 마일스톤이 있으면 그것을 함께 알린다 | `git branch -a` 에 작업 브랜치가 없다 |
+| 1 | Tests and checks pass | Run every command in the "Run and check" setting. If one fails, fix and run again. If this issue deleted or renamed files or functions, search for the old names in `CLAUDE.md` and the "Read first" documents (`grep -rn <old name>`) and fix them. Check one by one that every output copied in brainstorming exists. If the issue changed workflow documents or rules (`CLAUDE.md`, the "Code rules" setting), grade with the mistake book as in "Mistake book" under "Retrospective" below and keep the table in the record | Everything passed, no old name is left in the documents, every output exists. A graded issue has the grading table in the record |
+| 2 | Commit · push · PR | Commit and push the changes and the record file. The commit message gives the changes, the evidence, and the risk if merged now. If there is no PR, create one; if there is, just push. Write the PR url in the record and commit and push that too | The PR url is in the history and the working tree is clean |
+| 3 | PR review | Tell the user the PR url and stop. If the screen the user sees changed, say what is visible and that it can be opened with the "Review server" setting's command (only what is visible if "Review server" is `none`). If the screen did not change (including repositories without a screen), say "no screen change". If an after value is "measured by the user at PR review", also ask what to measure and in which situation | The user gave feedback |
+| 4 | More work or merge | If there is more feedback, do it and go back to step 1. If you received an after value the user measured, record it and add it to the PR body's "Evidence". With no other feedback, commit and push step 3's pause record. Then wait until `gh pr view <number> --json mergeable` is `MERGEABLE` (right after a push GitHub is still computing and returns `UNKNOWN`; check again shortly). If `MERGEABLE`, merge with `gh pr merge <number> --squash`. If `CONFLICTING`, do not wait; stop and say so | `gh pr view <number> --json state` is `MERGED` |
+| 5 | Retrospective | Pull the latest default branch. Look back at how this issue was processed, as in the "Retrospective" section below, and add proposals for the working environment to the record. Do not stop; go to step 6 | A list of proposals, or "none", is in the history |
+| 6 | Final record | Write the result and finish time in the record, and commit and push it to the default branch together with step 5's retrospective entry. This entry is the last in the record | The finish time is in the header |
+| 7 | Close the issue · mark done | Close with `gh issue close <number>` and mark it done in the project with `scripts/project-status.sh <number> done`. If this was the epic's last open sub-issue, close the epic and mark it done the same way. If the milestone has no more open issues, do not close it; put it in step 9's message and run the [structure review](structure-review.md) together | The issue is closed and Done in the project |
+| 8 | Back to the original branch | Return to the branch remembered in step 3 | You are on that branch |
+| 9 | Delete the branch | Delete the work branch both on this machine and on GitHub. Exploration branches (`explore/...`, "Exploration" under `RESEARCH` in [categories.md](categories.md)) are reference points and are not deleted. When announcing the end, include step 5's retrospective proposals, the proposal list if it was an exploration, and any milestone that can now be closed | `git branch -a` has no work branch |
 
-- 커밋 메시지와 PR 제목은 `<공통코드 소문자>: <한 줄 요약> (#<번호>)` 로 쓴다. 예: `feat: 검색 결과 정렬 (#12)`
-- 커밋 메시지 본문에는 아래 세 가지를 이 순서로 적는다. 기록 파일만 바뀐 커밋(PR 주소 기록, 중단 기록, 최종 기록)은 제목만 쓴다.
+- Commit messages and PR titles are `<lowercase category code>: <one-line summary> (#<number>)`. Example: `feat: sort search results (#12)`
+- The commit message body has these three parts in this order. Commits that change only the record file (PR url, pause, final record) have only a title.
 
   ```
-  <공통코드 소문자>: <한 줄 요약> (#<번호>)
+  <lowercase category code>: <one-line summary> (#<number>)
 
-  바뀐 내용:
-  - <무엇이 어떻게 바뀌었는지. 사용자가 코드를 보지 않고 알 수 있는 말로>
+  Changes:
+  - <what changed and how, in words the user understands without reading code>
 
-  작동 증거:
-  - <실제로 돌린 명령과 그 결과. 예: npm test → 12 passed>
-  - <확인하지 못한 것이 있으면 "확인하지 못함: ..." 으로 적는다>
+  Evidence:
+  - <the commands actually run and their results. Example: npm test → 12 passed>
+  - <anything not checked is written as "Not checked: ...">
 
-  지금 머지하면 생기는 위험:
-  - <이 변경이 깨뜨릴 수 있는 것, 설정의 "가장 위험한 실패"에 닿는 부분, 되돌리는 방법. 없으면 "없음"과 그렇게 본 이유>
+  Risk if merged now:
+  - <what this change can break, what touches the "Riskiest failure" setting, how to revert. If none, "none" and why>
   ```
 
-- 작동 증거에는 after 1단계에서 실제로 얻은 결과만 적는다. 수치 목표의 이전 값과 이후 값은 예외로, 분기에서 같은 방법으로 잰 값을 적는다 ([categories.md](categories.md) 의 "수치 목표가 있으면 바꾸기 전에 잰다").
-- PR 본문에는 이슈 번호(`Refs #<번호>`) 다음에 커밋 메시지와 같은 세 절(`## 바뀐 내용`, `## 작동한다는 증거`, `## 지금 머지하면 생기는 위험`)을 본문에 직접 적고, 끝에 기록 파일 경로를 적는다. 다른 곳(커밋 메시지, 기록 파일)을 보라고 넘기지 않는다. 이슈는 7단계에서 직접 닫는다.
-- PR 본문의 세 절은 이렇게 채운다. PR 본문을 쓰는 다른 스킬이나 양식과 절 이름이 다르면 이 문서를 따르고, 그 양식의 모양은 각 절 안에서 쓴다.
-  - `## 바뀐 내용`: 첫 줄은 사용자가 화면에서 보는 변화를 한두 줄로 적는다 (화면 변화가 없으면 3단계의 알림과 같은 말로 "화면 변경 없음"). 그 아래에 짧은 글과, 핵심을 전하는 가장 작은 그림 하나(pseudocode, 콜 트리, 파일 트리, diff 가운데 고른다).
-  - `## 작동한다는 증거`: 이전과 이후. 실제로 돌린 테스트 결과나 출력, 일부러 깨뜨렸을 때의 실패 출력. 수치 목표가 있으면 같은 방법으로 잰 이전 값과 이후 값, 그리고 잰 방법(무엇을, 어떤 상황에서, 어떤 데이터로). 확인하지 못한 것은 따로 적는다. 다만 `FEAT` 의 실제 확인은 "확인하지 못함"으로 넘길 수 없다.
-  - `## 지금 머지하면 생기는 위험`: 되돌릴 수 있는가(되돌리는 방법 포함)와 영향 범위(이 변경이 닿는 곳, 설정의 "가장 위험한 실패"에 닿는지). after 1단계의 채점에 "안 막힘"이 있으면 그 문제집 항목 번호를 적는다.
-- 7~9단계는 4단계의 끝난 상태(`MERGED`)를 확인한 뒤에만 한다. 머지와 정리를 한 명령 줄로 잇지 않는다. 이으면 머지가 실패해도 이슈가 닫히고 브랜치가 지워진다.
-- 7~9단계는 정리 작업이라 이력을 따로 덧붙이지 않는다. 그중 하나가 실패했을 때만 이력에 적어 기본 브랜치에 커밋하고 사용자에게 알린다.
+- The evidence contains only results actually obtained in after 1. The exception is a numeric goal's before and after values, which are the values measured the same way in the branch ("If there is a numeric goal, measure before changing" in [categories.md](categories.md)).
+- The PR body has the issue number (`Refs #<number>`) and then the same three sections as the commit message (`## Changes`, `## Evidence`, `## Risk if merged now`) written in the body itself, and the record file path at the end. Do not point to other places (the commit message, the record file). The issue is closed directly in step 7.
+- Fill the PR body's three sections like this. If another skill or template that writes PR bodies uses different section names, follow this document and use that template's shape inside each section.
+  - `## Changes`: the first line is the change the user sees on screen, in one or two lines ("no screen change", in the same words as step 3's message, if nothing changed). Below it, short text and the smallest picture that carries the point (choose pseudocode, a call tree, a file tree or a diff).
+  - `## Evidence`: before and after. Test results or output actually run, and the failure output when broken on purpose. With a numeric goal, the before and after values measured the same way and how they were measured (what, in which situation, with which data). Anything not checked is listed separately. But `FEAT`'s real check cannot be skipped as "not checked".
+  - `## Risk if merged now`: whether it can be reverted (and how) and the scope (what the change touches, whether it touches the "Riskiest failure" setting). If after 1's grading has "not blocked", give those mistake book entry numbers.
+- Steps 7–9 are done only after confirming step 4's done state (`MERGED`). Do not chain the merge and the cleanup in one command line; if chained, the issue is closed and the branch deleted even when the merge fails.
+- Steps 7–9 are cleanup, so they add no history entries. Only when one of them fails, write it in the history, commit it to the default branch and tell the user.
 
-## 회고
+## Retrospective
 
-after 5단계. 만든 코드가 아니라 **일하는 환경**을 돌아본다. 환경은 `CLAUDE.md`, 이 폴더의 워크플로우 문서, 코드 규칙, 테스트·검사 명령, 쓰는 도구다. 이번 이슈에서 겪은 일이 다음 이슈에서 되풀이되지 않게 하는 것이 목적이다.
+after 5. Look back at the **working environment**, not the code you made. The environment is `CLAUDE.md`, the workflow documents in this folder, the code rules, the test and check commands, and the tools used. The goal is that what happened in this issue does not happen again in the next.
 
-**돌아보는 근거**는 이 이슈의 `work_history` 기록(이력, 중단 표, 리뷰 검증 결과)과 이번 대화다. 실제로 겪은 일만 근거로 삼는다.
+**The grounds** are this issue's `work_history` record (history, pauses table, review verification results) and this conversation. Use only what actually happened.
 
-**찾는 것**은 아래 여덟 가지다. 해당하는 일을 겪었을 때만 제안한다.
+**What to look for** are the eight below. Propose only when you experienced the matching thing.
 
-| 살피는 곳 | 이런 일을 겪었으면 | 제안하는 것 |
+| Area | If this happened | Propose |
 |---|---|---|
-| 찾아가기 | 필요한 문서나 코드를 찾는 데 오래 걸렸다 | 어디에 무엇이 있는지 알려 주는 안내 한 줄 |
-| 자동 검사 | 테스트, 린트, 타입 검사로 잡을 수 있었던 실수를 사람이나 리뷰가 잡았다 | 그 실수를 잡는 검사 |
-| 코드 규칙 | 코드 리뷰가 놓친 실수가 있었다 | 규칙의 추가, 삭제, 다듬기. 정해진 모양으로 잡히는 것은 글로 된 규칙 대신 자동 검사로 만든다 |
-| 워크플로우 | 단계의 순서를 지키기 어려웠다. 같은 사유로 여러 번 중단됐다. 한 단계를 여러 번 되풀이했다 | 그 단계의 "하는 일"이나 "끝난 상태"를 고치는 문장 |
-| 이슈 | 이슈에 적힌 것만으로는 추측해야 했다. 완료 기준이 확인할 수 없는 형태였다 | 이슈 등록 양식이나 초안 점검에 더할 항목 |
-| 안내 문서 | 안내 문서의 문장이 행동을 바꾸지 못했다. 문서끼리 같은 내용을 따로 적어 어긋났다 | 지울 문장, 한 곳으로 모을 내용 |
-| 도구 | 같은 명령을 여러 번 고쳐 다시 돌렸다. 출력이 지나치게 긴 명령을 썼다 | 확인된 명령을 문서에 적기, 더 가벼운 방법 |
-| 정보 | 꼭 필요한 정보를 볼 수 없었다 (서버 로그, 바깥 서비스의 응답 등) | 그 정보를 볼 수 있게 하는 방법 |
+| Finding things | Finding a needed document or code took long | One line of guidance on where things are |
+| Automated checks | A person or review caught a mistake a test, lint or type check could have caught | A check that catches that mistake |
+| Code rules | Code review missed a mistake | Adding, removing or sharpening a rule. What a fixed pattern can catch becomes an automated check instead of a written rule |
+| Workflow | The step order was hard to keep. Work stopped several times for the same reason. A step was repeated several times | A sentence that fixes that step's "What to do" or "Done when" |
+| Issue | The issue text alone forced guessing. Done criteria were in a form that could not be checked | An item to add to the registration template or the draft check |
+| Guidance | A guidance sentence did not change behaviour. Documents wrote the same thing separately and drifted | Sentences to delete, content to gather in one place |
+| Tools | The same command was fixed and rerun several times. A command with far too much output was used | Writing the confirmed command in the documents, a lighter way |
+| Information | Needed information could not be seen (server logs, external service responses and so on) | A way to see that information |
 
-**거르는 세 질문**. 제안을 적기 전에, 겪은 일마다 아래 셋을 따진다. 하나라도 걸리면 제안하지 않고 "올리지 않는 것"에 적는다.
+**Three filtering questions.** Before writing a proposal, ask these three for each thing that happened. If any one applies, do not propose it; write it under "Not raised".
 
-1. **이미 막는가**: 지금의 문서, 규칙, 검사가 이 일을 이미 막는가. 막으면 제안하지 않는다.
-2. **환경 탓인가**: 원인이 일하는 환경인가, 내 실수인가. 문서대로 했다면 일어나지 않았을 일이면 내 실수이므로 제안하지 않는다.
-3. **되풀이되는가**: 앞선 기록이나 열린 이슈에서 다시 생길 것이 보이는가. 한 번뿐이고 다시 생길 근거가 없으면 제안하지 않는다.
+1. **Already prevented?**: Do the current documents, rules or checks already prevent it? If so, do not propose.
+2. **Caused by the environment?**: Was the cause the working environment, or my mistake? If following the documents would have avoided it, it is my mistake; do not propose.
+3. **Will it recur?**: Do earlier records or open issues show it will happen again? If it happened once with no grounds to recur, do not propose.
 
-1번은 실수 문제집의 "막힘" 줄까지 보고, 3번은 실수 문제집에서 같은 실수를 찾아 있으면 그 항목 번호를 근거로 적는다.
+Question 1 also reads the mistake book's "blocked" lines, and question 3 searches the mistake book for the same mistake and gives its entry number as grounds if found.
 
-### 실수 문제집
+### Mistake book
 
-에이전트가 한 실수를 `work_history/mistakes.md` 에 쌓아, 같은 실수가 되풀이되는지 보고 규칙을 고친 뒤 그 실수가 막히는지 채점한다. 양식은 [work_history/README.md](../../work_history/README.md) 의 "실수 문제집".
+The mistakes the agent made are kept in `work_history/mistakes.md`, to see whether the same mistake recurs and to grade whether a rule change blocks it. The format is in "Mistake book" in [work_history/README.md](../../work_history/README.md).
 
-- **쌓기**: 회고에서 다룬 겪은 일 가운데 에이전트의 잘못된 행동이 있었으면, 제안했든 "올리지 않는 것"으로 걸렀든(내 실수 포함) 문제집 맨 아래에 한 항목씩 덧붙인다. 파일이 없으면 이때 만든다. 앞의 항목은 고치지 않는다.
-- **읽기**: 위의 거르는 세 질문 가운데 1번과 3번에서 읽는다.
-- **채점**: 워크플로우 문서나 규칙(`CLAUDE.md`, 설정의 "코드 규칙")을 고친 이슈는 after 1단계에서, 고친 곳과 관련된 문제집 항목마다 "고친 문서대로 하면 이 실수가 막히는가"를 막힘 또는 안 막힘으로 판정해 기록에 표로 남긴다. 관련 항목이 없거나 문제집이 없으면 "없음"이라고 적는다. 판정은 적기만 하고 after 1단계를 막지 않는다. "안 막힘"은 PR 본문의 "지금 머지하면 생기는 위험"에 항목 번호를 적는다.
+- **Adding**: if something handled in the retrospective was a wrong action by the agent, add one entry at the end of the mistake book, whether it was proposed or filtered into "Not raised" (my mistakes included). If the file does not exist, create it then. Earlier entries are never changed.
+- **Reading**: in questions 1 and 3 of the filtering questions above.
+- **Grading**: an issue that changed workflow documents or rules (`CLAUDE.md`, the "Code rules" setting) judges, in after 1, each mistake book entry related to what it changed: "following the changed documents, is this mistake blocked?" as blocked or not blocked, and keeps a table in the record. If there is no related entry or no mistake book, write "none". The verdicts are only written down and do not hold up after 1. "Not blocked" entries are listed by number in the PR body's "Risk if merged now".
 
-  | 항목 | 실수 | 고친 곳 | 판정 | 이유 |
+  | Entry | Mistake | Changed | Verdict | Reason |
   |---|---|---|---|---|
 
-- **막힘 줄**: 채점에서 "막힘"이 나오면, 머지한 뒤 after 6단계의 최종 기록과 함께 문제집 맨 아래에 `- <항목 번호> 막힘: <문서 위치> (#<이슈 번호>)` 한 줄을 덧붙인다. 항목의 "막는 규칙" 칸은 쌓을 때의 값 그대로 둔다.
+- **Blocked lines**: if grading finds "blocked", after merging add one line `- <entry number> blocked: <document location> (#<issue number>)` at the end of the mistake book together with after 6's final record. The entry's "Rule that prevents it" field keeps the value it had when added.
 
-**적는 양식**. 심각한 것부터 적는다. 고칠 점을 찾지 못했으면 "없음"이라고 적는다. 걸러진 일이 있으면 "올리지 않는 것"에 이유와 함께 짧게 적는다.
+**How to write it.** Most serious first. If nothing to fix was found, write "none". If something was filtered out, write it briefly under "Not raised" with the reason.
 
 ```
-1. <살피는 곳>: <제안 한 줄>
-   - 겪은 일: <무슨 일이 있었는지. 기록의 어느 이력 항목인지>
-   - 고칠 곳: <파일 경로와 고칠 내용>
-   - 이미 막는가: <아니다. 지금 문서·검사가 막지 못하는 이유>
-   - 환경 탓인가: <그렇다. 문서대로 해도 생기는 이유>
-   - 되풀이되는가: <그렇다. 다시 생길 근거가 되는 기록이나 이슈>
+1. <area>: <the proposal in one line>
+   - What happened: <what happened, and which history entry of the record>
+   - Where to fix: <file path and what to change>
+   - Already prevented?: <No. Why the current documents and checks do not prevent it>
+   - Caused by the environment?: <Yes. Why it happens even when following the documents>
+   - Will it recur?: <Yes. The record or issue that shows it will happen again>
 
-올리지 않는 것:
-- <겪은 일>: <걸린 질문과 이유. 예: 내 실수. 문서의 after 4단계대로 했으면 생기지 않았다>
+Not raised:
+- <what happened>: <the question it failed and why. Example: my mistake; following after 4 in the documents would have avoided it>
 ```
 
-**제안까지만 한다.** 회고에서는 문서, 규칙, 설정을 고치지 않는다. 받아들일지는 사용자가 정하고, 받아들인 제안은 새 이슈로 등록해 처리한다.
+**Only propose.** The retrospective does not change documents, rules or settings. The user decides whether to accept, and accepted proposals are registered as new issues and processed.
