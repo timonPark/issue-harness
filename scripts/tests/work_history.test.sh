@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# scripts/work_history.sh 의 테스트. 기록 파일은 임시 폴더에 만든다.
-# 돌리기 (저장소 루트에서): scripts/tests/work_history.test.sh
+# Tests for scripts/work_history.sh. Record files are created in a temporary folder.
+# Run (from the repository root): scripts/tests/work_history.test.sh
 set -u
 
 SCRIPT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/work_history.sh"
@@ -14,32 +14,32 @@ failed=0
 
 reset_record() {
   cat >"$RECORD" <<'EOF'
-# #7 검색 결과 정렬
+# #7 Sort search results
 
-| 항목 | 값 |
+| Item | Value |
 |---|---|
-| 이슈 | https://example.invalid/issues/7 |
-| 이슈 카테고리 | |
-| 완료 시간 | |
+| Issue | https://example.invalid/issues/7 |
+| Category | |
+| Finished | |
 | PR | |
 
-## 중단
+## Pauses
 
-| 중단 시간 | 중단 사유 | 재개 시간 |
+| Paused at | Reason | Resumed at |
 |---|---|---|
-| 2026-12-09 10:00 | 질문의 답 대기 | 2026-12-09 10:05 |
+| 2026-12-09 10:00 | Waiting for an answer | 2026-12-09 10:05 |
 
-## 이력
+## History
 
-### 2026-12-09 09:00 before 1. 이슈 식별자 받기
+### 2026-12-09 09:00 before 1. Receive the issue identifier
 
-7번.
+#7.
 
-### 2026-12-09 11:00 FEAT 4. 리뷰 검증
+### 2026-12-09 11:00 FEAT 4. Verify the review
 
-| 지적한 도구 | 파일:줄 | 내용 | 판정 | 확인한 것 / 부적합 이유 |
+| Tool | File:line | Finding | Verdict | Checked / reason rejected |
 |---|---|---|---|---|
-| Codex | a.py:1 | 내용 | 적합 | |
+| Codex | a.py:1 | finding | valid | |
 EOF
   ORIGINAL=$(cat "$RECORD")
 }
@@ -49,68 +49,83 @@ check() {
     passed=$((passed + 1))
   else
     failed=$((failed + 1))
-    echo "실패: $1" >&2
+    echo "FAIL: $1" >&2
   fi
 }
 
-history_part() { sed -n '/^## 이력$/,$p' "$1"; }
+history_part() { sed -n '/^## History$/,$p' "$1"; }
 
 reset_record
-"$SCRIPT" append 7 "after 1. 테스트·검사 통과" - <<<$'\n모두 통과.\n'
+"$SCRIPT" append 7 "after 1. Tests and checks pass" - <<<$'\nAll passed.\n'
 text=$(cat "$RECORD")
-check "append 는 앞의 이력을 그대로 두고 맨 아래에 덧붙인다" \
-  '[[ "$text" == "$ORIGINAL"$'"'"'\n\n### '"'"'"$TODAY"* ]] && [[ "$text" == *$'"'"' after 1. 테스트·검사 통과\n\n모두 통과.'"'"' ]]'
+check "append keeps earlier history and adds at the end" \
+  '[[ "$text" == "$ORIGINAL"$'"'"'\n\n### '"'"'"$TODAY"* ]] && [[ "$text" == *$'"'"' after 1. Tests and checks pass\n\nAll passed.'"'"' ]]'
 
 reset_record
-"$SCRIPT" pause 7 "after 3. PR 확인 대기"
-check "pause 는 중단 표의 마지막 줄 다음에 줄을 더한다" \
-  'grep -A1 "| 2026-12-09 10:05 |$" "$RECORD" | tail -1 | grep -q "^| $TODAY [0-9:]* | after 3. PR 확인 대기 | |$"'
-check "pause 는 이력을 건드리지 않는다" \
+"$SCRIPT" pause 7 "after 3. Waiting for PR review"
+check "pause adds a row after the last pauses row" \
+  'grep -A1 "| 2026-12-09 10:05 |$" "$RECORD" | tail -1 | grep -q "^| $TODAY [0-9:]* | after 3. Waiting for PR review | |$"'
+check "pause does not touch the history" \
   '[[ "$(history_part "$RECORD")" == "$(history_part <(echo "$ORIGINAL"))" ]]'
 
 "$SCRIPT" resume 7
-check "resume 은 재개 시간이 빈 마지막 중단 줄을 채운다" \
-  'grep -q "^| $TODAY [0-9:]* | after 3. PR 확인 대기 | $TODAY [0-9:]* |$" "$RECORD"'
-check "resume 은 이력 안의 다른 표를 건드리지 않는다" \
-  'grep -q "^| Codex | a.py:1 | 내용 | 적합 | |$" "$RECORD"'
+check "resume fills the last pauses row with an empty resume time" \
+  'grep -q "^| $TODAY [0-9:]* | after 3. Waiting for PR review | $TODAY [0-9:]* |$" "$RECORD"'
+check "resume does not touch other tables in the history" \
+  'grep -q "^| Codex | a.py:1 | finding | valid | |$" "$RECORD"'
 
 reset_record
-check "열린 중단 줄이 없으면 resume 은 실패한다" \
+check "resume fails when no pauses row is open" \
   '! "$SCRIPT" resume 7 2>/dev/null && [[ "$(cat "$RECORD")" == "$ORIGINAL" ]]'
-check "resume 실패 메시지" '"$SCRIPT" resume 7 2>&1 | grep -q "재개 시간이 빈 중단"'
+check "resume failure message" '"$SCRIPT" resume 7 2>&1 | grep -q "No pause row with an empty resume time"'
 
 reset_record
 "$SCRIPT" set 7 PR "https://example.invalid/pull/9"
-check "set 은 머리말의 빈 칸을 채운다" \
-  'grep -q "^| PR | https://example.invalid/pull/9 |$" "$RECORD" && grep -q "^| 완료 시간 | |$" "$RECORD"'
+check "set fills an empty header cell" \
+  'grep -q "^| PR | https://example.invalid/pull/9 |$" "$RECORD" && grep -q "^| Finished | |$" "$RECORD"'
 
-"$SCRIPT" set 7 "이슈 카테고리" FEAT
-check "set 은 채워진 칸을 바꾸지 않는다" \
-  '"$SCRIPT" set 7 "이슈 카테고리" FIX 2>&1 | grep -q "이미 채워져" && grep -q "^| 이슈 카테고리 | FEAT |$" "$RECORD"'
-check "set 은 세 칸 밖은 채우지 않는다" \
-  '"$SCRIPT" set 7 "이슈" x 2>&1 | grep -q "채울 수 있는 칸"'
+"$SCRIPT" set 7 Category FEAT
+check "set does not change a filled cell" \
+  '"$SCRIPT" set 7 Category FIX 2>&1 | grep -q "already filled" && grep -q "^| Category | FEAT |$" "$RECORD"'
+check "set fills only the three cells" \
+  '"$SCRIPT" set 7 Issue x 2>&1 | grep -q "Only these cells can be set"'
 
 reset_record
 body="$WORK_HISTORY_DIR/body.txt"
-printf '본문 한 줄.\n' >"$body"
-"$SCRIPT" pause 7 "질문의 답 대기" && "$SCRIPT" resume 7 \
-  && "$SCRIPT" set 7 "완료 시간" "$TODAY 18:30" && "$SCRIPT" append 7 "after 6. 최종 기록" "$body"
-check "명령줄에서 번호로 기록을 찾아 차례로 고친다" \
-  '[[ $(grep -c "| 질문의 답 대기 |" "$RECORD") == 2 ]] && grep -q "^| 완료 시간 | $TODAY 18:30 |$" "$RECORD" && [[ "$(tail -3 "$RECORD")" == *" after 6. 최종 기록"$'"'"'\n\n본문 한 줄.'"'"' ]]'
+printf 'One line of body.\n' >"$body"
+"$SCRIPT" pause 7 "Waiting for an answer" && "$SCRIPT" resume 7 \
+  && "$SCRIPT" set 7 Finished "$TODAY 18:30" && "$SCRIPT" append 7 "after 6. Final record" "$body"
+check "finds the record by number and edits it in turn" \
+  '[[ $(grep -c "| Waiting for an answer |" "$RECORD") == 2 ]] && grep -q "^| Finished | $TODAY 18:30 |$" "$RECORD" && [[ "$(tail -3 "$RECORD")" == *" after 6. Final record"$'"'"'\n\nOne line of body.'"'"' ]]'
 
-check "기록이 없는 번호는 실패를 알린다" \
-  '"$SCRIPT" resume 8 2>&1 | grep -q "#8 의 기록 파일이 없다"'
+check "a number without a record reports failure" \
+  '"$SCRIPT" resume 8 2>&1 | grep -q "No record file for #8"'
+
+OLD="$WORK_HISTORY_DIR/0009-old-format.md"
+# An older format: same shape, other headings and cell names (like the earlier Korean format).
+printf '%s\n' "# #9 old" "" "| Field | Content |" "|---|---|" "| Old category | |" "| PR | |" "" \
+  "## Stops" "" "| Stopped at | Why | Restarted at |" "|---|---|---|" "" "## Log" >"$OLD"
+OLD_TEXT=$(cat "$OLD")
+# Each command fails with the missing-section message.
+old_format_fails() {
+  "$SCRIPT" pause 9 x 2>&1 | grep -q "no '## Pauses' section" || return 1
+  "$SCRIPT" resume 9 2>&1 | grep -q "no '## Pauses' section" || return 1
+  "$SCRIPT" set 9 PR https://example.invalid/pull/1 2>&1 | grep -q "no '## Pauses' section" || return 1
+  "$SCRIPT" set 9 Category FEAT 2>&1 | grep -q "no '## Pauses' section"
+}
+check "pause, resume and set fail loudly on a record in an older format and leave it as it was" \
+  'old_format_fails && [[ "$(cat "$OLD")" == "$OLD_TEXT" ]]'
 
 NEW="$WORK_HISTORY_DIR/0012-search-filter.md"
-"$SCRIPT" new 12 search-filter '검색 | 필터 & "정렬" \1' https://example.invalid/issues/12
-check "new 는 양식대로 기록을 만든다" \
-  '[[ "$(sed -n 1,12p "$NEW")" == "# #12 검색 | 필터 & \"정렬\" \\1"$'"'"'\n\n| 항목 | 값 |\n|---|---|\n| 이슈 | https://example.invalid/issues/12 |\n| 브랜치 | issue/12-search-filter |\n| 이슈 카테고리 | |\n'"'"'"| 시작 시간 | $TODAY "* ]] && grep -q "^| 시작 시간 | $TODAY [0-9][0-9]:[0-9][0-9] |$" "$NEW" && [[ "$(sed -n 8,18p "$NEW")" == *$'"'"' |\n| 완료 시간 | |\n| PR | |\n\n## 중단\n\n| 중단 시간 | 중단 사유 | 재개 시간 |\n|---|---|---|\n\n## 이력'"'"' ]]'
-"$SCRIPT" set 12 PR https://example.invalid/pull/13 && "$SCRIPT" pause 12 "질문의 답 대기" && "$SCRIPT" resume 12 \
-  && "$SCRIPT" append 12 "before 1. 이슈 식별자 받기" - <<<"12번."
-check "new 로 만든 기록에 set, pause, resume, append 가 돈다" \
-  'grep -q "^| PR | https://example.invalid/pull/13 |$" "$NEW" && grep -q "^| $TODAY [0-9:]* | 질문의 답 대기 | $TODAY [0-9:]* |$" "$NEW" && [[ "$(tail -1 "$NEW")" == "12번." ]]'
+"$SCRIPT" new 12 search-filter 'Search | filter & "sort" \1' https://example.invalid/issues/12
+check "new creates a record in the format" \
+  '[[ "$(sed -n 1,12p "$NEW")" == "# #12 Search | filter & \"sort\" \\1"$'"'"'\n\n| Item | Value |\n|---|---|\n| Issue | https://example.invalid/issues/12 |\n| Branch | issue/12-search-filter |\n| Category | |\n'"'"'"| Started | $TODAY "* ]] && grep -q "^| Started | $TODAY [0-9][0-9]:[0-9][0-9] |$" "$NEW" && [[ "$(sed -n 8,18p "$NEW")" == *$'"'"' |\n| Finished | |\n| PR | |\n\n## Pauses\n\n| Paused at | Reason | Resumed at |\n|---|---|---|\n\n## History'"'"' ]]'
+"$SCRIPT" set 12 PR https://example.invalid/pull/13 && "$SCRIPT" pause 12 "Waiting for an answer" && "$SCRIPT" resume 12 \
+  && "$SCRIPT" append 12 "before 1. Receive the issue identifier" - <<<"#12."
+check "set, pause, resume and append work on a record made by new" \
+  'grep -q "^| PR | https://example.invalid/pull/13 |$" "$NEW" && grep -q "^| $TODAY [0-9:]* | Waiting for an answer | $TODAY [0-9:]* |$" "$NEW" && [[ "$(tail -1 "$NEW")" == "#12." ]]'
 
-# new 가 0 아닌 코드로 끝나고, 메시지에 $1 이 있으며, 13번 기록이 생기지 않았는지 본다.
+# new exits non-zero, the message contains $1, and no record #13 was created.
 new_fails() {
   local want="$1" out
   shift
@@ -119,18 +134,18 @@ new_fails() {
 }
 
 BEFORE=$(cat "$NEW")
-check "기록이 이미 있으면 new 는 실패하고 파일을 그대로 둔다" \
-  '! out=$("$SCRIPT" new 12 other-name "다른 제목" x 2>&1) && [[ "$out" == *"#12 의 기록 파일이 이미 있다"* ]] && [[ "$(cat "$NEW")" == "$BEFORE" ]] && [[ ! -e "$WORK_HISTORY_DIR/0012-other-name.md" ]]'
-check "new 는 소문자·숫자·- 밖의 영문 이름을 받지 않는다" \
-  'new_fails "영문 이름" 13 Search_Sort "제목" x && new_fails "영문 이름" 13 "a/b" "제목" x'
-check "new 는 숫자가 아닌 번호를 받지 않는다" \
-  'new_fails "이슈 번호는 숫자다" abc search-sort "제목" x'
-check "new 는 빈 제목이나 빈 주소를 받지 않는다" \
-  'new_fails "사용법" 13 search-sort "" x && new_fails "사용법" 13 search-sort "제목" ""'
-check "new 는 여러 줄 제목과 빈칸·| 가 든 주소를 받지 않는다" \
-  'new_fails "한 줄" 13 search-sort $'"'"'제목\n둘째 줄'"'"' x && new_fails "이슈 주소" 13 search-sort "제목" "a|b" && new_fails "이슈 주소" 13 search-sort "제목" "a b"'
-check "new 는 인자가 모자라면 사용법을 알린다" \
-  'new_fails "사용법" 13 search-sort "제목"'
+check "new fails and leaves the file when a record exists" \
+  '! out=$("$SCRIPT" new 12 other-name "Other title" x 2>&1) && [[ "$out" == *"A record file for #12 already exists"* ]] && [[ "$(cat "$NEW")" == "$BEFORE" ]] && [[ ! -e "$WORK_HISTORY_DIR/0012-other-name.md" ]]'
+check "new rejects English names with characters other than lowercase, digits and -" \
+  'new_fails "English name" 13 Search_Sort "Title" x && new_fails "English name" 13 "a/b" "Title" x'
+check "new rejects a non-numeric issue number" \
+  'new_fails "must be a number" abc search-sort "Title" x'
+check "new rejects an empty title or url" \
+  'new_fails "usage" 13 search-sort "" x && new_fails "usage" 13 search-sort "Title" ""'
+check "new rejects a multi-line title and a url with spaces or |" \
+  'new_fails "one line" 13 search-sort $'"'"'Title\nsecond line'"'"' x && new_fails "issue url" 13 search-sort "Title" "a|b" && new_fails "issue url" 13 search-sort "Title" "a b"'
+check "new reports the usage when arguments are missing" \
+  'new_fails "usage" 13 search-sort "Title"'
 
 echo "$passed passed, $failed failed"
 ((failed == 0))
