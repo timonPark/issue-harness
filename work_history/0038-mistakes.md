@@ -13,7 +13,7 @@
 
 | 중단 시간 | 중단 사유 | 재개 시간 |
 |---|---|---|
-| 2026-12-14 08:54 | after 3. PR 확인 대기 | |
+| 2026-12-14 08:54 | after 3. PR 확인 대기 | 2026-12-14 09:01 |
 
 ## 이력
 
@@ -87,3 +87,7 @@ grep "mistakes.md" → README.md:115·119·161, docs/issue-workflow/README.md:14
 ### 2026-12-14 08:54 after 2. 커밋 · 푸시 · PR
 
 커밋하고 푸시했다. PR https://github.com/timonPark/issue-harness/pull/42
+
+### 2026-12-14 09:01 after 3. PR 확인
+
+사용자가 "네 머지해주세요"로 승인했다.
