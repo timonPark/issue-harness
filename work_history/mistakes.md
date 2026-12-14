@@ -23,3 +23,11 @@
 - What should have been done: pass arguments explicitly, use a function with "$@", or run the snippet with `bash -c`
 - Source: 0047-project-fields.md REFACTOR 2; issue #45 registration (conversation)
 - Rule that prevents it: none
+
+## 4. Wrote history entries after the fact instead of at each step
+
+- Situation: #48, a long translation; before 6 to before 9 were done but not recorded before starting the documents
+- What was done: went from before 5 straight into translating, and wrote the before 6–9 entries after the documents step, marked as late
+- What should have been done: add each entry when its step ends, before going on
+- Source: 0048-docs-english.md before 6 ("Written after the documents step")
+- Rule that prevents it: docs/issue-workflow/README.md "Rules for the whole workflow" → "Record"

@@ -6,7 +6,7 @@
 | Branch | issue/48-docs-english |
 | Category | DOCS |
 | Started | 2026-12-14 10:51 |
-| Finished | |
+| Finished | 2026-12-14 11:32 |
 | PR | https://github.com/timonPark/issue-harness/pull/54 |
 
 ## Pauses
@@ -94,3 +94,18 @@ Committed and pushed. PR https://github.com/timonPark/issue-harness/pull/54. Com
 ### 2026-12-14 11:32 after 3. PR review
 
 The user approved with "Yes, please merge".
+
+### 2026-12-14 11:32 after 4. Merge
+
+pr view 54 → MERGEABLE. After gh pr merge 54 --squash, state → MERGED.
+
+### 2026-12-14 11:32 after 5. Retrospective
+
+None.
+
+Not raised:
+- Wrote before 6–9 after the documents step: my mistake; the "Record" rule already says to add an entry when each step ends. Added to the mistake book as entry 4.
+
+### 2026-12-14 11:32 after 6. Final record
+
+PR #54 merged. Workflow documents, diagrams, snippet, skills and CLAUDE.md are English on main, with the always-English rule.
