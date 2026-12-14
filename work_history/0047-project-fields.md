@@ -13,7 +13,7 @@
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
-| 2026-12-14 10:45 | after 3. Waiting for PR review | |
+| 2026-12-14 10:45 | after 3. Waiting for PR review | 2026-12-14 10:50 |
 
 ## History
 
@@ -116,3 +116,7 @@ Hangul grep on this record → 0.
 ### 2026-12-14 10:45 after 2. Commit · push · PR
 
 Committed and pushed. PR https://github.com/timonPark/issue-harness/pull/53
+
+### 2026-12-14 10:50 after 3. PR review
+
+The user asked why the review verdict table was shown, then approved with "Yes, do that and merge". From now on review verdicts stay in the record; only unapplied findings are mentioned.
