@@ -7,12 +7,13 @@
 | Category | REFACTOR |
 | Started | 2026-12-14 10:33 |
 | Finished | |
-| PR | |
+| PR | https://github.com/timonPark/issue-harness/pull/52 |
 
 ## Pauses
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
+| 2026-12-14 10:38 | after 3. Waiting for PR review | |
 
 ## History
 
@@ -125,3 +126,7 @@ Output: English record format → work_history/README.md "Format"; this record u
 ### 2026-12-14 10:38 after 1. Tests and checks pass (correction)
 
 The entry above first quoted the old Korean heading; replaced it with "section headings" so the record has no Hangul (Hangul grep → 0). Nothing else changed.
+
+### 2026-12-14 10:38 after 2. Commit · push · PR
+
+Committed and pushed. PR https://github.com/timonPark/issue-harness/pull/52
