@@ -84,9 +84,9 @@ flowchart LR
 ```mermaid
 stateDiagram-v2
   state "In Progress" as InProgress
-  [*] --> Todo: 등록 9단계 · 시작일과 마감일
-  Todo --> InProgress: before 5단계 · 실제 시작일
-  InProgress --> Done: after 7단계 · 실제 완료일
+  [*] --> Todo: 등록 9단계 · Start date, Target date
+  Todo --> InProgress: before 5단계 · Actual start
+  InProgress --> Done: after 7단계 · Actual finish
   Done --> [*]
 ```
 

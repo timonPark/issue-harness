@@ -144,13 +144,13 @@ flowchart LR
    ```bash
    gh auth refresh -s project
    gh project create --owner <소유자> --title "<프로젝트 이름>"
-   for name in 시작일 마감일 "실제 시작일" "실제 완료일"; do
+   for name in "Start date" "Target date" "Actual start" "Actual finish"; do
      gh project field-create <프로젝트 번호> --owner <소유자> --name "$name" --data-type DATE
    done
    gh project link <프로젝트 번호> --owner <소유자> --repo <소유자>/<저장소>
    ```
 
-   그다음 `scripts/project-status.sh` 맨 위의 `OWNER` 와 `PROJECT_NUMBER` 를 채운다. 칸반보드(상태로 묶기), WBS(로드맵 보기: 시작일·마감일), 대시보드(인사이트) 화면은 GitHub 웹에서 보기를 더해 만든다.
+   그다음 `scripts/project-status.sh` 맨 위의 `OWNER` 와 `PROJECT_NUMBER` 를 채운다. 칸반보드(상태로 묶기), WBS(로드맵 보기: `Start date`·`Target date`), 대시보드(인사이트) 화면은 GitHub 웹에서 보기를 더해 만든다.
 
 4. **확인한다.** 아무 이슈 하나로 `scripts/project-status.sh <번호> todo 2026-01-01 2026-01-02` 를 돌려 프로젝트에 들어가는지 본다.
 
@@ -159,7 +159,7 @@ flowchart LR
 이미 설치한 저장소에 이 템플릿의 변경을 받는다.
 
 1. 설치 1단계의 복사 명령을 다시 돌린다. `docs`, `scripts`, `.claude`, `CLAUDE-snippet.md`, `work_history/README.md` 가 새것으로 바뀐다. `CLAUDE.md` 와 `work_history/` 의 이슈 기록, 실수 문제집(`mistakes.md`)은 건드리지 않는다.
-2. 복사가 `scripts/project-status.sh` 를 덮어쓰므로, 맨 위의 `OWNER` 와 `PROJECT_NUMBER` 를 다시 채운다 (GitHub 프로젝트를 쓰지 않으면 건너뛴다).
+2. 복사가 `scripts/project-status.sh` 를 덮어쓰므로, 맨 위의 `OWNER` 와 `PROJECT_NUMBER` 를 다시 채운다 (GitHub 프로젝트를 쓰지 않으면 건너뛴다). 날짜 필드를 한국어 이름(시작일, 마감일, 실제 시작일, 실제 완료일)으로 만든 프로젝트는, GitHub 웹의 프로젝트 설정에서 필드 이름을 각각 `Start date`, `Target date`, `Actual start`, `Actual finish` 로 바꾼다. 바꾸지 않으면 스크립트가 찾지 못한 필드와 프로젝트의 필드 목록을 알리고, 이슈를 프로젝트에 넣기 전에 멈춘다. `Status` 선택지(Todo, In Progress, Done)가 없을 때도 같다.
 3. `git diff CLAUDE-snippet.md` 로 "이슈 워크플로우 설정" 표에 새 항목이 생겼는지 본다. 생겼으면 `CLAUDE.md` 의 표에 그 항목을 더해 채운다.
 4. `CLAUDE.md` 에 스니펫을 붙여 넣어 설치한 저장소는 한 번만 바꾼다: 붙여 넣은 규칙을 지우고 `@CLAUDE-snippet.md` 한 줄을 넣는다. 채운 설정 표는 남긴다.
 

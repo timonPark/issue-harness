@@ -1,19 +1,25 @@
 #!/usr/bin/env bash
-# GitHub 프로젝트에서 이슈 하나의 상태를 바꾼다. 칸반보드, WBS, 대시보드가 이 값으로 그려진다.
-# 사용: scripts/project-status.sh <이슈 번호> todo <시작일> <마감일>
-#       scripts/project-status.sh <이슈 번호> in-progress
-#       scripts/project-status.sh <이슈 번호> done
-#   todo         프로젝트에 넣고 Todo 로 두며, 계획한 시작일과 마감일(YYYY-MM-DD)을 채운다
-#   in-progress  In Progress 로 바꾸고, 실제 시작일이 비어 있으면 오늘로 채운다
-#   done         Done 으로 바꾸고 실제 완료일을 오늘로 채운다
+# Change one issue's state in the GitHub project. The board, WBS and dashboard views are drawn from these values.
+# Usage: scripts/project-status.sh <issue number> todo <start date> <target date>
+#        scripts/project-status.sh <issue number> in-progress
+#        scripts/project-status.sh <issue number> done
+#   todo         add to the project as Todo and fill the planned Start date and Target date (YYYY-MM-DD)
+#   in-progress  set to In Progress and fill Actual start with today if it is empty
+#   done         set to Done and fill Actual finish with today
 set -euo pipefail
 
-# 설치할 때 채운다: 프로젝트 소유자(사용자 또는 조직)와 프로젝트 번호(프로젝트 주소의 마지막 숫자)
+# Fill in when installing: the project owner (user or organization) and the project number (the last number in the project url)
 OWNER=""
 PROJECT_NUMBER=""
 
+# Date field names in the project. The install step in README.md creates them with these names.
+START_FIELD="Start date"
+TARGET_FIELD="Target date"
+ACTUAL_START_FIELD="Actual start"
+ACTUAL_FINISH_FIELD="Actual finish"
+
 if [[ -z "$OWNER" || -z "$PROJECT_NUMBER" ]]; then
-  echo "scripts/project-status.sh 맨 위의 OWNER 와 PROJECT_NUMBER 를 채워야 한다" >&2
+  echo "Fill in OWNER and PROJECT_NUMBER at the top of scripts/project-status.sh" >&2
   exit 2
 fi
 
@@ -22,12 +28,35 @@ status_name() {
     todo) echo "Todo" ;;
     in-progress) echo "In Progress" ;;
     done) echo "Done" ;;
-    *) echo "상태는 todo, in-progress, done 중 하나다: $1" >&2; exit 2 ;;
+    *) echo "The status must be one of todo, in-progress, done: $1" >&2; exit 2 ;;
   esac
 }
 
 field_id() {
   jq -r --arg name "$1" '.fields[] | select(.name == $name) | .id' <<<"$FIELDS"
+}
+
+# Fail before changing anything if a field the command needs is missing, and list the fields the project has.
+require_fields() {
+  local name missing=()
+  for name in "$@"; do
+    [[ -n "$(field_id "$name")" ]] || missing+=("$name")
+  done
+  if ((${#missing[@]} > 0)); then
+    echo "Project field not found: $(printf "'%s' " "${missing[@]}")" >&2
+    echo "Fields in the project: $(jq -r '[.fields[].name] | join(", ")' <<<"$FIELDS")" >&2
+    echo "Rename or create the fields as in the install step of README.md" >&2
+    exit 2
+  fi
+}
+
+# Fail before changing anything if the Status field has no option with this name.
+require_status_option() {
+  if [[ -z "$(status_option_id "$1")" ]]; then
+    echo "Status option not found: '$1'" >&2
+    echo "Status options in the project: $(jq -r '[.fields[] | select(.name == "Status") | .options[]?.name] | join(", ")' <<<"$FIELDS")" >&2
+    exit 2
+  fi
 }
 
 status_option_id() {
@@ -57,7 +86,7 @@ today() {
 require_planned_dates() {
   local date_pattern='^[0-9]{4}-[0-9]{2}-[0-9]{2}$'
   if [[ ! "${1:-}" =~ $date_pattern || ! "${2:-}" =~ $date_pattern || "$1" > "$2" ]]; then
-    echo "todo 에는 시작일과 마감일을 YYYY-MM-DD 로 주고, 시작일이 마감일보다 늦지 않아야 한다" >&2
+    echo "todo needs a start date and a target date as YYYY-MM-DD, and the start date must not be after the target date" >&2
     exit 2
   fi
 }
@@ -72,18 +101,24 @@ main() {
   local issue_number="$1" status
   status="$(status_name "$2")"
   if [[ "$2" == "todo" ]]; then require_planned_dates "${3:-}" "${4:-}"; fi
-  FIELDS="$(gh project field-list "$PROJECT_NUMBER" --owner "$OWNER" --format json)"
+  FIELDS="$(gh project field-list "$PROJECT_NUMBER" --owner "$OWNER" --limit 100 --format json)"
+  case "$2" in
+    todo) require_fields Status "$START_FIELD" "$TARGET_FIELD" ;;
+    in-progress) require_fields Status "$ACTUAL_START_FIELD" ;;
+    done) require_fields Status "$ACTUAL_FINISH_FIELD" ;;
+  esac
+  require_status_option "$status"
   PROJECT_ID="$(gh project view "$PROJECT_NUMBER" --owner "$OWNER" --format json --jq .id)"
   ITEM_ID="$(add_issue_to_project "$issue_number")"
   set_status "$status"
-  if [[ "$2" == "todo" ]]; then set_date 시작일 "$3"; set_date 마감일 "$4"; fi
-  if [[ "$2" == "in-progress" && -z "$(date_value '실제 시작일')" ]]; then set_date '실제 시작일' "$(today)"; fi
-  if [[ "$2" == "done" ]]; then set_date '실제 완료일' "$(today)"; fi
+  if [[ "$2" == "todo" ]]; then set_date "$START_FIELD" "$3"; set_date "$TARGET_FIELD" "$4"; fi
+  if [[ "$2" == "in-progress" && -z "$(date_value "$ACTUAL_START_FIELD")" ]]; then set_date "$ACTUAL_START_FIELD" "$(today)"; fi
+  if [[ "$2" == "done" ]]; then set_date "$ACTUAL_FINISH_FIELD" "$(today)"; fi
   echo "#$issue_number → $status"
 }
 
 if [[ $# -ne 2 && $# -ne 4 ]]; then
-  echo "사용: scripts/project-status.sh <이슈 번호> <todo <시작일> <마감일>|in-progress|done>" >&2
+  echo "Usage: scripts/project-status.sh <issue number> <todo <start date> <target date>|in-progress|done>" >&2
   exit 2
 fi
 main "$@"
