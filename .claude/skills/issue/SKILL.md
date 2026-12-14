@@ -1,14 +1,14 @@
 ---
 name: issue
-description: GitHub 이슈 하나를 이슈 처리 워크플로우(before → 분기 → after)로 처리한다. 사용법 /issue <이슈 번호>
+description: Process one GitHub issue with the issue workflow (before → branch → after). Usage /issue <issue number>
 disable-model-invocation: true
 ---
 
-인자로 받은 이슈 번호를 이슈 처리 워크플로우로 처리한다. 인자가 없으면 번호를 여쭌다.
+Process the issue number given as the argument with the issue workflow. Without an argument, ask for the number.
 
-1. `docs/issue-workflow/README.md` 와 `work_history/README.md` 를 읽는다.
-2. `work_history/` 에 이 이슈 번호의 기록 파일이 있는지 확인한다.
-   - 없으면 before 1단계부터 시작한다.
-   - 있으면 그 파일의 마지막 이력과 중단 표를 읽고, 재개 시간을 채운 뒤 멈춘 단계부터 잇는다.
-3. 워크플로우 문서의 순서대로 진행한다. 각 단계의 "끝난 상태"가 되면 이력을 덧붙이고 다음 단계로 간다.
-4. 문서가 정한 멈추는 지점에서는 중단 표를 적고, 무엇을 기다리는지 한 줄로 알린 뒤 멈춘다.
+1. Read `docs/issue-workflow/README.md` and `work_history/README.md`.
+2. Check whether `work_history/` has a record file for this issue number.
+   - If not, start from before 1.
+   - If so, read its last history entry and pauses table, fill the resume time, and continue from the step where it stopped.
+3. Follow the workflow document's order. When a step reaches its "Done when", add a history entry and go to the next.
+4. At the stops the document defines, write the pauses table, say in one line what you are waiting for, and stop.

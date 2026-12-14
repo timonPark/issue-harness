@@ -1,85 +1,85 @@
-# 구조 점검
+# Structure review
 
-이슈 등록, 이슈 처리에 이은 세 번째 프로세스다. 코드 전체를 훑어 **깊게 만들 후보**를 찾아 보고서로 보여 준다. 코드는 고치지 않는다. 고칠 후보는 사용자가 고르고, 이슈 등록 프로세스가 `REFACTOR` 이슈로 만든다.
+The third process after issue registration and issue processing. Read through the whole code to find **candidates to deepen** and show them in a report. It does not change code. The user picks candidates to fix, and the registration process turns them into `REFACTOR` issues.
 
-코드 리뷰는 이슈 하나의 변경만 보고, 회고는 일하는 환경(문서, 규칙, 도구)을 본다. 구조 점검은 여러 이슈가 쌓인 뒤의 코드 전체를 본다.
+Code review looks at one issue's change only, and the retrospective looks at the working environment (documents, rules, tools). The structure review looks at the whole code after several issues have piled up.
 
-이 문서에서 **설정**은 `CLAUDE.md` 의 "이슈 워크플로우 설정" 표다.
+In this document, **settings** means the "Issue workflow settings" table in `CLAUDE.md`.
 
-## 쓰는 말
+## Terms
 
-- **모듈**: 쓰는 쪽이 아는 겉(인터페이스)과 그 뒤의 구현이 있는 묶음. 함수, 파일, 패키지 모두 모듈이다.
-- **인터페이스**: 쓰는 쪽이 이 모듈을 바르게 쓰려고 알아야 하는 모든 것. 타입뿐 아니라 부르는 순서, 실패하는 방식, 미리 해 둘 설정까지.
-- **깊은 모듈**: 쓰는 쪽이 알아야 할 것은 적고 뒤에서 하는 일은 많은 묶음. 쓰는 쪽은 적게 배우고 많이 얻고, 고치는 쪽은 한 곳만 고친다.
-- **얕은 모듈**: 알아야 할 것이 하는 일만큼 많은 묶음. 지나가기만 하거나, 쓰는 쪽이 안쪽 사정을 알아야 한다.
-- **삭제 시험**: 그 모듈을 지운다고 생각해 본다. 복잡함이 같이 사라지면 지나가기만 하던 것이고, 쓰는 곳마다 복잡함이 다시 생기면 제 몫을 하던 것이다.
+- **Module**: a unit with an outside the caller knows (the interface) and an implementation behind it. Functions, files and packages are all modules.
+- **Interface**: everything a caller must know to use the module correctly. Not just types, but call order, how it fails, and setup needed beforehand.
+- **Deep module**: a unit where the caller needs to know little and a lot happens behind it. The caller learns little and gets much; the maintainer changes one place.
+- **Shallow module**: a unit where what must be known is as large as what it does. It only passes things through, or the caller has to know its insides.
+- **Deletion test**: imagine deleting the module. If the complexity disappears with it, it was only passing things through; if the complexity reappears at every caller, it was doing its job.
 
-## 언제 돌리는가
+## When to run
 
-마일스톤의 마지막 이슈를 닫아 "마일스톤을 닫을 수 있게 됐다"고 알릴 때 함께 돌린다. 그리고 사용자가 원할 때 `/structure` 로 부른다. 설정의 "마일스톤"이 `없음` 이면 `/structure` 로만 부른다.
+Run it together when you announce that a milestone can be closed after closing its last issue. Also run it when the user calls `/structure`. If the "Milestones" setting is `none`, run it only through `/structure`.
 
-## 순서
+## Order
 
-| # | 단계 | 하는 일 | 끝난 상태 |
+| # | Step | What to do | Done when |
 |---|---|---|---|
-| 1 | 읽기 | 설정의 "구조 점검 범위"에 적힌 경계 문서를 읽고, 소스와 테스트 폴더를 끝까지 읽는다 (만들어 낸 파일은 읽지 않는다). `git log --stat` 으로 직전 구조 점검 이후(첫 점검이면 전체) 이슈들이 함께 고친 파일을 본다 | 모듈마다 쓰는 쪽이 무엇을 알아야 하는지 말할 수 있다 |
-| 2 | 후보 찾기 | 아래 "후보를 찾는 기준"으로 후보를 모은다 | 후보 목록, 또는 "후보 없음" |
-| 3 | 후보 걸러내기 | 후보마다 삭제 시험을 하고(모을 모듈이 아직 없으면, 흩어진 곳을 하나로 모았을 때 쓰는 쪽에서 사라지는 줄과 지식을 적는다), 아래 "후보가 아닌 것"에 걸리는 것을 뺀다. 남은 후보에 추천 강도를 붙인다 | 후보마다 근거와 추천 강도가 있다 |
-| 4 | 보고서 | 아래 양식으로 보여 준다. 강한 것부터 적는다 | 사용자가 보고서를 봤다 |
-| 5 | 선택 대기 | 멈추고 사용자가 후보를 고르기를 기다린다. 고르지 않아도 된다 | 사용자가 고른 후보, 또는 "고르지 않음" |
-| 6 | 모양 정하기 | 고른 후보마다 바뀐 뒤의 인터페이스를 사용자와 대화로 정한다 | 후보마다 정한 모양이 있다 |
-| 7 | 등록으로 넘기기 | 정한 모양을 입력으로 [이슈 등록](registration.md)을 시작한다. 하위 이슈의 공통코드는 `REFACTOR` 다 | 등록 프로세스가 끝났다 |
+| 1 | Read | Read the boundary documents in the "Structure review scope" setting, and read the source and test folders to the end (not generated files). With `git log --stat`, look at the files issues changed together since the last structure review (everything on the first review) | For each module, you can say what a caller must know |
+| 2 | Find candidates | Collect candidates with "How to find candidates" below | A candidate list, or "no candidates" |
+| 3 | Filter candidates | Run the deletion test on each (if the module to gather into does not exist yet, write the lines and knowledge that disappear from callers when the scattered places are gathered into one), and drop those that hit "Not candidates" below. Give the remaining ones a recommendation strength | Each candidate has grounds and a strength |
+| 4 | Report | Show it in the template below, strongest first | The user has seen the report |
+| 5 | Wait for a choice | Stop and wait for the user to pick candidates. They may pick none | The candidates the user picked, or "none picked" |
+| 6 | Shape | For each picked candidate, decide the interface after the change in conversation with the user | Each candidate has a decided shape |
+| 7 | Hand over to registration | Start [issue registration](registration.md) with the decided shape as input. The sub-issues' category code is `REFACTOR` | The registration process is done |
 
-- 마일스톤을 마칠 때 돌린 점검에서 등록한 `REFACTOR` 이슈는 다음 마일스톤의 첫 이슈보다 먼저 처리한다. 등록할 때 다음 마일스톤의 이슈들을 막는 이슈로 걸지는 않고, 다음 이슈를 추천할 때 먼저 추천한다.
-- 이 프로세스는 `work_history` 기록을 만들지 않는다. 남는 것은 보고서와 등록된 이슈다.
+- `REFACTOR` issues registered from a review run at the end of a milestone are processed before the next milestone's first issue. They are not set as blockers of the next milestone's issues at registration; they are recommended first when recommending the next issue.
+- This process does not create a `work_history` record. What remains is the report and the registered issues.
 
-## 후보를 찾는 기준
+## How to find candidates
 
-실제 코드에서 보이는 것만 근거로 삼는다. 근거마다 `파일:줄` 을 단다.
+Use only what is visible in the real code as grounds. Give `file:line` for each.
 
-1. **쓰는 쪽에 퍼진 순서**: 같은 호출 순서나 같은 지식(예: 읽고, 검사하고, 저장하고, 커밋)이 두 파일 이상에서 되풀이된다. 그 순서를 모듈 안으로 들이면 쓰는 쪽이 줄어든다. 테스트도 쓰는 쪽이다: 같은 준비(설정 바꾸기, 요청 도구 만들기)가 여러 테스트 파일에 따로 있으면 해당한다.
-2. **지나가기만 하는 모듈**: 인자를 그대로 넘기거나 이름만 바꿔 부른다. 삭제 시험에서 복잡함이 사라진다.
-3. **흩어진 변경**: 한 가지를 바꾸려고 여러 파일을 함께 고친 이슈가 되풀이된다 (`git log --stat`). 그 지식이 한 곳에 모이지 않았다는 뜻이다. 세로로 자른 이슈가 여러 층(예: 서버, 만들어 낸 타입, 화면)을 함께 고치는 것은 정해진 일이라 세지 않는다.
-4. **겉을 넘는 테스트**: 테스트가 인터페이스가 아닌 안쪽 함수를 바꿔 끼우거나(목, 몽키패치), 시험만을 위한 경로나 상태를 만들어야 한다. 모듈의 모양이 테스트할 동작과 맞지 않는다는 뜻이다.
-5. **문서의 경계와 어긋남**: 설정의 "구조 점검 범위"에 적힌 경계 문서(구성 요소의 역할, 모듈 사이의 규칙)와 코드가 다르다.
+1. **An order spread over callers**: the same call order or the same knowledge (for example read, check, save, commit) repeats in two or more files. Moving that order into a module shrinks the callers. Tests are callers too: the same setup (changing settings, building request helpers) in several test files counts.
+2. **A module that only passes through**: it hands arguments on as they are, or calls something under another name. The complexity disappears in the deletion test.
+3. **Scattered changes**: issues that changed several files together to change one thing keep recurring (`git log --stat`). That knowledge was not gathered in one place. A vertically cut issue changing several layers together (for example server, generated types, screen) is expected and not counted.
+4. **Tests that reach past the outside**: tests swap inner functions rather than the interface (mocks, monkeypatching), or need paths or state that exist only for testing. The module's shape does not match the behaviour to test.
+5. **Mismatch with the documented boundaries**: the code differs from the boundary documents in the "Structure review scope" setting (component roles, rules between modules).
 
-## 후보가 아닌 것
+## Not candidates
 
-- 쓰는 곳이 하나뿐인 곳에 추상화를 더하자는 것 (추상화는 쓰는 곳이 둘이 되었을 때). 단, 문서가 처음부터 여러 구현을 두기로 정한 곳은 예외다.
-- 지금 마일스톤보다 뒤의 기능을 위한 확장 지점.
-- 함수 길이, 타입, 이름처럼 검사기와 코드 리뷰가 잡는 것. 한 파일 안에서 끝나는 중복도 코드 리뷰의 몫이다.
-- 이미 열린 이슈가 다루는 것 (`gh issue list --state open` 으로 확인한다). 열린 이슈가 일부만 다루면 후보로 남기고, 그 이슈가 무엇을 다루고 무엇을 다루지 않는지 근거에 적는다.
+- Adding an abstraction where there is only one caller (abstract when there are two). Except where the documents decided from the start to have several implementations.
+- Extension points for features later than the current milestone.
+- What linters and code review catch, like function length, types and names. Duplication within one file is code review's job too.
+- What an open issue already covers (check with `gh issue list --state open`). If an open issue covers only part, keep the candidate and write in the grounds what that issue covers and what it does not.
 
-## 추천 강도
+## Recommendation strength
 
-| 강도 | 뜻 |
+| Strength | Meaning |
 |---|---|
-| 강함 | 같은 지식이 세 파일 이상에 있다. 또는 두 파일에 있고, 열린 이슈나 다음 마일스톤이 같은 모양을 또 쓸 것이 문서에서 보인다 |
-| 살펴볼 만함 | 같은 지식이 두 파일에 있고, 그 밖의 조건이 없다 |
-| 추측 | 지금 코드의 근거는 한 곳 이하이고, 다음 마일스톤의 이슈가 이 자리를 넓힐 것이 문서(설계 문서, 열린 이슈)에서만 보인다 |
+| Strong | The same knowledge is in three or more files. Or it is in two files and the documents show that an open issue or the next milestone will use the same shape again |
+| Worth a look | The same knowledge is in two files, with no other condition |
+| Speculative | The current code has grounds in one place or fewer, and only the documents (design documents, open issues) show that the next milestone's issues will widen this spot |
 
-두 강도에 걸리면 높은 쪽을 붙인다.
+If two strengths apply, use the higher.
 
-## 보고서 양식
+## Report template
 
 ```markdown
-## 구조 점검 <YYYY-MM-DD> (<마일스톤을 마칠 때면 마일스톤 이름, 그 밖에는 /structure>)
+## Structure review <YYYY-MM-DD> (<milestone name when finishing a milestone, otherwise /structure>)
 
-살펴본 범위: <읽은 폴더, git log 의 범위>
+Scope: <folders read, git log range>
 
-### 1. <후보 이름> — <강함 · 살펴볼 만함 · 추측>
+### 1. <candidate name> — <Strong · Worth a look · Speculative>
 
-- 지금: <쓰는 쪽이 알아야 하는 것. 근거 파일:줄>
-- 바뀐 뒤: <쓰는 쪽이 알아야 하는 것이 무엇으로 줄어드는가. 인터페이스의 모양>
-- 근거: <위 기준의 몇 번. 삭제 시험의 결과>
-- 얻는 것: <쓰는 쪽, 고치는 쪽, 테스트에서 무엇이 줄어드는가>
-- 비용과 위험: <고칠 파일, 바뀌는 테스트, 설정의 "가장 위험한 실패"에 닿는지>
+- Now: <what a caller must know. Grounds file:line>
+- After: <what a caller must know shrinks to. The interface's shape>
+- Grounds: <which criterion above. The deletion test's result>
+- Gains: <what shrinks for callers, maintainers and tests>
+- Cost and risk: <files to change, tests that change, whether it touches the "Riskiest failure" setting>
 
-(후보가 없으면) 후보 없음. <살펴본 것과 그렇게 본 이유 한두 줄>
+(If there are no candidates) No candidates. <What was looked at and why, in one or two lines>
 
-### 뺀 것
+### Dropped
 
-- <찾았지만 "후보가 아닌 것"으로 뺀 것과 그 이유. 없으면 "없음">
+- <what was found but dropped as "Not candidates", and why. "none" if none>
 
-고를 후보가 있으면 번호로 알려 주세요. 고르지 않아도 됩니다.
+If there are candidates you want, reply with their numbers. You do not have to pick any.
 ```

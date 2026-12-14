@@ -1,93 +1,93 @@
-# 이슈 처리 워크플로우 그림
+# Issue workflow diagram
 
-[이슈 처리 워크플로우](../issue-workflow/README.md)를 그림으로 옮긴 것이다. 글과 그림이 어긋나면 글을 따른다.
+[Issue workflow](../issue-workflow/README.md) as a diagram. If the text and the diagram differ, follow the text.
 
-노란 칸은 사용자를 기다리며 멈추는 곳이다.
+Yellow boxes are where it stops and waits for the user.
 
-## 전체 흐름
+## Whole flow
 
 ```mermaid
 flowchart TD
-  START(["/issue 번호"]) --> B1
+  START(["/issue number"]) --> B1
 
-  subgraph BEFORE["before (공통)"]
-    B1["1. 이슈 식별자 받기"] --> B2["2. 이슈 읽기"]
-    B2 --> B3["3. 브랜치 생성"] --> B4["4. 체크아웃"] --> B5["5. 기록 생성 · 진행 표시"]
-    B5 --> B6["6. 브레인스토밍"] --> B7["7. 카테고리 확정"] --> B8["8. 과거 기록 확인"] --> B9["9. 플랜 작성"]
+  subgraph BEFORE["before (common)"]
+    B1["1. Receive the issue identifier"] --> B2["2. Read the issue"]
+    B2 --> B3["3. Create the branch"] --> B4["4. Check out"] --> B5["5. Create the record · mark in progress"]
+    B5 --> B6["6. Brainstorming"] --> B7["7. Confirm the category"] --> B8["8. Check past records"] --> B9["9. Write the plan"]
   end
 
-  B2 -. "에픽 · 막는 이슈가 열림 · 관문에 걸림" .-> HALT(["멈추고 알림"])
-  B3 -. "커밋하지 않은 변경" .-> HALT
-  B6 -. "사용자만 정할 것 · 화면의 어색한 곳" .-> ASK{{"답 대기"}}
+  B2 -. "epic · open blocker · gated" .-> HALT(["Stop and say so"])
+  B3 -. "uncommitted changes" .-> HALT
+  B6 -. "user-only decision · awkward spot on screen" .-> ASK{{"Waiting for an answer"}}
   ASK --> B6
 
-  B9 --> CAT{"공통코드"}
-  CAT -->|FEAT| FEAT["TDD → 검사 → 실제 확인 → 리뷰 → 검증 → 반영"]
-  FEAT -. "되돌릴 수 없는 동작" .-> REALW{{"실제 환경 전 확인 대기"}}
+  B9 --> CAT{"Category code"}
+  CAT -->|FEAT| FEAT["TDD → checks → real check → review → verify → apply"]
+  FEAT -. "irreversible action" .-> REALW{{"Waiting before the real environment"}}
   REALW --> FEAT
-  CAT -->|FIX| FIXW{{"버그 재현 대기"}} --> FIX["수정 → 검사 → 리뷰 → 검증 → 반영"]
-  CAT -->|REFACTOR| REF["리팩토링 → 검사 → 리뷰 → 검증 → 반영"]
-  CAT -->|DATA| DATA["데이터패치"] --> DATAW{{"완료 확인 대기"}}
-  CAT -->|DOCS| DOCS["문서 작성"]
-  CAT -->|CHORE| CHORE["환경설정"]
-  CHORE -->|사용자가 한 일 있음| CHOREW{{"완료 확인 대기"}}
-  CAT -->|RESEARCH| RES["조사 · 탐색"] --> RESW{{"완료 확인 대기"}}
-  CAT -. "FEAT · FIX · REFACTOR 에 수치 목표" .-> MEASURE["잴 방법 만들기 → 이전 값 기록<br/>절을 마치면 같은 방법으로 이후 값"]
-  RES -. "탐색" .-> EXPL(["explore 브랜치에 남김<br/>PR · 머지 · 삭제 안 함"])
+  CAT -->|FIX| FIXW{{"Waiting for bug reproduction"}} --> FIX["fix → checks → review → verify → apply"]
+  CAT -->|REFACTOR| REF["refactor → checks → review → verify → apply"]
+  CAT -->|DATA| DATA["Data patch"] --> DATAW{{"Waiting for completion check"}}
+  CAT -->|DOCS| DOCS["Write the documents"]
+  CAT -->|CHORE| CHORE["Set up the environment"]
+  CHORE -->|user did something| CHOREW{{"Waiting for completion check"}}
+  CAT -->|RESEARCH| RES["Research · exploration"] --> RESW{{"Waiting for completion check"}}
+  CAT -. "numeric goal in FEAT · FIX · REFACTOR" .-> MEASURE["Make it measurable → record the before value<br/>after the section, the after value the same way"]
+  RES -. "exploration" .-> EXPL(["Kept on an explore branch<br/>no PR · no merge · not deleted"])
 
   FEAT & FIX & REF & DATAW & DOCS & CHOREW & RESW --> A1
-  CHORE -->|사용자가 한 일 없음| A1
+  CHORE -->|user did nothing| A1
 
-  subgraph AFTER["after (공통)"]
-    A1["1. 테스트·검사 통과"] --> A2["2. 커밋 · 푸시 · PR"] --> A3{{"3. PR 확인 대기"}}
-    A3 -->|의견 없음| A4["4. 머지"] --> A5["5. 회고"] --> A6["6. 최종 기록"]
-    A6 --> A7["7. 이슈 닫기 · 완료 표시"] --> A8["8. 원래 브랜치로"] --> A9["9. 브랜치 삭제"]
+  subgraph AFTER["after (common)"]
+    A1["1. Tests and checks pass"] --> A2["2. Commit · push · PR"] --> A3{{"3. Waiting for PR review"}}
+    A3 -->|no feedback| A4["4. Merge"] --> A5["5. Retrospective"] --> A6["6. Final record"]
+    A6 --> A7["7. Close the issue · mark done"] --> A8["8. Back to the original branch"] --> A9["9. Delete the branch"]
   end
-  A3 -->|추가 의견| A1
+  A3 -->|more feedback| A1
   A4 -. "CONFLICTING" .-> HALT
-  A1 -. "문서 · 규칙을 고친 이슈" .-> GRADE["실수 문제집으로 채점<br/>막힘 · 안 막힘을 기록에"]
-  A5 -. "에이전트의 실수가 있었음" .-> MISTAKES["실수 문제집에 쌓기<br/>work_history/mistakes.md"]
+  A1 -. "issue changed docs · rules" .-> GRADE["Grade with the mistake book<br/>blocked · not blocked in the record"]
+  A5 -. "the agent made a mistake" .-> MISTAKES["Add to the mistake book<br/>work_history/mistakes.md"]
 
-  A9 --> FINISH(["끝: 회고 제안 · 탐색의 제안 목록 · 닫을 수 있는 마일스톤 알림"])
-  A7 -. "마일스톤의 마지막 이슈" .-> STRUCT(["구조 점검"])
+  A9 --> FINISH(["End: retrospective proposals · exploration proposals · milestones that can close"])
+  A7 -. "last issue of a milestone" .-> STRUCT(["Structure review"])
 
   classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
   class ASK,FIXW,DATAW,CHOREW,RESW,REALW,A3 wait
 ```
 
-마일스톤의 마지막 이슈를 닫으면 구조 점검을 함께 돌린다. 그 흐름은 [structure-review.md](structure-review.md) 에 있다.
+When the last issue of a milestone is closed, the structure review runs too. Its flow is in [structure-review.md](structure-review.md).
 
-## 멈췄다 다시 시작할 때
-
-```mermaid
-flowchart LR
-  CALL(["/issue 번호"]) --> HAS{"work_history 에<br/>기록 파일이 있는가"}
-  HAS -->|없음| NEW["before 1단계부터"]
-  HAS -->|있음| RESUME["중단 표에 재개 시간을 적고<br/>마지막 이력의 다음 단계부터"]
-```
-
-## 코드 리뷰 (FEAT · FIX · REFACTOR)
+## Resuming after a stop
 
 ```mermaid
 flowchart LR
-  DIFF["작업 브랜치의 변경 전체"] --> R1["Claude Code<br/>새 서브에이전트"]
-  DIFF --> R2["설정에 더한<br/>리뷰 도구"]
-  R1 & R2 --> VERIFY{"지적마다 검증<br/>사실인가 · 범위 안인가 · 문서에 맞는가"}
-  VERIFY -->|적합| APPLY["반영"]
-  VERIFY -->|부적합| SKIP["이유를 기록"]
+  CALL(["/issue number"]) --> HAS{"Is there a record file<br/>in work_history?"}
+  HAS -->|no| NEW["From before 1"]
+  HAS -->|yes| RESUME["Write the resume time in the pauses table<br/>and continue after the last history entry"]
 ```
 
-리뷰 도구가 둘 이상이면 서로의 결과를 모르는 채로 동시에 돌린다.
+## Code review (FEAT · FIX · REFACTOR)
 
-## GitHub 프로젝트의 상태
+```mermaid
+flowchart LR
+  DIFF["Whole change on the work branch"] --> R1["Claude Code<br/>new subagent"]
+  DIFF --> R2["Review tools<br/>added in settings"]
+  R1 & R2 --> VERIFY{"Verify each finding<br/>true? · in scope? · fits the documents?"}
+  VERIFY -->|valid| APPLY["Apply"]
+  VERIFY -->|not valid| SKIP["Record the reason"]
+```
+
+With two or more review tools, they run at the same time without knowing each other's results.
+
+## GitHub project status
 
 ```mermaid
 stateDiagram-v2
   state "In Progress" as InProgress
-  [*] --> Todo: 등록 9단계 · Start date, Target date
-  Todo --> InProgress: before 5단계 · Actual start
-  InProgress --> Done: after 7단계 · Actual finish
+  [*] --> Todo: registration step 9 · Start date, Target date
+  Todo --> InProgress: before 5 · Actual start
+  InProgress --> Done: after 7 · Actual finish
   Done --> [*]
 ```
 
-사용자를 기다리며 멈춘 동안에도 상태는 In Progress 그대로다. 멈춘 사유와 시간은 `work_history` 의 중단 표에 있다.
+While waiting for the user, the status stays In Progress. The reason and time of a stop are in the `work_history` pauses table.

@@ -1,66 +1,66 @@
-# 코드 리뷰, 리뷰 검증, 반영
+# Code review, review verification, applying
 
-`FEAT`, `FIX`, `REFACTOR` 가 지난다. 리뷰는 한 번 한다. **설정**은 `CLAUDE.md` 의 "이슈 워크플로우 설정" 표다.
+`FEAT`, `FIX` and `REFACTOR` go through this. The review runs once. **Settings** means the "Issue workflow settings" table in `CLAUDE.md`.
 
-## 코드 리뷰
+## Code review
 
-설정의 "코드 리뷰 도구"에 적힌 도구가 각각 작업 브랜치의 변경 전체(기본 브랜치와의 차이, 커밋하지 않은 것 포함)를 리뷰한다. 도구가 둘 이상이면 서로의 결과를 모르는 채로 동시에 돌린다.
+Each tool listed in the "Code review tools" setting reviews the whole change on the work branch (the difference from the default branch, including uncommitted changes). With two or more tools, run them at the same time without either knowing the other's result.
 
-- **Claude Code** (기본): 이 작업의 대화를 모르는 새 서브에이전트에게 맡긴다.
-- **그 밖의 도구**: 설정에 적힌 실행 명령으로 돌린다. 읽기 전용으로 돌리는 옵션이 있으면 쓰고, 없으면 실행 앞뒤로 `git status` 가 같은지 확인한다.
+- **Claude Code** (default): hand it to a new subagent that does not know this work's conversation.
+- **Other tools**: run them with the command in the settings. Use a read-only option if there is one; if not, check that `git status` is the same before and after.
 
-모든 도구에 같은 리뷰 지시를 준다. 아래 본보기에서 `<...>` 를 채운다. "특히 볼 것"에는 설정의 "가장 위험한 실패" 가운데 이 이슈에 닿는 것을 한 줄로 적는다.
+Give every tool the same review instructions. Fill the `<...>` in the template below. Under "especially", write in one line the part of the "Riskiest failure" setting that this issue touches.
 
 ```text
-이 저장소(<저장소 이름>)의 작업 브랜치 <브랜치> 의 변경을 코드 리뷰해 주세요. 코드와 파일은 고치지 말고 읽기만 하세요. 테스트와 검사도 돌리지 마세요: 리뷰가 둘 이상 동시에 돌면 같은 테스트 자원을 함께 써서 서로 깨뜨리고, 검사 결과는 이미 <기록 파일> 의 "테스트·검사 통과" 이력에 있습니다.
+Please review the changes on the work branch <branch> of this repository (<repository name>). Only read; do not change code or files. Do not run tests or checks either: two reviews running at once share test resources and break each other, and the check results are already in the "Tests and checks pass" entry of <record file>.
 
-리뷰 대상 확인 방법: 저장소 루트에서 `git diff <기본 브랜치>` 와 `git status` 를 보세요. 새로 만든(추적되지 않은) 파일은 본문을 직접 읽으세요: git status 에 ?? 로 나오는 파일 모두.
+How to see what to review: from the repository root, look at `git diff <default branch>` and `git status`. Read new (untracked) files directly: every file git status shows as ??.
 
-이슈: #<번호> "<제목>". 이슈 본문은 `gh issue view <번호>` 로 볼 수 있고, 브레인스토밍 결과와 플랜, 진행 기록은 <기록 파일> 에 있습니다. 프로젝트 규칙은 CLAUDE.md 에 있습니다.
+Issue: #<number> "<title>". The issue body is at `gh issue view <number>`; the brainstorming result, plan and progress are in <record file>. Project rules are in CLAUDE.md.
 
-볼 것:
-1. 이슈의 완료 기준을 채우는가
-2. 버그 (특히: <이 이슈에서 가장 위험한 실패>)
-3. CLAUDE.md 의 규칙과 코드 규칙(<코드 규칙이 있는 곳>) 위반
-4. 빠진 테스트
-5. 이 이슈가 내놓는 것(모양, 이름, 동작)이, 그것을 받는 열린 이슈(`gh issue list` 로 찾는다)가 쓰는 방식과 어긋나 다시 바꿔야 할 곳
+Look for:
+1. Whether the issue's done criteria are met
+2. Bugs (especially: <the riskiest failure for this issue>)
+3. Violations of the rules in CLAUDE.md and the code rules (<where the code rules are>)
+4. Missing tests
+5. Places where what this issue outputs (shape, names, behaviour) does not match how an open issue that receives it (find with `gh issue list`) uses it, so it would have to change again
 
-답하는 형식: 지적마다 `파일:줄`, 심각도(높음·중간·낮음), 내용. 한국어로. 지적이 없으면 "지적 없음".
+Answer format: for each finding, `file:line`, severity (high · medium · low), and the finding. In English. If there are no findings, "no findings".
 ```
 
-도구가 실행되지 않으면 한 번 다시 시도한다. 그래도 안 되면 멈추고 사용자에게 알린다. 설정에 적힌 도구가 모두 리뷰해야 다음으로 간다.
+If a tool does not run, try once more. If it still does not, stop and tell the user. Go on only after every tool in the settings has reviewed.
 
-## 리뷰 검증
+## Review verification
 
-리뷰의 지적을 하나씩 코드에서 직접 확인해 적합 또는 부적합으로 판정한다. 같은 지적은 하나로 합친다.
+Check each finding directly in the code and judge it valid or not valid. Merge identical findings into one.
 
-적합의 기준은 셋 모두다.
+Valid means all three:
 
-1. 사실이다: 코드가 실제로 지적한 대로 동작한다.
-2. 이 이슈의 범위 안이다.
-3. `CLAUDE.md` 와 프로젝트 문서에 맞는다.
+1. It is true: the code really behaves as the finding says.
+2. It is within this issue's scope.
+3. It agrees with `CLAUDE.md` and the project documents.
 
-## 반영
+## Applying
 
-적합으로 판정한 지적만 코드에 반영한다.
+Apply only findings judged valid.
 
-반영하며 더한 테스트는 먼저 실패하는 것을 보지 못했으므로, 테스트마다 실패할 수 있는지 확인한다.
+Tests added while applying were never seen failing first, so check for each test that it can fail.
 
-1. 그 테스트가 지키는 구현 파일을 세션의 임시 폴더(저장소 밖)에 복사해 둔다.
-2. 지키는 줄을 잠시 바꾸거나 지우고 테스트를 돌려 실패를 본다.
-3. 복사해 둔 파일로 되돌리고, 같은지(`cmp`) 확인한다. `git checkout`, `git restore`, `git stash` 로 되돌리지 않는다. 커밋하지 않은 반영분까지 지운다.
-4. 본 실패(테스트 이름과 실패 줄)를 리뷰 검증 표의 "확인한 것"이나 반영 이력에 적는다.
+1. Copy the implementation file the test guards into the session's temporary folder (outside the repository).
+2. Briefly change or delete the guarded line and run the test to see it fail.
+3. Restore from the copy and check they are the same (`cmp`). Do not restore with `git checkout`, `git restore` or `git stash`; they also wipe uncommitted applied changes.
+4. Write the failure seen (test name and failure line) in the review verification table's "Checked" column or in the applying entry.
 
-## 기록
+## Record
 
-이슈 기록의 이력에 표 두 개로 남긴다.
+Keep two tables in the issue record's history.
 
-- **코드 리뷰**: 도구마다 쓰인 모델과 걸린 시간.
+- **Code review**: the model used and the time taken, per tool.
 
-  | 도구 | 모델 | 걸린 시간 |
+  | Tool | Model | Time |
   |---|---|---|
 
-- **리뷰 검증**: 지적한 도구, `파일:줄`, 내용, 판정, 확인한 것 또는 부적합인 이유.
+- **Review verification**: the tool that raised it, `file:line`, the finding, the verdict, and what was checked or why it is not valid.
 
-  | 지적한 도구 | 파일:줄 | 내용 | 판정 | 확인한 것 / 부적합 이유 |
+  | Tool | File:line | Finding | Verdict | Checked / reason not valid |
   |---|---|---|---|---|

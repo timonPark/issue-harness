@@ -1,11 +1,11 @@
 ---
 name: issue-new
-description: 상황 설명이나 마크다운 파일을 에픽 하나와 하위 이슈들로 GitHub 에 등록한다. 사용법 /issue-new <상황 또는 파일 경로>
+description: Register a situation or a markdown file on GitHub as one epic and its sub-issues. Usage /issue-new <situation or file path>
 disable-model-invocation: true
 ---
 
-인자로 받은 상황 설명 또는 마크다운 파일을 에픽과 하위 이슈로 등록한다. 인자가 없으면 지금까지의 대화를 입력으로 쓴다.
+Register the situation or markdown file given as the argument as an epic and sub-issues. Without an argument, use the conversation so far as the input.
 
-1. `docs/issue-workflow/registration.md` 를 읽는다.
-2. 그 문서의 순서대로 진행한다. 각 단계의 "끝난 상태"가 되면 다음 단계로 간다.
-3. 5단계에서 하위 이슈가 둘 이상이면 본문을 쓰기 전에 목록을 보여 주고 멈춘다. 7단계에서 에픽 요약과 하위 이슈 목록을 보여 주고 다시 멈춘다. 사용자가 등록해도 된다고 한 뒤에 발행한다.
+1. Read `docs/issue-workflow/registration.md`.
+2. Follow that document's order. When a step reaches its "Done when", go to the next.
+3. At step 5, if there are two or more sub-issues, show the list and stop before writing bodies. At step 7, show the epic summary and the sub-issue list and stop again. Publish only after the user says it can be registered.

@@ -1,59 +1,59 @@
-# 이슈 등록 그림
+# Issue registration diagram
 
-[이슈 등록](../issue-workflow/registration.md)을 그림으로 옮긴 것이다. 글과 그림이 어긋나면 글을 따른다.
+[Issue registration](../issue-workflow/registration.md) as a diagram. If the text and the diagram differ, follow the text.
 
-노란 칸은 사용자를 기다리며 멈추는 곳이다.
+Yellow boxes are where it stops and waits for the user.
 
-## 전체 흐름
+## Whole flow
 
 ```mermaid
 flowchart TD
-  IN(["/issue-new 상황 또는 파일"]) --> R1["1. 입력 읽기"] --> R2["2. 살피기"]
-  R2 -->|이미 구현됨 · 열린 이슈와 같음| STOP(["등록하지 않고 알림"])
-  R2 --> R3["3. 되짚기"]
-  R3 -. "왜 필요한가 · 사용자만 정할 것" .-> ASK{{"답 대기"}}
+  IN(["/issue-new situation or file"]) --> R1["1. Read the input"] --> R2["2. Survey"]
+  R2 -->|already implemented · same as an open issue| STOP(["Do not register; say so"])
+  R2 --> R3["3. Play back"]
+  R3 -. "why it is needed · user-only decisions" .-> ASK{{"Waiting for an answer"}}
   ASK --> R3
 
-  R3 --> R4["4. 에픽 초안 · 마일스톤"]
-  R4 --> R5["5. 하위 이슈 초안<br/>공통코드 · 막는 이슈 · 시작일과 마감일"]
-  R5 -. "하위 이슈가 둘 이상" .-> LIST{{"목록 확인 대기<br/>제목 · 공통코드 · 막는 이슈 · 날짜"}}
-  LIST -->|고칠 의견| R5
-  LIST -->|자른 모양 확인| R5B["하위 이슈 본문"]
-  R5 -->|하위 이슈가 하나| R5B
-  R5B --> R6["6. 초안 점검<br/>직접 점검 → 처음 보는 눈 (한 번)"]
-  R6 --> R7{{"7. 사용자 확인 대기"}}
-  R7 -->|고칠 의견| R4
-  R7 -->|등록해도 됨| R8["8. 발행<br/>에픽 → 막는 이슈부터 하위 이슈"]
-  R8 --> R9["9. 프로젝트 등록 (todo)"] --> R10(["10. 알림<br/>번호 · 주소 · 바로 시작할 이슈"])
+  R3 --> R4["4. Epic draft · milestone"]
+  R4 --> R5["5. Sub-issue drafts<br/>category code · blockers · start and target dates"]
+  R5 -. "two or more sub-issues" .-> LIST{{"Waiting for list confirmation<br/>title · category code · blockers · dates"}}
+  LIST -->|feedback to fix| R5
+  LIST -->|cut confirmed| R5B["Sub-issue bodies"]
+  R5 -->|one sub-issue| R5B
+  R5B --> R6["6. Draft check<br/>own check → fresh eyes (once)"]
+  R6 --> R7{{"7. Waiting for user confirmation"}}
+  R7 -->|feedback to fix| R4
+  R7 -->|may register| R8["8. Publish<br/>epic → sub-issues, blockers first"]
+  R8 --> R9["9. Add to the project (todo)"] --> R10(["10. Notify<br/>numbers · urls · issues to start now"])
 
   classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
   class ASK,LIST,R7 wait
 ```
 
-## 에픽과 하위 이슈
+## Epic and sub-issues
 
 ```mermaid
 flowchart TD
-  EPIC["[EPIC] 에픽<br/>문제 · 해결 · 이미 내려진 결정"]
-  EPIC --- S1["RESEARCH<br/>확인하지 못한 사실 확인"]
-  EPIC --- S2["REFACTOR · CHORE<br/>길 닦기"]
-  EPIC --- S3["FEAT<br/>시험 환경으로 동작 확인"]
-  EPIC --- S4["FEAT<br/>되돌릴 수 없는 실제 동작"]
-  S1 -->|막음| S3
-  S2 -->|막음| S3
-  S3 -->|막음| S4
+  EPIC["[EPIC] Epic<br/>problem · solution · decisions made"]
+  EPIC --- S1["RESEARCH<br/>confirm unconfirmed facts"]
+  EPIC --- S2["REFACTOR · CHORE<br/>pave the road"]
+  EPIC --- S3["FEAT<br/>check the behaviour in a test environment"]
+  EPIC --- S4["FEAT<br/>the real irreversible action"]
+  S1 -->|blocks| S3
+  S2 -->|blocks| S3
+  S3 -->|blocks| S4
 ```
 
-- 하위 이슈 하나는 그 동작에 필요한 층을 모두 지나는 세로 조각이고, 혼자서 확인할 수 있으며, `/issue` 한 번에 끝난다.
-- 공통코드는 하위 이슈마다 하나다.
-- 실선은 부모 관계(GitHub 하위 이슈), 화살표는 막는 관계(GitHub 이슈 의존)다.
+- A sub-issue is a vertical slice through every layer its behaviour needs, can be checked on its own, and is done in one `/issue`.
+- Each sub-issue has one category code.
+- Solid lines are parent relations (GitHub sub-issues); arrows are blockers (GitHub issue dependencies).
 
-## 처음 보는 눈의 질문 나누기
+## Sorting fresh-eyes questions
 
 ```mermaid
 flowchart LR
-  Q["서브에이전트가 돌려준 질문"] --> K{"누가 답하는가"}
-  K -->|대화·문서에 답이 있음| A1["그 답을 초안에 넣는다"]
-  K -->|누가 정해도 같음| A2["직접 정하고<br/>구현 쪽이 정했다고 적는다"]
-  K -->|사용자만 답할 수 있음| A3["7단계에서<br/>중요한 것부터 여쭌다"]
+  Q["Questions the subagent returned"] --> K{"Who answers?"}
+  K -->|conversation · documents answer it| A1["Put that answer into the drafts"]
+  K -->|same whoever decides| A2["Decide it and write<br/>that the implementation side decided"]
+  K -->|only the user can answer| A3["Ask at step 7<br/>most important first"]
 ```
