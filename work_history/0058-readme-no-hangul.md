@@ -6,7 +6,7 @@
 | Branch | issue/58-readme-no-hangul |
 | Category | DOCS |
 | Started | 2026-12-14 12:06 |
-| Finished | |
+| Finished | 2026-12-14 12:08 |
 | PR | https://github.com/timonPark/issue-harness/pull/59 |
 
 ## Pauses
@@ -74,3 +74,18 @@ Committed and pushed. PR https://github.com/timonPark/issue-harness/pull/59
 ### 2026-12-14 12:08 after 3. PR review
 
 The user approved with "Please merge".
+
+### 2026-12-14 12:08 after 4. Merge
+
+pr view 59 → MERGEABLE. After gh pr merge 59 --squash, state → MERGED.
+
+### 2026-12-14 12:08 after 5. Retrospective
+
+None.
+
+Not raised:
+- Kept Hangul in the English README as an exception the user never approved: my mistake; registration.md already says decisions that narrow the requirements are asked. Added to the mistake book as entry 6.
+
+### 2026-12-14 12:08 after 6. Final record
+
+PR #59 merged. README.md has no Hangul.

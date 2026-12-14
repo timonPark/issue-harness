@@ -39,3 +39,11 @@
 - What should have been done: describe Korean wording in English in records, and run the Hangul grep on the record before committing
 - Source: 0049-readme-i18n.md after 3 (correction)
 - Rule that prevents it: CLAUDE-snippet.md "Language"; docs/issue-workflow/README.md "Rules for the whole workflow" → "Language"
+
+## 6. Narrowed the user's decision on my own and kept defending it
+
+- Situation: #47 review and #49, keeping two Hangul lines in the English README although the user decided "main is English" (epic #45)
+- What was done: accepted a reviewer's suggestion to keep the old Korean field names, added the exception in an issue comment without asking the user, and when the user asked why, explained and asked again instead of fixing it
+- What should have been done: treat an exception to a user decision as the user's question (docs/issue-workflow/registration.md: decisions that narrow the requirements are asked, not made); when the user points it out, fix it
+- Source: 0047-project-fields.md REFACTOR 4, 0049-readme-i18n.md before 6, 0058-readme-no-hangul.md before 1
+- Rule that prevents it: docs/issue-workflow/registration.md "The epic is a record of decisions" (narrowing decisions are asked)
