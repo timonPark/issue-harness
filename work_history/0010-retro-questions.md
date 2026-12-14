@@ -1,100 +1,104 @@
-# #10 회고 제안을 세 질문으로 거르기
+# #10 Filter retrospective suggestions with three questions
 
-| 항목 | 값 |
+| Item | Value |
 |---|---|
-| 이슈 | https://github.com/timonPark/issue-harness/issues/10 |
-| 브랜치 | issue/10-retro-questions |
-| 이슈 카테고리 | DOCS |
-| 시작 시간 | 2026-12-13 00:16 |
-| 완료 시간 | 2026-12-13 00:17 |
+| Issue | https://github.com/timonPark/issue-harness/issues/10 |
+| Branch | issue/10-retro-questions |
+| Category | DOCS |
+| Started | 2026-12-13 00:16 |
+| Finished | 2026-12-13 00:17 |
 | PR | https://github.com/timonPark/issue-harness/pull/16 |
 
-## 중단
+## Pauses
 
-| 중단 시간 | 중단 사유 | 재개 시간 |
+| Paused at | Reason | Resumed at |
 |---|---|---|
-| 2026-12-13 00:16 | after 3. PR 확인 대기 | 2026-12-13 00:17 |
+| 2026-12-13 00:16 | after 3. Waiting for PR review | 2026-12-13 00:17 |
 
-## 이력
+## History
 
-### 2026-12-13 00:16 before 1. 이슈 식별자 받기
+### 2026-12-13 00:16 before 1. Receive the issue identifier
 
-#10. 사용자가 "네 바로 다음이슈요"로 지시했다 (#7 다음 #10).
+#10. The user instructed "Yes, the next issue right away" (#10 after #7).
 
-### 2026-12-13 00:16 before 2. 이슈 읽기
+### 2026-12-13 00:16 before 2. Read the issue
 
-제목 "회고 제안을 세 질문으로 거르기", 라벨 DOCS, 마일스톤 없음, 막는 이슈 없음, 댓글 없음, 부모 에픽 #6.
+Title "Filter retrospective suggestions with three questions", label DOCS, no milestone, no blocker, no comments, parent epic #6.
 
-### 2026-12-13 00:16 before 3. 브랜치 생성
+### 2026-12-13 00:16 before 3. Create the branch
 
-작업 폴더 깨끗함. 원래 브랜치 main. main 최신에서 issue/10-retro-questions 를 만들었다.
+Working tree clean. Original branch main. Created issue/10-retro-questions from latest main.
 
-### 2026-12-13 00:16 before 4. 체크아웃
+### 2026-12-13 00:16 before 4. Check out
 
 git branch --show-current → issue/10-retro-questions
 
-### 2026-12-13 00:16 before 5. 이슈 기록 생성 · 진행 표시
+### 2026-12-13 00:16 before 5. Create the record · mark in progress
 
-이 기록 파일을 만들었다. 설정의 "GitHub 프로젝트"가 없음이라 project-status.sh 는 건너뛴다.
+Created this record file. The "GitHub project" setting is none, so project-status.sh is skipped.
 
-### 2026-12-13 00:16 before 6. 브레인스토밍
+### 2026-12-13 00:16 before 6. Brainstorming
 
-읽은 것: docs/issue-workflow/README.md 회고 절과 after 5·9단계. 회고를 말하는 다른 곳(README.md, CLAUDE-snippet.md, docs/diagrams/issue-workflow.md, structure-review.md)은 단계 이름만 적어 고칠 것이 없다.
+Read: the retrospective section and after steps 5 and 9 of docs/issue-workflow/README.md. The other places that mention the retrospective (README.md, CLAUDE-snippet.md, docs/diagrams/issue-workflow.md, structure-review.md) only give the step name, so there is nothing to fix.
 
-되짚기: Claude 자신의 실수나 이미 막혀 있는 일, 한 번뿐인 일이 환경 제안으로 올라가 사용자가 거두는 일을 줄인다.
+Play-back: reduce cases where Claude's own mistakes, things that are already blocked, or one-off events are raised as environment suggestions and the user has to dismiss them.
 
-어긋남: after 5단계의 끝난 상태는 "제안 목록, 또는 없음". 걸러진 일을 "올리지 않는 것"으로 적어도 끝난 상태와 부딪치지 않는다. 9단계는 "회고 제안"을 알린다. 올리지 않는 것까지 알릴 필요는 없어 그대로 둔다.
+Mismatches: the done state of after step 5 is "a list of suggestions, or none". Writing the filtered items under "Not raised" does not conflict with the done state. Step 9 reports "retrospective suggestions". There is no need to report the Not raised items too, so it is left as is.
 
-여쭐 것: 없음.
+Questions to ask: none.
 
-- 만들 것: 회고 절의 "찾는 것" 다음에 "거르는 세 질문", 적는 양식에 세 답 줄과 "올리지 않는 것" 목록. 내놓는 것: 없음.
-- 만들지 않을 것: 살피는 곳 여덟 가지 표의 변경(범위 밖).
-- 완료 기준: 이슈의 두 줄.
-- 이슈 카테고리: DOCS.
+- To make: "three filtering questions" after "what to look for" in the retrospective section, and three answer lines and a "Not raised" list in the writing template. Outputs: none.
+- Not to make: changes to the table of eight places to look (out of scope).
+- Done criteria: the issue's two lines.
+- Category: DOCS.
 
-### 2026-12-13 00:16 before 7. 이슈 카테고리 확정
+### 2026-12-13 00:16 before 7. Confirm the category
 
-DOCS. 이슈에 붙은 것과 같다.
+DOCS. Same as the one on the issue.
 
-### 2026-12-13 00:16 before 8. 과거 기록 확인
+### 2026-12-13 00:16 before 8. Check past records
 
-0007-merge-wait.md (DOCS), 0013-claude-settings.md. 두 기록의 회고는 "없음"이었다. 겹치는 작업 없음.
+0007-merge-wait.md (DOCS), 0013-claude-settings.md. The retrospective in both records was "none". No overlapping work.
 
-### 2026-12-13 00:16 before 9. 플랜 작성
+### 2026-12-13 00:16 before 9. Write the plan
 
-1. 회고 절에 세 질문 더하기 → 확인: 회고 절에 1~3 질문이 보인다
-2. 적는 양식에 세 답 줄과 "올리지 않는 것" 더하기 → 확인: 양식 블록에 보인다
-3. 실행과 검사
+1. Add the three questions to the retrospective section → check: questions 1-3 are visible in the retrospective section
+2. Add three answer lines and "Not raised" to the writing template → check: visible in the template block
+3. Run and check
 
-### 2026-12-13 00:16 DOCS 1. 문서 작성
+### 2026-12-13 00:16 DOCS 1. Write the documents
 
-- docs/issue-workflow/README.md 회고 절: "찾는 것" 표 다음에 "거르는 세 질문"(이미 막는가, 환경 탓인가, 되풀이되는가)을 더했다. 하나라도 걸리면 "올리지 않는 것"에 적는다.
-- 적는 양식: 제안마다 세 답 줄, 양식 끝에 "올리지 않는 것" 목록. 설명 문장에도 걸러진 일을 적으라고 더했다.
-- 확인: grep -n "이미 막는가\|환경 탓인가\|되풀이되는가\|올리지 않는 것" 이 질문 줄과 양식 줄을 보여 준다.
+- docs/issue-workflow/README.md retrospective section: added "three filtering questions" (is it already blocked, is it the environment's fault, does it recur) after the "what to look for" table. If any one applies, write it under "Not raised".
+- Writing template: three answer lines per suggestion, and a "Not raised" list at the end of the template. Also added to the explanation sentence that filtered items should be written down.
+- Check: grep -n "is it already blocked\|is it the environment's fault\|does it recur\|Not raised" (originally Korean) shows the question lines and the template lines.
 
-### 2026-12-13 00:16 after 1. 테스트·검사 통과
+### 2026-12-13 00:16 after 1. Tests and checks pass
 
-scripts/tests/work_history.test.sh → 12 passed, 0 failed. bash -n 두 스크립트 → 오류 없음.
+scripts/tests/work_history.test.sh → 12 passed, 0 failed. bash -n on both scripts → no errors.
 
-### 2026-12-13 00:16 after 2. 커밋 · 푸시 · PR
+### 2026-12-13 00:16 after 2. Commit · push · PR
 
-커밋하고 푸시했다. PR https://github.com/timonPark/issue-harness/pull/16
+Committed and pushed. PR https://github.com/timonPark/issue-harness/pull/16
 
-### 2026-12-13 00:17 after 3. PR 확인
+### 2026-12-13 00:17 after 3. PR review
 
-사용자가 "네 머지해주세요"로 승인했다.
+The user approved with "Yes, please merge".
 
-### 2026-12-13 00:17 after 4. 머지
+### 2026-12-13 00:17 after 4. Merge
 
-pr view 16 → MERGEABLE. gh pr merge 16 --squash 뒤 state → MERGED. 정리는 따로 돌렸다.
+pr view 16 → MERGEABLE. After gh pr merge 16 --squash, state → MERGED. Cleanup was run separately.
 
-### 2026-12-13 00:17 after 5. 회고
+### 2026-12-13 00:17 after 5. Retrospective
 
-없음.
+None.
 
-올리지 않는 것:
-- 첫 Bash 에서 zsh 가 `--include=*.md` 를 glob 으로 풀어 grep 이 실패했다: 내 실수. 이미 알려진 셸 문법이고 따옴표로 막을 수 있다.
+Not raised:
+- In the first Bash, zsh expanded `--include=*.md` as a glob and grep failed: my mistake. It is well-known shell syntax and quoting prevents it.
 
-### 2026-12-13 00:17 after 6. 최종 기록
+### 2026-12-13 00:17 after 6. Final record
 
-PR #16 머지. 회고 절의 거르는 세 질문과 양식의 세 답 줄·"올리지 않는 것"이 main 에 들어갔다.
+PR #16 merged. The three filtering questions in the retrospective section and the three answer lines and "Not raised" in the template are in main.
+
+### 2026-12-14 11:51 Translation
+
+Translated from Korean (#50). Original: ko branch.

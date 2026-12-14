@@ -1,95 +1,99 @@
-# #12 화면이 바뀌는 이슈는 쓰는 순서대로 따라가 보기
+# #12 Walk through screen-changing issues in the order they are used
 
-| 항목 | 값 |
+| Item | Value |
 |---|---|
-| 이슈 | https://github.com/timonPark/issue-harness/issues/12 |
-| 브랜치 | issue/12-follow-screen |
-| 이슈 카테고리 | DOCS |
-| 시작 시간 | 2026-12-13 00:31 |
-| 완료 시간 | 2026-12-13 00:34 |
+| Issue | https://github.com/timonPark/issue-harness/issues/12 |
+| Branch | issue/12-follow-screen |
+| Category | DOCS |
+| Started | 2026-12-13 00:31 |
+| Finished | 2026-12-13 00:34 |
 | PR | https://github.com/timonPark/issue-harness/pull/23 |
 
-## 중단
+## Pauses
 
-| 중단 시간 | 중단 사유 | 재개 시간 |
+| Paused at | Reason | Resumed at |
 |---|---|---|
-| 2026-12-13 00:31 | after 3. PR 확인 대기 | 2026-12-13 00:34 |
+| 2026-12-13 00:31 | after 3. Waiting for PR review | 2026-12-13 00:34 |
 
-## 이력
+## History
 
-### 2026-12-13 00:31 before 1. 이슈 식별자 받기
+### 2026-12-13 00:31 before 1. Receive the issue identifier
 
-#12. #5 다음으로 #12 를 진행한다고 알렸고 사용자가 "네 머지해주세요"로 답했다.
+#12. Said #12 would be next after #5, and the user answered "Yes, please merge it".
 
-### 2026-12-13 00:31 before 2. 이슈 읽기
+### 2026-12-13 00:31 before 2. Read the issue
 
-제목 "화면이 바뀌는 이슈는 쓰는 순서대로 따라가 보기", 라벨 DOCS, 마일스톤 없음, 막는 이슈 없음, 댓글 없음, 부모 에픽 #6.
+Title "Walk through screen-changing issues in the order they are used", label DOCS, no milestone, no blockers, no comments, parent epic #6.
 
-### 2026-12-13 00:31 before 3. 브랜치 생성
+### 2026-12-13 00:31 before 3. Create the branch
 
-작업 폴더 깨끗함. 원래 브랜치 main. main 최신에서 issue/12-follow-screen 을 만들었다.
+Working tree clean. Original branch main. Created issue/12-follow-screen from latest main.
 
-### 2026-12-13 00:31 before 4. 체크아웃
+### 2026-12-13 00:31 before 4. Check out
 
 git branch --show-current → issue/12-follow-screen
 
-### 2026-12-13 00:31 before 5. 이슈 기록 생성 · 진행 표시
+### 2026-12-13 00:31 before 5. Create the record · mark in progress
 
-이 기록 파일을 만들었다. 설정의 "GitHub 프로젝트"가 없음이라 project-status.sh 는 건너뛴다.
+Created this record file. The "GitHub project" setting is none, so project-status.sh is skipped.
 
-### 2026-12-13 00:31 before 6. 브레인스토밍
+### 2026-12-13 00:31 before 6. Brainstorming
 
-읽은 것: docs/issue-workflow/brainstorming.md 2번과 4번(#2 가 더한 확인 포함).
+Read: docs/issue-workflow/brainstorming.md steps 2 and 4 (including the check #2 added).
 
-되짚기: 화면이 바뀌는 이슈에서 기록만 보고 지나쳐 어색한 동작이 여러 이슈 동안 남는 일을 막는다. 사용자가 쓰는 순서대로 따라가 보고, 어색하면 바꿔도 되는지 여쭌다.
+Play-back: in issues that change a screen, prevent awkward behaviour from surviving several issues because only the record was looked at. Walk through it in the order the user uses it, and if it is awkward, ask whether it may be changed.
 
-어긋남: #2 가 4번에 "구현 세부는 여쭙지 않는다"를 더했다. 화면에서 어색한 동작은 사용자가 겪는 동작이고 이슈나 앞선 결정을 바꾸는 일이라 구현 세부가 아니다. 부딪치지 않는다.
+Mismatches: #2 added "do not ask about implementation details" to step 4. Awkward behaviour on a screen is behaviour the user experiences, and changing it changes the issue or an earlier decision, so it is not an implementation detail. No conflict.
 
-여쭐 것: 없음.
+Questions: none.
 
-- 만들 것: brainstorming.md 2번에 화면을 쓰는 순서대로 따라가 보기, 어색하면 4번에서 여쭙기, 화면이 바뀌지 않으면 하지 않기. 내놓는 것: 없음.
-- 만들지 않을 것: 새 화면의 그림·꾸밈 분위기를 여쭙기(범위 밖).
-- 완료 기준: 이슈 두 줄.
-- 이슈 카테고리: DOCS.
+- What to make: in brainstorming.md step 2, walk through the screen in the order it is used, ask in step 4 if it is awkward, skip it if the screen does not change. Outputs: none.
+- What not to make: asking about the look and styling mood of new screens (out of scope).
+- Done criteria: the two lines in the issue.
+- Category: DOCS.
 
-### 2026-12-13 00:31 before 7. 이슈 카테고리 확정
+### 2026-12-13 00:31 before 7. Confirm the category
 
-DOCS. 이슈에 붙은 것과 같다.
+DOCS. Same as the one on the issue.
 
-### 2026-12-13 00:31 before 8. 과거 기록 확인
+### 2026-12-13 00:31 before 8. Check past records
 
-0002-check-before-asking.md (같은 brainstorming.md 4번), 0005-screen-change.md (화면 변경 여부). 같은 절차.
+0002-check-before-asking.md (same brainstorming.md step 4), 0005-screen-change.md (whether the screen changes). Same procedure.
 
-### 2026-12-13 00:31 before 9. 플랜 작성
+### 2026-12-13 00:31 before 9. Write the plan
 
-1. brainstorming.md 2번 → 확인: grep -n "따라가"
-2. 실행과 검사
+1. brainstorming.md step 2 → check: grep -n "walk through" (originally Korean)
+2. Run and check
 
-### 2026-12-13 00:31 DOCS 1. 문서 작성
+### 2026-12-13 00:31 DOCS 1. Write the documents
 
-brainstorming.md 14행 2번: 화면이 바뀌는 이슈면 쓰는 순서대로 따라가 보기(들어왔을 때, 누르는 것, 떠났다 돌아오면), 어색하면 4번에서 여쭙기, 화면이 바뀌지 않는 이슈(화면 없는 저장소 포함)는 하지 않기. 확인: grep -n "따라가" → 14행.
+brainstorming.md line 14, step 2: for an issue that changes a screen, walk through it in the order it is used (on arrival, what is pressed, leaving and coming back), ask in step 4 if it is awkward, skip it for issues that do not change a screen (including repositories without a screen). Check: grep -n "walk through" (originally Korean) → line 14.
 
-### 2026-12-13 00:31 after 1. 테스트·검사 통과
+### 2026-12-13 00:31 after 1. Tests and checks pass
 
-scripts/tests/work_history.test.sh → 12 passed, 0 failed. bash -n 두 스크립트 → 오류 없음.
-지우거나 이름을 바꾼 파일·함수: 없음. 내놓는 것: 없음.
+scripts/tests/work_history.test.sh → 12 passed, 0 failed. bash -n on the two scripts → no errors.
+Deleted or renamed files and functions: none. Outputs: none.
 
-### 2026-12-13 00:31 after 2. 커밋 · 푸시 · PR
+### 2026-12-13 00:31 after 2. Commit · push · PR
 
-커밋하고 푸시했다. PR https://github.com/timonPark/issue-harness/pull/23
+Committed and pushed. PR https://github.com/timonPark/issue-harness/pull/23
 
-### 2026-12-13 00:34 after 3. PR 확인
+### 2026-12-13 00:34 after 3. PR review
 
-사용자가 "네 머지해주세요"로 승인했다.
+The user approved with "Yes, please merge it".
 
-### 2026-12-13 00:34 after 4. 머지
+### 2026-12-13 00:34 after 4. Merge
 
-pr view 23 → MERGEABLE. gh pr merge 23 --squash 뒤 state → MERGED. 정리는 따로 돌렸다.
+pr view 23 → MERGEABLE. After gh pr merge 23 --squash, state → MERGED. Cleanup was run separately.
 
-### 2026-12-13 00:34 after 5. 회고
+### 2026-12-13 00:34 after 5. Retrospective
 
-없음.
+None.
 
-### 2026-12-13 00:34 after 6. 최종 기록
+### 2026-12-13 00:34 after 6. Final record
 
-PR #23 머지. 브레인스토밍 2번의 화면 따라가 보기가 main 에 들어갔다.
+PR #23 merged. Walking through the screen in brainstorming step 2 is in main.
+
+### 2026-12-14 11:51 Translation
+
+Translated from Korean (#50). Original: ko branch.

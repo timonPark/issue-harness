@@ -1,101 +1,105 @@
-# #7 머지는 MERGEABLE 을 기다린 뒤, 정리는 MERGED 를 확인한 뒤에 하기
+# #7 Merge only after waiting for MERGEABLE, and clean up only after confirming MERGED
 
-| 항목 | 값 |
+| Item | Value |
 |---|---|
-| 이슈 | https://github.com/timonPark/issue-harness/issues/7 |
-| 브랜치 | issue/7-merge-wait |
-| 이슈 카테고리 | DOCS |
-| 시작 시간 | 2026-12-12 21:45 |
-| 완료 시간 | 2026-12-13 00:15 |
+| Issue | https://github.com/timonPark/issue-harness/issues/7 |
+| Branch | issue/7-merge-wait |
+| Category | DOCS |
+| Started | 2026-12-12 21:45 |
+| Finished | 2026-12-13 00:15 |
 | PR | https://github.com/timonPark/issue-harness/pull/15 |
 
-## 중단
+## Pauses
 
-| 중단 시간 | 중단 사유 | 재개 시간 |
+| Paused at | Reason | Resumed at |
 |---|---|---|
-| 2026-12-12 21:46 | after 3. PR 확인 대기 | 2026-12-13 00:15 |
+| 2026-12-12 21:46 | after 3. Waiting for PR review | 2026-12-13 00:15 |
 
-## 이력
+## History
 
-### 2026-12-12 21:45 before 1. 이슈 식별자 받기
+### 2026-12-12 21:45 before 1. Receive the issue identifier
 
-#7. 사용자가 앞서 정한 순서(#13 다음 #7)대로 진행한다.
+#7. Proceeding in the order the user set earlier (#7 after #13).
 
-### 2026-12-12 21:45 before 2. 이슈 읽기
+### 2026-12-12 21:45 before 2. Read the issue
 
-제목 "머지는 MERGEABLE 을 기다린 뒤, 정리는 MERGED 를 확인한 뒤에 하기", 라벨 DOCS, 마일스톤 없음, 막는 이슈 없음, 부모 에픽 #6.
+Title "Merge only after waiting for MERGEABLE, and clean up only after confirming MERGED", label DOCS, no milestone, no blocker, parent epic #6.
 
-### 2026-12-12 21:45 before 3. 브랜치 생성
+### 2026-12-12 21:45 before 3. Create the branch
 
-작업 폴더 깨끗함. 원래 브랜치 main. main 최신에서 issue/7-merge-wait 를 만들었다.
+Working tree clean. Original branch main. Created issue/7-merge-wait from latest main.
 
-### 2026-12-12 21:45 before 4. 체크아웃
+### 2026-12-12 21:45 before 4. Check out
 
 git branch --show-current → issue/7-merge-wait
 
-### 2026-12-12 21:45 before 5. 이슈 기록 생성 · 진행 표시
+### 2026-12-12 21:45 before 5. Create the record · mark in progress
 
-이 기록 파일을 만들었다. 설정의 "GitHub 프로젝트"가 없음이라 project-status.sh 는 건너뛴다.
+Created this record file. The "GitHub project" setting is none, so project-status.sh is skipped.
 
-### 2026-12-12 21:46 before 6. 브레인스토밍
+### 2026-12-12 21:46 before 6. Brainstorming
 
-읽은 것: docs/issue-workflow/README.md after 절, docs/diagrams/issue-workflow.md, CLAUDE-snippet.md, README.md. MERGEABLE·MERGED 를 말하는 곳은 아직 없다 (grep 0건).
+Read: docs/issue-workflow/README.md after section, docs/diagrams/issue-workflow.md, CLAUDE-snippet.md, README.md. Nothing mentions MERGEABLE or MERGED yet (grep 0 hits).
 
-되짚기: 푸시 직후 머지가 "Base branch was modified" 로 실패하는 것을 막고, 머지가 실패했는데 이슈가 닫히고 브랜치가 지워지는 것을 막는다.
+Play-back: prevent a merge right after a push from failing with "Base branch was modified", and prevent the issue from being closed and the branch deleted when the merge failed.
 
-어긋남: 없음. `CONFLICTING` 으로 멈추는 것은 before 2 의 "막는 이슈가 열림"처럼 이상 상황의 멈춤이라, 사용자를 기다리는 네 곳에는 넣지 않는다. 그림에는 before 의 HALT 처럼 점선으로 넣는다. `mergeable` 은 GitHub 이 계산 중이면 `UNKNOWN` 이므로, 기다리는 것은 `UNKNOWN` 일 때 다시 보는 것이다.
+Mismatches: none. Stopping on `CONFLICTING` is a stop for an abnormal situation, like "a blocker is open" in before 2, so it is not added to the four places that wait for the user. In the diagram it goes in as a dotted line, like the HALT in before. `mergeable` is `UNKNOWN` while GitHub is still computing, so waiting means checking again when it is `UNKNOWN`.
 
-여쭐 것: 없음.
+Questions to ask: none.
 
-- 만들 것: docs/issue-workflow/README.md after 4단계의 하는 일·끝난 상태, after 규칙 목록에 한 줄, docs/diagrams/issue-workflow.md 에 A4 의 CONFLICTING 멈춤. 내놓는 것: 없음.
-- 만들지 않을 것: 머지 실패 시 같은 명령을 다시 돌리라는 안내(범위 밖), 스크립트.
-- 완료 기준: 이슈의 완료 기준 세 줄. 확인은 `grep -n "MERGEABLE\|MERGED" docs/issue-workflow/README.md`.
-- 이슈 카테고리: DOCS.
+- To make: in docs/issue-workflow/README.md, the what-to-do and done state of after step 4, one line in the after rules list, and the CONFLICTING stop at A4 in docs/diagrams/issue-workflow.md. Outputs: none.
+- Not to make: guidance to rerun the same command when a merge fails (out of scope), scripts.
+- Done criteria: the issue's three done-criteria lines. Check with `grep -n "MERGEABLE\|MERGED" docs/issue-workflow/README.md`.
+- Category: DOCS.
 
-### 2026-12-12 21:46 before 7. 이슈 카테고리 확정
+### 2026-12-12 21:46 before 7. Confirm the category
 
-DOCS. 이슈에 붙은 것과 같다.
+DOCS. Same as the one on the issue.
 
-### 2026-12-12 21:46 before 8. 과거 기록 확인
+### 2026-12-12 21:46 before 8. Check past records
 
-work_history/0013-claude-settings.md (CHORE). 겹치는 DOCS 기록 없음. 0013 의 after 4 에서 머지 뒤 상태(MERGED)를 확인하고 정리를 따로 돌렸는데, 이번 규칙과 같은 방식이다.
+work_history/0013-claude-settings.md (CHORE). No overlapping DOCS record. In after 4 of 0013, the state after the merge (MERGED) was confirmed and cleanup was run separately, which is the same approach as this rule.
 
-### 2026-12-12 21:46 before 9. 플랜 작성
+### 2026-12-12 21:46 before 9. Write the plan
 
-1. after 4단계의 하는 일과 끝난 상태 고치기 → 확인: grep 이 4단계 줄을 보여 준다
-2. after 규칙 목록에 "7~9단계는 MERGED 확인 뒤, 한 명령 줄로 잇지 않는다" 더하기 → 확인: grep 이 규칙 줄을 보여 준다
-3. 그림의 A4 에 CONFLICTING 멈춤 더하기 → 확인: HALT 로 가는 점선이 있다
-4. 실행과 검사
+1. Fix the what-to-do and done state of after step 4 → check: grep shows the step 4 line
+2. Add "steps 7-9 only after confirming MERGED, not chained in one command line" to the after rules list → check: grep shows the rule line
+3. Add the CONFLICTING stop at A4 in the diagram → check: there is a dotted line to HALT
+4. Run and check
 
-### 2026-12-12 21:46 DOCS 1. 문서 작성
+### 2026-12-12 21:46 DOCS 1. Write the documents
 
-- docs/issue-workflow/README.md after 4단계: 중단 기록 푸시 뒤 `mergeable` 이 `MERGEABLE` 이 될 때까지 기다림(`UNKNOWN` 이면 다시 봄), `CONFLICTING` 이면 멈춰 알림. 끝난 상태는 `state` 가 `MERGED`.
-- after 규칙 목록: 7~9단계는 `MERGED` 확인 뒤에만, 머지와 정리를 한 명령 줄로 잇지 않는다.
+- docs/issue-workflow/README.md after step 4: after pushing the pause record, wait until `mergeable` becomes `MERGEABLE` (check again if `UNKNOWN`); if `CONFLICTING`, stop and report. The done state is `state` being `MERGED`.
+- After rules list: steps 7-9 only after confirming `MERGED`; merge and cleanup are not chained in one command line.
 - docs/diagrams/issue-workflow.md: `A4 -. "CONFLICTING" .-> HALT`.
-- 확인: grep -n "MERGEABLE\|MERGED" → 86행(4단계), 116행(규칙). grep CONFLICTING 그림 → 43행.
+- Check: grep -n "MERGEABLE\|MERGED" → line 86 (step 4), line 116 (rule). grep CONFLICTING in the diagram → line 43.
 
-### 2026-12-12 21:46 after 1. 테스트·검사 통과
+### 2026-12-12 21:46 after 1. Tests and checks pass
 
-scripts/tests/work_history.test.sh → 12 passed, 0 failed. bash -n 두 스크립트 → 오류 없음.
+scripts/tests/work_history.test.sh → 12 passed, 0 failed. bash -n on both scripts → no errors.
 
-### 2026-12-12 21:46 after 2. 커밋 · 푸시 · PR
+### 2026-12-12 21:46 after 2. Commit · push · PR
 
-커밋하고 푸시했다. PR https://github.com/timonPark/issue-harness/pull/15
+Committed and pushed. PR https://github.com/timonPark/issue-harness/pull/15
 
-### 2026-12-13 00:15 after 3. PR 확인
+### 2026-12-13 00:15 after 3. PR review
 
-사용자가 "네 머지해주세요"로 승인했다.
+The user approved with "Yes, please merge".
 
-### 2026-12-13 00:15 after 4. 머지
+### 2026-12-13 00:15 after 4. Merge
 
-pr view 15 → MERGEABLE (첫 확인에서 바로). gh pr merge 15 --squash 뒤 state → MERGED. 이번 이슈가 만든 규칙대로 머지와 정리를 따로 돌렸다.
+pr view 15 → MERGEABLE (right on the first check). After gh pr merge 15 --squash, state → MERGED. Following the rule this issue created, merge and cleanup were run separately.
 
-### 2026-12-13 00:15 after 5. 회고
+### 2026-12-13 00:15 after 5. Retrospective
 
-없음.
+None.
 
-- 멈춘 곳은 PR 확인 한 번이고, 명령을 고쳐 다시 돌린 일이 없었다.
+- The only stop was the one PR review, and no command had to be fixed and rerun.
 
-### 2026-12-13 00:15 after 6. 최종 기록
+### 2026-12-13 00:15 after 6. Final record
 
-PR #15 머지. after 4단계의 MERGEABLE 대기·MERGED 확인, 정리 규칙, 그림의 CONFLICTING 멈춤이 main 에 들어갔다.
+PR #15 merged. Waiting for MERGEABLE and confirming MERGED in after step 4, the cleanup rule, and the CONFLICTING stop in the diagram are in main.
+
+### 2026-12-14 11:51 Translation
+
+Translated from Korean (#50). Original: ko branch.

@@ -1,99 +1,103 @@
-# #2 여쭙기 전에 문서로 답이 나오는지, 직접 확인할 수 있는지 먼저 보기
+# #2 Before asking, check whether the documents answer it or it can be checked directly
 
-| 항목 | 값 |
+| Item | Value |
 |---|---|
-| 이슈 | https://github.com/timonPark/issue-harness/issues/2 |
-| 브랜치 | issue/2-check-before-asking |
-| 이슈 카테고리 | DOCS |
-| 시작 시간 | 2026-12-13 00:27 |
-| 완료 시간 | 2026-12-13 00:29 |
+| Issue | https://github.com/timonPark/issue-harness/issues/2 |
+| Branch | issue/2-check-before-asking |
+| Category | DOCS |
+| Started | 2026-12-13 00:27 |
+| Finished | 2026-12-13 00:29 |
 | PR | https://github.com/timonPark/issue-harness/pull/21 |
 
-## 중단
+## Pauses
 
-| 중단 시간 | 중단 사유 | 재개 시간 |
+| Paused at | Reason | Resumed at |
 |---|---|---|
-| 2026-12-13 00:28 | after 3. PR 확인 대기 | 2026-12-13 00:29 |
+| 2026-12-13 00:28 | after 3. Waiting for PR review | 2026-12-13 00:29 |
 
-## 이력
+## History
 
-### 2026-12-13 00:28 before 1. 이슈 식별자 받기
+### 2026-12-13 00:28 before 1. Receive the issue identifier
 
-#2. 남은 네 이슈는 순서 상관없음, 번호 순서로 #2 부터 진행한다고 알렸고 사용자가 "네 머지하세요"로 답했다.
+#2. Said the remaining four issues can go in any order and would proceed in number order starting from #2; the user answered "Yes, merge it".
 
-### 2026-12-13 00:28 before 2. 이슈 읽기
+### 2026-12-13 00:28 before 2. Read the issue
 
-제목 "여쭙기 전에 문서로 답이 나오는지, 직접 확인할 수 있는지 먼저 보기", 라벨 DOCS, 마일스톤 없음, 막는 이슈 없음, 부모 에픽 #1. 댓글 1개: #6 에서 합친 범위(브레인스토밍 4번에 구현 세부는 여쭙지 않고 결과만 알린다)와 완료 기준 한 줄 추가.
+Title "Before asking, check whether the documents answer it or it can be checked directly", label DOCS, no milestone, no blocker, parent epic #1. One comment: the scope merged from #6 (in brainstorming step 4, do not ask about implementation details, only report the result) and one added line of done criteria.
 
-### 2026-12-13 00:28 before 3. 브랜치 생성
+### 2026-12-13 00:28 before 3. Create the branch
 
-작업 폴더 깨끗함. 원래 브랜치 main. main 최신에서 issue/2-check-before-asking 을 만들었다.
+Working tree clean. Original branch main. Created issue/2-check-before-asking from latest main.
 
-### 2026-12-13 00:28 before 4. 체크아웃
+### 2026-12-13 00:28 before 4. Check out
 
 git branch --show-current → issue/2-check-before-asking
 
-### 2026-12-13 00:28 before 5. 이슈 기록 생성 · 진행 표시
+### 2026-12-13 00:28 before 5. Create the record · mark in progress
 
-이 기록 파일을 만들었다. 설정의 "GitHub 프로젝트"가 없음이라 project-status.sh 는 건너뛴다.
+Created this record file. The "GitHub project" setting is none, so project-status.sh is skipped.
 
-### 2026-12-13 00:28 before 6. 브레인스토밍
+### 2026-12-13 00:28 before 6. Brainstorming
 
-읽은 것: docs/issue-workflow/brainstorming.md 4·5번, docs/issue-workflow/categories.md RESEARCH, 이슈 댓글.
+Read: docs/issue-workflow/brainstorming.md steps 4 and 5, docs/issue-workflow/categories.md RESEARCH, the issue comment.
 
-되짚기: 문서로 답이 나오거나 직접 확인할 수 있는 일, 구현 세부를 사용자에게 넘기지 않고, 사용자에게는 사용자만 할 수 있는 일만 남긴다.
+Play-back: things the documents answer or that can be checked directly, and implementation details, are not handed to the user; only what only the user can do is left to the user.
 
-어긋남: 4번의 기존 문장 "문서나 이슈가 이미 답한 것은 그 답을 쓴다"가 첫 확인과 겹친다. 첫 확인("문서로 답이 나오는가")에 이슈를 넣어 하나로 합친다.
+Gaps: the existing sentence in step 4 "Where the documents or the issue already answer, use that answer" (originally Korean) overlaps the first check. Put the issue into the first check ("Do the documents answer it?") and merge them into one.
 
-여쭐 것: 없음.
+Questions: none.
 
-- 만들 것: brainstorming.md 4번에 여쭙기 전 세 확인(문서로 답이 나오는가, 직접 확인할 수 있는가, 구현 세부인가)과 "사용자에게 남기는 것은 사용자만 할 수 있는 일". categories.md RESEARCH 1 에 직접 할 수 있는지 먼저 보기와 사용자만 할 수 있는 일. 내놓는 것: 없음.
-- 만들지 않을 것: registration.md 되짚기 변경, 설정 표에 브라우저 도구 항목(범위 밖).
-- 완료 기준: 이슈 세 줄 + 댓글 한 줄. 특정 서비스·도구 이름 없음.
-- 이슈 카테고리: DOCS.
+- Will make: in brainstorming.md step 4, three checks before asking (Do the documents answer it? Can it be checked directly? Is it an implementation detail?) and "What is left to the user is what only the user can do". In categories.md RESEARCH 1, look first at whether it can be done directly, and what only the user can do. Outputs: none.
+- Will not make: changes to the registration.md play-back, a browser tool item in the settings table (out of scope).
+- Done criteria: the issue's three lines + one line from the comment. No specific service or tool names.
+- Category: DOCS.
 
-### 2026-12-13 00:28 before 7. 이슈 카테고리 확정
+### 2026-12-13 00:28 before 7. Confirm the category
 
-DOCS. 이슈에 붙은 것과 같다.
+DOCS. Same as the one on the issue.
 
-### 2026-12-13 00:28 before 8. 과거 기록 확인
+### 2026-12-13 00:28 before 8. Check past records
 
-0011-follow-outputs.md (같은 brainstorming.md 를 고침). 0010 등 워크플로우 문서 변경과 같은 절차.
+0011-follow-outputs.md (changed the same brainstorming.md). Same procedure as 0010 and other workflow document changes.
 
-### 2026-12-13 00:28 before 9. 플랜 작성
+### 2026-12-13 00:28 before 9. Write the plan
 
-1. brainstorming.md 4번 → 확인: 세 확인과 사용자만 할 수 있는 일 문장
-2. categories.md RESEARCH 1 → 확인: 두 문장
-3. 특정 이름 → 확인: grep "토스\|Aside" 0건
-4. 실행과 검사
+1. brainstorming.md step 4 → verify: the three checks and the sentence about what only the user can do
+2. categories.md RESEARCH 1 → verify: two sentences
+3. Specific names → verify: grep "Toss\|Aside" (originally Korean) 0 hits
+4. Run and check
 
-### 2026-12-13 00:28 DOCS 1. 문서 작성
+### 2026-12-13 00:28 DOCS 1. Write the documents
 
-- brainstorming.md 4번: 여쭙거나 확인을 부탁하기 전 세 확인(문서로 답이 나오는가 · 직접 확인할 수 있는가 · 구현 세부인가)과 "사용자에게 남기는 것은 사용자만 할 수 있는 일". 기존 "문서나 이슈가 이미 답한 것은 그 답을 쓴다"는 첫 확인에 합쳤다.
-- categories.md RESEARCH 1: 확인을 부탁하기 전에 직접 할 수 있는지 보기, 사용자가 할 것은 사용자만 할 수 있는 일.
-- 확인: grep "토스\|Aside" 두 문서 → 0건.
+- brainstorming.md step 4: three checks before asking or requesting a check (Do the documents answer it? · Can it be checked directly? · Is it an implementation detail?) and "What is left to the user is what only the user can do". Merged the existing "Where the documents or the issue already answer, use that answer" (originally Korean) into the first check.
+- categories.md RESEARCH 1: before requesting a check, see whether it can be done directly; what the user does is what only the user can do.
+- Verify: grep "Toss\|Aside" (originally Korean) on the two documents → 0 hits.
 
-### 2026-12-13 00:28 after 1. 테스트·검사 통과
+### 2026-12-13 00:28 after 1. Tests and checks pass
 
-scripts/tests/work_history.test.sh → 12 passed, 0 failed. bash -n 두 스크립트 → 오류 없음.
-지우거나 이름을 바꾼 파일·함수: 없음. 내놓는 것: 없음.
+scripts/tests/work_history.test.sh → 12 passed, 0 failed. bash -n on the two scripts → no errors.
+Deleted or renamed files and functions: none. Outputs: none.
 
-### 2026-12-13 00:28 after 2. 커밋 · 푸시 · PR
+### 2026-12-13 00:28 after 2. Commit · push · PR
 
-커밋하고 푸시했다. PR https://github.com/timonPark/issue-harness/pull/21
+Committed and pushed. PR https://github.com/timonPark/issue-harness/pull/21
 
-### 2026-12-13 00:29 after 3. PR 확인
+### 2026-12-13 00:29 after 3. PR review
 
-사용자가 "네 머지해주세요"로 승인했다.
+The user approved with "Yes, please merge".
 
-### 2026-12-13 00:29 after 4. 머지
+### 2026-12-13 00:29 after 4. Merge
 
-pr view 21 → MERGEABLE. gh pr merge 21 --squash 뒤 state → MERGED. 정리는 따로 돌렸다.
+pr view 21 → MERGEABLE. After gh pr merge 21 --squash, state → MERGED. Cleanup was run separately.
 
-### 2026-12-13 00:29 after 5. 회고
+### 2026-12-13 00:29 after 5. Retrospective
 
-없음.
+None.
 
-### 2026-12-13 00:29 after 6. 최종 기록
+### 2026-12-13 00:29 after 6. Final record
 
-PR #21 머지. 브레인스토밍 4번의 여쭙기 전 세 확인과 RESEARCH 1 의 직접 확인이 main 에 들어갔다.
+PR #21 merged. The three checks before asking in brainstorming step 4 and the direct check in RESEARCH 1 are in main.
+
+### 2026-12-14 11:51 Translation
+
+Translated from Korean (#50). Original: ko branch.

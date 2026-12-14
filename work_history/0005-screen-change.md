@@ -1,98 +1,102 @@
-# #5 PR 확인 때 화면 변경 여부 알리기
+# #5 Say whether the screen changed at PR review
 
-| 항목 | 값 |
+| Item | Value |
 |---|---|
-| 이슈 | https://github.com/timonPark/issue-harness/issues/5 |
-| 브랜치 | issue/5-screen-change |
-| 이슈 카테고리 | DOCS |
-| 시작 시간 | 2026-12-13 00:29 |
-| 완료 시간 | 2026-12-13 00:30 |
+| Issue | https://github.com/timonPark/issue-harness/issues/5 |
+| Branch | issue/5-screen-change |
+| Category | DOCS |
+| Started | 2026-12-13 00:29 |
+| Finished | 2026-12-13 00:30 |
 | PR | https://github.com/timonPark/issue-harness/pull/22 |
 
-## 중단
+## Pauses
 
-| 중단 시간 | 중단 사유 | 재개 시간 |
+| Paused at | Reason | Resumed at |
 |---|---|---|
-| 2026-12-13 00:30 | after 3. PR 확인 대기 | 2026-12-13 00:30 |
+| 2026-12-13 00:30 | after 3. Waiting for PR review | 2026-12-13 00:30 |
 
-## 이력
+## History
 
-### 2026-12-13 00:30 before 1. 이슈 식별자 받기
+### 2026-12-13 00:30 before 1. Receive the issue identifier
 
-#5. #2 다음으로 #5 를 진행한다고 알렸고 사용자가 "네 머지해주세요"로 답했다.
+#5. Said #5 would come after #2; the user answered "Yes, please merge".
 
-### 2026-12-13 00:30 before 2. 이슈 읽기
+### 2026-12-13 00:30 before 2. Read the issue
 
-제목 "PR 확인 때 화면 변경 여부 알리기", 라벨 DOCS, 마일스톤 없음, 막는 이슈 없음, 부모 에픽 #1. 댓글 1개: #6 에서 합친 범위(PR 본문 `## 바뀐 내용` 첫 줄 규칙, after 3 과 같은 표현).
+Title "Say whether the screen changed at PR review", label DOCS, no milestone, no blocker, parent epic #1. One comment: the scope merged from #6 (rule for the first line of the PR body's `## Changes` (originally Korean), same wording as after 3).
 
-### 2026-12-13 00:30 before 3. 브랜치 생성
+### 2026-12-13 00:30 before 3. Create the branch
 
-작업 폴더 깨끗함. 원래 브랜치 main. main 최신에서 issue/5-screen-change 를 만들었다.
+Working tree clean. Original branch main. Created issue/5-screen-change from latest main.
 
-### 2026-12-13 00:30 before 4. 체크아웃
+### 2026-12-13 00:30 before 4. Check out
 
 git branch --show-current → issue/5-screen-change
 
-### 2026-12-13 00:30 before 5. 이슈 기록 생성 · 진행 표시
+### 2026-12-13 00:30 before 5. Create the record · mark in progress
 
-이 기록 파일을 만들었다. 설정의 "GitHub 프로젝트"가 없음이라 project-status.sh 는 건너뛴다.
+Created this record file. The "GitHub project" setting is none, so project-status.sh is skipped.
 
-### 2026-12-13 00:30 before 6. 브레인스토밍
+### 2026-12-13 00:30 before 6. Brainstorming
 
-읽은 것: docs/issue-workflow/README.md after 3단계와 PR 본문 규칙, docs/diagrams/issue-workflow.md 의 A3, 설정 표의 "확인용 서버".
+Read: after step 3 and the PR body rules in docs/issue-workflow/README.md, A3 in docs/diagrams/issue-workflow.md, "Review server" in the settings table.
 
-되짚기: PR 확인 때 사용자가 화면 변화와 보는 방법을 따로 묻지 않게, 알림과 PR 본문 첫 줄에 화면 변화를 적는다.
+Play-back: so that at PR review the user does not have to ask separately about screen changes and how to see them, write the screen change in the message and in the first line of the PR body.
 
-어긋남: 댓글이 PR 본문 쪽 문구를 "화면 변화 없음"으로 적었지만 같은 댓글이 "after 3 의 알림과 같은 말(화면 변경 없음)을 쓴다"고 정했다. 두 곳 모두 "화면 변경 없음"으로 쓴다. 그림의 A3 단계 이름은 바뀌지 않아 그대로 둔다.
+Gaps: the comment wrote the PR body wording as "no change on screen" (originally Korean), but the same comment decided to "use the same words as the after 3 message (no screen change)" (originally Korean). Both places use "no screen change" (originally Korean). The diagram's A3 stage name does not change, so it stays as is.
 
-여쭐 것: 없음.
+Questions: none.
 
-- 만들 것: README.md after 3단계 하는 일에 세 경우(화면 바뀜+확인용 서버, 확인용 서버 없음, 화면 변경 없음), PR 본문 `## 바뀐 내용` 첫 줄 규칙. 내놓는 것: 없음.
-- 만들지 않을 것: PR 본문 양식의 절 변경, 화면 캡처(범위 밖), 그림.
-- 완료 기준: 이슈 세 줄 + 댓글 한 줄.
-- 이슈 카테고리: DOCS.
+- Will make: three cases in what after step 3 does in README.md (screen changed + Review server, no Review server, no screen change), the rule for the first line of the PR body's `## Changes` (originally Korean). Outputs: none.
+- Will not make: changes to sections of the PR body template, screenshots (out of scope), the diagram.
+- Done criteria: the issue's three lines + one line from the comment.
+- Category: DOCS.
 
-### 2026-12-13 00:30 before 7. 이슈 카테고리 확정
+### 2026-12-13 00:30 before 7. Confirm the category
 
-DOCS. 이슈에 붙은 것과 같다.
+DOCS. Same as the one on the issue.
 
-### 2026-12-13 00:30 before 8. 과거 기록 확인
+### 2026-12-13 00:30 before 8. Check past records
 
-0007-merge-wait.md (같은 after 표를 고침). 같은 절차.
+0007-merge-wait.md (changed the same after table). Same procedure.
 
-### 2026-12-13 00:30 before 9. 플랜 작성
+### 2026-12-13 00:30 before 9. Write the plan
 
-1. after 3단계 하는 일 → 확인: grep "화면 변경 없음" 이 3단계 줄을 보여 준다
-2. PR 본문 `## 바뀐 내용` 첫 줄 규칙 → 확인: 같은 표현
-3. 실행과 검사
+1. What after step 3 does → verify: grep "no screen change" (originally Korean) shows the step 3 line
+2. Rule for the first line of the PR body's `## Changes` (originally Korean) → verify: the same wording
+3. Run and check
 
-### 2026-12-13 00:30 DOCS 1. 문서 작성
+### 2026-12-13 00:30 DOCS 1. Write the documents
 
-- README.md 85행 after 3단계: 화면이 바뀌면 무엇이 보이는지와 설정의 "확인용 서버"로 띄워 볼 수 있다는 것, 확인용 서버가 없음이면 보이는 것만, 바뀌지 않았으면 "화면 변경 없음".
-- README.md 113행 PR 본문 `## 바뀐 내용`: 첫 줄은 화면에서 보는 변화 한두 줄, 없으면 "화면 변경 없음".
-- 확인: grep -n "화면 변경 없음" → 85, 113행. 특정 명령·포트 없음. 그림 A3 이름 그대로.
+- README.md line 85, after step 3: if the screen changed, what is visible and that it can be opened with the "Review server" setting; if Review server is none, only what is visible; if it did not change, "no screen change" (originally Korean).
+- README.md line 113, PR body `## Changes` (originally Korean): the first line is one or two lines on the change seen on screen, or "no screen change" (originally Korean) if none.
+- Verify: grep -n "no screen change" (originally Korean) → lines 85, 113. No specific commands or ports. Diagram A3 name unchanged.
 
-### 2026-12-13 00:30 after 1. 테스트·검사 통과
+### 2026-12-13 00:30 after 1. Tests and checks pass
 
-scripts/tests/work_history.test.sh → 12 passed, 0 failed. bash -n 두 스크립트 → 오류 없음.
-지우거나 이름을 바꾼 파일·함수: 없음. 내놓는 것: 없음.
+scripts/tests/work_history.test.sh → 12 passed, 0 failed. bash -n on the two scripts → no errors.
+Deleted or renamed files and functions: none. Outputs: none.
 
-### 2026-12-13 00:30 after 2. 커밋 · 푸시 · PR
+### 2026-12-13 00:30 after 2. Commit · push · PR
 
-커밋하고 푸시했다. PR https://github.com/timonPark/issue-harness/pull/22
+Committed and pushed. PR https://github.com/timonPark/issue-harness/pull/22
 
-### 2026-12-13 00:30 after 3. PR 확인
+### 2026-12-13 00:30 after 3. PR review
 
-사용자가 "네 머지해주세요"로 승인했다.
+The user approved with "Yes, please merge".
 
-### 2026-12-13 00:30 after 4. 머지
+### 2026-12-13 00:30 after 4. Merge
 
-pr view 22 → MERGEABLE. gh pr merge 22 --squash 뒤 state → MERGED. 정리는 따로 돌렸다.
+pr view 22 → MERGEABLE. After gh pr merge 22 --squash, state → MERGED. Cleanup was run separately.
 
-### 2026-12-13 00:30 after 5. 회고
+### 2026-12-13 00:30 after 5. Retrospective
 
-없음.
+None.
 
-### 2026-12-13 00:30 after 6. 최종 기록
+### 2026-12-13 00:30 after 6. Final record
 
-PR #22 머지. after 3단계의 화면 변경 알림과 PR 본문 첫 줄 규칙이 main 에 들어갔다.
+PR #22 merged. The screen change message in after step 3 and the PR body first-line rule are in main.
+
+### 2026-12-14 11:51 Translation
+
+Translated from Korean (#50). Original: ko branch.
