@@ -7,3 +7,11 @@
 - 맞는 행동: 조건부 단계(점선)나 새 파일도 흐름의 변경으로 보고, 그림·README·스니펫 요약에서 그 변경이 보이는지 grep 으로 확인한다
 - 출처: 0035-measure-first.md before 6 · after 1, 0038-mistakes.md before 6, 0043-diagram-sync.md
 - 막는 규칙: CLAUDE.md 코드 규칙 "워크플로우의 단계나 흐름을 바꾸면 docs/diagrams/ 의 그림과 README.md, CLAUDE-snippet.md 의 요약을 함께 고친다"
+
+## 2. Wrote Hangul into a record that must be English
+
+- Situation: #46, writing history entries while the epic #45 decision required English records (before 1, before 6, after 1)
+- What was done: quoted the user's Korean words, wrote the literal Hangul grep range, and quoted an old Korean heading in English entries. The code review found two; the third was found by a Hangul grep before the PR
+- What should have been done: translate quotes, describe checks in words ("Hangul grep"), and run a Hangul grep on the record before each commit
+- Source: 0046-history-english.md REFACTOR 4, REFACTOR 5, after 1 (correction)
+- Rule that prevents it: epic #45 "Implementation decisions" (records of this epic are English from the start)

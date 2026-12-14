@@ -6,7 +6,7 @@
 | Branch | issue/46-history-english |
 | Category | REFACTOR |
 | Started | 2026-12-14 10:33 |
-| Finished | |
+| Finished | 2026-12-14 10:41 |
 | PR | https://github.com/timonPark/issue-harness/pull/52 |
 
 ## Pauses
@@ -134,3 +134,27 @@ Committed and pushed. PR https://github.com/timonPark/issue-harness/pull/52
 ### 2026-12-14 10:41 after 3. PR review
 
 The user approved with "Yes, please merge".
+
+### 2026-12-14 10:41 after 4. Merge
+
+pr view 52 → MERGEABLE. After gh pr merge 52 --squash, state → MERGED.
+
+### 2026-12-14 10:41 after 5. Retrospective
+
+None.
+
+| Criterion | Assessment | Verdict |
+|---|---|---|
+| Already prevented? | Yes. Epic #45 says this epic's records are English | not appropriate |
+| Caused by the environment? | No. My mistake | not appropriate |
+| Will it recur? | Yes, #47–#51 write English records too | appropriate |
+
+Not raised:
+- Hangul written into this English record three times: my mistake, the epic decision already prevents it.
+- First version of the old-format test used `exit 1` inside the eval'd check: my mistake, caught by reading before running; no lasting effect.
+
+Mistake book: added entry 2 (Hangul in an English record).
+
+### 2026-12-14 10:41 after 6. Final record
+
+PR #52 merged. The record format, work_history.sh and its tests are English on main.
