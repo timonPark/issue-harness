@@ -1,103 +1,107 @@
-# #8 바깥 의존이 있는 FEAT 는 PR 전에 실제로 확인하기
+# #8 For a FEAT with external dependencies, check it for real before the PR
 
-| 항목 | 값 |
+| Item | Value |
 |---|---|
-| 이슈 | https://github.com/timonPark/issue-harness/issues/8 |
-| 브랜치 | issue/8-real-check |
-| 이슈 카테고리 | DOCS |
-| 시작 시간 | 2026-12-13 00:34 |
-| 완료 시간 | 2026-12-13 00:36 |
+| Issue | https://github.com/timonPark/issue-harness/issues/8 |
+| Branch | issue/8-real-check |
+| Category | DOCS |
+| Started | 2026-12-13 00:34 |
+| Finished | 2026-12-13 00:36 |
 | PR | https://github.com/timonPark/issue-harness/pull/24 |
 
-## 중단
+## Pauses
 
-| 중단 시간 | 중단 사유 | 재개 시간 |
+| Paused at | Reason | Resumed at |
 |---|---|---|
-| 2026-12-13 00:35 | after 3. PR 확인 대기 | 2026-12-13 00:36 |
+| 2026-12-13 00:35 | after 3. Waiting for PR review | 2026-12-13 00:36 |
 
-## 이력
+## History
 
-### 2026-12-13 00:35 before 1. 이슈 식별자 받기
+### 2026-12-13 00:35 before 1. Receive the issue identifier
 
-#8. #12 다음 마지막 이슈로 #8 을 진행한다고 알렸고 사용자가 "네 머지해주세요"로 답했다.
+#8. I said #8 would be the last issue, after #12, and the user answered "Yes, please merge".
 
-### 2026-12-13 00:35 before 2. 이슈 읽기
+### 2026-12-13 00:35 before 2. Read the issue
 
-제목 "바깥 의존이 있는 FEAT 는 PR 전에 실제로 확인하기", 라벨 DOCS, 마일스톤 없음, 막는 이슈 없음, 댓글 없음, 부모 에픽 #6.
+Title "For a FEAT with external dependencies, check it for real before the PR", label DOCS, no milestone, no blocker, no comments, parent epic #6.
 
-### 2026-12-13 00:35 before 3. 브랜치 생성
+### 2026-12-13 00:35 before 3. Create the branch
 
-작업 폴더 깨끗함. 원래 브랜치 main. main 최신에서 issue/8-real-check 를 만들었다.
+Working tree clean. Original branch main. Created issue/8-real-check from latest main.
 
-### 2026-12-13 00:35 before 4. 체크아웃
+### 2026-12-13 00:35 before 4. Check out
 
 git branch --show-current → issue/8-real-check
 
-### 2026-12-13 00:35 before 5. 이슈 기록 생성 · 진행 표시
+### 2026-12-13 00:35 before 5. Create the record · mark in progress
 
-이 기록 파일을 만들었다. 설정의 "GitHub 프로젝트"가 없음이라 project-status.sh 는 건너뛴다.
+Created this record file. The "GitHub project" setting is none, so project-status.sh is skipped.
 
-### 2026-12-13 00:35 before 6. 브레인스토밍
+### 2026-12-13 00:35 before 6. Brainstorming
 
-읽은 것: docs/issue-workflow/categories.md FEAT, docs/issue-workflow/README.md 의 PR 본문 규칙, docs/diagrams/issue-workflow.md 의 FEAT 칸, README.md 의 처리 그림, registration.md 자르는 규칙 7번, CLAUDE-snippet.md 설정 표의 "되돌릴 수 없는 동작".
+Read: FEAT in docs/issue-workflow/categories.md, the PR body rules in docs/issue-workflow/README.md, the FEAT box in docs/diagrams/issue-workflow.md, the processing diagram in README.md, splitting rule 7 in registration.md, and "Irreversible actions" in the settings table of CLAUDE-snippet.md.
 
-되짚기: 바깥 의존을 가짜로만 확인하고 "확인하지 못함"으로 PR 을 올려 사용자가 결함을 찾는 일을 막는다.
+Play-back: prevent external dependencies from being checked only with fakes and a PR being raised as "could not check", leaving the user to find the defect.
 
-어긋남: 이슈는 되돌릴 수 없는 동작에 "시험 환경, 먼저 여쭙기"를 말하지만, 지금 문서에는 "먼저 여쭙기" 규칙이 없다(설정 표는 "시험 환경에서 먼저 확인할 동작", registration 7번은 시험 환경 이슈로 나눔). 이슈의 말대로 "시험 환경에서 먼저 확인하고, 실제 환경에서 돌리기 전에는 여쭌다"를 이 단계에 적는다. 이 경우에만 생기는 멈춤이라 네 곳에는 넣지 않는다. FEAT 단계 번호(3~5 → 4~6)를 가리키는 다른 문서는 없다(grep). 그림의 FEAT 칸과 README 의 처리 그림 FEAT 칸을 맞춘다.
+Mismatches: the issue says "test environment, ask first" for irreversible actions, but the current documents have no "ask first" rule (the settings table says "actions to check in a test environment first", and registration rule 7 splits it into a test-environment issue). As the issue says, this step will state "check in a test environment first, and ask before running in the real environment". This stop only happens in that case, so it is not added to the four places. No other document points to the FEAT step numbers (3-5 → 4-6) (grep). The FEAT box in the diagram and the FEAT box in the README processing diagram are aligned.
 
-여쭐 것: 없음.
+Questions to ask: none.
 
-- 만들 것: categories.md FEAT 3단계 "실제 확인"(가짜로 대신 불가, 확인하지 못함 불가, 되돌릴 수 없는 동작, 치우기, 바깥 의존 없으면 건너뜀), README.md(docs) PR 본문 "작동한다는 증거"의 예외, docs/diagrams FEAT 칸, README.md 그림 FEAT 칸. 내놓는 것: 없음.
-- 만들지 않을 것: 준비물을 브레인스토밍에서 미리 부탁하기, FIX·REFACTOR 에 같은 단계(범위 밖).
-- 완료 기준: 이슈 네 줄.
-- 이슈 카테고리: DOCS.
+- To make: FEAT step 3 "Real check" in categories.md (no substituting fakes, no "could not check", irreversible actions, cleanup, skipped when there are no external dependencies), the exception to "evidence that it works" in the PR body in README.md (docs), the FEAT box in docs/diagrams, the FEAT box in the README.md diagram. Outputs: none.
+- Not to make: asking for prerequisites in advance during brainstorming, the same step for FIX and REFACTOR (out of scope).
+- Done criteria: the issue's four lines.
+- Category: DOCS.
 
-### 2026-12-13 00:35 before 7. 이슈 카테고리 확정
+### 2026-12-13 00:35 before 7. Confirm the category
 
-DOCS. 이슈에 붙은 것과 같다.
+DOCS. Same as the one on the issue.
 
-### 2026-12-13 00:35 before 8. 과거 기록 확인
+### 2026-12-13 00:35 before 8. Check past records
 
-0007-merge-wait.md (그림과 after 규칙을 함께 고침), 0009-list-first.md (흐름 변경으로 README 그림까지 고침). 같은 절차.
+0007-merge-wait.md (fixed the diagram and the after rules together), 0009-list-first.md (a flow change, so the README diagram was fixed too). Same procedure.
 
-### 2026-12-13 00:35 before 9. 플랜 작성
+### 2026-12-13 00:35 before 9. Write the plan
 
-1. categories.md FEAT 에 3단계 실제 확인, 뒤 단계 번호 4~6 → 확인: 절을 읽음, grep "Aside\|Claude" 0건
-2. docs/issue-workflow/README.md PR 본문 작동 증거 예외 → 확인: grep
-3. docs/diagrams FEAT 칸, README.md 그림 FEAT 칸 → 확인: grep "실제 확인"
-4. 실행과 검사
+1. Real check as FEAT step 3 in categories.md, later step numbers 4-6 → check: read the section, grep "Aside\|Claude" 0 hits
+2. Exception for evidence that it works in the PR body in docs/issue-workflow/README.md → check: grep
+3. FEAT box in docs/diagrams, FEAT box in the README.md diagram → check: grep "Real check" (originally Korean)
+4. Run and check
 
-### 2026-12-13 00:35 DOCS 1. 문서 작성
+### 2026-12-13 00:35 DOCS 1. Write the documents
 
-- categories.md FEAT 3단계 "실제 확인": 실제 의존으로 확인 방법대로 끝까지, 가짜로 대신·"확인하지 못함" 불가, 되돌릴 수 없는 동작은 시험 환경 먼저·실제 전 여쭙기, 계정·데이터 치우기·사용자 것 쓰지 않기, 바깥 의존 없으면 건너뛰고 "바깥 의존 없음" 기록. 코드 리뷰·검증·반영은 4~6.
-- docs/issue-workflow/README.md 114행: 작동 증거 설명에 "FEAT 의 실제 확인은 확인하지 못함으로 넘길 수 없다".
-- docs/diagrams/issue-workflow.md 25행: TDD → 검사 → 실제 확인 → 리뷰 → 검증 → 반영. README.md 50행: FEAT TDD → 실제 확인.
-- 확인: grep "Aside\|Claude" categories.md → 0.
+- categories.md FEAT step 3 "Real check": with the real dependencies, follow how to verify to the end; no substituting fakes and no "could not check"; irreversible actions go to a test environment first and ask before the real one; clean up accounts and data and do not use the user's; if there are no external dependencies, skip and record "no external dependencies". Code review, verification and apply are 4-6.
+- docs/issue-workflow/README.md line 114: in the explanation of evidence that it works, "a FEAT's real check cannot be passed off as could not check".
+- docs/diagrams/issue-workflow.md line 25: TDD → checks → real check → review → verify → apply. README.md line 50: FEAT TDD → real check.
+- Check: grep "Aside\|Claude" categories.md → 0.
 
-### 2026-12-13 00:35 after 1. 테스트·검사 통과
+### 2026-12-13 00:35 after 1. Tests and checks pass
 
-scripts/tests/work_history.test.sh → 12 passed, 0 failed. bash -n 두 스크립트 → 오류 없음.
-지우거나 이름을 바꾼 파일·함수: 없음 (FEAT 단계 번호를 가리키는 문서 없음). 내놓는 것: 없음.
+scripts/tests/work_history.test.sh → 12 passed, 0 failed. bash -n on both scripts → no errors.
+Files and functions deleted or renamed: none (no document points to FEAT step numbers). Outputs: none.
 
-### 2026-12-13 00:35 after 2. 커밋 · 푸시 · PR
+### 2026-12-13 00:35 after 2. Commit · push · PR
 
-커밋하고 푸시했다. PR https://github.com/timonPark/issue-harness/pull/24
+Committed and pushed. PR https://github.com/timonPark/issue-harness/pull/24
 
-### 2026-12-13 00:36 after 3. PR 확인
+### 2026-12-13 00:36 after 3. PR review
 
-사용자가 "네 머지해주세요"로 승인했다.
+The user approved with "Yes, please merge".
 
-### 2026-12-13 00:36 after 4. 머지
+### 2026-12-13 00:36 after 4. Merge
 
-pr view 24 → MERGEABLE. gh pr merge 24 --squash 뒤 state → MERGED. 정리는 따로 돌렸다.
+pr view 24 → MERGEABLE. After gh pr merge 24 --squash, state → MERGED. Cleanup was run separately.
 
-### 2026-12-13 00:36 after 5. 회고
+### 2026-12-13 00:36 after 5. Retrospective
 
-없음.
+None.
 
-올리지 않는 것:
-- 이슈 본문이 문서에 없는 규칙("되돌릴 수 없는 동작은 먼저 여쭙기")을 있는 것처럼 적었다: 이미 막는다. 초안 점검 6번 "값은 문서에 있는 그대로 옮긴다"를 등록 때 지키지 않은 내 실수다.
+Not raised:
+- The issue body stated a rule that is not in the documents ("ask first before irreversible actions") as if it existed: already blocked. It was my mistake not to follow draft check 6, "copy values exactly as they are in the documents", at registration.
 
-### 2026-12-13 00:36 after 6. 최종 기록
+### 2026-12-13 00:36 after 6. Final record
 
-PR #24 머지. FEAT 3단계 실제 확인, PR 본문 작동 증거의 예외, 그림 두 곳의 FEAT 칸이 main 에 들어갔다.
+PR #24 merged. FEAT step 3 real check, the exception to evidence that it works in the PR body, and the FEAT boxes in the two diagrams are in main.
+
+### 2026-12-14 11:51 Translation
+
+Translated from Korean (#50). Original: ko branch.

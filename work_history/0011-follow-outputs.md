@@ -1,100 +1,104 @@
-# #11 내놓는 것을 브레인스토밍에서 리뷰와 after 1 까지 따라가기
+# #11 Follow outputs from brainstorming through review and after 1
 
-| 항목 | 값 |
+| Item | Value |
 |---|---|
-| 이슈 | https://github.com/timonPark/issue-harness/issues/11 |
-| 브랜치 | issue/11-follow-outputs |
-| 이슈 카테고리 | DOCS |
-| 시작 시간 | 2026-12-13 00:25 |
-| 완료 시간 | 2026-12-13 00:27 |
+| Issue | https://github.com/timonPark/issue-harness/issues/11 |
+| Branch | issue/11-follow-outputs |
+| Category | DOCS |
+| Started | 2026-12-13 00:25 |
+| Finished | 2026-12-13 00:27 |
 | PR | https://github.com/timonPark/issue-harness/pull/20 |
 
-## 중단
+## Pauses
 
-| 중단 시간 | 중단 사유 | 재개 시간 |
+| Paused at | Reason | Resumed at |
 |---|---|---|
-| 2026-12-13 00:26 | after 3. PR 확인 대기 | 2026-12-13 00:27 |
+| 2026-12-13 00:26 | after 3. Waiting for PR review | 2026-12-13 00:27 |
 
-## 이력
+## History
 
-### 2026-12-13 00:25 before 1. 이슈 식별자 받기
+### 2026-12-13 00:25 before 1. Receive the issue identifier
 
-#11. 앞서 정한 순서(#4 다음 #11)대로, 사용자가 #4 머지를 승인했다.
+#11. Following the order agreed earlier (#11 after #4), the user approved merging #4.
 
-### 2026-12-13 00:25 before 2. 이슈 읽기
+### 2026-12-13 00:25 before 2. Read the issue
 
-제목 "내놓는 것을 브레인스토밍에서 리뷰와 after 1 까지 따라가기", 라벨 DOCS, 마일스톤 없음, 막는 이슈 없음, 댓글 없음, 부모 에픽 #6.
+Title "Follow outputs from brainstorming through review and after 1", label DOCS, no milestone, no blockers, no comments, parent epic #6.
 
-### 2026-12-13 00:25 before 3. 브랜치 생성
+### 2026-12-13 00:25 before 3. Create the branch
 
-작업 폴더 깨끗함. 원래 브랜치 main. main 최신에서 issue/11-follow-outputs 를 만들었다.
+Working tree clean. Original branch main. Created issue/11-follow-outputs from latest main.
 
-### 2026-12-13 00:25 before 4. 체크아웃
+### 2026-12-13 00:25 before 4. Check out
 
 git branch --show-current → issue/11-follow-outputs
 
-### 2026-12-13 00:25 before 5. 이슈 기록 생성 · 진행 표시
+### 2026-12-13 00:25 before 5. Create the record · mark in progress
 
-이 기록 파일을 만들었다. 설정의 "GitHub 프로젝트"가 없음이라 project-status.sh 는 건너뛴다.
+Created this record file. The "GitHub project" setting is none, so project-status.sh is skipped.
 
-### 2026-12-13 00:25 before 6. 브레인스토밍
+### 2026-12-13 00:25 before 6. Brainstorming
 
-읽은 것: docs/issue-workflow/brainstorming.md 순서 6번, docs/issue-workflow/code-review.md 본보기 "볼 것", docs/issue-workflow/README.md after 1단계, registration.md 하위 이슈 양식의 "주고받는 것".
+Read: docs/issue-workflow/brainstorming.md step 6, the "Look for" list in the docs/issue-workflow/code-review.md template, docs/issue-workflow/README.md step after 1, the "Inputs and outputs" section of the sub-issue template in registration.md.
 
-되짚기: 이슈가 내놓기로 한 것을 처리 끝까지 따라가 확인하고, 그것을 받는 열린 이슈와 어긋나는 것을 리뷰에서 잡고, 지우거나 바꾼 이름이 안내 문서에 남는 것을 막는다.
+Play-back: follow what an issue said it would output through to the end of processing and check it, catch in review where it does not match the open issues that receive it, and stop deleted or renamed names from staying in guide documents.
 
-어긋남: 없음. 옛 이름을 찾는 곳은 `CLAUDE.md` 와 설정의 "먼저 읽을 문서"로, 특정 경로를 적지 않는다. 6번의 "네 가지"는 그대로 넷이다 (만들 것 안에 옮겨 적기를 넣음).
+Mismatches: none. The places to search for old names are `CLAUDE.md` and the "Read first" setting, without naming specific paths. The "four things" in step 6 stay four (copying the outputs goes inside What to make).
 
-여쭐 것: 없음.
+Questions: none.
 
-- 만들 것: brainstorming.md 6번 "만들 것"에 내놓는 것 옮겨 적기, code-review.md "볼 것" 5번, README.md after 1단계의 하는 일·끝난 상태. 이 이슈가 내놓는 것: 없음 (이슈의 "주고받는 것").
-- 만들지 않을 것: 하위 이슈 양식의 "주고받는 것" 절 변경(범위 밖).
-- 완료 기준: 이슈의 네 줄. 확인은 grep -n "내놓는 것" 세 문서.
-- 이슈 카테고리: DOCS.
+- What to make: in brainstorming.md step 6 "What to make", copy the outputs; "Look for" item 5 in code-review.md; what to do and done state of step after 1 in README.md. Outputs of this issue: none (the issue's "Inputs and outputs").
+- What not to make: changes to the "Inputs and outputs" section of the sub-issue template (out of scope).
+- Done criteria: the four lines in the issue. Check with grep -n "Outputs" (originally Korean) on the three documents.
+- Category: DOCS.
 
-### 2026-12-13 00:25 before 7. 이슈 카테고리 확정
+### 2026-12-13 00:25 before 7. Confirm the category
 
-DOCS. 이슈에 붙은 것과 같다.
+DOCS. Same as the one on the issue.
 
-### 2026-12-13 00:25 before 8. 과거 기록 확인
+### 2026-12-13 00:25 before 8. Check past records
 
-0004-review-no-tests.md (같은 code-review.md 본보기를 고침). 0003, 0007, 0009, 0010 도 워크플로우 문서 변경. 같은 절차.
+0004-review-no-tests.md (changed the same code-review.md template). 0003, 0007, 0009, 0010 also changed workflow documents. Same procedure.
 
-### 2026-12-13 00:25 before 9. 플랜 작성
+### 2026-12-13 00:25 before 9. Write the plan
 
-1. brainstorming.md 6번 → 확인: grep
-2. code-review.md 볼 것 5번 → 확인: grep
-3. README.md after 1단계 → 확인: grep, 끝난 상태에 옛 이름·내놓는 것
-4. 실행과 검사
+1. brainstorming.md step 6 → check: grep
+2. code-review.md Look for item 5 → check: grep
+3. README.md step after 1 → check: grep, old names and outputs in the done state
+4. Run and check
 
-### 2026-12-13 00:25 DOCS 1. 문서 작성
+### 2026-12-13 00:25 DOCS 1. Write the documents
 
-- brainstorming.md 19행: 만들 것에 "주고받는 것"의 내놓는 것을 하나씩 옮겨 적기 (after 1단계가 확인).
-- code-review.md 26행: 볼 것 5번, 내놓는 것이 받는 열린 이슈(gh issue list)의 쓰는 방식과 어긋나는가.
-- README.md 83행: after 1단계에 옛 이름을 CLAUDE.md 와 설정의 "먼저 읽을 문서"에서 찾아 고치기, 내놓는 것 확인. 끝난 상태 "모두 통과했고, 옛 이름이 문서에 남아 있지 않으며, 내놓는 것이 모두 있다".
-- 확인: grep -n "내놓는 것" 세 문서 → 19, 26, 83행.
+- brainstorming.md line 19: in What to make, copy each output from "Inputs and outputs" (step after 1 checks it).
+- code-review.md line 26: Look for item 5, whether the outputs do not match how an open issue that receives them (gh issue list) uses them.
+- README.md line 83: in step after 1, search for old names in CLAUDE.md and the "Read first" setting and fix them, check the outputs. Done state "everything passed, no old names remain in the documents, and every output exists".
+- Check: grep -n "Outputs" (originally Korean) on the three documents → lines 19, 26, 83.
 
-### 2026-12-13 00:25 after 1. 테스트·검사 통과
+### 2026-12-13 00:25 after 1. Tests and checks pass
 
-scripts/tests/work_history.test.sh → 12 passed, 0 failed. bash -n 두 스크립트 → 오류 없음.
-지우거나 이름을 바꾼 파일·함수: 없음. 내놓는 것: 없음 (이슈의 주고받는 것).
+scripts/tests/work_history.test.sh → 12 passed, 0 failed. bash -n on the two scripts → no errors.
+Deleted or renamed files and functions: none. Outputs: none (the issue's Inputs and outputs).
 
-### 2026-12-13 00:26 after 2. 커밋 · 푸시 · PR
+### 2026-12-13 00:26 after 2. Commit · push · PR
 
-커밋하고 푸시했다. PR https://github.com/timonPark/issue-harness/pull/20
+Committed and pushed. PR https://github.com/timonPark/issue-harness/pull/20
 
-### 2026-12-13 00:27 after 3. PR 확인
+### 2026-12-13 00:27 after 3. PR review
 
-사용자가 "네 머지하세요"로 승인했다.
+The user approved with "Yes, merge it".
 
-### 2026-12-13 00:27 after 4. 머지
+### 2026-12-13 00:27 after 4. Merge
 
-pr view 20 → MERGEABLE. gh pr merge 20 --squash 뒤 state → MERGED. 정리는 따로 돌렸다.
+pr view 20 → MERGEABLE. After gh pr merge 20 --squash, state → MERGED. Cleanup was run separately.
 
-### 2026-12-13 00:27 after 5. 회고
+### 2026-12-13 00:27 after 5. Retrospective
 
-없음.
+None.
 
-### 2026-12-13 00:27 after 6. 최종 기록
+### 2026-12-13 00:27 after 6. Final record
 
-PR #20 머지. 브레인스토밍의 내놓는 것 옮겨 적기, 리뷰 볼 것 5번, after 1단계의 옛 이름·내놓는 것 확인이 main 에 들어갔다.
+PR #20 merged. Copying outputs in brainstorming, review Look for item 5, and the old-name and output check in step after 1 are in main.
+
+### 2026-12-14 11:51 Translation
+
+Translated from Korean (#50). Original: ko branch.

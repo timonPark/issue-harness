@@ -1,12 +1,12 @@
-# 실수 문제집
+# Mistake book
 
-## 1. 글의 흐름을 바꾸고 그림과 README 요약을 고치지 않았다
+## 1. Changed the flow of the text without updating the diagrams and README summaries
 
-- 상황: #35(수치 목표의 잴 방법), #38(실수 문제집)에서 워크플로우 글에 조건부 단계를 더할 때. before 6 브레인스토밍의 "만들지 않을 것"을 정하는 단계
-- 한 행동: "단계 상자가 바뀌지 않는다"고 보고 처리 그림과 README 특징·들어 있는 것을 고치지 않았다. 사용자가 "README.md 나 다이어그램 등 다 업데이트 한거 맞아요?"라고 물어 다섯 곳이 빠진 것을 찾았다
-- 맞는 행동: 조건부 단계(점선)나 새 파일도 흐름의 변경으로 보고, 그림·README·스니펫 요약에서 그 변경이 보이는지 grep 으로 확인한다
-- 출처: 0035-measure-first.md before 6 · after 1, 0038-mistakes.md before 6, 0043-diagram-sync.md
-- 막는 규칙: CLAUDE.md 코드 규칙 "워크플로우의 단계나 흐름을 바꾸면 docs/diagrams/ 의 그림과 README.md, CLAUDE-snippet.md 의 요약을 함께 고친다"
+- Situation: #35 (how to measure a numeric goal) and #38 (mistake book), adding conditional steps to the workflow text. The step that decides "what not to make" in before 6 brainstorming
+- What was done: judged that "the step boxes do not change" and did not update the processing diagram or the README's features and "What's inside". The user asked "Did you really update README.md, the diagrams and so on?", which found five missed places
+- What should have been done: treat conditional steps (dotted lines) and new files as flow changes too, and check with grep that the change is visible in the diagrams, README and snippet summaries
+- Source: 0035-measure-first.md before 6 · after 1, 0038-mistakes.md before 6, 0043-diagram-sync.md
+- Rule that prevents it: CLAUDE.md code rule "When a workflow step or flow changes, change the diagrams in docs/diagrams/ and the summaries in README.md and CLAUDE-snippet.md together"
 
 ## 2. Wrote Hangul into a record that must be English
 

@@ -1,96 +1,100 @@
-# #4 리뷰 도구에게 테스트를 돌리지 말라고 하기
+# #4 Tell review tools not to run tests
 
-| 항목 | 값 |
+| Item | Value |
 |---|---|
-| 이슈 | https://github.com/timonPark/issue-harness/issues/4 |
-| 브랜치 | issue/4-review-no-tests |
-| 이슈 카테고리 | DOCS |
-| 시작 시간 | 2026-12-13 00:23 |
-| 완료 시간 | 2026-12-13 00:25 |
+| Issue | https://github.com/timonPark/issue-harness/issues/4 |
+| Branch | issue/4-review-no-tests |
+| Category | DOCS |
+| Started | 2026-12-13 00:23 |
+| Finished | 2026-12-13 00:25 |
 | PR | https://github.com/timonPark/issue-harness/pull/19 |
 
-## 중단
+## Pauses
 
-| 중단 시간 | 중단 사유 | 재개 시간 |
+| Paused at | Reason | Resumed at |
 |---|---|---|
-| 2026-12-13 00:24 | after 3. PR 확인 대기 | 2026-12-13 00:25 |
+| 2026-12-13 00:24 | after 3. Waiting for PR review | 2026-12-13 00:25 |
 
-## 이력
+## History
 
-### 2026-12-13 00:24 before 1. 이슈 식별자 받기
+### 2026-12-13 00:24 before 1. Receive the issue identifier
 
-#4. 앞서 정한 순서(#9 다음 #4)대로, 사용자가 #9 머지를 승인했다.
+#4. Following the order set earlier (#4 after #9), the user approved merging #9.
 
-### 2026-12-13 00:24 before 2. 이슈 읽기
+### 2026-12-13 00:24 before 2. Read the issue
 
-제목 "리뷰 도구에게 테스트를 돌리지 말라고 하기", 라벨 DOCS, 마일스톤 없음, 막는 이슈 없음, 댓글 없음, 부모 에픽 #1.
+Title "Tell review tools not to run tests", label DOCS, no milestone, no blocker, no comments, parent epic #1.
 
-### 2026-12-13 00:24 before 3. 브랜치 생성
+### 2026-12-13 00:24 before 3. Create the branch
 
-작업 폴더 깨끗함. 원래 브랜치 main. main 최신에서 issue/4-review-no-tests 를 만들었다.
+Working tree clean. Original branch main. Created issue/4-review-no-tests from latest main.
 
-### 2026-12-13 00:24 before 4. 체크아웃
+### 2026-12-13 00:24 before 4. Check out
 
 git branch --show-current → issue/4-review-no-tests
 
-### 2026-12-13 00:24 before 5. 이슈 기록 생성 · 진행 표시
+### 2026-12-13 00:24 before 5. Create the record · mark in progress
 
-이 기록 파일을 만들었다. 설정의 "GitHub 프로젝트"가 없음이라 project-status.sh 는 건너뛴다.
+Created this record file. The "GitHub project" setting is none, so project-status.sh is skipped.
 
-### 2026-12-13 00:24 before 6. 브레인스토밍
+### 2026-12-13 00:24 before 6. Brainstorming
 
-읽은 것: docs/issue-workflow/code-review.md 의 코드 리뷰 절과 본보기, docs/issue-workflow/categories.md 의 FEAT·FIX·REFACTOR 단계 순서.
+Read: the code review section and the template in docs/issue-workflow/code-review.md, the stage order of FEAT, FIX and REFACTOR in docs/issue-workflow/categories.md.
 
-되짚기: 동시에 도는 리뷰 도구가 같은 테스트 자원을 깨뜨려 없는 실패를 보고하고 오래 걸리는 일을 막는다. 결과는 이미 기록에 있다.
+Play-back: stops review tools running at the same time from breaking the same test resources, reporting failures that do not exist and taking long. The results are already in the record.
 
-어긋남: 없음. categories.md 세 카테고리 모두 "테스트·검사 통과" 다음이 "코드 리뷰"라, 리뷰 시점에 결과가 기록에 있다. 본보기의 "4. 빠진 테스트"는 읽어서 보는 것이라 그대로 둔다.
+Gaps: none. In all three categories in categories.md, "Code review" comes after "Tests and checks pass", so the results are in the record at review time. The template's "4. Missing tests" (originally Korean) is checked by reading, so it stays as is.
 
-여쭐 것: 없음.
+Questions: none.
 
-- 만들 것: 본보기 첫 문단의 괄호 문장을 "테스트와 검사도 돌리지 마세요" + 이유 두 가지로 바꾼다. 기본 설정(서브에이전트 하나)도 같은 본보기를 쓰므로 따로 적을 것이 없다. 내놓는 것: 없음.
-- 만들지 않을 것: 도구별 실행 명령 예시(범위 밖), categories.md 변경.
-- 완료 기준: 이슈의 세 줄.
-- 이슈 카테고리: DOCS.
+- Will make: replace the parenthesised sentence in the template's first paragraph with "Do not run tests or checks either" + two reasons. The default setting (one subagent) uses the same template, so nothing else to write. Outputs: none.
+- Will not make: example run commands per tool (out of scope), changes to categories.md.
+- Done criteria: the issue's three lines.
+- Category: DOCS.
 
-### 2026-12-13 00:24 before 7. 이슈 카테고리 확정
+### 2026-12-13 00:24 before 7. Confirm the category
 
-DOCS. 이슈에 붙은 것과 같다.
+DOCS. Same as the one on the issue.
 
-### 2026-12-13 00:24 before 8. 과거 기록 확인
+### 2026-12-13 00:24 before 8. Check past records
 
-0003, 0007, 0009, 0010 (워크플로우 문서 변경). 같은 절차를 따른다.
+0003, 0007, 0009, 0010 (workflow document changes). Follow the same procedure.
 
-### 2026-12-13 00:24 before 9. 플랜 작성
+### 2026-12-13 00:24 before 9. Write the plan
 
-1. code-review.md 본보기 문장 바꾸기 → 확인: grep "돌려 보는 것은 괜찮" 0건, grep "돌리지 마세요" 1건
-2. categories.md 순서 확인 → 확인: 세 카테고리에서 검사 통과 다음이 코드 리뷰
-3. 실행과 검사
+1. Change the sentence in the code-review.md template → verify: grep "fine to run" (originally Korean) 0 hits, grep "do not run" (originally Korean) 1 hit
+2. Check the order in categories.md → verify: in all three categories, code review comes after checks pass
+3. Run and check
 
-### 2026-12-13 00:24 DOCS 1. 문서 작성
+### 2026-12-13 00:24 DOCS 1. Write the documents
 
-- docs/issue-workflow/code-review.md 본보기 15행: "(테스트를 돌려 보는 것은 괜찮습니다)"를 "테스트와 검사도 돌리지 마세요"와 이유(동시 리뷰가 서로 깨뜨림, 결과가 기록의 "테스트·검사 통과" 이력에 있음)로 바꿨다.
-- 확인: grep -c "돌려 보는 것은 괜찮" → 0. grep -n "돌리지 마세요" → 15행. categories.md 13~14, 24~25, 32~33행: 세 카테고리 모두 검사 통과 다음이 코드 리뷰 (바꾸지 않음).
+- docs/issue-workflow/code-review.md template line 15: replaced "(it is fine to run the tests)" (originally Korean) with "Do not run tests or checks either" (originally Korean) and the reasons (reviews running at once break each other; the results are in the record's "Tests and checks pass" history entry).
+- Verify: grep -c "fine to run" (originally Korean) → 0. grep -n "do not run" (originally Korean) → line 15. categories.md lines 13–14, 24–25, 32–33: in all three categories, code review comes after checks pass (not changed).
 
-### 2026-12-13 00:24 after 1. 테스트·검사 통과
+### 2026-12-13 00:24 after 1. Tests and checks pass
 
-scripts/tests/work_history.test.sh → 12 passed, 0 failed. bash -n 두 스크립트 → 오류 없음.
+scripts/tests/work_history.test.sh → 12 passed, 0 failed. bash -n on the two scripts → no errors.
 
-### 2026-12-13 00:24 after 2. 커밋 · 푸시 · PR
+### 2026-12-13 00:24 after 2. Commit · push · PR
 
-커밋하고 푸시했다. PR https://github.com/timonPark/issue-harness/pull/19
+Committed and pushed. PR https://github.com/timonPark/issue-harness/pull/19
 
-### 2026-12-13 00:25 after 3. PR 확인
+### 2026-12-13 00:25 after 3. PR review
 
-사용자가 "네 머지해주세요"로 승인했다.
+The user approved with "Yes, please merge".
 
-### 2026-12-13 00:25 after 4. 머지
+### 2026-12-13 00:25 after 4. Merge
 
-pr view 19 → MERGEABLE. gh pr merge 19 --squash 뒤 state → MERGED. 정리는 따로 돌렸다.
+pr view 19 → MERGEABLE. After gh pr merge 19 --squash, state → MERGED. Cleanup was run separately.
 
-### 2026-12-13 00:25 after 5. 회고
+### 2026-12-13 00:25 after 5. Retrospective
 
-없음.
+None.
 
-### 2026-12-13 00:25 after 6. 최종 기록
+### 2026-12-13 00:25 after 6. Final record
 
-PR #19 머지. 리뷰 지시 본보기의 테스트 금지 문장이 main 에 들어갔다.
+PR #19 merged. The no-tests sentence in the review instruction template is in main.
+
+### 2026-12-14 11:51 Translation
+
+Translated from Korean (#50). Original: ko branch.
