@@ -13,7 +13,7 @@
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
-| 2026-12-14 11:38 | after 3. Waiting for PR review | |
+| 2026-12-14 11:38 | after 3. Waiting for PR review | 2026-12-14 11:48 |
 
 ## History
 
@@ -131,3 +131,7 @@ git status after each → no changes.
 ### 2026-12-14 11:47 after 3. PR review (correction)
 
 The verification table and the brainstorming entry above first quoted Korean words; replaced with English descriptions so the record has no Hangul (Hangul grep → 0). Meaning unchanged. Same mistake as mistake book entry 2.
+
+### 2026-12-14 11:48 after 3. PR review
+
+The user approved with "Yes, please merge". The three Korean category-term findings stay unapplied.
