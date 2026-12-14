@@ -6,7 +6,7 @@
 | Branch | issue/49-readme-i18n |
 | Category | DOCS |
 | Started | 2026-12-14 11:33 |
-| Finished | |
+| Finished | 2026-12-14 11:48 |
 | PR | https://github.com/timonPark/issue-harness/pull/55 |
 
 ## Pauses
@@ -135,3 +135,20 @@ The verification table and the brainstorming entry above first quoted Korean wor
 ### 2026-12-14 11:48 after 3. PR review
 
 The user approved with "Yes, please merge". The three Korean category-term findings stay unapplied.
+
+### 2026-12-14 11:48 after 4. Merge
+
+pr view 55 → MERGEABLE. After gh pr merge 55 --squash, state → MERGED.
+
+### 2026-12-14 11:48 after 5. Retrospective
+
+None.
+
+Not raised:
+- Hangul written into this English record: my mistake; the Language rule already requires English records. Third occurrence (entries 2 and 5 of the mistake book). An automated Hangul check on work_history would only be possible after #50 and #51 translate the past records; not raised now because the filtering questions reject it (a rule exists, and it was my mistake).
+
+Mistake book: added entry 5.
+
+### 2026-12-14 11:48 after 6. Final record
+
+PR #55 merged. README.md is English with Korean, Chinese, Japanese and Latin versions, reviewed by codex and agy.

@@ -31,3 +31,11 @@
 - What should have been done: add each entry when its step ends, before going on
 - Source: 0048-docs-english.md before 6 ("Written after the documents step")
 - Rule that prevents it: docs/issue-workflow/README.md "Rules for the whole workflow" → "Record"
+
+## 5. Wrote Hangul into an English record again (recurrence of entry 2)
+
+- Situation: #49, writing the brainstorming entry and the translation review table, which discussed Korean wording
+- What was done: quoted the Korean words under review and the Korean language name directly in the English record; found by a Hangul grep after committing, fixed before the PR review answer
+- What should have been done: describe Korean wording in English in records, and run the Hangul grep on the record before committing
+- Source: 0049-readme-i18n.md after 3 (correction)
+- Rule that prevents it: CLAUDE-snippet.md "Language"; docs/issue-workflow/README.md "Rules for the whole workflow" → "Language"
