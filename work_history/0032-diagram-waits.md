@@ -1,99 +1,103 @@
-# #32 처리 그림에 실제 확인의 멈춤과 화면 질문 더하기
+# #32 Add the real check's stop and the screen question to the processing diagram
 
-| 항목 | 값 |
+| Item | Value |
 |---|---|
-| 이슈 | https://github.com/timonPark/issue-harness/issues/32 |
-| 브랜치 | issue/32-diagram-waits |
-| 이슈 카테고리 | DOCS |
-| 시작 시간 | 2026-12-13 01:02 |
-| 완료 시간 | 2026-12-13 01:03 |
+| Issue | https://github.com/timonPark/issue-harness/issues/32 |
+| Branch | issue/32-diagram-waits |
+| Category | DOCS |
+| Started | 2026-12-13 01:02 |
+| Finished | 2026-12-13 01:03 |
 | PR | https://github.com/timonPark/issue-harness/pull/33 |
 
-## 중단
+## Pauses
 
-| 중단 시간 | 중단 사유 | 재개 시간 |
+| Paused at | Reason | Resumed at |
 |---|---|---|
-| 2026-12-13 01:03 | after 3. PR 확인 대기 | 2026-12-13 01:03 |
+| 2026-12-13 01:03 | after 3. Waiting for PR review | 2026-12-13 01:03 |
 
-## 이력
+## History
 
-### 2026-12-13 01:02 before 1. 이슈 식별자 받기
+### 2026-12-13 01:02 before 1. Receive the issue identifier
 
-#32. 사용자가 그림 점검 결과(두 곳)를 "네 수정해주세요"로 받아들였다. 단독 DOCS 이슈로 등록했다.
+#32. The user accepted the diagram check results (two places) with "Yes, please fix them". Registered as a standalone DOCS issue.
 
-### 2026-12-13 01:02 before 2. 이슈 읽기
+### 2026-12-13 01:02 before 2. Read the issue
 
-제목 "처리 그림에 실제 확인의 멈춤과 화면 질문 더하기", 라벨 DOCS, 마일스톤 없음, 막는 이슈 없음, 댓글 없음, 에픽 없음.
+Title "Add the real check's stop and the screen question to the processing diagram", label DOCS, no milestone, no blocker, no comments, no epic.
 
-### 2026-12-13 01:02 before 3. 브랜치 생성
+### 2026-12-13 01:02 before 3. Create the branch
 
-작업 폴더 깨끗함. 원래 브랜치 main. main 최신에서 issue/32-diagram-waits 를 만들었다.
+Working tree clean. Original branch main. Created issue/32-diagram-waits from latest main.
 
-### 2026-12-13 01:02 before 4. 체크아웃
+### 2026-12-13 01:02 before 4. Check out
 
 git branch --show-current → issue/32-diagram-waits
 
-### 2026-12-13 01:02 before 5. 이슈 기록 생성 · 진행 표시
+### 2026-12-13 01:02 before 5. Create the record · mark in progress
 
-scripts/work_history.sh new 로 만들었다. GitHub 프로젝트 없음이라 project-status.sh 건너뜀.
+Created with scripts/work_history.sh new. The "GitHub project" setting is none, so project-status.sh is skipped.
 
-### 2026-12-13 01:02 before 6. 브레인스토밍
+### 2026-12-13 01:02 before 6. Brainstorming
 
-읽은 것: docs/diagrams/ 세 그림 전체, categories.md FEAT 3단계, brainstorming.md 2번·4번, README 의 요약 그림.
+Read: all three diagrams in docs/diagrams/, FEAT step 3 in categories.md, steps 2 and 4 of brainstorming.md, the summary diagram in the README.
 
-되짚기: 글에는 있는데 처리 그림에 없는 멈춤(FEAT 실제 확인의 되돌릴 수 없는 동작)과 묻는 이유(화면의 어색한 곳)를 그림에 넣는다.
+Play-back: put into the diagram the stop (irreversible actions in FEAT's real check) and the reason for asking (awkward spots on screen) that are in the text but missing from the processing diagram.
 
-어긋남: 없음. 등록 그림(#9 반영됨), 구조 점검 그림, 처리 그림의 다른 부분(#7 CONFLICTING 반영됨, 다시 시작·코드 리뷰·프로젝트 상태)은 글과 맞다. README 요약 그림은 멈추는 곳을 세세히 그리지 않아 그대로 둔다.
+Mismatches: none. The registration diagram (#9 applied), the structure review diagram, and the other parts of the processing diagram (#7 CONFLICTING applied, restart, code review, project status) match the text. The README summary diagram does not draw the stopping places in detail, so it is left as is.
 
-여쭐 것: 없음.
+Questions to ask: none.
 
-- 만들 것: FEAT -. 되돌릴 수 없는 동작 .-> REALW(노란 칸) --> FEAT, B6 → ASK 화살표 이름. 내놓는 것: 없음.
-- 만들지 않을 것: README 요약 그림, 다른 그림.
-- 완료 기준: 이슈 두 줄.
-- 이슈 카테고리: DOCS.
+- To make: FEAT -. irreversible action .-> REALW (yellow box) --> FEAT, and the label of the B6 → ASK arrow. Outputs: none.
+- Not to make: the README summary diagram, other diagrams.
+- Done criteria: the issue's two lines.
+- Category: DOCS.
 
-### 2026-12-13 01:02 before 7. 이슈 카테고리 확정
+### 2026-12-13 01:02 before 7. Confirm the category
 
-DOCS. 이슈에 붙은 것과 같다.
+DOCS. Same as the one on the issue.
 
-### 2026-12-13 01:02 before 8. 과거 기록 확인
+### 2026-12-13 01:02 before 8. Check past records
 
-0007-merge-wait.md (같은 그림에 A4 의 CONFLICTING 점선을 더함). 같은 방식(점선 + 노란 칸 class).
+0007-merge-wait.md (added A4's CONFLICTING dotted line to the same diagram). Same approach (dotted line + yellow box class).
 
-### 2026-12-13 01:02 before 9. 플랜 작성
+### 2026-12-13 01:02 before 9. Write the plan
 
-1. 그림 두 곳 → 확인: grep REALW, "화면의 어색한 곳"
-2. 실행과 검사
+1. Two places in the diagram → check: grep REALW, "awkward spot on screen" (originally Korean)
+2. Run and check
 
-### 2026-12-13 01:02 DOCS 1. 문서 작성
+### 2026-12-13 01:02 DOCS 1. Write the documents
 
-docs/diagrams/issue-workflow.md: 21행 B6 → ASK 이름 "사용자만 정할 것 · 화면의 어색한 곳", 26~27행 FEAT -. "되돌릴 수 없는 동작" .-> REALW{{실제 환경 전 확인 대기}} --> FEAT, class wait 에 REALW. 기존 노드와 같은 문법(점선 라벨, {{ }}, class).
+docs/diagrams/issue-workflow.md: line 21 B6 → ASK label "user-only decision · awkward spot on screen" (originally Korean), lines 26-27 FEAT -. "irreversible action" (originally Korean) .-> REALW{{Waiting before the real environment}} (originally Korean) --> FEAT, REALW added to class wait. Same syntax as the existing nodes (dotted-line label, {{ }}, class).
 
-### 2026-12-13 01:02 after 1. 테스트·검사 통과
+### 2026-12-13 01:02 after 1. Tests and checks pass
 
-scripts/tests/work_history.test.sh → 20 passed, 0 failed. bash -n 두 스크립트 → 오류 없음.
-지우거나 이름을 바꾼 파일·함수: 없음. 내놓는 것: 없음.
+scripts/tests/work_history.test.sh → 20 passed, 0 failed. bash -n on both scripts → no errors.
+Files and functions deleted or renamed: none. Outputs: none.
 
-### 2026-12-13 01:03 after 2. 커밋 · 푸시 · PR
+### 2026-12-13 01:03 after 2. Commit · push · PR
 
-커밋하고 푸시했다. PR https://github.com/timonPark/issue-harness/pull/33
-바로잡기: 커밋 메시지의 작동 증거에 52행이라 적었으나 51행이다 (PR 본문은 51행).
+Committed and pushed. PR https://github.com/timonPark/issue-harness/pull/33
+Correction: the commit message's evidence says line 52, but it is line 51 (the PR body says line 51).
 
-### 2026-12-13 01:03 after 3. PR 확인
+### 2026-12-13 01:03 after 3. PR review
 
-사용자가 "네 머지해주세요"로 승인했다.
+The user approved with "Yes, please merge".
 
-### 2026-12-13 01:03 after 4. 머지
+### 2026-12-13 01:03 after 4. Merge
 
-pr view 33 → MERGEABLE. gh pr merge 33 --squash 뒤 state → MERGED. 정리는 따로 돌렸다.
+pr view 33 → MERGEABLE. After gh pr merge 33 --squash, state → MERGED. Cleanup was run separately.
 
-### 2026-12-13 01:03 after 5. 회고
+### 2026-12-13 01:03 after 5. Retrospective
 
-없음.
+None.
 
-올리지 않는 것:
-- 커밋 메시지에 grep 결과를 보기 전에 줄 번호를 적어 틀렸다: 내 실수. 문서(작동 증거에는 실제로 얻은 결과만 적는다)가 이미 막는다.
+Not raised:
+- I wrote a line number in the commit message before seeing the grep result, and it was wrong: my mistake. The documents already prevent it (the evidence contains only results actually obtained).
 
-### 2026-12-13 01:03 after 6. 최종 기록
+### 2026-12-13 01:03 after 6. Final record
 
-PR #33 머지. 처리 그림의 실제 환경 전 확인 대기와 화면 질문 화살표가 main 에 들어갔다.
+PR #33 merged. The processing diagram's waiting-before-the-real-environment box and the screen question arrow are in main.
+
+### 2026-12-14 11:55 Translation
+
+Translated from Korean (#51). Original: ko branch.
