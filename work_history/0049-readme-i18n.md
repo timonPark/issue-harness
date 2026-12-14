@@ -7,12 +7,13 @@
 | Category | DOCS |
 | Started | 2026-12-14 11:33 |
 | Finished | |
-| PR | |
+| PR | https://github.com/timonPark/issue-harness/pull/55 |
 
 ## Pauses
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
+| 2026-12-14 11:38 | after 3. Waiting for PR review | |
 
 ## History
 
@@ -83,3 +84,7 @@ Hangul grep on README.md → line 3 (switch line) and line 167 (update step 2, t
 Field names: the install loop is the same in all five ("Start date" "Target date" "Actual start" "Actual finish") and matches the four variables in scripts/project-status.sh.
 Removed or renamed names: none.
 Grading: README.md is not a workflow document or rule; none.
+
+### 2026-12-14 11:38 after 2. Commit · push · PR
+
+Committed and pushed. PR https://github.com/timonPark/issue-harness/pull/55
