@@ -1,99 +1,100 @@
 # work_history
 
-이슈 하나를 처리한 과정을 이슈마다 파일 하나에 남긴다. 처리 순서는 [docs/issue-workflow/README.md](../docs/issue-workflow/README.md) 에 있다.
+Each issue's processing is kept in one file per issue. The processing order is in [docs/issue-workflow/README.md](../docs/issue-workflow/README.md).
 
-## 공통코드: 이슈 카테고리
+## Category codes
 
-| 공통코드 | 이슈 카테고리 |
+| Code | Issue category |
 |---|---|
-| `FEAT` | 기능개발 |
-| `FIX` | 에러수정 |
-| `REFACTOR` | 리팩토링 및 기능개선 |
-| `DATA` | 데이터패치 |
-| `DOCS` | 문서작성 |
-| `CHORE` | 환경·설정 |
-| `RESEARCH` | 조사 |
+| `FEAT` | Feature |
+| `FIX` | Bug fix |
+| `REFACTOR` | Refactoring and improvement |
+| `DATA` | Data patch |
+| `DOCS` | Documentation |
+| `CHORE` | Environment and settings |
+| `RESEARCH` | Research |
 
-이슈 카테고리는 이 공통코드로만 적는다. 기록에는 대문자 그대로, 커밋 메시지와 PR 제목에는 소문자로 쓴다. 브랜치 이름에는 넣지 않는다 (브랜치는 카테고리를 확정하기 전에 만든다). GitHub 이슈의 라벨도 같은 이름을 쓴다.
+The issue category is written only with these codes: uppercase in records, lowercase in commit messages and PR titles. It is not part of the branch name (the branch is created before the category is confirmed). GitHub issue labels use the same names.
 
-## 파일 이름
+## File name
 
-`<이슈 번호 4자리>-<영문 이름>.md`. 예: `0012-search-sort.md`
+`<4-digit issue number>-<English name>.md`. Example: `0012-search-sort.md`
 
-## 쓰는 규칙
+## Writing rules
 
-- **이력은 쌓는다.** 단계가 끝날 때마다 `## 이력` 의 맨 아래에 새 항목을 덧붙인다. 앞에 적은 항목은 그대로 둔다. 앞의 내용이 틀렸으면 바로잡는 내용을 새 항목으로 덧붙인다.
-- **머리말과 중단 표의 칸은 한 번 채운다.** 비어 있던 칸을 채우는 것만 하고, 채운 값은 그대로 둔다.
-- **시각은 명령으로 얻는다.** `date '+%Y-%m-%d %H:%M'` 의 출력을 그대로 적는다.
-- **중단은 모두 적는다.** 사용자를 기다리는 것(버그 재현 대기, 완료 확인 대기, PR 확인 대기, 질문의 답 대기)과 그 밖의 이유로 멈춘 것을 중단 표에 한 줄씩 적는다. 다시 시작할 때 그 줄의 재개 시간을 채운다.
+- **History accumulates.** When a step ends, add a new entry at the end of `## History`. Earlier entries stay as they are. If something earlier was wrong, add the correction as a new entry.
+- **Header and pauses cells are filled once.** Only fill empty cells; filled values stay.
+- **Times come from a command.** Write the output of `date '+%Y-%m-%d %H:%M'` as is.
+- **Every pause is written.** Waiting for the user (bug reproduction, completion check, PR review, an answer to a question) and stopping for any other reason each get one row in the pauses table. When work starts again, fill that row's resume time.
 
-## 실수 문제집
+## Mistake book
 
-`work_history/mistakes.md` 는 에이전트가 한 실수를 모아 두는 파일이다. 회고가 쌓고, 회고와 채점이 읽는다. 쓰는 때와 채점 표는 [docs/issue-workflow/README.md](../docs/issue-workflow/README.md) 의 "회고"에 있다.
+`work_history/mistakes.md` collects the mistakes the agent made. The retrospective adds to it; the retrospective and grading read it. When to write and the grading table are in the "Retrospective" section of [docs/issue-workflow/README.md](../docs/issue-workflow/README.md).
 
-- 이슈 기록처럼 저장소마다의 파일이다. 설치하거나 업데이트할 때 복사하지 않는다. 처음 쌓을 때 회고가 만든다.
-- **쌓는다.** 새 항목과 막힘 줄은 맨 아래에 덧붙인다. 앞의 항목과 줄은 고치지 않는다. 앞의 내용이 틀렸으면 바로잡는 줄을 덧붙인다.
-- 스크립트 없이 손으로 덧붙인다.
+- Like the issue records, it belongs to each repository. It is not copied on install or update. The retrospective creates it the first time it adds an entry.
+- **It accumulates.** New entries and "blocked" lines are added at the end. Earlier entries and lines are never changed. If something earlier was wrong, add a correcting line.
+- Entries are added by hand, without a script.
 
 ```markdown
-# 실수 문제집
+# Mistake book
 
-## <번호>. <실수 한 줄>
+## <number>. <the mistake in one line>
 
-- 상황: <그때 받은 입력과 단계. 예: after 2. PR 본문의 작동 증거를 쓸 때>
-- 한 행동: <에이전트가 실제로 한 것>
-- 맞는 행동: <했어야 하는 것>
-- 출처: <기록 파일과 이력 항목. 예: 0036-check-means.md after 5>
-- 막는 규칙: <쌓을 때 이 실수를 막던 문서 위치. 없으면 "없음">
+- Situation: <the input and step at the time. Example: after 2. writing the evidence in the PR body>
+- What was done: <what the agent actually did>
+- What should have been done: <the right action>
+- Source: <record file and history entry. Example: 0036-check-means.md after 5>
+- Rule that prevents it: <the document location that prevented this mistake when it was added. "none" if there was none>
 
-- <항목 번호> 막힘: <문서 위치> (#<이슈 번호>)
+- <entry number> blocked: <document location> (#<issue number>)
 ```
 
-번호는 1부터 차례로 붙인다. 막힘 줄은 채점에서 "막힘"이 나왔을 때 덧붙이며, 항목 사이가 아니라 파일 맨 아래에 쌓는다.
+Numbers start at 1 and go up. A "blocked" line is added when grading finds "blocked", at the end of the file, not between entries.
 
-## 만들고 고치는 명령
+## Commands that create and edit
 
-기록은 `scripts/work_history.sh` 로 만들고 고친다. 손으로 양식을 옮겨 적지 않는다. 고치는 명령은 이슈 번호로 파일을 찾는다. 시각은 모든 명령이 지금 시각을 넣는다. bash 와 awk 만 쓴다.
+Records are created and edited with `scripts/work_history.sh`. Do not copy the format by hand. The editing commands find the file by issue number. Every command inserts the current time. Uses only bash and awk.
 
 ```bash
-scripts/work_history.sh new    <번호> <영문 이름> "<이슈 제목>" <이슈 주소>       # 아래 양식대로 기록을 만든다
-scripts/work_history.sh append <번호> "<구간 단계. 이름>" <본문 파일 또는 ->   # 이력 맨 아래에 항목을 덧붙인다
-scripts/work_history.sh pause  <번호> "<사유>"                                # 중단 표에 줄을 더한다
-scripts/work_history.sh resume <번호>                                         # 재개 시간이 빈 마지막 중단 줄을 채운다
-scripts/work_history.sh set    <번호> "<이슈 카테고리 | 완료 시간 | PR>" <값>    # 머리말의 빈 칸을 채운다
+scripts/work_history.sh new    <number> <English name> "<issue title>" <issue url>   # create a record in the format below
+scripts/work_history.sh append <number> "<part step. name>" <body file or ->       # add an entry at the end of the history
+scripts/work_history.sh pause  <number> "<reason>"                                 # add a row to the pauses table
+scripts/work_history.sh resume <number>                                            # fill the last pauses row with an empty resume time
+scripts/work_history.sh set    <number> "<Category | Finished | PR>" <value>       # fill an empty header cell
 ```
 
-- 표는 `## 중단` 절 안에서만 고친다. 이력 안의 다른 표(리뷰 검증 표 등)는 건드리지 않는다.
-- `new` 는 같은 번호의 기록이 이미 있으면 아무것도 바꾸지 않고 실패한다. 영문 이름은 소문자, 숫자, `-` 만, 이슈 제목은 한 줄만, 이슈 주소는 빈칸과 `|` 없이 받는다.
-- `set` 은 이미 채워진 칸을 바꾸지 않고 실패한다. `append` 는 앞의 이력을 바꾸지 않는다.
-- 본문을 `-` 로 주면 표준 입력에서 읽는다: `scripts/work_history.sh append 7 "after 1. 테스트·검사 통과" - <<'EOF'`
+- Tables are edited only inside the `## Pauses` section. Other tables in the history (the review verification table and so on) are not touched.
+- `new` fails without changing anything if a record with the same number exists. The English name takes only lowercase letters, digits and `-`, the issue title only one line, and the issue url no spaces or `|`.
+- `set` fails without changing a filled cell. `append` never changes earlier history.
+- A body of `-` is read from standard input: `scripts/work_history.sh append 7 "after 1. Tests and checks pass" - <<'EOF'`
+- A record in an older format (for example the earlier Korean headings) has no `## Pauses` section. `pause`, `resume` and `set` fail on it with "The record has no '## Pauses' section" and change nothing. `append` does not look at headings and still adds the entry at the end.
 
-## 양식
+## Format
 
 ```markdown
-# #<번호> <이슈 제목>
+# #<number> <issue title>
 
-| 항목 | 값 |
+| Item | Value |
 |---|---|
-| 이슈 | <이슈 주소> |
-| 브랜치 | issue/<번호>-<영문 이름> |
-| 이슈 카테고리 | <공통코드. before 7단계에서 채운다> |
-| 시작 시간 | <YYYY-MM-DD HH:MM> |
-| 완료 시간 | <after 6단계에서 채운다> |
-| PR | <after 2단계에서 채운다> |
+| Issue | <issue url> |
+| Branch | issue/<number>-<English name> |
+| Category | <category code. Filled in at `before 7`> |
+| Started | <YYYY-MM-DD HH:MM> |
+| Finished | <filled in at `after 6`> |
+| PR | <filled in at `after 2`> |
 
-## 중단
+## Pauses
 
-| 중단 시간 | 중단 사유 | 재개 시간 |
+| Paused at | Reason | Resumed at |
 |---|---|---|
 
-## 이력
+## History
 
-### <YYYY-MM-DD HH:MM> <구간> <단계 번호>. <단계 이름>
+### <YYYY-MM-DD HH:MM> <part> <step number>. <step name>
 
-<그 단계에서 한 일과 결과>
+<what was done in that step and the result>
 ```
 
-`new` 는 나중에 채우는 칸(이슈 카테고리, 완료 시간, PR)을 `| 완료 시간 | |` 처럼 비워 둔다. `<...>` 는 설명이고 그대로 적지 않는다.
+`new` leaves the cells filled later (Category, Finished, PR) empty, like `| Finished | |`. `<...>` is a description, not text to copy.
 
-이력 항목의 제목은 `before 6. 브레인스토밍`, `FEAT 1. TDD`, `after 2. 커밋 · 푸시 · PR` 처럼 구간과 단계를 워크플로우 문서의 이름 그대로 적는다.
+History entry titles use the part and step names exactly as in the workflow documents, like `before 6. Brainstorming`, `FEAT 1. TDD`, `after 2. Commit · push · PR`.
