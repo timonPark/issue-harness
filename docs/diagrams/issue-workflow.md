@@ -25,7 +25,7 @@ flowchart TD
   CAT -->|FEAT| FEAT["TDD → 검사 → 실제 확인 → 리뷰 → 검증 → 반영"]
   FEAT -. "되돌릴 수 없는 동작" .-> REALW{{"실제 환경 전 확인 대기"}}
   REALW --> FEAT
-  CAT -->|FIX| FIXW{{"버그 재현 대기"}} --> FIX["수정 → 검사 → 리뷰 → 검증 → 반영"]
+  CAT -->|FIX| FIXW{{"버그 재현 대기<br/>(테스트로 재현하면 건너뜀)"}} --> FIX["수정 → 검사 → 리뷰 → 검증 → 반영"]
   CAT -->|REFACTOR| REF["리팩토링 → 검사 → 리뷰 → 검증 → 반영"]
   CAT -->|DATA| DATA["데이터패치"] --> DATAW{{"완료 확인 대기"}}
   CAT -->|DOCS| DOCS["문서 작성"]
