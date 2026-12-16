@@ -32,7 +32,7 @@ When checking a screen in a browser, start it with the "Review server" setting's
 
 ## FIX (Bug fix)
 
-1. **Wait for bug reproduction**: tell the user what reproduction needs (inputs, the state at the time, the screen or records) and stop. The user calls again after reproducing the bug.
+1. **Wait for bug reproduction**: tell the user what reproduction needs (inputs, the state at the time, the screen or records) and stop. The user calls again after reproducing the bug. If the issue's check method reproduces the bug with a test (a bug that cannot be produced on screen), do not stop: write that test first, confirm it fails before the fix, and write its output in the record.
 2. **Fix the code**: find the cause from the reproduction and fix it. Fix or add the test case that missed the bug.
 3. **Tests and checks pass**
 4. **Code review**

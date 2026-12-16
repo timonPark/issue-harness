@@ -15,10 +15,11 @@ after (common)   tests and checks pass → commit · push · PR → the user's P
 ```
 
 - When a step ends, add a history entry to the issue record in `work_history/`. Format and category codes: [work_history/README.md](work_history/README.md). Records are created and edited with `scripts/work_history.sh`.
-- There are four places that stop and wait for the user: when brainstorming finds something only the user can decide, `FIX`'s bug reproduction, the completion check of `DATA` and `RESEARCH` (and of `CHORE` when the user did something themselves), and after's PR review. Everything else continues without stopping.
+- There are four places that stop and wait for the user: when brainstorming finds something only the user can decide, `FIX`'s bug reproduction (except an issue that reproduces it with a test), the completion check of `DATA` and `RESEARCH` (and of `CHORE` when the user did something themselves), and after's PR review. Everything else continues without stopping.
 - An issue's state goes into the GitHub project with `scripts/project-status.sh`: `todo` with the planned `Start date` and `Target date` on registration, `in-progress` when processing starts, `done` when closed.
 - A `RESEARCH` issue marked as an exploration keeps its bold code on an `explore/<number>-<English name>` branch and does not merge it. Only the summary is merged, with a proposal to rebuild the core as small issues.
 - The commits, pushes, PRs, merges, issue closing, project status changes and branch deletion that this workflow defines are done without asking.
+- When asking the user to choose or asking a question, write my recommendation and a one-line reason first. Do not lay out a bare list and hand over the whole choosing.
 
 ### Issue registration
 
@@ -33,7 +34,7 @@ read the input → survey (check existing implementation · overlap with open is
 Read through the whole code to find candidates to deepen and show them in a report (`/structure`). It does not change code. The order, criteria and report template are in [docs/issue-workflow/structure-review.md](docs/issue-workflow/structure-review.md).
 
 - Run it together when you announce that a milestone can be closed after closing its last issue. Also run it when the user calls `/structure`.
-- Show the report and wait for the user to pick candidates. Picked candidates get their shape decided in conversation and become `REFACTOR` issues through issue registration, processed before the next milestone starts.
+- Show the report with my recommendation and wait for the user to accept or change it. Chosen candidates get their shape decided in conversation and become `REFACTOR` issues through issue registration, processed before the next milestone starts.
 
 ### Issue workflow settings
 

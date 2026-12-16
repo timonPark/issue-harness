@@ -7,9 +7,9 @@ Yellow boxes are where it stops and waits for the user.
 ```mermaid
 flowchart LR
   IN(["Closed a milestone's last issue<br/>or /structure"]) --> S1["1. Read<br/>whole code and git log"] --> S2["2. Find candidates"]
-  S2 --> S3["3. Filter<br/>deletion test · strength"] --> S4["4. Report"] --> S5{{"5. Wait for a choice"}}
-  S5 -->|picked| S6{{"6. Shape<br/>conversation"}} --> S7["7. Register issues<br/>REFACTOR"]
-  S5 -.->|none picked| END(["End"])
+  S2 --> S3["3. Filter<br/>deletion test · strength"] --> S4["4. Report"] --> S5{{"5. Confirm the recommendation"}}
+  S5 -->|do| S6{{"6. Shape<br/>conversation"}} --> S7["7. Register issues<br/>REFACTOR"]
+  S5 -.->|none| END(["End"])
 
   classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
   class S5,S6 wait

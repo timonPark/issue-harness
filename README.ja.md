@@ -7,14 +7,14 @@
 
 同じモデルでもこのハーネスを適用すると毎回同じやり方で働き、行ったことはすべて記録に残る。
 
-- **人が決めるのは決まった場所だけ**：登録ではサブ Issue の一覧と下書きの確認；処理ではユーザーにしか決められない質問、バグの再現、完了確認、PR レビュー；構造点検では候補の選択。それ以外はハーネスが進める。
+- **人が決めるのは決まった場所だけ**：登録ではサブ Issue の一覧と下書きの確認；処理ではユーザーにしか決められない質問、バグの再現、完了確認、PR レビュー；構造点検では推薦された候補の確認。それ以外はハーネスが進める。
 - **すべての段階が記録される**：Issue ごとに `work_history/` のファイルひとつに、行ったこと、根拠、中断した時刻が積み重なる。途中で切れても続きから再開できる。
 - **AI のレビューも検証する**：レビューの指摘は事実と確認できたものだけを反映し、追加したテストは実際に失敗し得るかを確かめる。
 - **実際に動かしてみる**：AI や外部サービスのように外部に依存する機能は、PR の前に実際に動かして結果まで確認する。PR レビューを依頼するときは、画面が変わったかとその見方も伝える。「速く」「小さく」のような数値目標は、まず測り方を作り、同じ方法で測った前後の値を残す。
 - **ハーネスが自ら良くなる**：Issue ごとの振り返りで作業環境を直し、マイルストーンごとの構造点検でコード構造を整える。エージェントの間違いは間違い帳に記録し、繰り返されていないかを見て、ルールを直したあとに防げるかを採点する。
 - **言語に依存しない**：Markdown 文書とシェルスクリプトだけ。プロジェクトごとに違う値は設定表ひとつに書く。
 
-文書、スクリプト、Issue、PR、記録は英語である（`docs/` も英語）。翻訳前の韓国語テンプレート全体は [`ko` ブランチ](https://github.com/timonPark/issue-harness/tree/ko) にあり、今後の更新は英語版（`main`）にだけ入る。
+文書、スクリプト、Issue、PR、記録は英語である（`docs/` も英語）。韓国語テンプレート全体は [`ko` ブランチ](https://github.com/timonPark/issue-harness/tree/ko) にあり、変更はまず英語版（`main`）に入れ、その韓国語版を `ko` に反映する。
 
 ## コマンド
 
@@ -71,7 +71,7 @@ flowchart TD
   class A3 wait
 ```
 
-ユーザーを待って止まる場所は四つ：ブレインストーミングでユーザーにしか決められないことが出たとき、`FIX` のバグ再現、`DATA`・`RESEARCH` の完了確認（ユーザーが自分で作業した `CHORE` も）、PR レビュー。それ以外は続けて進める。
+ユーザーを待って止まる場所は四つ：ブレインストーミングでユーザーにしか決められないことが出たとき、`FIX` のバグ再現（テストで再現する Issue は除く）、`DATA`・`RESEARCH` の完了確認（ユーザーが自分で作業した `CHORE` も）、PR レビュー。それ以外は続けて進める。
 
 | カテゴリコード | Issue カテゴリ |
 |---|---|
@@ -87,9 +87,9 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-  S1["Read<br/>whole code and git log"] --> S2["Find candidates"] --> S3["Filter<br/>deletion test · strength"] --> S4["Report"] --> S5{{"Pick candidates"}}
-  S5 -->|picked| S6{{"Shape<br/>conversation"}} --> S7["Register issues<br/>REFACTOR"]
-  S5 -.->|none picked| S8(["End"])
+  S1["Read<br/>whole code and git log"] --> S2["Find candidates"] --> S3["Filter<br/>deletion test · strength"] --> S4["Report"] --> S5{{"Confirm the recommendation"}}
+  S5 -->|do| S6{{"Shape<br/>conversation"}} --> S7["Register issues<br/>REFACTOR"]
+  S5 -.->|none| S8(["End"])
 
   classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
   class S5,S6 wait

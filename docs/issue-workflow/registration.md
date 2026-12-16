@@ -34,7 +34,7 @@ Diagram: [docs/diagrams/issue-registration.md](../diagrams/issue-registration.md
 
 **Exploration issues.** If the user agreed to "try something large to see how far it goes", one sub-issue can be registered as an exploration ("Exploration" under `RESEARCH` in [categories.md](categories.md)). Label it `RESEARCH`, write "Exploration" on the first line of "What to make", and write a measurable goal (what, in which situation, up to where). When registering work extracted from an exploration's result, write the reference exploration branch (`explore/<number>-<English name>`) and the exploration issue number in the epic's "Notes".
 
-**Done criteria must be able to fail.** Each criterion can be checked on its own, fails in the state before the work starts, and is met within that issue. Write in "How to verify" how the user checks it without reading code.
+**Done criteria must be able to fail.** Each criterion can be checked on its own, fails in the state before the work starts, and is met within that issue. Write in "How to verify" how the user checks it without reading code. Write `REFACTOR`'s "behavior is the same" as "existing tests pass without changing what they assert": when a function's arguments change, the calling lines in tests must change, so "without changing the tests" cannot be kept.
 
 ## Order
 

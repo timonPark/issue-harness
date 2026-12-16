@@ -1,6 +1,6 @@
 # Structure review
 
-The third process after issue registration and issue processing. Read through the whole code to find **candidates to deepen** and show them in a report. It does not change code. The user picks candidates to fix, and the registration process turns them into `REFACTOR` issues.
+The third process after issue registration and issue processing. Read through the whole code to find **candidates to deepen** and show them in a report. It does not change code. The user accepts or changes my recommendation, and the registration process turns them into `REFACTOR` issues.
 
 Code review looks at one issue's change only, and the retrospective looks at the working environment (documents, rules, tools). The structure review looks at the whole code after several issues have piled up.
 
@@ -25,9 +25,9 @@ Run it together when you announce that a milestone can be closed after closing i
 | 1 | Read | Read the boundary documents in the "Structure review scope" setting, and read the source and test folders to the end (not generated files). With `git log --stat`, look at the files issues changed together since the last structure review (everything on the first review) | For each module, you can say what a caller must know |
 | 2 | Find candidates | Collect candidates with "How to find candidates" below | A candidate list, or "no candidates" |
 | 3 | Filter candidates | Run the deletion test on each (if the module to gather into does not exist yet, write the lines and knowledge that disappear from callers when the scattered places are gathered into one), and drop those that hit "Not candidates" below. Give the remaining ones a recommendation strength | Each candidate has grounds and a strength |
-| 4 | Report | Show it in the template below, strongest first | The user has seen the report |
-| 5 | Wait for a choice | Stop and wait for the user to pick candidates. They may pick none | The candidates the user picked, or "none picked" |
-| 6 | Shape | For each picked candidate, decide the interface after the change in conversation with the user | Each candidate has a decided shape |
+| 4 | Report | Show it in the template below, strongest first, and end with my recommendation (what to do and in what order, what not to do, a one-line reason each). Do not hand the whole choosing to the user | The user has seen the report and the recommendation |
+| 5 | Confirm the recommendation | Stop and wait for the user to accept or change the recommendation. Deciding to do nothing is fine | The candidates to do, or "none" |
+| 6 | Shape | For each chosen candidate, decide the interface after the change in conversation with the user | Each candidate has a decided shape |
 | 7 | Hand over to registration | Start [issue registration](registration.md) with the decided shape as input. The sub-issues' category code is `REFACTOR` | The registration process is done |
 
 - `REFACTOR` issues registered from a review run at the end of a milestone are processed before the next milestone's first issue. They are not set as blockers of the next milestone's issues at registration; they are recommended first when recommending the next issue.
@@ -81,5 +81,10 @@ Scope: <folders read, git log range>
 
 - <what was found but dropped as "Not candidates", and why. "none" if none>
 
-If there are candidates you want, reply with their numbers. You do not have to pick any.
+### Recommendation
+
+- Do: <numbers and order. One line each on why now (a repeated bug, the next issue uses it, and so on)>
+- Do not: <numbers. One line each on why (small gain, high risk, can be done inside another issue, and so on)>
+
+Shall I go ahead like this? Tell me any number you want to change.
 ```

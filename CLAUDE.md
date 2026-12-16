@@ -4,7 +4,7 @@ This repository is the issue harness **template itself**. Changing its documents
 
 - This `CLAUDE.md` and the issue records in `work_history/` belong to this repository. They are not copied on install.
 - Template documents do not contain values of a specific project (tool names, paths, ports, services). Values that differ per project are referred to as "the '<item>' setting".
-- The Korean edition before translation is frozen on the `ko` branch. It is not updated.
+- The Korean edition is on the `ko` branch. Changes are made on `main` first, then the Korean version of the same change is applied to `ko` in a separate PR.
 
 ## Harness rules
 

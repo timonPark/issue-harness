@@ -7,14 +7,14 @@
 
 With this harness, the same model works the same way every time, and everything it does is recorded.
 
-- **People decide only at fixed points**: the sub-issue list and drafts in registration; questions only the user can answer, bug reproduction, completion checks and PR review in processing; picking candidates in the structure review. The harness carries on through everything else.
+- **People decide only at fixed points**: the sub-issue list and drafts in registration; questions only the user can answer, bug reproduction, completion checks and PR review in processing; confirming the recommended candidates in the structure review. The harness carries on through everything else.
 - **Every step is recorded**: each issue gets one file in `work_history/` with what was done, why, and when it paused. Work can be picked up where it stopped.
 - **AI reviews are verified too**: only review findings confirmed as true are applied, and added tests are checked to be able to fail.
 - **It runs things for real**: features that depend on the outside, like AI or external services, are run for real before the PR and their results checked. At PR review it says whether the screen changed and how to see it. Numeric goals like "faster" or "smaller" start with a way to measure, and the before and after values measured the same way are kept.
 - **The harness improves itself**: a retrospective after each issue fixes the working environment, and a structure review at each milestone refines the code structure. The agent's mistakes go into a mistake book to see whether they recur and to grade whether rule changes block them.
 - **Language-agnostic**: only markdown documents and shell scripts. Values that differ per project go into one settings table.
 
-Documents, scripts, issues, PRs and records are in English. The Korean edition of the whole template before translation is kept on the [`ko` branch](https://github.com/timonPark/issue-harness/tree/ko); later updates go only to this English edition (`main`).
+Documents, scripts, issues, PRs and records are in English. The Korean edition of the whole template is kept on the [`ko` branch](https://github.com/timonPark/issue-harness/tree/ko); each change is made here (`main`) first, then its Korean version is applied to `ko`.
 
 ## Commands
 
@@ -71,7 +71,7 @@ flowchart TD
   class A3 wait
 ```
 
-There are four places that stop and wait for the user: when brainstorming finds something only the user can decide, `FIX`'s bug reproduction, the completion check of `DATA` and `RESEARCH` (and of `CHORE` when the user did something themselves), and PR review. Everything else continues without stopping.
+There are four places that stop and wait for the user: when brainstorming finds something only the user can decide, `FIX`'s bug reproduction (except an issue that reproduces it with a test), the completion check of `DATA` and `RESEARCH` (and of `CHORE` when the user did something themselves), and PR review. Everything else continues without stopping.
 
 | Category code | Issue category |
 |---|---|
@@ -87,9 +87,9 @@ There are four places that stop and wait for the user: when brainstorming finds 
 
 ```mermaid
 flowchart LR
-  S1["Read<br/>whole code and git log"] --> S2["Find candidates"] --> S3["Filter<br/>deletion test · strength"] --> S4["Report"] --> S5{{"Pick candidates"}}
-  S5 -->|picked| S6{{"Shape<br/>conversation"}} --> S7["Register issues<br/>REFACTOR"]
-  S5 -.->|none picked| S8(["End"])
+  S1["Read<br/>whole code and git log"] --> S2["Find candidates"] --> S3["Filter<br/>deletion test · strength"] --> S4["Report"] --> S5{{"Confirm the recommendation"}}
+  S5 -->|do| S6{{"Shape<br/>conversation"}} --> S7["Register issues<br/>REFACTOR"]
+  S5 -.->|none| S8(["End"])
 
   classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
   class S5,S6 wait

@@ -25,7 +25,7 @@ flowchart TD
   CAT -->|FEAT| FEAT["TDD → checks → real check → review → verify → apply"]
   FEAT -. "irreversible action" .-> REALW{{"Waiting before the real environment"}}
   REALW --> FEAT
-  CAT -->|FIX| FIXW{{"Waiting for bug reproduction"}} --> FIX["fix → checks → review → verify → apply"]
+  CAT -->|FIX| FIXW{{"Waiting for bug reproduction<br/>(not when a test reproduces it)"}} --> FIX["fix → checks → review → verify → apply"]
   CAT -->|REFACTOR| REF["refactor → checks → review → verify → apply"]
   CAT -->|DATA| DATA["Data patch"] --> DATAW{{"Waiting for completion check"}}
   CAT -->|DOCS| DOCS["Write the documents"]
