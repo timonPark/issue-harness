@@ -7,14 +7,14 @@
 
 Etiam idem modulus (model), hoc instrumento indutus, semper eodem modo laborat, et omnia quae facit in actis manent.
 
-- **Homines tantum certis locis decernunt**: in inscriptione indicem subquaestionum et adumbrationes (drafts) confirmant; in tractatione quaestionibus respondent quas solus usor (user) decernere potest, vitium (bug) iterant, perfectionem et petitionem (PR) probant; in recognitione structurae candidatos eligunt. Cetera instrumentum ipsum persequitur.
+- **Homines tantum certis locis decernunt**: in inscriptione indicem subquaestionum et adumbrationes (drafts) confirmant; in tractatione quaestionibus respondent quas solus usor (user) decernere potest, vitium (bug) iterant, perfectionem et petitionem (PR) probant; in recognitione structurae candidatos commendatos confirmant. Cetera instrumentum ipsum persequitur.
 - **Omnis gradus in acta refertur**: cuique quaestioni unus fasciculus (file) in `work_history/` est, ubi quid factum sit, qua ratione, et quando opus intermissum sit, accumulantur. Interruptum opus inde resumitur.
 - **Etiam recensiones machinae (AI) probantur**: monita recensionis tantum adhibentur si vera esse comprobata sunt, et probationes (tests) additae examinantur num re vera deficere possint.
 - **Res vere exercentur**: functiones quae ab externis pendent, ut machina (AI) vel servitia externa, ante petitionem (PR) vere exercentur et eventus inspiciuntur. Cum petitio probanda offertur, dicitur num aspectus (screen) mutatus sit et quomodo videri possit. Proposita numeralia, ut "celerius" vel "minus", a modo metiendi incipiunt, et valores ante et post eodem modo mensi servantur.
 - **Instrumentum se ipsum emendat**: post quamque quaestionem retrospectio ambitum laboris corrigit, et ad quemque terminum (milestone) recognitio structurae codicem componit. Errata agentis (agent) in librum erratorum referuntur, ut videatur num redeant et num mutatis regulis prohibeantur.
 - **A lingua non pendet**: tantum documenta Markdown et scripta testae (shell). Valores qui per opera differunt in una tabula praeceptorum (settings) scribuntur.
 
-Documenta, scripta, quaestiones, petitiones et acta Anglice scripta sunt (etiam `docs/`). Exemplar Coreanum totum ante conversionem in [ramo `ko`](https://github.com/timonPark/issue-harness/tree/ko) servatur; posteriores emendationes tantum in editionem Anglicam (`main`) inferuntur.
+Documenta, scripta, quaestiones, petitiones et acta Anglice scripta sunt (etiam `docs/`). Exemplar Coreanum totum in [ramo `ko`](https://github.com/timonPark/issue-harness/tree/ko) servatur; quaeque mutatio primum in editionem Anglicam (`main`) infertur, deinde eius versio Coreana in `ko` adhibetur.
 
 ## Mandata
 
@@ -71,7 +71,7 @@ flowchart TD
   class A3 wait
 ```
 
-Quattuor loca sunt ubi opus consistit et usorem exspectat: cum in cogitatione libera (brainstorming) aliquid apparet quod solus usor decernere potest, iteratio vitii in `FIX`, probatio perfectionis in `DATA` et `RESEARCH` (etiam in `CHORE` si usor ipse aliquid egit), et probatio petitionis (PR). Cetera sine intermissione procedunt.
+Quattuor loca sunt ubi opus consistit et usorem exspectat: cum in cogitatione libera (brainstorming) aliquid apparet quod solus usor decernere potest, iteratio vitii in `FIX` (nisi quaestio vitium probatione iterat), probatio perfectionis in `DATA` et `RESEARCH` (etiam in `CHORE` si usor ipse aliquid egit), et probatio petitionis (PR). Cetera sine intermissione procedunt.
 
 | Nota generis | Genus quaestionis |
 |---|---|
@@ -87,9 +87,9 @@ Quattuor loca sunt ubi opus consistit et usorem exspectat: cum in cogitatione li
 
 ```mermaid
 flowchart LR
-  S1["Read<br/>whole code and git log"] --> S2["Find candidates"] --> S3["Filter<br/>deletion test · strength"] --> S4["Report"] --> S5{{"Pick candidates"}}
-  S5 -->|picked| S6{{"Shape<br/>conversation"}} --> S7["Register issues<br/>REFACTOR"]
-  S5 -.->|none picked| S8(["End"])
+  S1["Read<br/>whole code and git log"] --> S2["Find candidates"] --> S3["Filter<br/>deletion test · strength"] --> S4["Report"] --> S5{{"Confirm the recommendation"}}
+  S5 -->|do| S6{{"Shape<br/>conversation"}} --> S7["Register issues<br/>REFACTOR"]
+  S5 -.->|none| S8(["End"])
 
   classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
   class S5,S6 wait

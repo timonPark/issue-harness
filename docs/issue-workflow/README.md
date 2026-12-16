@@ -12,7 +12,7 @@ In this document, **settings** means the "Issue workflow settings" table in `CLA
 - **Record**: when a step ends, add a history entry to the issue's `work_history` record, then go to the next step. The format is in [work_history/README.md](../../work_history/README.md). Creating and editing records (adding history, pause rows, resume times, header cells) is done with `scripts/work_history.sh`. Do not edit them with one-off code.
 - **Stops**: stop and wait for the user at these four places. Everything else continues without stopping.
   - When brainstorming finds something only the user can decide
-  - `FIX`: waiting for bug reproduction
+  - `FIX`: waiting for bug reproduction (does not stop when the issue reproduces the bug with a test)
   - The completion check of `DATA` and `RESEARCH`, and of `CHORE` when the user did something themselves
   - after: PR review
 - **When stopping**: write the pause time and reason in the record's pauses table, and tell the user in one line what you are waiting for. When called again, write the resume time and continue from the step where you stopped.

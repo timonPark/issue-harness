@@ -7,14 +7,14 @@
 
 即使是同一个模型，使用这套 harness 后每次都会以相同的方式工作，所做的一切都会留下记录。
 
-- **人只在固定的地方做决定**：登记时确认子议题列表和草稿；处理时回答只有用户能决定的问题、复现缺陷、完成确认、PR 评审；结构检查时选择候选项。其余部分由 harness 继续推进。
+- **人只在固定的地方做决定**：登记时确认子议题列表和草稿；处理时回答只有用户能决定的问题、复现缺陷、完成确认、PR 评审；结构检查时确认推荐的候选项。其余部分由 harness 继续推进。
 - **每一步都有记录**：每个议题在 `work_history/` 中有一个文件，记录做了什么、依据和暂停的时间。中断后可以接着做。
 - **AI 的评审也要核实**：只采纳确认属实的评审意见，新增的测试要确认它确实可能失败。
 - **真实运行**：依赖外部的功能（如 AI 或外部服务）在 PR 之前真实运行并检查结果。提交 PR 供评审时，会说明界面是否变化以及如何查看。"更快"、"更小"这类数值目标，先建立测量方法，并保留用同一方法测得的前后数值。
 - **harness 会自我改进**：每个议题结束后通过回顾改进工作环境，每个里程碑结束时通过结构检查整理代码结构。智能体（agent）犯的错误记入错题本，用来观察是否重复出现，并在规则修改后评判是否已被阻止。
 - **与语言无关**：只有 Markdown 文档和 shell 脚本。各项目不同的值都填在一张设置表里。
 
-文档、脚本、议题、PR 和记录都是英文（`docs/` 也是英文）。翻译前的完整韩语模板保存在 [`ko` 分支](https://github.com/timonPark/issue-harness/tree/ko)，之后的更新只进入英文版（`main`）。
+文档、脚本、议题、PR 和记录都是英文（`docs/` 也是英文）。完整的韩语模板保存在 [`ko` 分支](https://github.com/timonPark/issue-harness/tree/ko)，每次变更先进入英文版（`main`），再把其韩语版本应用到 `ko`。
 
 ## 命令
 
@@ -71,7 +71,7 @@ flowchart TD
   class A3 wait
 ```
 
-停下来等待用户的地方有四处：头脑风暴中出现只有用户能决定的事项时、`FIX` 的缺陷复现、`DATA` 和 `RESEARCH` 的完成确认（以及用户亲自操作过的 `CHORE`），以及 PR 评审。其余部分继续推进。
+停下来等待用户的地方有四处：头脑风暴中出现只有用户能决定的事项时、`FIX` 的缺陷复现（用测试复现的议题除外）、`DATA` 和 `RESEARCH` 的完成确认（以及用户亲自操作过的 `CHORE`），以及 PR 评审。其余部分继续推进。
 
 | 分类代码 | 议题分类 |
 |---|---|
@@ -87,9 +87,9 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-  S1["Read<br/>whole code and git log"] --> S2["Find candidates"] --> S3["Filter<br/>deletion test · strength"] --> S4["Report"] --> S5{{"Pick candidates"}}
-  S5 -->|picked| S6{{"Shape<br/>conversation"}} --> S7["Register issues<br/>REFACTOR"]
-  S5 -.->|none picked| S8(["End"])
+  S1["Read<br/>whole code and git log"] --> S2["Find candidates"] --> S3["Filter<br/>deletion test · strength"] --> S4["Report"] --> S5{{"Confirm the recommendation"}}
+  S5 -->|do| S6{{"Shape<br/>conversation"}} --> S7["Register issues<br/>REFACTOR"]
+  S5 -.->|none| S8(["End"])
 
   classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
   class S5,S6 wait

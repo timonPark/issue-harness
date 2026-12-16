@@ -7,14 +7,14 @@
 
 같은 모델이라도 이 하네스를 씌우면 매번 같은 방식으로 일하고, 한 일이 모두 기록으로 남는다.
 
-- **사람은 정해진 곳에서만 결정한다**: 등록에서는 하위 이슈 목록과 초안 확인, 처리에서는 사용자만 정할 수 있는 질문, 버그 재현, 완료 확인, PR 확인, 구조 점검에서는 후보 선택. 나머지는 하네스가 이어서 진행한다.
+- **사람은 정해진 곳에서만 결정한다**: 등록에서는 하위 이슈 목록과 초안 확인, 처리에서는 사용자만 정할 수 있는 질문, 버그 재현, 완료 확인, PR 확인, 구조 점검에서는 추천 후보 확인. 나머지는 하네스가 이어서 진행한다.
 - **모든 단계가 기록된다**: 이슈마다 `work_history/` 파일 하나에 한 일, 근거, 멈춘 시각이 쌓인다. 끊겨도 이어서 한다.
 - **AI 의 리뷰도 검증한다**: 리뷰 지적은 사실인지 확인한 것만 반영하고, 더한 테스트는 실제로 실패할 수 있는지 본다.
 - **실제로 돌려 본다**: AI 나 외부 서비스처럼 바깥에 기대는 기능은 PR 전에 실제로 돌려 결과까지 본다. PR 을 확인받을 때 화면이 바뀌었는지와 어떻게 볼 수 있는지를 함께 알린다. "빠르게", "작게" 같은 수치 목표는 잴 방법부터 만들고, 같은 방법으로 잰 이전 값과 이후 값을 남긴다.
 - **하네스가 스스로 나아진다**: 이슈마다 회고로 일하는 환경을 고치고, 마일스톤마다 구조 점검으로 코드 구조를 다듬는다. 에이전트가 한 실수는 실수 문제집에 쌓아, 되풀이되는지 보고 규칙을 고친 뒤 막히는지 채점한다.
 - **언어와 상관없다**: 마크다운 문서와 셸 스크립트뿐이다. 프로젝트마다 다른 값은 설정 표 하나에 채운다.
 
-문서, 스크립트, 이슈, PR, 기록은 영어다 (`docs/` 도 영어). 번역 전 한국어 템플릿 전체는 [`ko` 브랜치](https://github.com/timonPark/issue-harness/tree/ko)에 있고, 이후 업데이트는 영어판(`main`)에만 들어간다.
+문서, 스크립트, 이슈, PR, 기록은 영어다 (`docs/` 도 영어). 한국어 템플릿 전체는 [`ko` 브랜치](https://github.com/timonPark/issue-harness/tree/ko)에 있고, 바뀌는 내용은 영어판(`main`)에 먼저 넣고 그 한국어판을 `ko` 에 반영한다.
 
 ## 명령
 
@@ -71,7 +71,7 @@ flowchart TD
   class A3 wait
 ```
 
-사용자를 기다리며 멈추는 곳은 넷이다: 브레인스토밍에서 사용자만 정할 수 있는 것이 나왔을 때, `FIX` 의 버그 재현, `DATA`·`RESEARCH` 의 완료 확인(사용자가 직접 한 일이 있었던 `CHORE` 도), PR 확인. 그 밖의 구간은 이어서 진행한다.
+사용자를 기다리며 멈추는 곳은 넷이다: 브레인스토밍에서 사용자만 정할 수 있는 것이 나왔을 때, `FIX` 의 버그 재현(테스트로 재현하는 이슈는 빼고), `DATA`·`RESEARCH` 의 완료 확인(사용자가 직접 한 일이 있었던 `CHORE` 도), PR 확인. 그 밖의 구간은 이어서 진행한다.
 
 | 공통코드 | 이슈 카테고리 |
 |---|---|
@@ -87,9 +87,9 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-  S1["Read<br/>whole code and git log"] --> S2["Find candidates"] --> S3["Filter<br/>deletion test · strength"] --> S4["Report"] --> S5{{"Pick candidates"}}
-  S5 -->|picked| S6{{"Shape<br/>conversation"}} --> S7["Register issues<br/>REFACTOR"]
-  S5 -.->|none picked| S8(["End"])
+  S1["Read<br/>whole code and git log"] --> S2["Find candidates"] --> S3["Filter<br/>deletion test · strength"] --> S4["Report"] --> S5{{"Confirm the recommendation"}}
+  S5 -->|do| S6{{"Shape<br/>conversation"}} --> S7["Register issues<br/>REFACTOR"]
+  S5 -.->|none| S8(["End"])
 
   classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
   class S5,S6 wait
