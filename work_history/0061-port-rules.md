@@ -6,7 +6,7 @@
 | Branch | issue/61-port-rules |
 | Category | DOCS |
 | Started | 2026-12-16 10:01 |
-| Finished | |
+| Finished | 2026-12-16 10:08 |
 | PR | https://github.com/timonPark/issue-harness/pull/62 (main), https://github.com/timonPark/issue-harness/pull/63 (ko) |
 
 ## Pauses
@@ -14,7 +14,7 @@
 | Paused at | Reason | Resumed at |
 |---|---|---|
 | 2026-12-16 10:03 | after 3. Waiting for PR review | 2026-12-16 10:07 |
-| 2026-12-16 10:07 | after 3. Waiting for review of the ko PR #63 | |
+| 2026-12-16 10:07 | after 3. Waiting for review of the ko PR #63 | 2026-12-16 10:08 |
 
 ## History
 
@@ -39,3 +39,9 @@
 ### 2026-12-16 10:07 after 3~4. PR review · merge (main)
 
 - The user asked to merge the `main` PR. #62 squash-merged. The `ko` PR #63 still waits for review.
+
+### 2026-12-16 10:08 after 3~6. PR review (ko) · merge · retrospective · final record
+
+- The user asked to merge the `ko` PR. #63 squash-merged into `ko`.
+- Retrospective: none (the `ko` rule, the cause of the extra branch work, is now written in CLAUDE.md on both branches).
+- Result: the three rules are on `main` (PR #62) and their Korean version on `ko` (PR #63). Epic #60's only sub-issue is closed, so the epic closes too.
