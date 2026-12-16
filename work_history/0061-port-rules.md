@@ -13,7 +13,8 @@
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
-| 2026-12-16 10:03 | after 3. Waiting for PR review | |
+| 2026-12-16 10:03 | after 3. Waiting for PR review | 2026-12-16 10:07 |
+| 2026-12-16 10:07 | after 3. Waiting for review of the ko PR #63 | |
 
 ## History
 
@@ -34,3 +35,7 @@
 
 - main: PR #62. ko: the Korean version of the same change on a branch from `ko`, PR #63 (base `ko`); its `CLAUDE.md` gets the line that `ko` receives the Korean version of `main`'s changes. ko checks: work_history.test.sh 20 passed, 0 failed; bash -n passed; no old wording left.
 - This record stays on `main` only.
+
+### 2026-12-16 10:07 after 3~4. PR review · merge (main)
+
+- The user asked to merge the `main` PR. #62 squash-merged. The `ko` PR #63 still waits for review.
