@@ -7,12 +7,13 @@
 | Category | DOCS |
 | Started | 2026-12-16 10:01 |
 | Finished | |
-| PR | |
+| PR | https://github.com/timonPark/issue-harness/pull/62 (main), https://github.com/timonPark/issue-harness/pull/63 (ko) |
 
 ## Pauses
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
+| 2026-12-16 10:03 | after 3. Waiting for PR review | |
 
 ## History
 
@@ -28,3 +29,8 @@
 - main: test-reproduced FIX does not stop (snippet, workflow README, categories, processing diagram, five README summaries); REFACTOR "same behavior" criterion (registration); recommendation first (snippet rule, structure-review steps 4·5 and report "Recommendation" section, structure diagram, structure skill, five README diagrams and decision-point line); `CLAUDE.md` and five READMEs: `ko` receives the Korean version of `main`'s changes ("before translation" dropped).
 - The README processing diagram keeps "wait for reproduction → fix" as a compact summary; the exception is in the text and in docs/diagrams.
 - Run and check: work_history.test.sh 21 passed, 0 failed; bash -n passed.
+
+### 2026-12-16 10:03 after 2. Commit · push · PR
+
+- main: PR #62. ko: the Korean version of the same change on a branch from `ko`, PR #63 (base `ko`); its `CLAUDE.md` gets the line that `ko` receives the Korean version of `main`'s changes. ko checks: work_history.test.sh 20 passed, 0 failed; bash -n passed; no old wording left.
+- This record stays on `main` only.
