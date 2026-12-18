@@ -13,7 +13,7 @@
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
-| 2026-12-18 16:06 | after 3. Waiting for PR review (main #66, ko PR) | |
+| 2026-12-18 16:06 | after 3. Waiting for PR review (main #66, ko PR) | 2026-12-18 16:13 |
 
 ## History
 
@@ -88,3 +88,7 @@ Other entries (2–6: Hangul in records, zsh word splitting, late history, narro
 ### 2026-12-18 16:06 after 2. Commit · push · PR
 
 PR (main): https://github.com/timonPark/issue-harness/pull/66
+
+### 2026-12-18 16:13 after 3. PR review
+
+PRs: main https://github.com/timonPark/issue-harness/pull/66, ko https://github.com/timonPark/issue-harness/pull/67. Said "no screen change". The user approved merging both.
