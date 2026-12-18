@@ -6,7 +6,7 @@
 | Branch | issue/65-skipped-not-pass |
 | Category | DOCS |
 | Started | 2026-12-18 16:05 |
-| Finished | |
+| Finished | 2026-12-18 16:17 |
 | PR | https://github.com/timonPark/issue-harness/pull/66 |
 
 ## Pauses
@@ -92,3 +92,23 @@ PR (main): https://github.com/timonPark/issue-harness/pull/66
 ### 2026-12-18 16:13 after 3. PR review
 
 PRs: main https://github.com/timonPark/issue-harness/pull/66, ko https://github.com/timonPark/issue-harness/pull/67. Said "no screen change". The user approved merging both.
+
+### 2026-12-18 16:17 after 4. More work or merge
+
+Merged main #66 and ko #67 (squash). The first attempts were blocked by a merge hook of another repository loaded in this session (krx-screener: requires a `## 회고` section, and looks up a bare PR number in its own repository). Added the retrospective to both PR bodies and merged with an explicit `-R timonPark/issue-harness`.
+
+### 2026-12-18 16:17 after 5. Retrospective
+
+1. Tools: a merge hook from another repository (krx-screener) blocked this repository's merges.
+   - What happened: after 4. The hook requires a `## 회고` section and resolves a bare PR number in krx-screener's repository, so it blocked even after the section was added, until `-R` was given.
+   - Where to fix: krx-screener's hook (outside this template): apply only to that repository's PRs.
+   - Already prevented?: No.
+   - Caused by the environment?: Yes. The hook is loaded for the whole session, whatever repository the command works in.
+   - Will it recur?: Yes, whenever this template is worked on from a krx-screener session.
+
+Not raised:
+- Did not warn the user before merging that the hook would fire: my mistake (mistake book 7).
+
+### 2026-12-18 16:17 after 6. Final record
+
+Result: the skipped-tests rule and the "say only what was run now" rule are on main (#66) and ko (#67). Mistake book 7 added; entry 1 graded blocked (line added).

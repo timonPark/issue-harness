@@ -47,3 +47,11 @@
 - What should have been done: treat an exception to a user decision as the user's question (docs/issue-workflow/registration.md: decisions that narrow the requirements are asked, not made); when the user points it out, fix it
 - Source: 0047-project-fields.md REFACTOR 4, 0049-readme-i18n.md before 6, 0058-readme-no-hangul.md before 1
 - Rule that prevents it: docs/issue-workflow/registration.md "The epic is a record of decisions" (narrowing decisions are asked)
+
+## 7. Promised a merge without checking a session hook that blocks it
+
+- Situation: #65 after 4, working on this repository from a session started in another repository (krx-screener) that has a merge hook
+- What was done: told the user both PRs would be merged on approval, then the hook blocked the merge three times (missing section, then the PR number looked up in the other repository), and asked the user to run the merge by hand
+- What should have been done: before asking for merge approval, check which hooks the session loads and whether they apply to this repository's merge; pass `-R <owner>/<repository>` to merge commands run from outside the repository
+- Source: 0065-skipped-not-pass.md after 4, after 5
+- Rule that prevents it: none
