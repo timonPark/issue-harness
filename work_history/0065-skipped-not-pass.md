@@ -112,3 +112,7 @@ Not raised:
 ### 2026-12-18 16:17 after 6. Final record
 
 Result: the skipped-tests rule and the "say only what was run now" rule are on main (#66) and ko (#67). Mistake book 7 added; entry 1 graded blocked (line added).
+
+### 2026-12-18 16:18 after 6. Final record (correction)
+
+Correction: the after 1 grading of entry 1 judged whether this change repeated that mistake, not whether the changed documents block it. The changed rules are unrelated to entry 1, so the right result is "none", and no blocked line is added (the earlier entry's "line added" is wrong; none was added).
