@@ -13,6 +13,7 @@
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
+| 2026-12-18 16:06 | after 3. Waiting for PR review (main #66, ko PR) | |
 
 ## History
 
