@@ -20,6 +20,7 @@ after (common)   tests and checks pass → commit · push · PR → the user's P
 - A `RESEARCH` issue marked as an exploration keeps its bold code on an `explore/<number>-<English name>` branch and does not merge it. Only the summary is merged, with a proposal to rebuild the core as small issues.
 - The commits, pushes, PRs, merges, issue closing, project status changes and branch deletion that this workflow defines are done without asking.
 - When asking the user to choose or asking a question, write my recommendation and a one-line reason first. Do not lay out a bare list and hand over the whole choosing.
+- When telling the user results (tests, checks, verification), say only what was run now. Separate results run now from earlier results in the record, and give an earlier result with its date as "according to the record". If a check was not run again, say so. Skipped tests are not a pass.
 
 ### Issue registration
 
