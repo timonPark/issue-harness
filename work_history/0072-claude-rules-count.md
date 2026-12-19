@@ -13,7 +13,7 @@
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
-| 2026-12-19 12:22 | after 3. Waiting for PR review (main #73, ko #74) | |
+| 2026-12-19 12:22 | after 3. Waiting for PR review (main #73, ko #74) | 2026-12-19 12:24 |
 
 ## History
 
@@ -98,3 +98,7 @@ Incident: first tried the branch name ko/72-claude-rules-count, which git refuse
 ### 2026-12-19 12:23 after 2. Commit · push · PR
 
 Correction: the ko PR entry above first quoted the Korean section title in Hangul (recurrence of mistake book entries 2 and 5). The Hangul check used before committing (`LC_ALL=C grep -P` with byte ranges) matched nothing on macOS, so it was not a real check. Found with a grep for the Hangul syllable range before committing; the uncommitted line was rewritten in English. The committed record (e675b3a) has no Hangul (same grep: no match).
+
+### 2026-12-19 12:24 after 3. PR review
+
+PRs: main https://github.com/timonPark/issue-harness/pull/73, ko https://github.com/timonPark/issue-harness/pull/74. Said "no screen change" and reported the branch-name incident, the Hangul recurrence and the Closes/Refs fix. Checked session hooks before asking (mistake book 7): only the user-level orca status hooks, none blocks a merge. The user approved merging both.
