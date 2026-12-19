@@ -7,7 +7,7 @@
 | Category | |
 | Started | 2026-12-19 15:38 |
 | Finished | |
-| PR | |
+| PR | https://github.com/timonPark/issue-harness/pull/80 |
 
 ## Pauses
 
@@ -97,3 +97,7 @@ Grading (workflow documents changed):
 | 1 | Flow changed without diagrams and README summaries | Diagrams, five READMEs, snippet | none | Followed here; the change does not touch that rule |
 | 9 | Branch name collision, failed checkout overwrote the work tree | before 3–4 worktree | not blocked | Issue branches now get their own folder, but the ko PR branch of a main-and-ko issue is still created by hand and the workflow says nothing about it |
 | 2–8, 10 | (others) | — | none | Not related to worktrees, conflicts or blockers |
+
+### 2026-12-19 15:41 after 2. Commit · push · PR
+
+PR (main): https://github.com/timonPark/issue-harness/pull/80 (body starts with "Refs #78").
