@@ -19,7 +19,7 @@
 ## 명령
 
 - `/issue-new <상황 또는 파일>`: 요청을 **에픽** 하나와 **하위 이슈**들로 나눠 GitHub 에 등록한다.
-- `/issue <번호>`: 하위 이슈 하나를 **before → 분기 → after** 순서로 처리한다. 브랜치를 만들고, 구현하고, 리뷰하고, PR 을 올리고, 머지하고, 회고한다.
+- `/issue <번호>`: 하위 이슈 하나를 **before → 분기 → after** 순서로 처리한다. 저장소 옆에 이슈 전용 worktree 와 브랜치를 만들고, 구현하고, 리뷰하고, PR 을 올리고, 머지하고, 회고한다.
 - `/structure`: 코드 전체를 훑어 **깊게 만들 후보**를 찾아 보고서로 보여 준다. 코드는 고치지 않는다. 마일스톤을 마칠 때도 함께 돌린다.
 
 진행 상황은 이슈마다 `work_history/` 의 기록 파일 하나에 쌓이고(`scripts/work_history.sh` 로 만들고 고친다), GitHub 프로젝트(칸반보드, WBS, 대시보드)에 상태와 날짜가 들어간다.
@@ -48,7 +48,7 @@ flowchart TD
 
   subgraph BEFORE["before (common)"]
     direction LR
-    B1["Read the issue"] --> B2["Branch"] --> B3["Create the record · mark in progress"] --> B4["Brainstorming"] --> B5["Confirm the category"] --> B6["Check past records"] --> B7["Plan"]
+    B1["Read the issue"] --> B2["Worktree · branch"] --> B3["Create the record · mark in progress"] --> B4["Brainstorming"] --> B5["Confirm the category"] --> B6["Check past records"] --> B7["Plan"]
   end
 
   BEFORE --> CAT{"One category code"}
@@ -64,8 +64,9 @@ flowchart TD
 
   subgraph AFTER["after (common)"]
     direction LR
-    A1["Tests and checks"] --> A2["Commit · PR"] --> A3{{"PR review"}} --> A4["Merge"] --> A5["Retrospective"] --> A6["Final record"] --> A7["Close the issue"] --> A8["Branch cleanup"]
+    A1["Tests and checks"] --> A2["Commit · PR"] --> A3{{"PR review"}} --> A4["Merge"] --> A5["Retrospective"] --> A6["Final record"] --> A7["Close the issue"] --> A8["Worktree · branch cleanup"]
   end
+  A4 -. "conflict: resolve · check again" .-> A1
 
   classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
   class A3 wait

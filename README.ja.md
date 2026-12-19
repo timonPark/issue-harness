@@ -19,7 +19,7 @@
 ## コマンド
 
 - `/issue-new <状況またはファイル>`：依頼を **エピック** ひとつと **サブ Issue** に分けて GitHub に登録する。
-- `/issue <番号>`：サブ Issue ひとつを **before → 分岐 → after** の順に処理する。ブランチを作り、実装し、レビューし、PR を出し、マージし、振り返る。
+- `/issue <番号>`：サブ Issue ひとつを **before → 分岐 → after** の順に処理する。リポジトリの隣に Issue 専用の worktree とブランチを作り、実装し、レビューし、PR を出し、マージし、振り返る。
 - `/structure`：コード全体を読み、**深くできる候補** を見つけて報告書で示す。コードは直さない。マイルストーンの終わりにも実行する。
 
 進捗は Issue ごとに `work_history/` の記録ファイルひとつに積み重なり（`scripts/work_history.sh` で作成・編集する）、GitHub プロジェクト（カンバン、WBS、ダッシュボード）に状態と日付が入る。
@@ -48,7 +48,7 @@ flowchart TD
 
   subgraph BEFORE["before (common)"]
     direction LR
-    B1["Read the issue"] --> B2["Branch"] --> B3["Create the record · mark in progress"] --> B4["Brainstorming"] --> B5["Confirm the category"] --> B6["Check past records"] --> B7["Plan"]
+    B1["Read the issue"] --> B2["Worktree · branch"] --> B3["Create the record · mark in progress"] --> B4["Brainstorming"] --> B5["Confirm the category"] --> B6["Check past records"] --> B7["Plan"]
   end
 
   BEFORE --> CAT{"One category code"}
@@ -64,8 +64,9 @@ flowchart TD
 
   subgraph AFTER["after (common)"]
     direction LR
-    A1["Tests and checks"] --> A2["Commit · PR"] --> A3{{"PR review"}} --> A4["Merge"] --> A5["Retrospective"] --> A6["Final record"] --> A7["Close the issue"] --> A8["Branch cleanup"]
+    A1["Tests and checks"] --> A2["Commit · PR"] --> A3{{"PR review"}} --> A4["Merge"] --> A5["Retrospective"] --> A6["Final record"] --> A7["Close the issue"] --> A8["Worktree · branch cleanup"]
   end
+  A4 -. "conflict: resolve · check again" .-> A1
 
   classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
   class A3 wait

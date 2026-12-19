@@ -19,7 +19,7 @@ Documenta, scripta, quaestiones, petitiones et acta Anglice scripta sunt (etiam 
 ## Mandata
 
 - `/issue-new <res vel fasciculus>`: postulatum in unam **epicam (epic)** et eius **subquaestiones** dividit et in GitHub inscribit.
-- `/issue <numerus>`: unam subquaestionem ordine **before → divisio (branch) → after** tractat. Ramum (branch) creat, efficit, recenset, petitionem (PR) mittit, coniungit (merge) et retrospicit.
+- `/issue <numerus>`: unam subquaestionem ordine **before → divisio (branch) → after** tractat. Ramum (branch) in suo arbore operis (worktree) iuxta repositorium creat, efficit, recenset, petitionem (PR) mittit, coniungit (merge) et retrospicit.
 - `/structure`: totum codicem perlegit, **candidatos altius faciendos** invenit et in relatione ostendit. Codicem non mutat. Etiam in fine cuiusque termini (milestone) exercetur.
 
 Progressus in uno fasciculo actorum per quaestionem in `work_history/` accumulatur (per `scripts/work_history.sh` creato et mutato), et status diesque in opus (project) GitHub inferuntur (tabula, WBS, tabula summaria).
@@ -48,7 +48,7 @@ flowchart TD
 
   subgraph BEFORE["before (common)"]
     direction LR
-    B1["Read the issue"] --> B2["Branch"] --> B3["Create the record · mark in progress"] --> B4["Brainstorming"] --> B5["Confirm the category"] --> B6["Check past records"] --> B7["Plan"]
+    B1["Read the issue"] --> B2["Worktree · branch"] --> B3["Create the record · mark in progress"] --> B4["Brainstorming"] --> B5["Confirm the category"] --> B6["Check past records"] --> B7["Plan"]
   end
 
   BEFORE --> CAT{"One category code"}
@@ -64,8 +64,9 @@ flowchart TD
 
   subgraph AFTER["after (common)"]
     direction LR
-    A1["Tests and checks"] --> A2["Commit · PR"] --> A3{{"PR review"}} --> A4["Merge"] --> A5["Retrospective"] --> A6["Final record"] --> A7["Close the issue"] --> A8["Branch cleanup"]
+    A1["Tests and checks"] --> A2["Commit · PR"] --> A3{{"PR review"}} --> A4["Merge"] --> A5["Retrospective"] --> A6["Final record"] --> A7["Close the issue"] --> A8["Worktree · branch cleanup"]
   end
+  A4 -. "conflict: resolve · check again" .-> A1
 
   classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
   class A3 wait
