@@ -6,7 +6,7 @@
 | Branch | issue/69-claude-md-size |
 | Category | DOCS |
 | Started | 2026-12-19 11:52 |
-| Finished | |
+| Finished | 2026-12-19 11:58 |
 | PR | https://github.com/timonPark/issue-harness/pull/70 |
 
 ## Pauses
@@ -97,3 +97,18 @@ Run now on ko: `scripts/tests/work_history.test.sh` → 20 passed, 0 failed, no 
 ### 2026-12-19 11:57 after 3. PR review
 
 PRs: main https://github.com/timonPark/issue-harness/pull/70, ko https://github.com/timonPark/issue-harness/pull/71. Said "no screen change". The user approved merging both.
+
+### 2026-12-19 11:58 after 4. More work or merge
+
+Merged main #70 and ko #71 (squash) with an explicit `-R timonPark/issue-harness` (mistake book 7). No hook blocked.
+
+### 2026-12-19 11:58 after 5. Retrospective
+
+Proposals: none.
+
+Not raised:
+- The ko PR title and body were written in English following the epic's language decision, while the earlier ko PR #67 was in Korean. Asked the user at PR review; no change requested. Not a mistake, but the language of ko PRs is not written down anywhere.
+
+### 2026-12-19 11:58 after 6. Final record
+
+Result: the CLAUDE.md size target (200 lines or fewer, counting every @ import) is in CLAUDE-snippet.md and README install step 2 on main (#70, all five READMEs) and ko (#71). CLAUDE.md + CLAUDE-snippet.md: main 105, ko 100.
