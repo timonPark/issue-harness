@@ -7,7 +7,7 @@
 | Category | DOCS |
 | Started | 2026-12-19 11:52 |
 | Finished | |
-| PR | |
+| PR | https://github.com/timonPark/issue-harness/pull/70 |
 
 ## Pauses
 
@@ -83,3 +83,7 @@ Grading (the snippet changed):
 | Entry | Mistake | Changed | Verdict | Reason |
 |---|---|---|---|---|
 | 1–7 | (all) | CLAUDE-snippet.md "CLAUDE.md size", README install step 2 | none | The new rule is about CLAUDE.md length; it neither blocks nor is related to any entry (flow and diagrams, Hangul in records, zsh splitting, late history, narrowing a user decision, merge hooks) |
+
+### 2026-12-19 11:53 after 2. Commit · push · PR
+
+PR (main): https://github.com/timonPark/issue-harness/pull/70
