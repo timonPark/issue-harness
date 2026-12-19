@@ -129,3 +129,10 @@ Mistake book: added entries 8–10.
 ### 2026-12-19 12:26 after 6. Final record
 
 Result: the CLAUDE.md size rule also counts every `.claude/rules/` file without `paths` and names a `.claude/rules/` file with `paths` as a place to move detail to, on main (#73, CLAUDE-snippet.md and all five READMEs) and ko (#74, CLAUDE-snippet.md and README.md). No lines added: CLAUDE.md + CLAUDE-snippet.md main 105, ko 100.
+
+### 2026-12-19 12:40 after 6. Final record (correction)
+
+Correction to after 5: Proposals: none. Proposal 1 (a Hangul check in "Run and check") is withdrawn after the user questioned it. It fails filtering question 2: CLAUDE-snippet.md "Language" already says records are in English, and following it would have avoided the mistake, so it is my mistake, kept in mistake book entry 8. The proposal also would not have worked: "Run and check" runs at after 1, while the Hangul lines in #65 (after 4, after 5), #69 (after 2) and #72 (after 2) were all written later, and earlier lines cannot be removed from records.
+
+Not raised (added):
+- Hangul written into the record with a check that could not match: my mistake; following "Language" would have avoided it (mistake book 8, recurrence of 2 and 5).
