@@ -6,7 +6,7 @@ Issues, PRs, commit messages, `work_history` records and messages to the user ar
 
 ## CLAUDE.md size
 
-`CLAUDE.md` and every file it imports with `@` (nested imports included, this snippet too) stay at 200 lines or fewer together; fewer is better (HumanLayer aims for 60). When an addition would go over, move the detail into a document that `CLAUDE.md` links to instead of importing it.
+`CLAUDE.md`, every file it imports with `@` (nested imports included, this snippet too) and every `.claude/rules/` file without a `paths` field stay at 200 lines or fewer together; fewer is better (HumanLayer aims for 60). When an addition would go over, move the detail into a document that `CLAUDE.md` links to or into a `.claude/rules/` file with `paths` (loaded only when matching files are worked on) instead of importing it.
 
 ## Issue processing
 
