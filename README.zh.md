@@ -129,7 +129,7 @@ flowchart LR
    chmod +x <repository>/scripts/project-status.sh <repository>/scripts/work_history.sh
    ```
 
-2. **在 `CLAUDE.md` 中引入。** 在仓库的 `CLAUDE.md` 中加入一行 `@CLAUDE-snippet.md` 以引入规则。然后把 `CLAUDE-snippet.md` 的 "Issue workflow settings" 一节移到 `CLAUDE.md`，填写表中的 `<...>`（节标题保持不变）。工作流文档从这张表读取所有因项目而异的值，所以不必修改其他文档。由于规则是引入而不是粘贴的，更新模板时不需要重新同步 `CLAUDE.md`。
+2. **在 `CLAUDE.md` 中引入。** 在仓库的 `CLAUDE.md` 中加入一行 `@CLAUDE-snippet.md` 以引入规则。然后把 `CLAUDE-snippet.md` 的 "Issue workflow settings" 一节移到 `CLAUDE.md`，填写表中的 `<...>`（节标题保持不变）。工作流文档从这张表读取所有因项目而异的值，所以不必修改其他文档。由于规则是引入而不是粘贴的，更新模板时不需要重新同步 `CLAUDE.md`。引入的片段的行数也计入 `CLAUDE.md` 的篇幅目标（连同所有 `@` 引入的文件合计不超过 200 行，见 `CLAUDE-snippet.md` 的 "CLAUDE.md size"）。
 
    ```markdown
    @CLAUDE-snippet.md
