@@ -1,5 +1,9 @@
 <!-- 저장소의 CLAUDE.md 가 `@CLAUDE-snippet.md` 로 이 파일을 가져온다. "이슈 워크플로우 설정" 절은 CLAUDE.md 로 옮겨 표의 <...> 를 채운다. 자세한 것은 README 의 설치. -->
 
+## CLAUDE.md 분량
+
+`CLAUDE.md` 와 그것이 `@` 로 가져오는 모든 파일(중첩해 가져오는 것과 이 스니펫도 포함)을 합쳐 200줄 이하로 둔다. 적을수록 좋다(HumanLayer 는 60줄을 목표로 한다). 더하면 넘을 것 같으면 세부 내용은 가져오지 말고 `CLAUDE.md` 가 링크하는 문서로 옮긴다.
+
 ## 이슈 처리
 
 사용자가 이슈 번호를 주면(`/issue 12`, "12번 이슈 처리해 줘") [docs/issue-workflow/README.md](docs/issue-workflow/README.md) 를 읽고 그 순서대로 처리한다. 구현 작업은 이 워크플로우 안에서 한다.
