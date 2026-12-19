@@ -14,7 +14,7 @@ Give every tool the same review instructions. Fill the `<...>` in the template b
 ```text
 Please review the changes on the work branch <branch> of this repository (<repository name>). Only read; do not change code or files. Do not run tests or checks either: two reviews running at once share test resources and break each other, and the check results are already in the "Tests and checks pass" entry of <record file>.
 
-How to see what to review: from the repository root, look at `git diff <default branch>` and `git status`. Read new (untracked) files directly: every file git status shows as ??.
+How to see what to review: from the root of the issue's worktree, <worktree path>, look at `git diff <default branch>` and `git status`. Read new (untracked) files directly: every file git status shows as ??.
 
 Issue: #<number> "<title>". The issue body is at `gh issue view <number>`; the brainstorming result, plan and progress are in <record file>. Project rules are in CLAUDE.md.
 

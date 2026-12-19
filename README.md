@@ -19,7 +19,7 @@ Documents, scripts, issues, PRs and records are in English. The Korean edition o
 ## Commands
 
 - `/issue-new <situation or file>`: split a request into one **epic** and its **sub-issues** and register them on GitHub.
-- `/issue <number>`: process one sub-issue in the order **before → branch → after**. It creates a branch, implements, reviews, opens a PR, merges and runs a retrospective.
+- `/issue <number>`: process one sub-issue in the order **before → branch → after**. It creates a branch in its own worktree beside the repository, implements, reviews, opens a PR, merges and runs a retrospective.
 - `/structure`: read the whole code, find **candidates to deepen** and show them in a report. It does not change code. It also runs at the end of each milestone.
 
 Progress is kept in one record file per issue in `work_history/` (created and edited with `scripts/work_history.sh`), and status and dates go into the GitHub project (board, WBS, dashboard).
@@ -48,7 +48,7 @@ flowchart TD
 
   subgraph BEFORE["before (common)"]
     direction LR
-    B1["Read the issue"] --> B2["Branch"] --> B3["Create the record · mark in progress"] --> B4["Brainstorming"] --> B5["Confirm the category"] --> B6["Check past records"] --> B7["Plan"]
+    B1["Read the issue"] --> B2["Worktree · branch"] --> B3["Create the record · mark in progress"] --> B4["Brainstorming"] --> B5["Confirm the category"] --> B6["Check past records"] --> B7["Plan"]
   end
 
   BEFORE --> CAT{"One category code"}
@@ -64,8 +64,9 @@ flowchart TD
 
   subgraph AFTER["after (common)"]
     direction LR
-    A1["Tests and checks"] --> A2["Commit · PR"] --> A3{{"PR review"}} --> A4["Merge"] --> A5["Retrospective"] --> A6["Final record"] --> A7["Close the issue"] --> A8["Branch cleanup"]
+    A1["Tests and checks"] --> A2["Commit · PR"] --> A3{{"PR review"}} --> A4["Merge"] --> A5["Retrospective"] --> A6["Final record"] --> A7["Close the issue"] --> A8["Worktree · branch cleanup"]
   end
+  A4 -. "conflict: resolve · check again" .-> A1
 
   classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
   class A3 wait

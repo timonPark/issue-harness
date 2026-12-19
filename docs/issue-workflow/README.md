@@ -9,6 +9,7 @@ In this document, **settings** means the "Issue workflow settings" table in `CLA
 ## Rules for the whole workflow
 
 - **Language**: issues, PRs, commit messages, records and messages to the user are written in English.
+- **Worktree**: each issue runs in its own git worktree, so two sessions processing issues at once do not switch branches under each other. The worktree is a sibling folder of the repository, `../<repository folder name>-<number>-<English name>`, created in before 3. From before 3 to after 8, every command, edit and script runs inside that folder: run scripts by relative path from its root (`scripts/work_history.sh`, not a path into the original folder), because a script writes to the folder it is in. The folder the issue was started from is the "original folder"; it stays on its branch and is not touched.
 - **Record**: when a step ends, add a history entry to the issue's `work_history` record, then go to the next step. The format is in [work_history/README.md](../../work_history/README.md). Creating and editing records (adding history, pause rows, resume times, header cells) is done with `scripts/work_history.sh`. Do not edit them with one-off code.
 - **Stops**: stop and wait for the user at these four places. Everything else continues without stopping.
   - When brainstorming finds something only the user can decide
@@ -16,7 +17,7 @@ In this document, **settings** means the "Issue workflow settings" table in `CLA
   - The completion check of `DATA` and `RESEARCH`, and of `CHORE` when the user did something themselves
   - after: PR review
 - **When stopping**: write the pause time and reason in the record's pauses table, and tell the user in one line what you are waiting for. When called again, write the resume time and continue from the step where you stopped.
-- **Continuing**: if the issue already has a record file, do not start over. Continue from the step after the file's last history entry.
+- **Continuing**: if the issue's worktree already exists (`git worktree list`), go into it; if the issue already has a record file there, do not start over. Continue from the step after the file's last history entry.
 
 ## GitHub project
 
@@ -62,8 +63,8 @@ Milestones show how far the whole program has come. The list is in the "Mileston
 |---|---|---|---|
 | 1 | Receive the issue identifier | Confirm the number the user gave | There is exactly one number |
 | 2 | Read the issue | Read body, labels, milestone, blockers and comments at once with `gh issue view <number> --json title,body,labels,milestone,blockedBy,comments` (reading with the comments-only option hides the body of an issue without comments). If it is an epic, it is not processed; ask for a sub-issue number. Check the blockers' numbers and states (OPEN·CLOSED) in `blockedBy.nodes`; if any is OPEN, stop and say so. If the milestone is under a "Gates" setting and the earlier milestone is open, stop and say so | You know the title, body and attached issue category |
-| 3 | Create the branch | Check that the working tree is clean and remember the current branch as the "original branch". Create `issue/<number>-<English name>` from the latest default branch | The branch exists |
-| 4 | Check out | Switch to that branch | `git branch --show-current` is that branch |
+| 3 | Create the branch | Remember the current folder as the "original folder". Fetch the default branch and create `issue/<number>-<English name>` from it in a new worktree: `git fetch origin && git worktree add -b issue/<number>-<English name> ../<repository folder name>-<number>-<English name> origin/<default branch>` | The branch and the worktree exist (`git worktree list`) |
+| 4 | Go into the worktree | Go into the worktree folder; every later step runs there ("Worktree" above) | `git branch --show-current` inside the worktree is that branch |
 | 5 | Create the record · mark in progress | Create `work_history/<4-digit number>-<English name>.md` with `scripts/work_history.sh new <number> <English name> "<issue title>" <issue url>` (the English name is the same as in step 3's branch; the script fills the branch and start time). Mark it in progress in the project with `scripts/project-status.sh <number> in-progress`. If there is a parent epic, mark the epic the same way | The file exists and steps 1–4 are in the history. The issue is In Progress in the project |
 | 6 | Brainstorming | Check, as in [brainstorming.md](brainstorming.md), whether the issue can be done as written | What to make, what not to make, done criteria and means of verification are in the record |
 | 7 | Confirm the category | Choose one category code from the brainstorming result. If it differs from the issue's, change it and write why | The category code is in the record header |
@@ -71,7 +72,7 @@ Milestones show how far the whole program has come. The list is in the "Mileston
 | 9 | Write the plan | Write the work in order, following the confirmed category's steps. If there is overlapping work, base it on that record's procedure and results | A plan with a way to verify each step is in the record |
 
 - The English name is the issue title in two or three English words. Only lowercase letters, digits and `-`, up to 30 characters. Example: "Sort search results" → `search-sort`. No non-ASCII letters (they show as broken characters in git and GitHub and need quotes in every command).
-- If step 3 finds uncommitted changes in the working tree, stop and tell the user.
+- Uncommitted changes in the original folder do not block step 3: the worktree starts clean from the default branch, and the original folder is left as it is. If the worktree folder already exists but is not this issue's worktree, stop and tell the user.
 
 ## Branch
 
@@ -84,12 +85,12 @@ Find the section of the category code confirmed in step 7 in [categories.md](cat
 | 1 | Tests and checks pass | Run every command in the "Run and check" setting. If one fails, fix and run again. Skipped tests are not a pass: if a run reports skipped tests, write their count and reason in the record, and if any of them cover this issue's changes, run them again with what they need or list them under "Not checked". If this issue deleted or renamed files or functions, search for the old names in `CLAUDE.md` and the "Read first" documents (`grep -rn <old name>`) and fix them. Check one by one that every output copied in brainstorming exists. If the issue changed workflow documents or rules (`CLAUDE.md`, the "Code rules" setting), grade with the mistake book as in "Mistake book" under "Retrospective" below and keep the table in the record | Everything passed (skipped tests written with count and reason), no old name is left in the documents, every output exists. A graded issue has the grading table in the record |
 | 2 | Commit · push · PR | Commit and push the changes and the record file. The commit message gives the changes, the evidence, and the risk if merged now. If there is no PR, create one; if there is, just push. Write the PR url in the record and commit and push that too | The PR url is in the history and the working tree is clean |
 | 3 | PR review | Tell the user the PR url and stop. If the screen the user sees changed, say what is visible and that it can be opened with the "Review server" setting's command (only what is visible if "Review server" is `none`). If the screen did not change (including repositories without a screen), say "no screen change". If an after value is "measured by the user at PR review", also ask what to measure and in which situation | The user gave feedback |
-| 4 | More work or merge | If there is more feedback, do it and go back to step 1. If you received an after value the user measured, record it and add it to the PR body's "Evidence". With no other feedback, commit and push step 3's pause record. Then wait until `gh pr view <number> --json mergeable` is `MERGEABLE` (right after a push GitHub is still computing and returns `UNKNOWN`; check again shortly). If `MERGEABLE`, merge with `gh pr merge <number> --squash`. If `CONFLICTING`, do not wait; stop and say so | `gh pr view <number> --json state` is `MERGED` |
-| 5 | Retrospective | Pull the latest default branch. Look back at how this issue was processed, as in the "Retrospective" section below, and add proposals for the working environment to the record. Do not stop; go to step 6 | A list of proposals, or "none", is in the history |
-| 6 | Final record | Write the result and finish time in the record, and commit and push it to the default branch together with step 5's retrospective entry. This entry is the last in the record | The finish time is in the header |
+| 4 | More work or merge | If there is more feedback, do it and go back to step 1. If you received an after value the user measured, record it and add it to the PR body's "Evidence". With no other feedback, commit and push step 3's pause record. Then wait until `gh pr view <number> --json mergeable` is `MERGEABLE` (right after a push GitHub is still computing and returns `UNKNOWN`; check again shortly). If `MERGEABLE`, merge with `gh pr merge <number> --squash`. If `CONFLICTING`, resolve it as in "Merge conflicts" below and go back to step 1 | `gh pr view <number> --json state` is `MERGED` |
+| 5 | Retrospective | In the worktree, move to the latest default branch without checking it out (it is checked out in the original folder): `git fetch origin && git switch --detach origin/<default branch>`. Look back at how this issue was processed, as in the "Retrospective" section below, and add proposals for the working environment to the record. Do not stop; go to step 6 | A list of proposals, or "none", is in the history |
+| 6 | Final record | Write the result and finish time in the record, and commit it together with step 5's retrospective entry. Push it to the default branch from the worktree with `git push origin HEAD:<default branch>`; if the push is refused because the default branch moved, run `git pull --rebase origin <default branch>` and push again. This entry is the last in the record | The finish time is in the header and the commit is on the remote default branch |
 | 7 | Close the issue · mark done | Close with `gh issue close <number>` and mark it done in the project with `scripts/project-status.sh <number> done`. If this was the epic's last open sub-issue, close the epic and mark it done the same way. If the milestone has no more open issues, do not close it; put it in step 9's message and run the [structure review](structure-review.md) together | The issue is closed and Done in the project |
-| 8 | Back to the original branch | Return to the branch remembered in step 3 | You are on that branch |
-| 9 | Delete the branch | Delete the work branch both on this machine and on GitHub. Exploration branches (`explore/...`, "Exploration" under `RESEARCH` in [categories.md](categories.md)) are reference points and are not deleted. When announcing the end, include step 5's retrospective proposals, the proposal list if it was an exploration, and any milestone that can now be closed | `git branch -a` has no work branch |
+| 8 | Back to the original folder | Leave the worktree and go back to the folder remembered in step 3, which is still on its original branch. If it is on the default branch with no uncommitted changes, pull so it has the merge and the final record | You are in the original folder, on the branch it had in step 3 |
+| 9 | Delete the worktree and the branch | Remove the worktree with `git worktree remove ../<repository folder name>-<number>-<English name>`, then delete the work branch both on this machine and on GitHub. Exploration branches (`explore/...`, "Exploration" under `RESEARCH` in [categories.md](categories.md)) are reference points and are not deleted. When announcing the end, include step 5's retrospective proposals, the proposal list if it was an exploration, and any milestone that can now be closed | `git worktree list` has no worktree for the issue and `git branch -a` has no work branch |
 
 - Commit messages and PR titles are `<lowercase category code>: <one-line summary> (#<number>)`. Example: `feat: sort search results (#12)`
 - The commit message body has these three parts in this order. Commits that change only the record file (PR url, pause, final record) have only a title.
@@ -116,6 +117,16 @@ Find the section of the category code confirmed in step 7 in [categories.md](cat
   - `## Risk if merged now`: whether it can be reverted (and how) and the scope (what the change touches, whether it touches the "Riskiest failure" setting). If after 1's grading has "not blocked", give those mistake book entry numbers.
 - Steps 7–9 are done only after confirming step 4's done state (`MERGED`). Do not chain the merge and the cleanup in one command line; if chained, the issue is closed and the branch deleted even when the merge fails.
 - Steps 7–9 are cleanup, so they add no history entries. Only when one of them fails, write it in the history, commit it to the default branch and tell the user.
+
+### Merge conflicts
+
+When step 4 finds `CONFLICTING`, another issue merged changes to the same lines first. Resolve it in the worktree instead of stopping:
+
+1. Bring the work branch up to date by merging, not rebasing, so no force push is needed and the reviewed commits stay: `git fetch origin && git merge origin/<default branch>`.
+2. Resolve each conflict so both changes are kept as the two issues intended. If keeping both needs a choice the issue and the documents do not settle, it is a decision only the user can make: write what conflicts in the record and ask at step 3.
+3. Commit the merge and go back to step 1: run the "Run and check" setting again.
+4. In step 2, push, and add what the conflict was and how it was resolved to the record and to the PR body's `## Changes`.
+5. In step 3, ask for the review again: the content the user reviewed has changed.
 
 ## Retrospective
 

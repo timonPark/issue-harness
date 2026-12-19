@@ -15,7 +15,7 @@ flowchart TD
   ASK --> R3
 
   R3 --> R4["4. Epic draft · milestone"]
-  R4 --> R5["5. Sub-issue drafts<br/>category code · blockers · start and target dates"]
+  R4 --> R5["5. Sub-issue drafts<br/>category code · blockers (must finish first · same files) · start and target dates"]
   R5 -. "two or more sub-issues" .-> LIST{{"Waiting for list confirmation<br/>title · category code · blockers · dates"}}
   LIST -->|feedback to fix| R5
   LIST -->|cut confirmed| R5B["Sub-issue bodies"]

@@ -28,7 +28,7 @@ Diagram: [docs/diagrams/issue-registration.md](../diagrams/issue-registration.md
 2. **Verifiable on its own.** When that issue alone is done, there is behaviour the user can try or check.
 3. **Done in one go.** The size that can be finished in one new conversation. If the whole thing is that size, there is one sub-issue.
 4. **Pave the road first.** Cleanup that makes the implementation easier (`REFACTOR`), needed fact-finding (`RESEARCH`) and setup (`CHORE`) become separate sub-issues that block the implementation issues. An issue that depends on the "Unconfirmed facts" setting is blocked by a `RESEARCH` issue that confirms those facts.
-5. **Set the blockers.** Only issues that must be finished before starting.
+5. **Set the blockers.** Only issues that must be finished before starting, and sub-issues that will change the same files: one blocks the other so they run one after the other, because issues run at the same time in separate worktrees would conflict at merge.
 6. **One category code.** Each sub-issue gets one issue category as a label. If two are mixed, split it.
 7. **Cut irreversible actions separately.** An issue where something in the "Irreversible actions" setting really happens is split from an issue that checks the same action in a test environment, and that issue blocks it.
 

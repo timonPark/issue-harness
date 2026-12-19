@@ -19,7 +19,7 @@
 ## 命令
 
 - `/issue-new <情况或文件>`：把请求拆成一个 **Epic** 和若干 **子议题**，登记到 GitHub。
-- `/issue <编号>`：按 **before → 分类处理 → after** 的顺序处理一个子议题。创建分支、实现、评审、提交 PR、合并并回顾。
+- `/issue <编号>`：按 **before → 分类处理 → after** 的顺序处理一个子议题。在仓库旁为该议题创建独立的 worktree 和分支、实现、评审、提交 PR、合并并回顾。
 - `/structure`：通读全部代码，找出 **可以加深的候选项**，以报告形式展示。不修改代码。里程碑结束时也会一并运行。
 
 进度按议题记录在 `work_history/` 的一个记录文件中（用 `scripts/work_history.sh` 创建和修改），状态和日期写入 GitHub 项目（看板、WBS、仪表盘）。
@@ -48,7 +48,7 @@ flowchart TD
 
   subgraph BEFORE["before (common)"]
     direction LR
-    B1["Read the issue"] --> B2["Branch"] --> B3["Create the record · mark in progress"] --> B4["Brainstorming"] --> B5["Confirm the category"] --> B6["Check past records"] --> B7["Plan"]
+    B1["Read the issue"] --> B2["Worktree · branch"] --> B3["Create the record · mark in progress"] --> B4["Brainstorming"] --> B5["Confirm the category"] --> B6["Check past records"] --> B7["Plan"]
   end
 
   BEFORE --> CAT{"One category code"}
@@ -64,8 +64,9 @@ flowchart TD
 
   subgraph AFTER["after (common)"]
     direction LR
-    A1["Tests and checks"] --> A2["Commit · PR"] --> A3{{"PR review"}} --> A4["Merge"] --> A5["Retrospective"] --> A6["Final record"] --> A7["Close the issue"] --> A8["Branch cleanup"]
+    A1["Tests and checks"] --> A2["Commit · PR"] --> A3{{"PR review"}} --> A4["Merge"] --> A5["Retrospective"] --> A6["Final record"] --> A7["Close the issue"] --> A8["Worktree · branch cleanup"]
   end
+  A4 -. "conflict: resolve · check again" .-> A1
 
   classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
   class A3 wait
