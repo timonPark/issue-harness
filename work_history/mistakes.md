@@ -55,3 +55,27 @@
 - What should have been done: before asking for merge approval, check which hooks the session loads and whether they apply to this repository's merge; pass `-R <owner>/<repository>` to merge commands run from outside the repository
 - Source: 0065-skipped-not-pass.md after 4, after 5
 - Rule that prevents it: none
+
+## 8. Wrote Hangul into an English record again and trusted a check that could not match (recurrence of entries 2 and 5)
+
+- Situation: #72 after 2, recording the ko PR, which quoted the ko section title
+- What was done: wrote the Korean title in the record; the check run before committing (`LC_ALL=C grep -P` with byte ranges) matches nothing on macOS, so it passed. Found by a working grep before committing; the same grep then showed the mistake already in 0065 and 0069
+- What should have been done: describe Korean wording in English, and check with a pattern confirmed to match (try it on a known Hangul line first)
+- Source: 0072-claude-rules-count.md after 2 (correction), after 5
+- Rule that prevents it: CLAUDE-snippet.md "Language"; docs/issue-workflow/README.md "Rules for the whole workflow" → "Language"
+
+## 9. Chose a branch name that collides with an existing branch, and the failed checkout overwrote the work tree
+
+- Situation: #72 after 2, creating the ko PR branch from origin/ko
+- What was done: `git checkout -b ko/72-claude-rules-count origin/ko`; git refused the ref because a local branch `ko` exists, but had already written origin/ko's files into the current branch's work tree and index. Restored with `git reset --hard HEAD` since all work was pushed
+- What should have been done: follow the past record checked in before 8 (0069 used `issue/69-claude-md-size-ko`)
+- Source: 0072-claude-rules-count.md after 2 (ko PR)
+- Rule that prevents it: none
+
+## 10. Wrote "Closes" in a PR body, which would close the issue at merge before the final record
+
+- Situation: #72 after 2, the main PR body
+- What was done: started the body with "Closes #72"; noticed and changed it to "Refs #72" before review
+- What should have been done: use "Refs" like earlier PRs (#70), since after 7 closes the issue after the final record
+- Source: 0072-claude-rules-count.md after 2 (main PR)
+- Rule that prevents it: none

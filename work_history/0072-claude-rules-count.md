@@ -6,8 +6,8 @@
 | Branch | issue/72-claude-rules-count |
 | Category | DOCS |
 | Started | 2026-12-19 12:18 |
-| Finished | |
-| PR | |
+| Finished | 2026-12-19 12:26 |
+| PR | https://github.com/timonPark/issue-harness/pull/73 |
 
 ## Pauses
 
@@ -102,3 +102,30 @@ Correction: the ko PR entry above first quoted the Korean section title in Hangu
 ### 2026-12-19 12:24 after 3. PR review
 
 PRs: main https://github.com/timonPark/issue-harness/pull/73, ko https://github.com/timonPark/issue-harness/pull/74. Said "no screen change" and reported the branch-name incident, the Hangul recurrence and the Closes/Refs fix. Checked session hooks before asking (mistake book 7): only the user-level orca status hooks, none blocks a merge. The user approved merging both.
+
+### 2026-12-19 12:26 after 4. More work or merge
+
+Merged main #73 and ko #74 (squash) with an explicit `-R timonPark/issue-harness` (mistake book 7). The first merge of #73 failed with "not mergeable" right after a push (mergeable was UNKNOWN while GitHub recomputed); retried once it showed MERGEABLE. No hook blocked.
+
+### 2026-12-19 12:26 after 5. Retrospective
+
+Proposals:
+
+1. Automated checks: add a Hangul check on work_history records to this repository's "Run and check" setting.
+   - What happened: after 2 (ko PR entry) quoted the ko section title in Hangul; the improvised check (`LC_ALL=C grep -P` with byte ranges) matched nothing. A grep for the Hangul syllable range after merging found the same mistake already committed, unnoticed, in 0065-skipped-not-pass.md (after 4, after 5) and 0069-claude-md-size.md (ko PR entry).
+   - Where to fix: CLAUDE.md "Settings for this repository" → "Run and check": add a grep that fails when work_history/*.md contains a Hangul syllable (needs the two existing lines handled first, by correction entries or an allowance). Only this repository's CLAUDE.md; the template stays language-neutral.
+   - Already prevented?: No. CLAUDE-snippet.md "Language" says records are in English, but no check enforces it, and the documents give no confirmed check command.
+   - Caused by the environment?: Yes. Work on the ko branch constantly quotes Korean wording, and the only check is the agent remembering to grep with a working pattern.
+   - Will it recur?: Yes. Mistake book entries 2 and 5, plus #65, #69 and #72 (five times).
+
+Not raised:
+- Branch name ko/72-... refused because a local `ko` branch exists, and the failed checkout overwrote the work tree: my mistake; 0069 (followed in before 8) used issue/69-claude-md-size-ko.
+- A stray `cat >` with no input hung the edit command: my mistake, no effect (nothing changed), once.
+- First PR body said "Closes #72": my mistake; earlier PRs (#70) use "Refs".
+- "not mergeable" right after a push: GitHub recomputing; retrying was enough, once.
+
+Mistake book: added entries 8–10.
+
+### 2026-12-19 12:26 after 6. Final record
+
+Result: the CLAUDE.md size rule also counts every `.claude/rules/` file without `paths` and names a `.claude/rules/` file with `paths` as a place to move detail to, on main (#73, CLAUDE-snippet.md and all five READMEs) and ko (#74, CLAUDE-snippet.md and README.md). No lines added: CLAUDE.md + CLAUDE-snippet.md main 105, ko 100.
