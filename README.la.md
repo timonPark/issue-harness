@@ -129,7 +129,7 @@ Quid quisque gradus faciat et quando perfectus sit, in [docs/issue-workflow/READ
    chmod +x <repository>/scripts/project-status.sh <repository>/scripts/work_history.sh
    ```
 
-2. **Ex `CLAUDE.md` importa.** In `CLAUDE.md` repositorii lineam `@CLAUDE-snippet.md` adde ut regulae importentur. Deinde sectionem "Issue workflow settings" ex `CLAUDE-snippet.md` in `CLAUDE.md` transfer et `<...>` in tabula imple (titulum sectionis serva). Documenta ordinis omnes valores per opera differentes ex hac tabula legunt, itaque alia documenta mutanda non sunt. Quia regulae importantur, non inseruntur, `CLAUDE.md` iterum componere non oportet cum exemplar renovatur.
+2. **Ex `CLAUDE.md` importa.** In `CLAUDE.md` repositorii lineam `@CLAUDE-snippet.md` adde ut regulae importentur. Deinde sectionem "Issue workflow settings" ex `CLAUDE-snippet.md` in `CLAUDE.md` transfer et `<...>` in tabula imple (titulum sectionis serva). Documenta ordinis omnes valores per opera differentes ex hac tabula legunt, itaque alia documenta mutanda non sunt. Quia regulae importantur, non inseruntur, `CLAUDE.md` iterum componere non oportet cum exemplar renovatur. Lineae fragmenti importati in finem magnitudinis `CLAUDE.md` numerantur (200 lineae aut pauciores, omnibus importationibus `@` simul numeratis; vide "CLAUDE.md size" in `CLAUDE-snippet.md`).
 
    ```markdown
    @CLAUDE-snippet.md

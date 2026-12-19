@@ -4,6 +4,10 @@
 
 Issues, PRs, commit messages, `work_history` records and messages to the user are written in English, whatever language the user writes in.
 
+## CLAUDE.md size
+
+`CLAUDE.md` and every file it imports with `@` (nested imports included, this snippet too) stay at 200 lines or fewer together; fewer is better (HumanLayer aims for 60). When an addition would go over, move the detail into a document that `CLAUDE.md` links to instead of importing it.
+
 ## Issue processing
 
 When the user gives an issue number (`/issue 12`, "process issue 12"), read [docs/issue-workflow/README.md](docs/issue-workflow/README.md) and process it in that order. Implementation work happens inside this workflow.
