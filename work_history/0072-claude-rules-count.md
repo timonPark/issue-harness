@@ -13,6 +13,7 @@
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
+| 2026-12-19 12:22 | after 3. Waiting for PR review (main #73, ko #74) | |
 
 ## History
 
@@ -87,3 +88,13 @@ Grading (the snippet changed):
 ### 2026-12-19 12:22 after 2. Commit · push · PR
 
 PR (main): https://github.com/timonPark/issue-harness/pull/73. Body first said "Closes #72"; changed to "Refs #72" like #70 so the issue is closed by the workflow after the final record, not by the merge.
+
+### 2026-12-19 12:22 after 2. Commit · push · PR
+
+PR (ko): https://github.com/timonPark/issue-harness/pull/74. Branched from origin/ko as issue/72-claude-rules-count-ko. ko's snippet size-rule paragraph (its "CLAUDE.md size" section under the Korean title) rewritten in place with the same meaning; ko has only README.md, whose install step 2 parenthesis got the same counting.
+Run now on ko: `scripts/tests/work_history.test.sh` → 20 passed, 0 failed, no skipped; `bash -n ...` → pass; `wc -l CLAUDE.md CLAUDE-snippet.md` → 40 + 60 = 100 (unchanged).
+Incident: first tried the branch name ko/72-claude-rules-count, which git refused because a local branch `ko` exists; the failed checkout still wrote origin/ko's files into the work tree and index of issue/72-claude-rules-count. All work there was already committed and pushed, so `git reset --hard HEAD` restored it (diff against the pushed branch empty).
+
+### 2026-12-19 12:23 after 2. Commit · push · PR
+
+Correction: the ko PR entry above first quoted the Korean section title in Hangul (recurrence of mistake book entries 2 and 5). The Hangul check used before committing (`LC_ALL=C grep -P` with byte ranges) matched nothing on macOS, so it was not a real check. Found with a grep for the Hangul syllable range before committing; the uncommitted line was rewritten in English. The committed record (e675b3a) has no Hangul (same grep: no match).
