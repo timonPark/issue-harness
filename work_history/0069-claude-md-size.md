@@ -13,7 +13,7 @@
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
-| 2026-12-19 11:54 | after 3. Waiting for PR review (main #70, ko #71) | |
+| 2026-12-19 11:54 | after 3. Waiting for PR review (main #70, ko #71) | 2026-12-19 11:57 |
 
 ## History
 
@@ -93,3 +93,7 @@ PR (main): https://github.com/timonPark/issue-harness/pull/70
 
 PR (ko): https://github.com/timonPark/issue-harness/pull/71. Branched from origin/ko. ko's snippet has no Language section, so "CLAUDE.md 분량" is the first section, before "이슈 처리"; ko has only README.md, which got the Korean sentence in install step 2.
 Run now on ko: `scripts/tests/work_history.test.sh` → 20 passed, 0 failed, no skipped; `bash -n ...` → pass; `wc -l CLAUDE.md CLAUDE-snippet.md` → 40 + 60 = 100 (was 96).
+
+### 2026-12-19 11:57 after 3. PR review
+
+PRs: main https://github.com/timonPark/issue-harness/pull/70, ko https://github.com/timonPark/issue-harness/pull/71. Said "no screen change". The user approved merging both.
