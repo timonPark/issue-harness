@@ -83,3 +83,7 @@ Grading (the snippet changed):
 | Entry | Mistake | Changed | Verdict | Reason |
 |---|---|---|---|---|
 | 1–7 | (all) | CLAUDE-snippet.md "CLAUDE.md size", README install step 2 | none | The change only widens what the size target counts; it neither blocks nor is related to any entry |
+
+### 2026-12-19 12:22 after 2. Commit · push · PR
+
+PR (main): https://github.com/timonPark/issue-harness/pull/73. Body first said "Closes #72"; changed to "Refs #72" like #70 so the issue is closed by the workflow after the final record, not by the merge.
