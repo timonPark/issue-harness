@@ -114,7 +114,7 @@ Quid quisque gradus faciat et quando perfectus sit, in [docs/issue-workflow/READ
 | `docs/diagrams/` | Figurae fluxus tractationis, inscriptionis, recognitionis (Mermaid; a GitHub et plerisque editoribus Markdown redduntur) |
 | `work_history/README.md` | Forma fasciculorum actorum, notae generum, et forma libri erratorum (`mistakes.md`) |
 | `scripts/project-status.sh` | Scriptum quod statum et dies in opus (project) GitHub infert |
-| `scripts/work_history.sh` | Scriptum quod fasciculos actorum creat et historiam, intermissiones, resumptiones et cellas capitis scribit |
+| `scripts/work_history.sh` | Scriptum quod fasciculos actorum creat et historiam, intermissiones, resumptiones et cellas capitis scribit, et acta litteris Coreanis inspicit |
 | `scripts/tests/` | Probationes (tests) `work_history.sh` (`scripts/tests/work_history.test.sh`). Transcribere non necesse est |
 | `.claude/skills/issue/`, `.claude/skills/issue-new/`, `.claude/skills/structure/` | Mandata `/issue`, `/issue-new`, `/structure` |
 | `README.ko.md`, `README.zh.md`, `README.ja.md`, `README.la.md` | Hoc README Coreane, Sinice, Iaponice et Latine. Transcribere non necesse est |

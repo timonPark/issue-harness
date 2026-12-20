@@ -114,7 +114,7 @@ flowchart LR
 | `docs/diagrams/` | 処理、登録、構造点検の流れ図（Mermaid。GitHub と多くの Markdown エディタで描画される） |
 | `work_history/README.md` | 記録ファイルの形式、カテゴリコード、間違い帳（`mistakes.md`）の形式 |
 | `scripts/project-status.sh` | GitHub プロジェクトに状態と日付を入れるスクリプト |
-| `scripts/work_history.sh` | 記録ファイルを作り、履歴、中断、再開、ヘッダの欄を書き込むスクリプト |
+| `scripts/work_history.sh` | 記録ファイルを作り、履歴、中断、再開、ヘッダの欄を書き込み、記録にハングルがないか検査するスクリプト |
 | `scripts/tests/` | `work_history.sh` のテスト（`scripts/tests/work_history.test.sh`）。コピーしなくてよい |
 | `.claude/skills/issue/`, `.claude/skills/issue-new/`, `.claude/skills/structure/` | `/issue`、`/issue-new`、`/structure` コマンド |
 | `README.ko.md`, `README.zh.md`, `README.ja.md`, `README.la.md` | この README の韓国語、中国語、日本語、ラテン語版。コピーしなくてよい |

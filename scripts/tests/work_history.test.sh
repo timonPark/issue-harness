@@ -180,5 +180,29 @@ check "text with → · — ≤ and no Hangul is accepted" \
 "$SCRIPT" append 7 "Neighbours" - <<<"日 あ ㄅ ㆐ ｱ"
 check "CJK, kana and bopomofo next to the Hangul ranges are accepted" '[[ "$(tail -1 "$RECORD")" == "日 あ ㄅ ㆐ ｱ" ]]'
 
+# check: scans whole files, needs no record number, and never changes a file.
+CLEAN="$WORK_HISTORY_DIR/clean.md"
+DIRTY="$WORK_HISTORY_DIR/dirty.md"
+printf '%s\n' "# Clean" "a → b · c — d ≤ e" "日 あ ㄅ" >"$CLEAN"
+{ echo "# Dirty"; for i in $(seq 3000); do echo "plain line"; done; echo "late 한글 line"; echo "tail"; } >"$DIRTY"
+CLEAN_TEXT=$(cat "$CLEAN")
+DIRTY_TEXT=$(cat "$DIRTY")
+check "check on clean files exits 0 and prints nothing" \
+  'out=$("$SCRIPT" check "$CLEAN" "$CLEAN" 2>&1) && [[ -z "$out" ]]'
+check "check finds Hangul far down a long file with file, line number and line" \
+  '! out=$("$SCRIPT" check "$DIRTY" 2>&1) && [[ "$out" == *"$DIRTY:3002: late 한글 line"* && "$out" == *"English"* ]]'
+DIRTY2="$WORK_HISTORY_DIR/dirty2.md"
+printf '%s\n' "# Second" "두 번째 파일" >"$DIRTY2"
+check "check on several files reports each file with Hangul and fails" \
+  '! out=$("$SCRIPT" check "$CLEAN" "$DIRTY" "$RECORD" "$DIRTY2" 2>&1) && [[ "$out" == *"$DIRTY:3002:"* && "$out" == *"$DIRTY2:2: 두 번째 파일"* && "$out" != *"$CLEAN:"* ]]'
+check "check reports a path that is not a regular file" \
+  '! out=$("$SCRIPT" check "$WORK_HISTORY_DIR" 2>&1) && [[ "$out" == *"Not a file: $WORK_HISTORY_DIR"* ]]'
+check "check reports a missing file and fails" \
+  '! out=$("$SCRIPT" check "$CLEAN" "$WORK_HISTORY_DIR/missing.md" 2>&1) && [[ "$out" == *"missing.md"* ]]'
+check "check never changes a file" \
+  '"$SCRIPT" check "$CLEAN" "$DIRTY" >/dev/null 2>&1; [[ "$(cat "$CLEAN")" == "$CLEAN_TEXT" && "$(cat "$DIRTY")" == "$DIRTY_TEXT" ]]'
+check "check without files reports the usage" \
+  '! out=$("$SCRIPT" check 2>&1) && [[ "$out" == *"usage"* ]]'
+
 echo "$passed passed, $failed failed"
 ((failed == 0))
