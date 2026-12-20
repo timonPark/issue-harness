@@ -13,7 +13,7 @@
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
-| 2026-12-19 15:42 | after 3. Waiting for PR review (main #80, ko #81) | |
+| 2026-12-19 15:42 | after 3. Waiting for PR review (main #80, ko #81) | 2026-12-20 17:47 |
 
 ## History
 
@@ -108,3 +108,7 @@ PR (main): https://github.com/timonPark/issue-harness/pull/80 (body starts with 
 PR (ko): https://github.com/timonPark/issue-harness/pull/81. Branched from origin/ko as issue/78-worktree-per-issue-ko (0072's naming, mistake book 9). The same changes in Korean in ko's workflow README, registration.md, code-review.md, categories.md, both diagrams, README.md and CLAUDE-snippet.md (ko has only README.md; ko's workflow README has no Language rule, so the worktree rule is the first rule there).
 Run now on ko: `scripts/tests/work_history.test.sh` → 20 passed, 0 failed, no skipped; `bash -n ...` → pass; `wc -l CLAUDE.md CLAUDE-snippet.md` → 40 + 61 = 101.
 First switch to the ko branch was refused because the uncommitted PR-url change in this record would be overwritten; committed it first, nothing lost.
+
+### 2026-12-20 17:47 after 3. PR review
+
+PRs: main https://github.com/timonPark/issue-harness/pull/80, ko https://github.com/timonPark/issue-harness/pull/81. Said "no screen change", that two sessions at once was not tried, and that mistake book 9 is not blocked. Checked session hooks before asking (mistake book 7): only the user-level orca status hooks, none blocks a merge. The user approved merging both.
