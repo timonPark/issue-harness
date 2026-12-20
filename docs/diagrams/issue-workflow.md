@@ -2,7 +2,7 @@
 
 [Issue workflow](../issue-workflow/README.md) as a diagram. If the text and the diagram differ, follow the text.
 
-Yellow boxes are where it stops and waits for the user.
+Yellow boxes are where it stops and waits for the user. From before 3 to after 8 everything runs inside the issue's worktree.
 
 ## Whole flow
 
@@ -12,12 +12,12 @@ flowchart TD
 
   subgraph BEFORE["before (common)"]
     B1["1. Receive the issue identifier"] --> B2["2. Read the issue"]
-    B2 --> B3["3. Create the branch"] --> B4["4. Check out"] --> B5["5. Create the record · mark in progress"]
+    B2 --> B3["3. Create the branch<br/>in a worktree beside the repository"] --> B4["4. Go into the worktree"] --> B5["5. Create the record · mark in progress"]
     B5 --> B6["6. Brainstorming"] --> B7["7. Confirm the category"] --> B8["8. Check past records"] --> B9["9. Write the plan"]
   end
 
   B2 -. "epic · open blocker · gated" .-> HALT(["Stop and say so"])
-  B3 -. "uncommitted changes" .-> HALT
+  B3 -. "worktree folder taken by something else" .-> HALT
   B6 -. "user-only decision · awkward spot on screen" .-> ASK{{"Waiting for an answer"}}
   ASK --> B6
 
@@ -41,10 +41,10 @@ flowchart TD
   subgraph AFTER["after (common)"]
     A1["1. Tests and checks pass"] --> A2["2. Commit · push · PR"] --> A3{{"3. Waiting for PR review"}}
     A3 -->|no feedback| A4["4. Merge"] --> A5["5. Retrospective"] --> A6["6. Final record"]
-    A6 --> A7["7. Close the issue · mark done"] --> A8["8. Back to the original branch"] --> A9["9. Delete the branch"]
+    A6 --> A7["7. Close the issue · mark done"] --> A8["8. Back to the original folder"] --> A9["9. Delete the worktree and the branch"]
   end
   A3 -->|more feedback| A1
-  A4 -. "CONFLICTING" .-> HALT
+  A4 -. "CONFLICTING" .-> CONFLICT["Merge the default branch in<br/>resolve · record it in the record and PR"] --> A1
   A1 -. "issue changed docs · rules" .-> GRADE["Grade with the mistake book<br/>blocked · not blocked in the record"]
   A5 -. "the agent made a mistake" .-> MISTAKES["Add to the mistake book<br/>work_history/mistakes.md"]
 

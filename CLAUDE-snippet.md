@@ -13,16 +13,17 @@ Issues, PRs, commit messages, `work_history` records and messages to the user ar
 When the user gives an issue number (`/issue 12`, "process issue 12"), read [docs/issue-workflow/README.md](docs/issue-workflow/README.md) and process it in that order. Implementation work happens inside this workflow.
 
 ```
-before (common)  read the issue → branch → create the work_history record · mark in progress in the project → brainstorming → confirm the category → check past records → plan
+before (common)  read the issue → branch in its own worktree → create the work_history record · mark in progress in the project → brainstorming → confirm the category → check past records → plan
 branch           one confirmed issue category: FEAT · FIX · REFACTOR · DATA · DOCS · CHORE · RESEARCH
-after (common)   tests and checks pass → commit · push · PR → the user's PR review → merge → retrospective → final record → close the issue · mark done in the project → branch cleanup
+after (common)   tests and checks pass → commit · push · PR → the user's PR review → merge → retrospective → final record → close the issue · mark done in the project → worktree and branch cleanup
 ```
 
+- Each issue runs in its own git worktree beside the repository, and scripts run from inside it. A `CONFLICTING` PR is brought up to date, resolved, checked again and sent back to the user's review.
 - When a step ends, add a history entry to the issue record in `work_history/`. Format and category codes: [work_history/README.md](work_history/README.md). Records are created and edited with `scripts/work_history.sh`.
 - There are four places that stop and wait for the user: when brainstorming finds something only the user can decide, `FIX`'s bug reproduction (except an issue that reproduces it with a test), the completion check of `DATA` and `RESEARCH` (and of `CHORE` when the user did something themselves), and after's PR review. Everything else continues without stopping.
 - An issue's state goes into the GitHub project with `scripts/project-status.sh`: `todo` with the planned `Start date` and `Target date` on registration, `in-progress` when processing starts, `done` when closed.
 - A `RESEARCH` issue marked as an exploration keeps its bold code on an `explore/<number>-<English name>` branch and does not merge it. Only the summary is merged, with a proposal to rebuild the core as small issues.
-- The commits, pushes, PRs, merges, issue closing, project status changes and branch deletion that this workflow defines are done without asking.
+- The commits, pushes, PRs, merges, issue closing, project status changes and worktree and branch deletion that this workflow defines are done without asking.
 - When asking the user to choose or asking a question, write my recommendation and a one-line reason first. Do not lay out a bare list and hand over the whole choosing.
 - When telling the user results (tests, checks, verification), say only what was run now. Separate results run now from earlier results in the record, and give an earlier result with its date as "according to the record". If a check was not run again, say so. Skipped tests are not a pass.
 
