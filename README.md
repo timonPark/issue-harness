@@ -114,7 +114,7 @@ What each step does and when it is done are in [docs/issue-workflow/README.md](d
 | `docs/diagrams/` | Flow diagrams of processing, registration and structure review (Mermaid; rendered by GitHub and most markdown editors) |
 | `work_history/README.md` | Record file format, category codes, and the mistake book (`mistakes.md`) format |
 | `scripts/project-status.sh` | Script that puts status and dates into the GitHub project |
-| `scripts/work_history.sh` | Script that creates record files and adds history, pauses, resumes and header cells |
+| `scripts/work_history.sh` | Script that creates record files and adds history, pauses, resumes and header cells, and checks records for Hangul |
 | `scripts/tests/` | Tests for `work_history.sh` (`scripts/tests/work_history.test.sh`). No need to copy |
 | `.claude/skills/issue/`, `.claude/skills/issue-new/`, `.claude/skills/structure/` | The `/issue`, `/issue-new` and `/structure` commands |
 | `README.ko.md`, `README.zh.md`, `README.ja.md`, `README.la.md` | This README in Korean, Chinese, Japanese and Latin. No need to copy |

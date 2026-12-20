@@ -6,9 +6,11 @@
 #   scripts/work_history.sh pause  <number> "<reason>"
 #   scripts/work_history.sh resume <number>
 #   scripts/work_history.sh set    <number> <Category | Finished | PR> <value>
+#   scripts/work_history.sh check  <file>...
 # Times are the current time (YYYY-MM-DD HH:MM). Tables are edited only inside the "## Pauses"
 # section, header cells are filled only when empty, and earlier history is never changed.
-# Records are in English: text containing Hangul is refused and nothing is changed.
+# Records are in English: text containing Hangul is refused and nothing is changed. check scans
+# whole files (records and the mistake book edited by hand) with the same test and changes nothing.
 # Uses only bash, awk and date, so it runs whatever the repository's language.
 # The record folder can be changed with WORK_HISTORY_DIR (for tests).
 set -euo pipefail
@@ -24,12 +26,35 @@ now_text() { date '+%Y-%m-%d %H:%M'; }
 # under LC_ALL=C, so the result does not depend on the locale or on which awk is installed.
 HANGUL_BYTES='\352[\260-\277]|[\353\354][\200-\277]|\355[\200-\237]|\341[\204-\207]|\343\204[\260-\277]|\343\205[\200-\277]|\343\206[\200-\217]|\352\245[\240-\277]'
 
+# Print "<line number><TAB><line>" for the first line with Hangul in the files given, or standard input.
+# Reads the whole input (no early exit), so a long text is not cut off by SIGPIPE under pipefail.
+first_hangul() {
+  LC_ALL=C awk -v re="$HANGUL_BYTES" '!found && $0 ~ re { print FNR "\t" $0; found = 1 }' "$@"
+}
+
 # Fail when the text ($2) contains Hangul, showing the first line that does. $1 names the text.
 reject_hangul() {
-  local line
-  # Reads the whole text (no early exit), so a long text is not cut off by SIGPIPE under pipefail.
-  line=$(LC_ALL=C awk -v re="$HANGUL_BYTES" '!found && $0 ~ re { print; found = 1 }' <<<"$2")
-  [[ -z "$line" ]] || fail "The record must be in English. Hangul in the $1: $line"
+  local hit
+  hit=$(first_hangul <<<"$2")
+  [[ -z "$hit" ]] || fail "The record must be in English. Hangul in the $1: ${hit#*$'\t'}"
+}
+
+# Check whole files for Hangul without changing them. For each file with Hangul, print
+# "<file>:<line number>: <line>" for its first such line. Fails if any file has Hangul or is missing.
+check_files() {
+  local file hit bad=0
+  for file in "$@"; do
+    if [[ ! -e "$file" ]]; then
+      echo "No such file: $file" >&2; bad=1; continue
+    elif [[ ! -f "$file" ]]; then
+      echo "Not a file: $file" >&2; bad=1; continue
+    fi
+    hit=$(first_hangul "$file")
+    if [[ -n "$hit" ]]; then
+      echo "$file:${hit%%$'\t'*}: ${hit#*$'\t'}" >&2; bad=1
+    fi
+  done
+  ((bad == 0)) || fail "Records and the mistake book must be in English. Fix the lines above."
 }
 
 # Put the record files starting with the 4-digit number into MATCHES.
@@ -157,6 +182,11 @@ set_header() {
 if [[ "$1" == "new" ]]; then
   (($# == 5)) || fail "$USAGE"
   new_record "$2" "$3" "$4" "$5"
+  exit 0
+fi
+if [[ "$1" == "check" ]]; then
+  shift
+  check_files "$@"
   exit 0
 fi
 command="$1"

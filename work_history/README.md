@@ -33,7 +33,7 @@ The issue category is written only with these codes: uppercase in records, lower
 
 - Like the issue records, it belongs to each repository. It is not copied on install or update. The retrospective creates it the first time it adds an entry.
 - **It accumulates.** New entries and "blocked" lines are added at the end. Earlier entries and lines are never changed. If something earlier was wrong, add a correcting line.
-- Entries are added by hand, without a script.
+- Entries are added by hand, without a script. Before committing, check the file with `scripts/work_history.sh check work_history/mistakes.md` (see below).
 
 ```markdown
 # Mistake book
@@ -61,12 +61,14 @@ scripts/work_history.sh append <number> "<part step. name>" <body file or ->    
 scripts/work_history.sh pause  <number> "<reason>"                                 # add a row to the pauses table
 scripts/work_history.sh resume <number>                                            # fill the last pauses row with an empty resume time
 scripts/work_history.sh set    <number> "<Category | Finished | PR>" <value>       # fill an empty header cell
+scripts/work_history.sh check  <file>...                                           # check whole files for Hangul; changes nothing
 ```
 
 - Tables are edited only inside the `## Pauses` section. Other tables in the history (the review verification table and so on) are not touched.
 - `new` fails without changing anything if a record with the same number exists. The English name takes only lowercase letters, digits and `-`, the issue title only one line, and the issue url no spaces or `|`.
 - `set` fails without changing a filled cell. `append` never changes earlier history.
 - Records are in English. Every command that writes text (`new`'s issue title, `append`'s step name and body, `pause`'s reason, `set`'s value) fails without changing anything when the text contains Hangul (syllables, jamo or compatibility jamo), and shows the line that has it. Other non-ASCII characters such as `→`, `·`, `—` and `≤` are allowed. The check matches UTF-8 bytes, so it works the same on macOS and Linux and with any locale.
+- `check` runs the same test over whole files, for text written without the script (the mistake book, corrections made by hand). For each file with Hangul it prints `<file>:<line number>: <line>` for the first such line, and it fails if any file has Hangul or does not exist. It never changes a file. Earlier records written before this check may contain Hangul; they are not rewritten, so check only the files a commit changes.
 - A body of `-` is read from standard input: `scripts/work_history.sh append 7 "after 1. Tests and checks pass" - <<'EOF'`
 - A record in an older format (for example the earlier Korean headings) has no `## Pauses` section. `pause`, `resume` and `set` fail on it with "The record has no '## Pauses' section" and change nothing. `append` does not look at headings and still adds the entry at the end.
 

@@ -114,7 +114,7 @@ flowchart LR
 | `docs/diagrams/` | 处理、登记、结构检查的流程图（Mermaid，GitHub 和大多数 Markdown 编辑器都能渲染） |
 | `work_history/README.md` | 记录文件格式、分类代码，以及错题本（`mistakes.md`）的格式 |
 | `scripts/project-status.sh` | 把状态和日期写入 GitHub 项目的脚本 |
-| `scripts/work_history.sh` | 创建记录文件并写入历史、暂停、恢复和表头单元格的脚本 |
+| `scripts/work_history.sh` | 创建记录文件并写入历史、暂停、恢复和表头单元格，并检查记录中是否有韩文的脚本 |
 | `scripts/tests/` | `work_history.sh` 的测试（`scripts/tests/work_history.test.sh`）。不必复制 |
 | `.claude/skills/issue/`, `.claude/skills/issue-new/`, `.claude/skills/structure/` | `/issue`、`/issue-new`、`/structure` 命令 |
 | `README.ko.md`, `README.zh.md`, `README.ja.md`, `README.la.md` | 本 README 的韩语、中文、日语和拉丁语版本。不必复制 |
