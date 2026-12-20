@@ -6,7 +6,7 @@
 | Branch | issue/88-history-check |
 | Category | REFACTOR |
 | Started | 2026-12-20 18:26 |
-| Finished | |
+| Finished | 2026-12-20 18:57 |
 | PR | https://github.com/timonPark/issue-harness/pull/89 |
 
 ## Pauses
@@ -110,3 +110,16 @@ PR: https://github.com/timonPark/issue-harness/pull/89
 ### 2026-12-20 18:57 after 3. PR review
 
 The user asked whether ko needs this change; checked origin/ko (no English rule, records in Korean, no Hangul check in its script) and answered no. The user then asked whether ko could get English where Korean belongs; checked all 37 markdown files on origin/ko and found no Korean prose written in English (only commands, settings, paths, URLs and diagram code). The user then said to merge. No change to the PR.
+
+### 2026-12-20 18:57 after 5. Retrospective
+
+Proposals: none.
+
+Not raised:
+- Wrong past record file name in before 8 (mistake book 17): following before 8 ("Search work_history/") would have avoided it; my mistake.
+- "Never happened on ko" after a partial check (mistake book 18): the snippet already says to report only what was run; my mistake.
+- Mistake book 16 (check chained with push) is still not blocked by this issue: it happened once (#79), and after 6 now says to commit "after check passes"; no grounds yet that it recurs.
+
+### 2026-12-20 18:57 after 6. Final record
+
+Result: `scripts/work_history.sh check <file>...` is on main (#89). The workflow runs it on the record and the mistake book before every commit that includes them, including the final record. Tests: 37 passed, 0 failed at after 1. main only; ko writes records in Korean. Mistake book entries 17 and 18 added.

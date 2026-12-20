@@ -127,3 +127,19 @@
 - What should have been done: name the setting in English ("the ko name of the Run and check setting"), and run the check as its own command before committing
 - Source: 0079-skill-allowed-tools.md after 2 (ko PR), after 6 (correction)
 - Rule that prevents it: CLAUDE-snippet.md "Language"; scripts/work_history.sh Hangul refusal (#76) for worktrees branched after it
+
+## 17. Named a past record file in the plan without checking that it exists
+
+- Situation: #88 before 8, writing the overlapping past records into the history
+- What was done: wrote 0076-hangul-reject.md from memory; the file is 0076-hangul-guard.md. Found right after by listing work_history/ and corrected in a new entry
+- What should have been done: list or search work_history/ first and copy the file names from the result, as before 8 says ("Search work_history/")
+- Source: 0088-history-check.md before 7-9, before 8 (correction)
+- Rule that prevents it: docs/issue-workflow/README.md before 8
+
+## 18. Stated "it never happened" after checking only part of the files
+
+- Situation: #88 after 3, answering whether the ko branch could get English where Korean belongs
+- What was done: grepped only the ko issue records with a narrow pattern, then told the user it had never happened, without saying what was not checked. The user asked whether I had checked everything; a full check of all 37 markdown files on origin/ko followed
+- What should have been done: say the scope checked and what was not, or check everything before answering
+- Source: 0088-history-check.md after 3
+- Rule that prevents it: CLAUDE-snippet.md "When telling the user results ... say only what was run now"
