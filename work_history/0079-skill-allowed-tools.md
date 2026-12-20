@@ -6,7 +6,7 @@
 | Branch | issue/79-skill-allowed-tools |
 | Category | CHORE |
 | Started | 2026-12-20 17:56 |
-| Finished | |
+| Finished | 2026-12-20 18:06 |
 | PR | https://github.com/timonPark/issue-harness/pull/85 |
 
 ## Pauses
@@ -114,3 +114,21 @@ Run now on ko: `scripts/tests/work_history.test.sh` → 20 passed, 0 failed, no 
 ### 2026-12-20 18:05 after 3. PR review
 
 PRs: main https://github.com/timonPark/issue-harness/pull/85, ko https://github.com/timonPark/issue-harness/pull/86. Said "no screen change", listed what was not checked and the flag risk. Checked session hooks before asking (mistake book 7): only the user-level orca status hooks, none blocks a merge. The user approved merging both.
+
+### 2026-12-20 18:06 after 4. More work or merge
+
+No more feedback. PR #85 showed UNKNOWN right after the review-record push; polled until MERGEABLE (mistake book 12), #86 was MERGEABLE. Merged both with `gh pr merge <n> --squash -R timonPark/issue-harness`; both MERGED.
+
+### 2026-12-20 18:06 after 5. Retrospective
+
+Proposals: none.
+
+Not raised:
+- The first allowed-tools list was built from the commands written in backticks in the documents, so it missed actions the documents describe in words (editing the PR body in after 4, changing the label in before 7, creating labels at publish) and used broad `git push *` / `git branch *`; the code review caught all of them: my mistake, the issue asked for "the commands the workflow itself runs", which includes those steps. Once.
+- Whether the skill grant really skips prompts could not be tried in this session (it runs on the old skills): environment gap, but a permission change like this is rare; no grounds that it recurs.
+
+Mistake book: added entry 15.
+
+### 2026-12-20 18:06 after 6. Final record
+
+Result: `/issue` and `/issue-new` pre-approve only the workflow's own git, gh and scripts/ commands in narrow forms; `/issue <number> <reply>` and `/issue-new publish` carry the reply at a stop so the grant applies again; all READMEs explain it and that "Run and check" commands are left to the repository's settings. Applied on main (#85) and ko (#86).

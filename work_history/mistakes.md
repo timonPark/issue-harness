@@ -111,3 +111,11 @@
 - What should have been done: finish and record FEAT 2 (tests and checks pass), then run the real check and record FEAT 3 with its result
 - Source: 0076-hangul-guard.md FEAT 3, FEAT 2, FEAT 3 (correction)
 - Rule that prevents it: docs/issue-workflow/categories.md FEAT steps; docs/issue-workflow/README.md "Rules for the whole workflow" → "Record"
+
+## 15. Listed a skill's allowed commands from the backticked commands only
+
+- Situation: #79 CHORE 1, writing `allowed-tools` for `/issue` and `/issue-new`
+- What was done: grepped the documents for commands in backticks and listed those, so `gh pr edit` (after 4, merge conflicts), `gh issue edit` (before 7) and `gh label list`/`create` (registration Publish 2) were missing, and `git push *`, `git branch *`, `gh pr merge *` allowed force pushes and deleting the default branch
+- What should have been done: walk every step that acts (including ones described only in words) and write each command in the narrowest form the documents use
+- Source: 0079-skill-allowed-tools.md CHORE 1 (code review entry)
+- Rule that prevents it: none (code review caught it)
