@@ -7,7 +7,7 @@
 | Category | CHORE |
 | Started | 2026-12-20 17:56 |
 | Finished | |
-| PR | |
+| PR | https://github.com/timonPark/issue-harness/pull/85 |
 
 ## Pauses
 
@@ -100,3 +100,7 @@ Mistake book grading (skills changed):
 |---|---|---|---|---|
 | 1 | Flow changed without diagrams and summaries | The reply form at stops (`/issue <n> <reply>`, `/issue-new publish`) | not blocked | Nothing here checks it; the stops and step order did not change, so diagrams and summaries were left as they are |
 | 7 | Promised a merge without checking session hooks | `gh pr merge * --squash -R *` allowed | not blocked | Allowing the command does not check hooks |
+
+### 2026-12-20 18:03 after 2. Commit · push · PR
+
+PR (main): https://github.com/timonPark/issue-harness/pull/85 (body starts with "Refs #79").
