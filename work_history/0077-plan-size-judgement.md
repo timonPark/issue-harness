@@ -105,3 +105,10 @@ Mistake book: no wrong action that reached a commit, PR or record, so no entry. 
 ### 2026-12-20 17:59 after 6. Final record
 
 Result: main PR #82 and ko PR #83 squash-merged. before 9 "Write the plan" now asks for an over/under-engineering judgement with a reason and to change the plan when it is not just right; "Done when" includes the judgement. Done criteria: all four met (row on main and ko; Run and check passed on both: main 21 passed, ko 20 passed, no skipped).
+
+### 2026-12-20 17:59 after 6. Final record (correction)
+
+Correction to after 5: the after 5 entry itself contains Hangul (the two syllables of the awk character range it quotes), so this record breaks the English-only rule. Earlier lines are never changed, so it stays. The after 5 line "no wrong action that reached a commit, PR or record" is wrong: it is mistake book entry 13 (recurrence of 2, 5 and 8). The Hangul check run before that commit filtered out exactly that line with `grep -v`, so it reported nothing.
+
+Not raised (added):
+- Hangul written into the record while describing the failed check: my mistake; CLAUDE-snippet.md "Language" already says records are in English. Already being prevented: #76 makes work_history.sh refuse Hangul in appended text, which would have refused this entry.

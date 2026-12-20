@@ -95,3 +95,11 @@
 - What should have been done: read the mergeable value first and merge only when it is MERGEABLE, in a separate command
 - Source: 0078-worktree-per-issue.md after 4
 - Rule that prevents it: docs/issue-workflow/README.md after 4 ("wait until ... MERGEABLE")
+
+## 13. Wrote Hangul into an English record while describing a Hangul check, and filtered the check's hit away (recurrence of entries 2, 5 and 8)
+
+- Situation: #77 after 5, writing the retrospective entry
+- What was done: quoted the awk character range (two Hangul syllables) in the entry body; the check run before the commit piped its result through `grep -v` on that same range, so the only hit was hidden and the record was pushed to main
+- What should have been done: describe the range in English ("a Hangul syllable range") and run the check without filtering its output
+- Source: 0077-plan-size-judgement.md after 5, after 6 (correction)
+- Rule that prevents it: CLAUDE-snippet.md "Language"; docs/issue-workflow/README.md "Rules for the whole workflow" → "Language"
