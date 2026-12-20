@@ -6,7 +6,7 @@
 | Branch | issue/76-hangul-guard |
 | Category | FEAT |
 | Started | 2026-12-20 17:56 |
-| Finished | |
+| Finished | 2026-12-20 18:04 |
 | PR | https://github.com/timonPark/issue-harness/pull/84 |
 
 ## Pauses
@@ -132,3 +132,17 @@ PR https://github.com/timonPark/issue-harness/pull/84. Said "no screen change". 
 ### 2026-12-20 18:03 after 4. More work or merge
 
 No more feedback. Merging after mergeable is MERGEABLE (checked separately, not chained; mistake book 12), with an explicit -R (mistake book 7).
+
+### 2026-12-20 18:04 after 5. Retrospective
+
+Proposals: none.
+
+Not raised:
+- FEAT 3 entry written before FEAT 2, saying the manual check would run "in after 1" (corrected by later entries): my mistake; the FEAT step order in categories.md and the "Record" rule would have avoided it. Added to the mistake book as entry 14.
+- Stopped to ask the user how to run the Linux check when Docker was not running: the Linux run was my own extra check (not in "Run and check"), and this session's instructions say to ask at decision points; happened once, no grounds to recur.
+- A test mutation cascaded into unrelated failures because the Hangul checks shared one record: found and fixed in FEAT 6 (each check resets the record); a test design slip inside this issue, nothing in the environment to change.
+- Mistake book entries 2, 5, 8 and 13 (Hangul in records): text written through scripts/work_history.sh is now refused at write time on main. Not graded: this issue changed a script and its description, not a workflow document or rule, so no "blocked" line is added.
+
+### 2026-12-20 18:04 after 6. Final record
+
+PR #84 merged (squash, bb9c939). scripts/work_history.sh on main now refuses Hangul in every text it writes; tests 30/0 on macOS and on Linux gawk, mawk and busybox awk. Mistake book entry 14 added.

@@ -103,3 +103,11 @@
 - What should have been done: describe the range in English ("a Hangul syllable range") and run the check without filtering its output
 - Source: 0077-plan-size-judgement.md after 5, after 6 (correction)
 - Rule that prevents it: CLAUDE-snippet.md "Language"; docs/issue-workflow/README.md "Rules for the whole workflow" → "Language"
+
+## 14. Wrote a history entry for a later step before the step in front of it
+
+- Situation: #76 FEAT 2 and FEAT 3, after TDD
+- What was done: wrote the "FEAT 3. Real check" entry right after FEAT 1, saying the manual check would be run later in after 1, then wrote FEAT 2 and a FEAT 3 correction after it
+- What should have been done: finish and record FEAT 2 (tests and checks pass), then run the real check and record FEAT 3 with its result
+- Source: 0076-hangul-guard.md FEAT 3, FEAT 2, FEAT 3 (correction)
+- Rule that prevents it: docs/issue-workflow/categories.md FEAT steps; docs/issue-workflow/README.md "Rules for the whole workflow" → "Record"
