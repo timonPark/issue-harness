@@ -14,7 +14,7 @@
 | Paused at | Reason | Resumed at |
 |---|---|---|
 | 2026-12-20 17:57 | FEAT 1. Asked the user how to run the Linux check (Docker was not running) | 2026-12-20 17:57 |
-| 2026-12-20 18:01 | after 3. Waiting for PR review | |
+| 2026-12-20 18:01 | after 3. Waiting for PR review | 2026-12-20 18:03 |
 
 ## History
 
@@ -124,3 +124,11 @@ Run now: `scripts/tests/work_history.test.sh` → 30 passed, 0 failed, none skip
 ### 2026-12-20 18:01 after 2. Commit · push · PR
 
 PR: https://github.com/timonPark/issue-harness/pull/84 (body starts with "Refs #76").
+
+### 2026-12-20 18:03 after 3. PR review
+
+PR https://github.com/timonPark/issue-harness/pull/84. Said "no screen change". The user asked why there is no ko PR; answered from epic #75 and the issue (main only) and checked origin/ko: its snippet has no "Language" rule (records are Korean there) and its work_history.sh already differs (Korean messages). The user approved the merge.
+
+### 2026-12-20 18:03 after 4. More work or merge
+
+No more feedback. Merging after mergeable is MERGEABLE (checked separately, not chained; mistake book 12), with an explicit -R (mistake book 7).
