@@ -13,7 +13,7 @@
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
-| 2026-12-20 18:29 | after 3. Waiting for PR review | |
+| 2026-12-20 18:29 | after 3. Waiting for PR review | 2026-12-20 18:57 |
 
 ## History
 
@@ -106,3 +106,7 @@ The past record named in "before 7-9" as 0076-hangul-reject.md is 0076-hangul-gu
 ### 2026-12-20 18:29 after 2. Commit, push, PR
 
 PR: https://github.com/timonPark/issue-harness/pull/89
+
+### 2026-12-20 18:57 after 3. PR review
+
+The user asked whether ko needs this change; checked origin/ko (no English rule, records in Korean, no Hangul check in its script) and answered no. The user then asked whether ko could get English where Korean belongs; checked all 37 markdown files on origin/ko and found no Korean prose written in English (only commands, settings, paths, URLs and diagram code). The user then said to merge. No change to the PR.
