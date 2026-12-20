@@ -7,13 +7,14 @@
 | Category | FEAT |
 | Started | 2026-12-20 17:56 |
 | Finished | |
-| PR | |
+| PR | https://github.com/timonPark/issue-harness/pull/84 |
 
 ## Pauses
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
 | 2026-12-20 17:57 | FEAT 1. Asked the user how to run the Linux check (Docker was not running) | 2026-12-20 17:57 |
+| 2026-12-20 18:01 | after 3. Waiting for PR review | |
 
 ## History
 
@@ -119,3 +120,7 @@ Run now: `scripts/tests/work_history.test.sh` → 30 passed, 0 failed, none skip
 - No files or functions deleted or renamed. Outputs: none in the issue.
 - No workflow document or rule changed (work_history/README.md gains a description of script behaviour, not a workflow rule), so no grading. Diagrams, README summaries and the snippet are unaffected: no step changed.
 - Hangul check of this record with the script's own byte regex: no match.
+
+### 2026-12-20 18:01 after 2. Commit · push · PR
+
+PR: https://github.com/timonPark/issue-harness/pull/84 (body starts with "Refs #76").
