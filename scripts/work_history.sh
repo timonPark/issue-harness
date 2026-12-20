@@ -8,6 +8,7 @@
 #   scripts/work_history.sh set    <number> <Category | Finished | PR> <value>
 # Times are the current time (YYYY-MM-DD HH:MM). Tables are edited only inside the "## Pauses"
 # section, header cells are filled only when empty, and earlier history is never changed.
+# Records are in English: text containing Hangul is refused and nothing is changed.
 # Uses only bash, awk and date, so it runs whatever the repository's language.
 # The record folder can be changed with WORK_HISTORY_DIR (for tests).
 set -euo pipefail
@@ -17,6 +18,19 @@ USAGE="See the usage at the top of scripts/work_history.sh"
 
 fail() { echo "$1" >&2; exit 1; }
 now_text() { date '+%Y-%m-%d %H:%M'; }
+
+# Hangul as UTF-8 bytes: syllables and jamo extended B (U+AC00–D7FF), jamo (U+1100–11FF),
+# compatibility jamo (U+3130–318F) and jamo extended A (U+A960–A97F). Matched byte by byte
+# under LC_ALL=C, so the result does not depend on the locale or on which awk is installed.
+HANGUL_BYTES='\352[\260-\277]|[\353\354][\200-\277]|\355[\200-\237]|\341[\204-\207]|\343\204[\260-\277]|\343\205[\200-\277]|\343\206[\200-\217]|\352\245[\240-\277]'
+
+# Fail when the text ($2) contains Hangul, showing the first line that does. $1 names the text.
+reject_hangul() {
+  local line
+  # Reads the whole text (no early exit), so a long text is not cut off by SIGPIPE under pipefail.
+  line=$(LC_ALL=C awk -v re="$HANGUL_BYTES" '!found && $0 ~ re { print; found = 1 }' <<<"$2")
+  [[ -z "$line" ]] || fail "The record must be in English. Hangul in the $1: $line"
+}
 
 # Put the record files starting with the 4-digit number into MATCHES.
 records_for() {
@@ -39,6 +53,7 @@ new_record() {
   [[ "$name" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || fail "The English name uses only lowercase letters, digits and -: $name"
   [[ -n "$title" && -n "$url" ]] || fail "$USAGE"
   [[ "$title" != *$'\n'* ]] || fail "The issue title must be one line"
+  reject_hangul "issue title" "$title"
   [[ "$url" =~ ^[^[:space:]|]+$ ]] || fail "The issue url must not contain spaces or |: $url"
   records_for "$number"
   ((${#MATCHES[@]} == 0)) || fail "A record file for #$number already exists: ${MATCHES[0]}"
@@ -71,6 +86,8 @@ rewrite() {
 append_entry() {
   local file="$1" body
   body=$(if [[ "$3" == "-" ]]; then cat; else cat -- "$3"; fi) || fail "Cannot read the body file: $3"
+  reject_hangul "step name" "$2"
+  reject_hangul "body" "$body"
   TITLE="$2" NOW="$(now_text)" BODY="$body" rewrite "$file" '
     { lines[NR] = $0 }
     END {
@@ -94,6 +111,7 @@ PAUSE_SECTION='
 
 # Add `| time | reason | |` after the last row of the pauses table.
 add_pause() {
+  reject_hangul "reason" "$2"
   REASON="$2" NOW="$(now_text)" rewrite "$1" "$PAUSE_SECTION"'
     NR == FNR { if (in_pause() && $0 ~ /^\|/) row = FNR; next }
     FNR == 1 { if (!row) { print "The record has no '\''## Pauses'\'' section" > "/dev/stderr"; exit 1 } }
@@ -118,6 +136,7 @@ set_header() {
     "Category" | "Finished" | "PR") ;;
     *) fail "Only these cells can be set: Category, Finished, PR: $2" ;;
   esac
+  reject_hangul "value" "$3"
   CELL="$2" VALUE="$3" rewrite "$1" '
     BEGIN { prefix = "| " ENVIRON["CELL"] " |" }
     $0 == "## Pauses" { header_done = 1 }

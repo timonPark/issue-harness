@@ -147,5 +147,38 @@ check "new rejects a multi-line title and a url with spaces or |" \
 check "new reports the usage when arguments are missing" \
   'new_fails "usage" 13 search-sort "Title"'
 
+# Hangul: the command fails, the message contains $1 and "English", and the record is unchanged.
+# Starts from a fresh record, so a wrongly accepted text does not fail the checks after it.
+hangul_fails() {
+  local want="$1" out
+  shift
+  reset_record
+  out=$("$SCRIPT" "$@" 2>&1) && return 1
+  [[ "$out" == *"English"* && "$out" == *"$want"* ]] && [[ "$(cat "$RECORD")" == "$ORIGINAL" ]]
+}
+
+reset_record
+check "append rejects a body with Hangul syllables, shows the line and leaves the file" \
+  'hangul_fails "두 번째 줄 한글" append 7 "after 1. Tests and checks pass" - <<<$'"'"'First line.\n두 번째 줄 한글\nThird line.'"'"''
+check "append rejects a step name with Hangul" \
+  'hangul_fails "after 1. 테스트" append 7 "after 1. 테스트" - <<<"Body."'
+check "append rejects compatibility jamo, conjoining jamo and jamo extended A and B" \
+  'hangul_fails "compat ㅎㅎ" append 7 "x" - <<<"compat ㅎㅎ" && hangul_fails $'"'"'conjoining \xe1\x84\x80'"'"' append 7 "x" - <<<$'"'"'conjoining \xe1\x84\x80'"'"' && hangul_fails "ext-a ꥠ" append 7 "x" - <<<"ext-a ꥠ" && hangul_fails "ext-b ힰ" append 7 "x" - <<<"ext-b ힰ"'
+check "append rejects a long body with Hangul on its first line and still shows the message" \
+  'hangul_fails "first 한" append 7 "x" - < <(echo "first 한"; for i in $(seq 4000); do echo "padding line of plain text"; done)'
+check "pause rejects a reason with Hangul" 'hangul_fails "답변 대기" pause 7 "답변 대기"'
+check "set rejects a value with Hangul" 'hangul_fails "기능" set 7 Category "기능"'
+check "new rejects a title with Hangul and creates no file" \
+  'new_fails "검색 정렬" 13 search-sort "검색 정렬" x && new_fails "English" 13 search-sort "검색 정렬" x'
+
+reset_record
+"$SCRIPT" append 7 "after 1. Tests · checks → pass" - <<<"a → b · c — d ≤ e"
+"$SCRIPT" pause 7 "Waiting — for → review"
+check "text with → · — ≤ and no Hangul is accepted" \
+  '[[ "$(tail -1 "$RECORD")" == "a → b · c — d ≤ e" ]] && grep -q " after 1. Tests · checks → pass$" "$RECORD" && grep -q "| Waiting — for → review | |$" "$RECORD"'
+# Characters next to the Hangul byte ranges: CJK, kana, bopomofo (shares E3 84 with compatibility jamo), halfwidth katakana.
+"$SCRIPT" append 7 "Neighbours" - <<<"日 あ ㄅ ㆐ ｱ"
+check "CJK, kana and bopomofo next to the Hangul ranges are accepted" '[[ "$(tail -1 "$RECORD")" == "日 あ ㄅ ㆐ ｱ" ]]'
+
 echo "$passed passed, $failed failed"
 ((failed == 0))
