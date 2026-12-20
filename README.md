@@ -130,6 +130,8 @@ What each step does and when it is done are in [docs/issue-workflow/README.md](d
    chmod +x <repository>/scripts/project-status.sh <repository>/scripts/work_history.sh
    ```
 
+   The skills `/issue` and `/issue-new` allow, through `allowed-tools`, only the `git`, `gh` and `scripts/` commands the workflow runs, so commits, pushes and PRs do not ask for permission. The commands of the "Run and check" setting differ per project and are not included; allow them in the repository's own permission settings if wanted. The skill's permission ends when you send the next message, so reply to a stop with the command and your reply after it: `/issue <number> <reply>` (feedback, an answer, or approval to merge), and `/issue-new publish` to register the confirmed drafts.
+
 2. **Import from `CLAUDE.md`.** Add the line `@CLAUDE-snippet.md` to the repository's `CLAUDE.md` to import the rules. Then move the "Issue workflow settings" section of `CLAUDE-snippet.md` into `CLAUDE.md` and fill the `<...>` in the table (keep the section title). The workflow documents read every per-project value from this table, so no other document needs changing. Because the rules are imported rather than pasted, `CLAUDE.md` does not need re-syncing when the template is updated. The imported snippet's lines count toward the `CLAUDE.md` size target (200 lines or fewer, counting every `@` import and every `.claude/rules/` file without `paths`; see "CLAUDE.md size" in `CLAUDE-snippet.md`).
 
    ```markdown

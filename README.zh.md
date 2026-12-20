@@ -130,6 +130,8 @@ flowchart LR
    chmod +x <repository>/scripts/project-status.sh <repository>/scripts/work_history.sh
    ```
 
+   技能 `/issue` 和 `/issue-new` 通过 `allowed-tools` 只允许工作流运行的 `git`、`gh` 和 `scripts/` 命令，所以提交、推送和 PR 不会请求权限。"Run and check" 设置中的命令因项目而异，没有包含在内；需要时请在仓库自己的权限设置中允许。技能的权限在你发送下一条消息时结束，所以在停下的地方，请在命令后面附上回复：`/issue <编号> <回复>`（反馈、问题的回答或合并批准），注册已确认的草稿时用 `/issue-new publish`。
+
 2. **在 `CLAUDE.md` 中引入。** 在仓库的 `CLAUDE.md` 中加入一行 `@CLAUDE-snippet.md` 以引入规则。然后把 `CLAUDE-snippet.md` 的 "Issue workflow settings" 一节移到 `CLAUDE.md`，填写表中的 `<...>`（节标题保持不变）。工作流文档从这张表读取所有因项目而异的值，所以不必修改其他文档。由于规则是引入而不是粘贴的，更新模板时不需要重新同步 `CLAUDE.md`。引入的片段的行数也计入 `CLAUDE.md` 的篇幅目标（连同所有 `@` 引入的文件和所有没有 `paths` 的 `.claude/rules/` 文件合计不超过 200 行，见 `CLAUDE-snippet.md` 的 "CLAUDE.md size"）。
 
    ```markdown

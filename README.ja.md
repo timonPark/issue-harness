@@ -130,6 +130,8 @@ flowchart LR
    chmod +x <repository>/scripts/project-status.sh <repository>/scripts/work_history.sh
    ```
 
+   スキル `/issue` と `/issue-new` は `allowed-tools` でワークフローが実行する `git`、`gh`、`scripts/` のコマンドだけを許可するので、コミット、プッシュ、PR で権限を聞かれない。"Run and check" 設定のコマンドはプロジェクトごとに違うので含めていない。必要ならリポジトリ自身の権限設定で許可する。スキルの権限は次のメッセージを送ると終わるので、止まったところにはコマンドの後に返事を付けて答える：`/issue <番号> <返事>`（フィードバック、質問の答え、マージの承認）、確認した下書きを登録するときは `/issue-new publish`。
+
 2. **`CLAUDE.md` で取り込む。** リポジトリの `CLAUDE.md` に `@CLAUDE-snippet.md` の一行を入れてルールを取り込む。そして `CLAUDE-snippet.md` の "Issue workflow settings" 節を `CLAUDE.md` に移し、表の `<...>` を埋める（節の見出しはそのまま）。ワークフロー文書はプロジェクトごとに違う値をすべてこの表から読むので、ほかの文書は直さなくてよい。ルールを貼り付けずに取り込むので、テンプレートを更新しても `CLAUDE.md` を合わせ直す必要はない。取り込んだスニペットの行数も `CLAUDE.md` の分量の目標（`@` で取り込むものと `paths` のない `.claude/rules/` のファイルをすべて合わせて 200 行以下。`CLAUDE-snippet.md` の "CLAUDE.md size" を参照）に数える。
 
    ```markdown
