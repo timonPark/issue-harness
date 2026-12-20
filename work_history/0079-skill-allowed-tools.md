@@ -13,7 +13,7 @@
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
-| 2026-12-20 18:03 | after 3. Waiting for PR review (main #85, ko #86) | |
+| 2026-12-20 18:03 | after 3. Waiting for PR review (main #85, ko #86) | 2026-12-20 18:05 |
 
 ## History
 
@@ -110,3 +110,7 @@ PR (main): https://github.com/timonPark/issue-harness/pull/85 (body starts with 
 
 PR (ko): https://github.com/timonPark/issue-harness/pull/86, from origin/ko as issue/79-skill-allowed-tools-ko. The same allowed-tools lines; the skill bodies and the README paragraph in Korean ("실행과 검사" setting name).
 Run now on ko: `scripts/tests/work_history.test.sh` → 20 passed, 0 failed, no skipped; `bash -n ...` → pass; broad-pattern grep → none.
+
+### 2026-12-20 18:05 after 3. PR review
+
+PRs: main https://github.com/timonPark/issue-harness/pull/85, ko https://github.com/timonPark/issue-harness/pull/86. Said "no screen change", listed what was not checked and the flag risk. Checked session hooks before asking (mistake book 7): only the user-level orca status hooks, none blocks a merge. The user approved merging both.
