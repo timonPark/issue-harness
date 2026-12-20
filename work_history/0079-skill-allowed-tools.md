@@ -13,6 +13,7 @@
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
+| 2026-12-20 18:03 | after 3. Waiting for PR review (main #85, ko #86) | |
 
 ## History
 
@@ -104,3 +105,8 @@ Mistake book grading (skills changed):
 ### 2026-12-20 18:03 after 2. Commit · push · PR
 
 PR (main): https://github.com/timonPark/issue-harness/pull/85 (body starts with "Refs #79").
+
+### 2026-12-20 18:03 after 2. Commit · push · PR
+
+PR (ko): https://github.com/timonPark/issue-harness/pull/86, from origin/ko as issue/79-skill-allowed-tools-ko. The same allowed-tools lines; the skill bodies and the README paragraph in Korean ("실행과 검사" setting name).
+Run now on ko: `scripts/tests/work_history.test.sh` → 20 passed, 0 failed, no skipped; `bash -n ...` → pass; broad-pattern grep → none.
