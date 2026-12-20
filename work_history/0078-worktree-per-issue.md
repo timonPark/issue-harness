@@ -6,7 +6,7 @@
 | Branch | issue/78-worktree-per-issue |
 | Category | |
 | Started | 2026-12-19 15:38 |
-| Finished | |
+| Finished | 2026-12-20 17:47 |
 | PR | https://github.com/timonPark/issue-harness/pull/80 |
 
 ## Pauses
@@ -112,3 +112,22 @@ First switch to the ko branch was refused because the uncommitted PR-url change 
 ### 2026-12-20 17:47 after 3. PR review
 
 PRs: main https://github.com/timonPark/issue-harness/pull/80, ko https://github.com/timonPark/issue-harness/pull/81. Said "no screen change", that two sessions at once was not tried, and that mistake book 9 is not blocked. Checked session hooks before asking (mistake book 7): only the user-level orca status hooks, none blocks a merge. The user approved merging both.
+
+### 2026-12-20 17:47 after 4. More work or merge
+
+Merged main #80 and ko #81 (squash) with an explicit `-R timonPark/issue-harness` (mistake book 7); both MERGED. The mergeable check was chained with `&&` before the merge and printed UNKNOWN, but `gh pr view` exits 0, so the merge ran without waiting for MERGEABLE; GitHub accepted it (both had shown MERGEABLE a moment earlier).
+
+### 2026-12-20 17:47 after 5. Retrospective
+
+Proposals: none.
+
+Not raised:
+- Switching to the ko branch was refused because the PR url was set in the record but not committed yet: my mistake; after 2 says to commit and push the PR url, which would have avoided it. Once, nothing lost.
+- Merged right after a mergeable check that printed UNKNOWN, because `&&` does not stop on that output: my mistake; after 4 says to wait until MERGEABLE. Once, no harm.
+- No written procedure for the ko PR branch of a main-and-ko issue, now that issues run in worktrees: already prevented in practice; before 8 finds 0072 and 0078, which give the branch name and order, and a worktree can switch to that branch like any folder.
+
+Mistake book: added entries 11–12. Grading had no "blocked", so no blocked lines.
+
+### 2026-12-20 17:47 after 6. Final record
+
+Result: issues now run in their own worktree beside the repository, a CONFLICTING PR is resolved by merging the default branch in, checked again and sent back to review, cleanup removes the worktree, and registration rule 5 also blocks sub-issues that change the same files. Applied on main (#80) and ko (#81), with diagrams, all READMEs and the snippet. This issue itself was processed with the earlier rules (branch in the one folder), since the worktree rule did not exist until the merge.

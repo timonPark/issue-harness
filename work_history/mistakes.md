@@ -79,3 +79,19 @@
 - What should have been done: use "Refs" like earlier PRs (#70), since after 7 closes the issue after the final record
 - Source: 0072-claude-rules-count.md after 2 (main PR)
 - Rule that prevents it: none
+
+## 11. Switched branches with the PR url still uncommitted in the record
+
+- Situation: #78 after 2, going from the main PR to the ko PR
+- What was done: set the PR url in the record with work_history.sh, then switched to a new branch from origin/ko; git refused because the change would be overwritten. Committed it first, nothing lost
+- What should have been done: commit and push the PR url right after setting it, as after 2 says, before doing anything else
+- Source: 0078-worktree-per-issue.md after 2 (ko PR)
+- Rule that prevents it: docs/issue-workflow/README.md after 2 ("Write the PR url in the record and commit and push that too")
+
+## 12. Merged after a mergeable check that did not say MERGEABLE
+
+- Situation: #78 after 4, merging the main PR
+- What was done: chained `gh pr view --json mergeable` and `gh pr merge` with `&&`; the view printed UNKNOWN but exits 0, so the merge ran. GitHub accepted it
+- What should have been done: read the mergeable value first and merge only when it is MERGEABLE, in a separate command
+- Source: 0078-worktree-per-issue.md after 4
+- Rule that prevents it: docs/issue-workflow/README.md after 4 ("wait until ... MERGEABLE")
