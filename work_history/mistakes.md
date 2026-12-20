@@ -119,3 +119,11 @@
 - What should have been done: walk every step that acts (including ones described only in words) and write each command in the narrowest form the documents use
 - Source: 0079-skill-allowed-tools.md CHORE 1 (code review entry)
 - Rule that prevents it: none (code review caught it)
+
+## 16. Wrote Hangul into an English record when naming a Korean setting, and pushed in the same command as the check (recurrence of entries 2, 5, 8 and 13)
+
+- Situation: #79 after 2, recording the ko PR; after 6, pushing the final record
+- What was done: quoted the ko branch's Korean name of the "Run and check" setting in the history entry; the worktree's work_history.sh predated #76, so nothing refused it; the Hangul grep before the final commit was chained with the commit and push, so its hit did not stop them
+- What should have been done: name the setting in English ("the ko name of the Run and check setting"), and run the check as its own command before committing
+- Source: 0079-skill-allowed-tools.md after 2 (ko PR), after 6 (correction)
+- Rule that prevents it: CLAUDE-snippet.md "Language"; scripts/work_history.sh Hangul refusal (#76) for worktrees branched after it

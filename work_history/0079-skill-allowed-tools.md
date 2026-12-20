@@ -132,3 +132,12 @@ Mistake book: added entry 15.
 ### 2026-12-20 18:06 after 6. Final record
 
 Result: `/issue` and `/issue-new` pre-approve only the workflow's own git, gh and scripts/ commands in narrow forms; `/issue <number> <reply>` and `/issue-new publish` carry the reply at a stop so the grant applies again; all READMEs explain it and that "Run and check" commands are left to the repository's settings. Applied on main (#85) and ko (#86).
+
+### 2026-12-20 18:06 after 6. Final record (correction)
+
+Correction to after 2 (ko PR entry): it quotes the Korean name of the "Run and check" setting, so this record contains Hangul and breaks the English-only rule. Earlier lines are never changed, so it stays. The entry was written with the worktree's copy of work_history.sh, branched before #76 added the Hangul refusal, so the script did not refuse it. The final-record commit ran a Hangul grep in the same command line as the commit and push, so its hit was printed but did not stop the push.
+
+Not raised (added):
+- Hangul written into the record while naming a Korean setting: my mistake; CLAUDE-snippet.md "Language" already says records are in English, and #76's refusal now blocks it in any worktree branched after #76. No proposal.
+
+Mistake book: added entry 16 (recurrence of 2, 5, 8 and 13).
