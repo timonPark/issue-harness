@@ -13,7 +13,7 @@
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
-| 2026-12-20 17:57 | after 3. Waiting for PR review (main #82, ko #83) | |
+| 2026-12-20 17:57 | after 3. Waiting for PR review (main #82, ko #83) | 2026-12-20 17:58 |
 
 ## History
 
@@ -87,3 +87,7 @@ ko: worktree ../issue-workflow-77-plan-size-judgement-ko on branch issue/77-plan
 ### 2026-12-20 17:57 after 3. PR review
 
 Both PR urls given to the user; no screen change.
+
+### 2026-12-20 17:58 after 4. More work or merge
+
+User approved both PRs with no other feedback. Merging main #82 and ko #83 after MERGEABLE.
