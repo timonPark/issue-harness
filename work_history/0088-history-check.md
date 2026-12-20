@@ -7,12 +7,13 @@
 | Category | REFACTOR |
 | Started | 2026-12-20 18:26 |
 | Finished | |
-| PR | |
+| PR | https://github.com/timonPark/issue-harness/pull/89 |
 
 ## Pauses
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
+| 2026-12-20 18:29 | after 3. Waiting for PR review | |
 
 ## History
 
@@ -101,3 +102,7 @@ The past record named in "before 7-9" as 0076-hangul-reject.md is 0076-hangul-gu
 | 8 | Hangul, and trusted a check that could not match | same; check is tested with real Hangul | blocked | the check is the tested script, not a hand-written grep |
 | 13 | Hangul while describing a Hangul check, hit filtered away | same | blocked | check prints the line and fails; nothing to filter |
 | 16 | Hangul when naming a Korean setting, pushed in the same command as the check | same | not blocked | if check and push are chained with `;`, the push still runs; the documents say "after check passes" but do not forbid chaining |
+
+### 2026-12-20 18:29 after 2. Commit, push, PR
+
+PR: https://github.com/timonPark/issue-harness/pull/89
