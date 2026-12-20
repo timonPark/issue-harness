@@ -13,6 +13,7 @@
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
+| 2026-12-20 17:57 | after 3. Waiting for PR review (main #82, ko #83) | |
 
 ## History
 
@@ -78,3 +79,11 @@ docs/issue-workflow/README.md before 9: "What to do" now ends with the judgement
 ### 2026-12-20 17:56 after 2. Commit · push · PR
 
 Committed and pushed; PR https://github.com/timonPark/issue-harness/pull/82 to main.
+
+### 2026-12-20 17:57 after 2. Commit · push · PR (ko)
+
+ko: worktree ../issue-workflow-77-plan-size-judgement-ko on branch issue/77-plan-size-judgement-ko from origin/ko; same row in Korean; work_history.test.sh 20 passed, 0 failed, no skipped; bash -n pass. PR https://github.com/timonPark/issue-harness/pull/83 to ko.
+
+### 2026-12-20 17:57 after 3. PR review
+
+Both PR urls given to the user; no screen change.
