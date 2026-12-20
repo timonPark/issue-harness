@@ -6,7 +6,7 @@
 | Branch | issue/77-plan-size-judgement |
 | Category | |
 | Started | 2026-12-20 17:55 |
-| Finished | |
+| Finished | 2026-12-20 17:59 |
 | PR | https://github.com/timonPark/issue-harness/pull/82 |
 
 ## Pauses
@@ -91,3 +91,17 @@ Both PR urls given to the user; no screen change.
 ### 2026-12-20 17:58 after 4. More work or merge
 
 User approved both PRs with no other feedback. Merging main #82 and ko #83 after MERGEABLE.
+
+### 2026-12-20 17:59 after 5. Retrospective
+
+Proposals: none.
+
+Not raised:
+- My first Hangul check (awk with a [가-힣] range) matched every line because macOS awk compared bytes; caught it from the impossible count and redid it with perl \p{Hangul}, which found none. Already being prevented: epic #75 puts a Hangul-rejecting check into "Run and check" on main (#76), which replaces the hand check.
+- One Edit was refused because the file had not been read through the tool first; a tool rule, no effect on the workflow.
+
+Mistake book: no wrong action that reached a commit, PR or record, so no entry. Grading had no related entry, so no blocked lines.
+
+### 2026-12-20 17:59 after 6. Final record
+
+Result: main PR #82 and ko PR #83 squash-merged. before 9 "Write the plan" now asks for an over/under-engineering judgement with a reason and to change the plan when it is not just right; "Done when" includes the judgement. Done criteria: all four met (row on main and ko; Run and check passed on both: main 21 passed, ko 20 passed, no skipped).
