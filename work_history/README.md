@@ -66,6 +66,7 @@ scripts/work_history.sh set    <number> "<Category | Finished | PR>" <value>    
 - Tables are edited only inside the `## Pauses` section. Other tables in the history (the review verification table and so on) are not touched.
 - `new` fails without changing anything if a record with the same number exists. The English name takes only lowercase letters, digits and `-`, the issue title only one line, and the issue url no spaces or `|`.
 - `set` fails without changing a filled cell. `append` never changes earlier history.
+- Records are in English. Every command that writes text (`new`'s issue title, `append`'s step name and body, `pause`'s reason, `set`'s value) fails without changing anything when the text contains Hangul (syllables, jamo or compatibility jamo), and shows the line that has it. Other non-ASCII characters such as `→`, `·`, `—` and `≤` are allowed. The check matches UTF-8 bytes, so it works the same on macOS and Linux and with any locale.
 - A body of `-` is read from standard input: `scripts/work_history.sh append 7 "after 1. Tests and checks pass" - <<'EOF'`
 - A record in an older format (for example the earlier Korean headings) has no `## Pauses` section. `pause`, `resume` and `set` fail on it with "The record has no '## Pauses' section" and change nothing. `append` does not look at headings and still adds the entry at the end.
 
