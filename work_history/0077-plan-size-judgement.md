@@ -7,7 +7,7 @@
 | Category | |
 | Started | 2026-12-20 17:55 |
 | Finished | |
-| PR | |
+| PR | https://github.com/timonPark/issue-harness/pull/82 |
 
 ## Pauses
 
@@ -74,3 +74,7 @@ docs/issue-workflow/README.md before 9: "What to do" now ends with the judgement
 - No file or step renamed, so no old-name search. Outputs: none.
 - Hangul check (perl \p{Hangul}) on this record and docs/issue-workflow/README.md -> none.
 - Grading (workflow document changed): no mistake book entry (1-12) is about the size of a plan, so none related. Entry 1 (diagrams and summaries) does not apply: the step box and its name are unchanged.
+
+### 2026-12-20 17:56 after 2. Commit · push · PR
+
+Committed and pushed; PR https://github.com/timonPark/issue-harness/pull/82 to main.
