@@ -130,6 +130,8 @@ Quid quisque gradus faciat et quando perfectus sit, in [docs/issue-workflow/READ
    chmod +x <repository>/scripts/project-status.sh <repository>/scripts/work_history.sh
    ```
 
+   Artes (skills) `/issue` et `/issue-new` per `allowed-tools` sola mandata `git`, `gh` et `scripts/` permittunt quae ordo exsequitur, itaque commissiones, pulsus (push) et PR licentiam non rogant. Mandata optionis "Run and check" per opera differunt nec includuntur; si vis, ea in propriis licentiae optionibus repositorii permitte. Licentia artis finitur cum nuntium proximum mittis, itaque ad moram responde mandato cum responso tuo post id: `/issue <numerum> <responsum>` (sententia, responsum quaestionis, aut assensus ad coniungendum (merge)), et `/issue-new publish` ut schemata confirmata inscribantur.
+
 2. **Ex `CLAUDE.md` importa.** In `CLAUDE.md` repositorii lineam `@CLAUDE-snippet.md` adde ut regulae importentur. Deinde sectionem "Issue workflow settings" ex `CLAUDE-snippet.md` in `CLAUDE.md` transfer et `<...>` in tabula imple (titulum sectionis serva). Documenta ordinis omnes valores per opera differentes ex hac tabula legunt, itaque alia documenta mutanda non sunt. Quia regulae importantur, non inseruntur, `CLAUDE.md` iterum componere non oportet cum exemplar renovatur. Lineae fragmenti importati in finem magnitudinis `CLAUDE.md` numerantur (200 lineae aut pauciores, omnibus importationibus `@` et omnibus fasciculis `.claude/rules/` sine `paths` simul numeratis; vide "CLAUDE.md size" in `CLAUDE-snippet.md`).
 
    ```markdown
