@@ -6,7 +6,7 @@
 | Branch | issue/91-issue-graph |
 | Category | FEAT |
 | Started | 2026-12-21 14:27 |
-| Finished | |
+| Finished | 2026-12-21 14:45 |
 | PR | https://github.com/timonPark/issue-harness/pull/92 |
 
 ## Pauses
@@ -118,3 +118,16 @@ Run against real GitHub with the real gh (output files in the session scratchpad
 ### 2026-12-21 14:44 after 3. PR review
 
 Said "no screen change" and gave two HTML files to open (real epic #45 and a mixed fixture). Recommended keeping the step 10 stop for two or more sub-issues only. The user said to merge both PRs. No change to the PRs.
+
+### 2026-12-21 14:45 after 5. Retrospective
+
+Proposals: none.
+
+Not raised:
+- Quoted Korean names in the ko PR entry (mistake book 19, recurrence of 16): the script refused the entry and the record stayed English, so the current check already prevents the harm; putting the commit on a later line of the same call was my mistake.
+- jq reserved word `label` used as a function name, and a jq precedence bug (`as $k |` over commas) that repeated groups: caught by the tests and by looking at a rendered screenshot before review; implementation mistakes, not the environment.
+- The code review found seven valid points (a hidden cycle, missing boxes in the embedded data, no reply form for the new stop, test gaps): the review step worked as designed; nothing the documents failed to ask for.
+
+### 2026-12-21 14:45 after 6. Final record
+
+Result: `scripts/issue-graph.sh <epic number> [output file]` draws an epic's sub-issues, blockers and start groups as a standalone HTML file; registration step 10 draws it for epics with two or more sub-issues and stops until the user confirms the order (`/issue-new order <reply>`), fixing blockers and redrawing on change. New "Diagram tool" setting (none here). Applied on main (#92) and ko (#93). Tests at after 1: work_history 37 passed, issue-graph 50 passed on main; on ko 20 and 50 passed. Mistake book entry 19 added.

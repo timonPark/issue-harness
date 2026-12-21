@@ -143,3 +143,11 @@
 - What should have been done: say the scope checked and what was not, or check everything before answering
 - Source: 0088-history-check.md after 3
 - Rule that prevents it: CLAUDE-snippet.md "When telling the user results ... say only what was run now"
+
+## 19. Quoted Korean names in an English record entry, and put the next commands on later lines of the same shell call (recurrence of entry 16)
+
+- Situation: #91 after 2, writing the ko PR entry
+- What was done: quoted the Korean step and setting names in the entry. `work_history.sh append` refused it and wrote nothing, but the pause, check, commit and push were on the next line of the same shell call, so they ran anyway and the record was pushed without the after 2 entry. The entry was added in English in a following commit
+- What should have been done: name Korean text by what it is ("the new setting row") instead of quoting it, and run the commit and push in a separate call after the record commands succeed
+- Source: 0091-issue-graph.md after 2
+- Rule that prevents it: docs/issue-workflow/README.md "Record" (records in English, `check` before committing); work_history.sh refuses Hangul
