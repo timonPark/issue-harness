@@ -13,7 +13,7 @@
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
-| 2026-12-21 14:43 | after 3. Waiting for PR review (main #92, ko #93) | |
+| 2026-12-21 14:43 | after 3. Waiting for PR review (main #92, ko #93) | 2026-12-21 14:44 |
 
 ## History
 
@@ -114,3 +114,7 @@ Run against real GitHub with the real gh (output files in the session scratchpad
 - PR (ko): https://github.com/timonPark/issue-harness/pull/93, from origin/ko as issue/91-issue-graph-ko in worktree ../issue-workflow-91-issue-graph-ko. The script's comments, messages and page text, the test names, registration step 10 and its new section, the diagram, the snippet (the new setting row), CLAUDE.md (the setting set to none in Korean, Run and check), README.md and the skill, all in Korean.
 - Run now on ko: `scripts/tests/work_history.test.sh` → 20 passed, 0 failed; `scripts/tests/issue-graph.test.sh` → 50 passed, 0 failed; `bash -n` on the three scripts → exit 0; real run on epic #6 → Korean page, #3 marked outside, arrow #3→#9 (closed).
 - The first try of this entry quoted the Korean names and was refused by the script's Hangul check; nothing was written then. The PR cell and the pause row were committed before this entry (commit "docs: #91 PR urls and review pause").
+
+### 2026-12-21 14:44 after 3. PR review
+
+Said "no screen change" and gave two HTML files to open (real epic #45 and a mixed fixture). Recommended keeping the step 10 stop for two or more sub-issues only. The user said to merge both PRs. No change to the PRs.
