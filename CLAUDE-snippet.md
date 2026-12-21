@@ -32,7 +32,7 @@ after (common)   tests and checks pass → commit · push · PR → the user's P
 When the user describes a situation or gives a markdown file and asks to register it as issues (`/issue-new`), split it into one **epic** and its **sub-issues** and register them on GitHub. The order, principles, templates and commands are in [docs/issue-workflow/registration.md](docs/issue-workflow/registration.md).
 
 ```
-read the input → survey (check existing implementation · overlap with open issues) → play back → epic draft → sub-issue drafts (confirm the list first if two or more) → draft check → user confirmation → publish → add to the project → notify
+read the input → survey (check existing implementation · overlap with open issues) → play back → epic draft → sub-issue drafts (confirm the list first if two or more) → draft check → user confirmation → publish → add to the project → confirm the order on a diagram (if two or more) → notify
 ```
 
 ### Structure review
@@ -63,3 +63,4 @@ The workflow documents read every value that differs per project from this table
 | Milestones | <the milestone list or the document that sets it. `none` if not used> |
 | Gates | <milestones that must close before others can start. Example: "<milestone B> after <milestone A> closes". `none` if there are none> |
 | Code review tools | Claude Code subagent <add other review tools with their name and run command> |
+| Diagram tool | <the tool that draws the sub-issue order diagram at registration from the data `scripts/issue-graph.sh` collects. Example: a diagramming skill the project uses. `none` to use the script's own HTML> |

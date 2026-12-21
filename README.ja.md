@@ -7,7 +7,7 @@
 
 同じモデルでもこのハーネスを適用すると毎回同じやり方で働き、行ったことはすべて記録に残る。
 
-- **人が決めるのは決まった場所だけ**：登録ではサブ Issue の一覧と下書きの確認；処理ではユーザーにしか決められない質問、バグの再現、完了確認、PR レビュー；構造点検では推薦された候補の確認。それ以外はハーネスが進める。
+- **人が決めるのは決まった場所だけ**：登録ではサブ Issue の一覧、下書き、Issue の順序の確認；処理ではユーザーにしか決められない質問、バグの再現、完了確認、PR レビュー；構造点検では推薦された候補の確認。それ以外はハーネスが進める。
 - **すべての段階が記録される**：Issue ごとに `work_history/` のファイルひとつに、行ったこと、根拠、中断した時刻が積み重なる。途中で切れても続きから再開できる。
 - **AI のレビューも検証する**：レビューの指摘は事実と確認できたものだけを反映し、追加したテストは実際に失敗し得るかを確かめる。
 - **実際に動かしてみる**：AI や外部サービスのように外部に依存する機能は、PR の前に実際に動かして結果まで確認する。PR レビューを依頼するときは、画面が変わったかとその見方も伝える。「速く」「小さく」のような数値目標は、まず測り方を作り、同じ方法で測った前後の値を残す。
@@ -34,10 +34,10 @@ flowchart LR
   R3 --> R4["Epic draft"] --> R5["Sub-issue drafts"] --> R5L{{"List confirmation<br/>(two or more)"}} --> R6["Draft check"]
   R6 --> R7{{"User confirmation"}}
   R7 -->|feedback to fix| R4
-  R7 -->|may register| R8["Publish"] --> R9["Add to the project"] --> R10(["Notify"])
+  R7 -->|may register| R8["Publish"] --> R9["Add to the project"] --> R10G{{"Order confirmation<br/>diagram (two or more)"}} --> R10(["Notify"])
 
   classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
-  class R5L,R7 wait
+  class R5L,R7,R10G wait
 ```
 
 ### Issue の処理：`/issue <番号>`
@@ -115,7 +115,8 @@ flowchart LR
 | `work_history/README.md` | 記録ファイルの形式、カテゴリコード、間違い帳（`mistakes.md`）の形式 |
 | `scripts/project-status.sh` | GitHub プロジェクトに状態と日付を入れるスクリプト |
 | `scripts/work_history.sh` | 記録ファイルを作り、履歴、中断、再開、ヘッダの欄を書き込み、記録にハングルがないか検査するスクリプト |
-| `scripts/tests/` | `work_history.sh` のテスト（`scripts/tests/work_history.test.sh`）。コピーしなくてよい |
+| `scripts/issue-graph.sh` | エピックのサブ Issue とブロック関係を、一緒に始められるグループとともに HTML の図に描き、登録で順序を確認させるスクリプト |
+| `scripts/tests/` | `work_history.sh` と `issue-graph.sh` のテスト（`scripts/tests/work_history.test.sh`、`scripts/tests/issue-graph.test.sh`）。コピーしなくてよい |
 | `.claude/skills/issue/`, `.claude/skills/issue-new/`, `.claude/skills/structure/` | `/issue`、`/issue-new`、`/structure` コマンド |
 | `README.ko.md`, `README.zh.md`, `README.ja.md`, `README.la.md` | この README の韓国語、中国語、日本語、ラテン語版。コピーしなくてよい |
 | `CLAUDE.md`、`work_history/` の Issue 記録と `mistakes.md` | このテンプレートリポジトリ自身の設定、記録、間違い帳。コピーしない |
@@ -127,10 +128,10 @@ flowchart LR
    ```bash
    cp -R <this folder>/{docs,scripts,.claude,CLAUDE-snippet.md} <repository>/
    mkdir -p <repository>/work_history && cp <this folder>/work_history/README.md <repository>/work_history/
-   chmod +x <repository>/scripts/project-status.sh <repository>/scripts/work_history.sh
+   chmod +x <repository>/scripts/project-status.sh <repository>/scripts/work_history.sh <repository>/scripts/issue-graph.sh
    ```
 
-   スキル `/issue` と `/issue-new` は `allowed-tools` でワークフローが実行する `git`、`gh`、`scripts/` のコマンドだけを許可するので、コミット、プッシュ、PR で権限を聞かれない。"Run and check" 設定のコマンドはプロジェクトごとに違うので含めていない。必要ならリポジトリ自身の権限設定で許可する。スキルの権限は次のメッセージを送ると終わるので、止まったところにはコマンドの後に返事を付けて答える：`/issue <番号> <返事>`（フィードバック、質問の答え、マージの承認）、確認した下書きを登録するときは `/issue-new publish`。
+   スキル `/issue` と `/issue-new` は `allowed-tools` でワークフローが実行する `git`、`gh`、`scripts/` のコマンドだけを許可するので、コミット、プッシュ、PR で権限を聞かれない。"Run and check" 設定のコマンドはプロジェクトごとに違うので含めていない。必要ならリポジトリ自身の権限設定で許可する。スキルの権限は次のメッセージを送ると終わるので、止まったところにはコマンドの後に返事を付けて答える：`/issue <番号> <返事>`（フィードバック、質問の答え、マージの承認）、確認した下書きを登録するときは `/issue-new publish`、サブ Issue の順序を確認または変更するときは `/issue-new order <返事>`。
 
 2. **`CLAUDE.md` で取り込む。** リポジトリの `CLAUDE.md` に `@CLAUDE-snippet.md` の一行を入れてルールを取り込む。そして `CLAUDE-snippet.md` の "Issue workflow settings" 節を `CLAUDE.md` に移し、表の `<...>` を埋める（節の見出しはそのまま）。ワークフロー文書はプロジェクトごとに違う値をすべてこの表から読むので、ほかの文書は直さなくてよい。ルールを貼り付けずに取り込むので、テンプレートを更新しても `CLAUDE.md` を合わせ直す必要はない。取り込んだスニペットの行数も `CLAUDE.md` の分量の目標（`@` で取り込むものと `paths` のない `.claude/rules/` のファイルをすべて合わせて 200 行以下。`CLAUDE-snippet.md` の "CLAUDE.md size" を参照）に数える。
 
@@ -168,7 +169,7 @@ flowchart LR
 
 1. インストール手順 1 のコピーコマンドをもう一度実行する。`docs`、`scripts`、`.claude`、`CLAUDE-snippet.md`、`work_history/README.md` が新しくなる。`CLAUDE.md`、`work_history/` の Issue 記録、間違い帳（`mistakes.md`）には触れない。
 2. コピーで `scripts/project-status.sh` が上書きされるので、先頭の `OWNER` と `PROJECT_NUMBER` をもう一度埋める（GitHub プロジェクトを使わないなら飛ばす）。日付フィールドを以前の韓国語の名前（[README.ko.md](README.ko.md) を参照）で作ったプロジェクトは、GitHub の Web のプロジェクト設定で、それぞれ `Start date`、`Target date`、`Actual start`、`Actual finish` に名前を変える。変えないと、スクリプトは見つからなかったフィールドとプロジェクトのフィールド一覧を知らせ、Issue をプロジェクトに入れる前に止まる。`Status` の選択肢（Todo、In Progress、Done）がないときも同じ。
-3. `git diff CLAUDE-snippet.md` で "Issue workflow settings" 表に新しい項目ができたか確認する。できていれば `CLAUDE.md` の表にその項目を足して埋める。表にまだ以前の韓国語の項目名があれば、スニペットの英語名（Default branch, Read first, Glossary, Unconfirmed facts, Run and check, Review server, Code rules, User-only decisions, Riskiest failure, Irreversible actions, Structure review scope, GitHub project, Milestones, Gates, Code review tools）に変え、「なし」を表す以前の書き方は `none` にする。
+3. `git diff CLAUDE-snippet.md` で "Issue workflow settings" 表に新しい項目ができたか確認する。できていれば `CLAUDE.md` の表にその項目を足して埋める（例：`Diagram tool`：登録でサブ Issue の順序を描くツール。スクリプト自身の HTML を使うなら `none`）。表にまだ以前の韓国語の項目名があれば、スニペットの英語名（Default branch, Read first, Glossary, Unconfirmed facts, Run and check, Review server, Code rules, User-only decisions, Riskiest failure, Irreversible actions, Structure review scope, GitHub project, Milestones, Gates, Code review tools）に変え、「なし」を表す以前の書き方は `none` にする。
 4. スニペットを `CLAUDE.md` に貼り付けてインストールしたリポジトリは、一度だけ変更する：貼り付けたルールを消し、`@CLAUDE-snippet.md` の一行を入れる。埋めた設定表は残す。
 
 ## 使わなくてもよいもの
