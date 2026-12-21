@@ -22,7 +22,7 @@
 | 먼저 읽을 문서 | `README.md`, `CLAUDE-snippet.md`, `docs/issue-workflow/`, `work_history/README.md` |
 | 용어집 | 없음 |
 | 확인하지 못한 사실 | 없음 |
-| 실행과 검사 | `scripts/tests/work_history.test.sh && bash -n scripts/work_history.sh scripts/project-status.sh` |
+| 실행과 검사 | `scripts/tests/work_history.test.sh && scripts/tests/issue-graph.test.sh && bash -n scripts/work_history.sh scripts/project-status.sh scripts/issue-graph.sh` |
 | 확인용 서버 | 없음 |
 | 코드 규칙 | 이 문서의 "코드 규칙" 절 |
 | 사용자만 정하는 것 | 워크플로우에서 멈추는 곳, 사용자에게 묻는 것과 묻지 않는 것, 템플릿에 넣을 규칙과 뺄 규칙 |
@@ -33,6 +33,7 @@
 | 마일스톤 | 없음 |
 | 관문 | 없음 |
 | 코드 리뷰 도구 | Claude Code 서브에이전트 |
+| 그림 도구 | 없음 |
 
 ## 코드 규칙
 
