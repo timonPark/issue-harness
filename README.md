@@ -7,7 +7,7 @@
 
 With this harness, the same model works the same way every time, and everything it does is recorded.
 
-- **People decide only at fixed points**: the sub-issue list and drafts in registration; questions only the user can answer, bug reproduction, completion checks and PR review in processing; confirming the recommended candidates in the structure review. The harness carries on through everything else.
+- **People decide only at fixed points**: the sub-issue list, the drafts and the issue order in registration; questions only the user can answer, bug reproduction, completion checks and PR review in processing; confirming the recommended candidates in the structure review. The harness carries on through everything else.
 - **Every step is recorded**: each issue gets one file in `work_history/` with what was done, why, and when it paused. Work can be picked up where it stopped.
 - **AI reviews are verified too**: only review findings confirmed as true are applied, and added tests are checked to be able to fail.
 - **It runs things for real**: features that depend on the outside, like AI or external services, are run for real before the PR and their results checked. At PR review it says whether the screen changed and how to see it. Numeric goals like "faster" or "smaller" start with a way to measure, and the before and after values measured the same way are kept.
@@ -34,10 +34,10 @@ flowchart LR
   R3 --> R4["Epic draft"] --> R5["Sub-issue drafts"] --> R5L{{"List confirmation<br/>(two or more)"}} --> R6["Draft check"]
   R6 --> R7{{"User confirmation"}}
   R7 -->|feedback to fix| R4
-  R7 -->|may register| R8["Publish"] --> R9["Add to the project"] --> R10(["Notify"])
+  R7 -->|may register| R8["Publish"] --> R9["Add to the project"] --> R10G{{"Order confirmation<br/>diagram (two or more)"}} --> R10(["Notify"])
 
   classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
-  class R5L,R7 wait
+  class R5L,R7,R10G wait
 ```
 
 ### Issue processing: `/issue <number>`
@@ -115,7 +115,8 @@ What each step does and when it is done are in [docs/issue-workflow/README.md](d
 | `work_history/README.md` | Record file format, category codes, and the mistake book (`mistakes.md`) format |
 | `scripts/project-status.sh` | Script that puts status and dates into the GitHub project |
 | `scripts/work_history.sh` | Script that creates record files and adds history, pauses, resumes and header cells, and checks records for Hangul |
-| `scripts/tests/` | Tests for `work_history.sh` (`scripts/tests/work_history.test.sh`). No need to copy |
+| `scripts/issue-graph.sh` | Script that draws an epic's sub-issues and blockers as an HTML diagram with the groups that can start together, for confirming the order at registration |
+| `scripts/tests/` | Tests for `work_history.sh` and `issue-graph.sh` (`scripts/tests/work_history.test.sh`, `scripts/tests/issue-graph.test.sh`). No need to copy |
 | `.claude/skills/issue/`, `.claude/skills/issue-new/`, `.claude/skills/structure/` | The `/issue`, `/issue-new` and `/structure` commands |
 | `README.ko.md`, `README.zh.md`, `README.ja.md`, `README.la.md` | This README in Korean, Chinese, Japanese and Latin. No need to copy |
 | `CLAUDE.md`, the issue records and `mistakes.md` in `work_history/` | This template repository's own settings, records and mistake book. Not copied |
@@ -127,10 +128,10 @@ What each step does and when it is done are in [docs/issue-workflow/README.md](d
    ```bash
    cp -R <this folder>/{docs,scripts,.claude,CLAUDE-snippet.md} <repository>/
    mkdir -p <repository>/work_history && cp <this folder>/work_history/README.md <repository>/work_history/
-   chmod +x <repository>/scripts/project-status.sh <repository>/scripts/work_history.sh
+   chmod +x <repository>/scripts/project-status.sh <repository>/scripts/work_history.sh <repository>/scripts/issue-graph.sh
    ```
 
-   The skills `/issue` and `/issue-new` allow, through `allowed-tools`, only the `git`, `gh` and `scripts/` commands the workflow runs, so commits, pushes and PRs do not ask for permission. The commands of the "Run and check" setting differ per project and are not included; allow them in the repository's own permission settings if wanted. The skill's permission ends when you send the next message, so reply to a stop with the command and your reply after it: `/issue <number> <reply>` (feedback, an answer, or approval to merge), and `/issue-new publish` to register the confirmed drafts.
+   The skills `/issue` and `/issue-new` allow, through `allowed-tools`, only the `git`, `gh` and `scripts/` commands the workflow runs, so commits, pushes and PRs do not ask for permission. The commands of the "Run and check" setting differ per project and are not included; allow them in the repository's own permission settings if wanted. The skill's permission ends when you send the next message, so reply to a stop with the command and your reply after it: `/issue <number> <reply>` (feedback, an answer, or approval to merge), `/issue-new publish` to register the confirmed drafts, and `/issue-new order <reply>` to confirm or change the sub-issue order.
 
 2. **Import from `CLAUDE.md`.** Add the line `@CLAUDE-snippet.md` to the repository's `CLAUDE.md` to import the rules. Then move the "Issue workflow settings" section of `CLAUDE-snippet.md` into `CLAUDE.md` and fill the `<...>` in the table (keep the section title). The workflow documents read every per-project value from this table, so no other document needs changing. Because the rules are imported rather than pasted, `CLAUDE.md` does not need re-syncing when the template is updated. The imported snippet's lines count toward the `CLAUDE.md` size target (200 lines or fewer, counting every `@` import and every `.claude/rules/` file without `paths`; see "CLAUDE.md size" in `CLAUDE-snippet.md`).
 
@@ -168,7 +169,7 @@ Bring this template's changes into a repository where it is already installed.
 
 1. Run install step 1's copy commands again. `docs`, `scripts`, `.claude`, `CLAUDE-snippet.md` and `work_history/README.md` are replaced. `CLAUDE.md`, the issue records in `work_history/` and the mistake book (`mistakes.md`) are not touched.
 2. The copy overwrites `scripts/project-status.sh`, so fill `OWNER` and `PROJECT_NUMBER` at the top again (skip if you do not use a GitHub project). For a project whose date fields were created with the earlier Korean names (listed in [README.ko.md](README.ko.md)), rename them in the project settings on the GitHub web to `Start date`, `Target date`, `Actual start` and `Actual finish`. Without that, the script lists the fields it could not find and the fields the project has, and stops before adding the issue to the project. The same happens when a `Status` option (Todo, In Progress, Done) is missing.
-3. Check with `git diff CLAUDE-snippet.md` whether the "Issue workflow settings" table has new items. If so, add them to the table in `CLAUDE.md` and fill them. If your table still has the earlier Korean item names, rename them to the English names in the snippet (Default branch, Read first, Glossary, Unconfirmed facts, Run and check, Review server, Code rules, User-only decisions, Riskiest failure, Irreversible actions, Structure review scope, GitHub project, Milestones, Gates, Code review tools) and write `none` instead of the earlier word for none.
+3. Check with `git diff CLAUDE-snippet.md` whether the "Issue workflow settings" table has new items. If so, add them to the table in `CLAUDE.md` and fill them (for example `Diagram tool`: the tool that draws the sub-issue order at registration, or `none` for the script's own HTML). If your table still has the earlier Korean item names, rename them to the English names in the snippet (Default branch, Read first, Glossary, Unconfirmed facts, Run and check, Review server, Code rules, User-only decisions, Riskiest failure, Irreversible actions, Structure review scope, GitHub project, Milestones, Gates, Code review tools) and write `none` instead of the earlier word for none.
 4. A repository installed by pasting the snippet into `CLAUDE.md` changes once: delete the pasted rules and add the line `@CLAUDE-snippet.md`. Keep the filled settings table.
 
 ## Optional parts

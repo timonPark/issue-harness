@@ -7,7 +7,7 @@
 
 即使是同一个模型，使用这套 harness 后每次都会以相同的方式工作，所做的一切都会留下记录。
 
-- **人只在固定的地方做决定**：登记时确认子议题列表和草稿；处理时回答只有用户能决定的问题、复现缺陷、完成确认、PR 评审；结构检查时确认推荐的候选项。其余部分由 harness 继续推进。
+- **人只在固定的地方做决定**：登记时确认子议题列表、草稿和议题顺序；处理时回答只有用户能决定的问题、复现缺陷、完成确认、PR 评审；结构检查时确认推荐的候选项。其余部分由 harness 继续推进。
 - **每一步都有记录**：每个议题在 `work_history/` 中有一个文件，记录做了什么、依据和暂停的时间。中断后可以接着做。
 - **AI 的评审也要核实**：只采纳确认属实的评审意见，新增的测试要确认它确实可能失败。
 - **真实运行**：依赖外部的功能（如 AI 或外部服务）在 PR 之前真实运行并检查结果。提交 PR 供评审时，会说明界面是否变化以及如何查看。"更快"、"更小"这类数值目标，先建立测量方法，并保留用同一方法测得的前后数值。
@@ -34,10 +34,10 @@ flowchart LR
   R3 --> R4["Epic draft"] --> R5["Sub-issue drafts"] --> R5L{{"List confirmation<br/>(two or more)"}} --> R6["Draft check"]
   R6 --> R7{{"User confirmation"}}
   R7 -->|feedback to fix| R4
-  R7 -->|may register| R8["Publish"] --> R9["Add to the project"] --> R10(["Notify"])
+  R7 -->|may register| R8["Publish"] --> R9["Add to the project"] --> R10G{{"Order confirmation<br/>diagram (two or more)"}} --> R10(["Notify"])
 
   classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
-  class R5L,R7 wait
+  class R5L,R7,R10G wait
 ```
 
 ### 议题处理：`/issue <编号>`
@@ -115,7 +115,8 @@ flowchart LR
 | `work_history/README.md` | 记录文件格式、分类代码，以及错题本（`mistakes.md`）的格式 |
 | `scripts/project-status.sh` | 把状态和日期写入 GitHub 项目的脚本 |
 | `scripts/work_history.sh` | 创建记录文件并写入历史、暂停、恢复和表头单元格，并检查记录中是否有韩文的脚本 |
-| `scripts/tests/` | `work_history.sh` 的测试（`scripts/tests/work_history.test.sh`）。不必复制 |
+| `scripts/issue-graph.sh` | 把史诗的子议题及其阻塞关系连同可以一起开始的分组画成 HTML 图，供登记时确认顺序的脚本 |
+| `scripts/tests/` | `work_history.sh` 和 `issue-graph.sh` 的测试（`scripts/tests/work_history.test.sh`、`scripts/tests/issue-graph.test.sh`）。不必复制 |
 | `.claude/skills/issue/`, `.claude/skills/issue-new/`, `.claude/skills/structure/` | `/issue`、`/issue-new`、`/structure` 命令 |
 | `README.ko.md`, `README.zh.md`, `README.ja.md`, `README.la.md` | 本 README 的韩语、中文、日语和拉丁语版本。不必复制 |
 | `CLAUDE.md`, `work_history/` 中的议题记录和 `mistakes.md` | 本模板仓库自身的设置、记录和错题本。不复制 |
@@ -127,10 +128,10 @@ flowchart LR
    ```bash
    cp -R <this folder>/{docs,scripts,.claude,CLAUDE-snippet.md} <repository>/
    mkdir -p <repository>/work_history && cp <this folder>/work_history/README.md <repository>/work_history/
-   chmod +x <repository>/scripts/project-status.sh <repository>/scripts/work_history.sh
+   chmod +x <repository>/scripts/project-status.sh <repository>/scripts/work_history.sh <repository>/scripts/issue-graph.sh
    ```
 
-   技能 `/issue` 和 `/issue-new` 通过 `allowed-tools` 只允许工作流运行的 `git`、`gh` 和 `scripts/` 命令，所以提交、推送和 PR 不会请求权限。"Run and check" 设置中的命令因项目而异，没有包含在内；需要时请在仓库自己的权限设置中允许。技能的权限在你发送下一条消息时结束，所以在停下的地方，请在命令后面附上回复：`/issue <编号> <回复>`（反馈、问题的回答或合并批准），注册已确认的草稿时用 `/issue-new publish`。
+   技能 `/issue` 和 `/issue-new` 通过 `allowed-tools` 只允许工作流运行的 `git`、`gh` 和 `scripts/` 命令，所以提交、推送和 PR 不会请求权限。"Run and check" 设置中的命令因项目而异，没有包含在内；需要时请在仓库自己的权限设置中允许。技能的权限在你发送下一条消息时结束，所以在停下的地方，请在命令后面附上回复：`/issue <编号> <回复>`（反馈、问题的回答或合并批准），注册已确认的草稿时用 `/issue-new publish`，确认或修改子议题顺序时用 `/issue-new order <回复>`。
 
 2. **在 `CLAUDE.md` 中引入。** 在仓库的 `CLAUDE.md` 中加入一行 `@CLAUDE-snippet.md` 以引入规则。然后把 `CLAUDE-snippet.md` 的 "Issue workflow settings" 一节移到 `CLAUDE.md`，填写表中的 `<...>`（节标题保持不变）。工作流文档从这张表读取所有因项目而异的值，所以不必修改其他文档。由于规则是引入而不是粘贴的，更新模板时不需要重新同步 `CLAUDE.md`。引入的片段的行数也计入 `CLAUDE.md` 的篇幅目标（连同所有 `@` 引入的文件和所有没有 `paths` 的 `.claude/rules/` 文件合计不超过 200 行，见 `CLAUDE-snippet.md` 的 "CLAUDE.md size"）。
 
@@ -168,7 +169,7 @@ flowchart LR
 
 1. 再次运行安装第 1 步的复制命令。`docs`、`scripts`、`.claude`、`CLAUDE-snippet.md` 和 `work_history/README.md` 会被替换。`CLAUDE.md`、`work_history/` 中的议题记录和错题本（`mistakes.md`）不受影响。
 2. 复制会覆盖 `scripts/project-status.sh`，所以要重新填写顶部的 `OWNER` 和 `PROJECT_NUMBER`（不使用 GitHub 项目则跳过）。如果项目的日期字段是用早期的韩语名称（见 [README.ko.md](README.ko.md)）创建的，请在 GitHub 网页的项目设置中把它们分别改名为 `Start date`、`Target date`、`Actual start` 和 `Actual finish`。不改的话，脚本会列出找不到的字段和项目现有的字段，并在把议题加入项目之前停止。缺少 `Status` 选项（Todo、In Progress、Done）时也一样。
-3. 用 `git diff CLAUDE-snippet.md` 查看 "Issue workflow settings" 表是否有新条目。如有，把它们加到 `CLAUDE.md` 的表中并填写。如果你的表中仍是早期的韩语条目名，请改为片段中的英文名（Default branch, Read first, Glossary, Unconfirmed facts, Run and check, Review server, Code rules, User-only decisions, Riskiest failure, Irreversible actions, Structure review scope, GitHub project, Milestones, Gates, Code review tools），并把表示"无"的旧写法改为 `none`。
+3. 用 `git diff CLAUDE-snippet.md` 查看 "Issue workflow settings" 表是否有新条目。如有，把它们加到 `CLAUDE.md` 的表中并填写（例如 `Diagram tool`：登记时画子议题顺序的工具，直接使用脚本自带的 HTML 则写 `none`）。如果你的表中仍是早期的韩语条目名，请改为片段中的英文名（Default branch, Read first, Glossary, Unconfirmed facts, Run and check, Review server, Code rules, User-only decisions, Riskiest failure, Irreversible actions, Structure review scope, GitHub project, Milestones, Gates, Code review tools），并把表示"无"的旧写法改为 `none`。
 4. 以把片段粘贴进 `CLAUDE.md` 的方式安装的仓库，只需修改一次：删除粘贴的规则，加入一行 `@CLAUDE-snippet.md`。保留已填写的设置表。
 
 ## 可以不用的部分

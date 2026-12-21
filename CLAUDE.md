@@ -22,7 +22,7 @@ The **settings** the workflow documents mean is this table.
 | Read first | `README.md`, `CLAUDE-snippet.md`, `docs/issue-workflow/`, `work_history/README.md` |
 | Glossary | none |
 | Unconfirmed facts | none |
-| Run and check | `scripts/tests/work_history.test.sh && bash -n scripts/work_history.sh scripts/project-status.sh` |
+| Run and check | `scripts/tests/work_history.test.sh && scripts/tests/issue-graph.test.sh && bash -n scripts/work_history.sh scripts/project-status.sh scripts/issue-graph.sh` |
 | Review server | none |
 | Code rules | the "Code rules" section of this document |
 | User-only decisions | where the workflow stops, what to ask the user and what not to ask, rules to put into or take out of the template |
@@ -33,6 +33,7 @@ The **settings** the workflow documents mean is this table.
 | Milestones | none |
 | Gates | none |
 | Code review tools | Claude Code subagent |
+| Diagram tool | none |
 
 ## Code rules
 

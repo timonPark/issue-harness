@@ -49,7 +49,7 @@ Diagram: [docs/diagrams/issue-registration.md](../diagrams/issue-registration.md
 | 7 | User confirmation | Show the epic summary and the sub-issue list, and stop. If there is feedback, fix and show again | The user said it can be registered |
 | 8 | Publish | Create the epic first, then the sub-issues, blockers first | Every issue is on GitHub |
 | 9 | Add to the project | Add the epic and each sub-issue to the GitHub project with `scripts/project-status.sh <number> todo <start date> <target date>`. Skip if the "GitHub project" setting is `none` | Every issue is Todo in the project with `Start date` and `Target date` filled |
-| 10 | Notify | Give the numbers and urls of the epic and sub-issues, the project url, and the issues that can start now | The user knows which number to give next |
+| 10 | Confirm the order · notify | Give the numbers and urls of the epic and sub-issues and the project url. If the epic has two or more sub-issues, draw the order as in "Order diagram" below, give the user the file path, and stop until the user confirms the order. Then give the issues that can start now (start group 1 of the diagram) | The user confirmed the order (two or more sub-issues) and knows which number to give next |
 
 - If step 2 finds the request already implemented or the same as an open issue, do not register; say so.
 - Steps 4 and 5 are done in the same conversation, one after the other. Do not publish the epic and read it back later to cut it.
@@ -140,6 +140,17 @@ Give each sub-issue a planned start date and target date as `YYYY-MM-DD` in the 
 5. Add each created issue to the project: `scripts/project-status.sh <number> todo <start date> <target date>`
 
 Sub-issues have the same milestone as the epic. For an epic without a milestone, leave out `--milestone`. The parent relation is set as a GitHub sub-issue and blockers as GitHub issue dependencies; they are not repeated in the body.
+
+## Order diagram
+
+At step 10, before naming the issues that can start now, show the user how the published sub-issues depend on each other, so that blockers that are not needed (issues chained one after another when they could run in parallel) are found before work starts. Skip it if the epic has one sub-issue.
+
+1. Run `scripts/issue-graph.sh <epic number>`. It reads the epic's sub-issues and their blockers from GitHub and writes one HTML file: a box per sub-issue, an arrow per blocker (blockers outside the epic are marked as outside), and the start groups (issues that can start together, in order). It prints the file's path.
+2. If the "Diagram tool" setting is not `none`, draw the same data with that tool and give its path instead: the boxes, arrows and start groups are in the HTML, and as JSON in its `graph-data` script.
+3. Give the user the file path and the start groups, and stop. Do not open a browser; the user opens the file.
+4. If the user changes the order, fix the blockers with `gh issue edit <number> --add-blocked-by <number>` or `--remove-blocked-by <number>`, draw again (the same file is overwritten) and give the path again. Repeat until the user confirms.
+
+If the script reports a blocker cycle, it still writes the file with the cycle marked and exits with an error: show it, say which issues are in the cycle, and ask which blocker to remove. Issues waiting on an open issue outside the epic are in a "waiting outside" group, not a start group.
 
 ## Epic template
 

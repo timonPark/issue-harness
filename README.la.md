@@ -7,7 +7,7 @@
 
 Etiam idem modulus (model), hoc instrumento indutus, semper eodem modo laborat, et omnia quae facit in actis manent.
 
-- **Homines tantum certis locis decernunt**: in inscriptione indicem subquaestionum et adumbrationes (drafts) confirmant; in tractatione quaestionibus respondent quas solus usor (user) decernere potest, vitium (bug) iterant, perfectionem et petitionem (PR) probant; in recognitione structurae candidatos commendatos confirmant. Cetera instrumentum ipsum persequitur.
+- **Homines tantum certis locis decernunt**: in inscriptione indicem subquaestionum, adumbrationes (drafts) et ordinem quaestionum confirmant; in tractatione quaestionibus respondent quas solus usor (user) decernere potest, vitium (bug) iterant, perfectionem et petitionem (PR) probant; in recognitione structurae candidatos commendatos confirmant. Cetera instrumentum ipsum persequitur.
 - **Omnis gradus in acta refertur**: cuique quaestioni unus fasciculus (file) in `work_history/` est, ubi quid factum sit, qua ratione, et quando opus intermissum sit, accumulantur. Interruptum opus inde resumitur.
 - **Etiam recensiones machinae (AI) probantur**: monita recensionis tantum adhibentur si vera esse comprobata sunt, et probationes (tests) additae examinantur num re vera deficere possint.
 - **Res vere exercentur**: functiones quae ab externis pendent, ut machina (AI) vel servitia externa, ante petitionem (PR) vere exercentur et eventus inspiciuntur. Cum petitio probanda offertur, dicitur num aspectus (screen) mutatus sit et quomodo videri possit. Proposita numeralia, ut "celerius" vel "minus", a modo metiendi incipiunt, et valores ante et post eodem modo mensi servantur.
@@ -34,10 +34,10 @@ flowchart LR
   R3 --> R4["Epic draft"] --> R5["Sub-issue drafts"] --> R5L{{"List confirmation<br/>(two or more)"}} --> R6["Draft check"]
   R6 --> R7{{"User confirmation"}}
   R7 -->|feedback to fix| R4
-  R7 -->|may register| R8["Publish"] --> R9["Add to the project"] --> R10(["Notify"])
+  R7 -->|may register| R8["Publish"] --> R9["Add to the project"] --> R10G{{"Order confirmation<br/>diagram (two or more)"}} --> R10(["Notify"])
 
   classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
-  class R5L,R7 wait
+  class R5L,R7,R10G wait
 ```
 
 ### Tractatio quaestionum: `/issue <numerus>`
@@ -115,7 +115,8 @@ Quid quisque gradus faciat et quando perfectus sit, in [docs/issue-workflow/READ
 | `work_history/README.md` | Forma fasciculorum actorum, notae generum, et forma libri erratorum (`mistakes.md`) |
 | `scripts/project-status.sh` | Scriptum quod statum et dies in opus (project) GitHub infert |
 | `scripts/work_history.sh` | Scriptum quod fasciculos actorum creat et historiam, intermissiones, resumptiones et cellas capitis scribit, et acta litteris Coreanis inspicit |
-| `scripts/tests/` | Probationes (tests) `work_history.sh` (`scripts/tests/work_history.test.sh`). Transcribere non necesse est |
+| `scripts/issue-graph.sh` | Scriptum quod subquaestiones epicae (epic) et impedimenta (blockers) earum cum gregibus simul incipiendis in figura HTML pingit, ut ordo in inscriptione confirmetur |
+| `scripts/tests/` | Probationes (tests) `work_history.sh` et `issue-graph.sh` (`scripts/tests/work_history.test.sh`, `scripts/tests/issue-graph.test.sh`). Transcribere non necesse est |
 | `.claude/skills/issue/`, `.claude/skills/issue-new/`, `.claude/skills/structure/` | Mandata `/issue`, `/issue-new`, `/structure` |
 | `README.ko.md`, `README.zh.md`, `README.ja.md`, `README.la.md` | Hoc README Coreane, Sinice, Iaponice et Latine. Transcribere non necesse est |
 | `CLAUDE.md`, acta quaestionum et `mistakes.md` in `work_history/` | Praecepta, acta et liber erratorum ipsius huius repositorii exemplaris. Non transcribuntur |
@@ -127,10 +128,10 @@ Quid quisque gradus faciat et quando perfectus sit, in [docs/issue-workflow/READ
    ```bash
    cp -R <this folder>/{docs,scripts,.claude,CLAUDE-snippet.md} <repository>/
    mkdir -p <repository>/work_history && cp <this folder>/work_history/README.md <repository>/work_history/
-   chmod +x <repository>/scripts/project-status.sh <repository>/scripts/work_history.sh
+   chmod +x <repository>/scripts/project-status.sh <repository>/scripts/work_history.sh <repository>/scripts/issue-graph.sh
    ```
 
-   Artes (skills) `/issue` et `/issue-new` per `allowed-tools` sola mandata `git`, `gh` et `scripts/` permittunt quae ordo exsequitur, itaque commissiones, pulsus (push) et PR licentiam non rogant. Mandata optionis "Run and check" per opera differunt nec includuntur; si vis, ea in propriis licentiae optionibus repositorii permitte. Licentia artis finitur cum nuntium proximum mittis, itaque ad moram responde mandato cum responso tuo post id: `/issue <numerum> <responsum>` (sententia, responsum quaestionis, aut assensus ad coniungendum (merge)), et `/issue-new publish` ut schemata confirmata inscribantur.
+   Artes (skills) `/issue` et `/issue-new` per `allowed-tools` sola mandata `git`, `gh` et `scripts/` permittunt quae ordo exsequitur, itaque commissiones, pulsus (push) et PR licentiam non rogant. Mandata optionis "Run and check" per opera differunt nec includuntur; si vis, ea in propriis licentiae optionibus repositorii permitte. Licentia artis finitur cum nuntium proximum mittis, itaque ad moram responde mandato cum responso tuo post id: `/issue <numerum> <responsum>` (sententia, responsum quaestionis, aut assensus ad coniungendum (merge)), `/issue-new publish` ut schemata confirmata inscribantur, et `/issue-new order <responsum>` ut ordo subquaestionum confirmetur aut mutetur.
 
 2. **Ex `CLAUDE.md` importa.** In `CLAUDE.md` repositorii lineam `@CLAUDE-snippet.md` adde ut regulae importentur. Deinde sectionem "Issue workflow settings" ex `CLAUDE-snippet.md` in `CLAUDE.md` transfer et `<...>` in tabula imple (titulum sectionis serva). Documenta ordinis omnes valores per opera differentes ex hac tabula legunt, itaque alia documenta mutanda non sunt. Quia regulae importantur, non inseruntur, `CLAUDE.md` iterum componere non oportet cum exemplar renovatur. Lineae fragmenti importati in finem magnitudinis `CLAUDE.md` numerantur (200 lineae aut pauciores, omnibus importationibus `@` et omnibus fasciculis `.claude/rules/` sine `paths` simul numeratis; vide "CLAUDE.md size" in `CLAUDE-snippet.md`).
 
@@ -168,7 +169,7 @@ Mutationes huius exemplaris in repositorium iam institutum infer.
 
 1. Mandata transcriptionis gradus primi institutionis iterum exerce. `docs`, `scripts`, `.claude`, `CLAUDE-snippet.md` et `work_history/README.md` renovantur. `CLAUDE.md`, acta quaestionum in `work_history/` et liber erratorum (`mistakes.md`) non tanguntur.
 2. Transcriptio `scripts/project-status.sh` superscribit, itaque `OWNER` et `PROJECT_NUMBER` in capite iterum imple (praetermitte si opere GitHub non uteris). Si campi dierum nominibus Coreanis prioribus (vide [README.ko.md](README.ko.md)) creati sunt, eos in praeceptis operis in pagina GitHub singulos in `Start date`, `Target date`, `Actual start` et `Actual finish` renomina. Aliter scriptum campos non inventos et campos operis enumerat, et consistit antequam quaestionem in opus inferat. Idem fit si optio `Status` (Todo, In Progress, Done) deest.
-3. Per `git diff CLAUDE-snippet.md` vide num tabula "Issue workflow settings" nova capita habeat. Si habet, ea in tabulam `CLAUDE.md` adde et imple. Si tabula tua adhuc nomina capitum Coreana priora habet, ea in nomina Anglica fragmenti (snippet) muta (Default branch, Read first, Glossary, Unconfirmed facts, Run and check, Review server, Code rules, User-only decisions, Riskiest failure, Irreversible actions, Structure review scope, GitHub project, Milestones, Gates, Code review tools), et pro priore verbo Coreano quod "nihil" significabat scribe `none`.
+3. Per `git diff CLAUDE-snippet.md` vide num tabula "Issue workflow settings" nova capita habeat. Si habet, ea in tabulam `CLAUDE.md` adde et imple (exempli gratia `Diagram tool`: instrumentum quod ordinem subquaestionum in inscriptione pingit, vel `none` ut HTML ipsius scripti adhibeatur). Si tabula tua adhuc nomina capitum Coreana priora habet, ea in nomina Anglica fragmenti (snippet) muta (Default branch, Read first, Glossary, Unconfirmed facts, Run and check, Review server, Code rules, User-only decisions, Riskiest failure, Irreversible actions, Structure review scope, GitHub project, Milestones, Gates, Code review tools), et pro priore verbo Coreano quod "nihil" significabat scribe `none`.
 4. Repositorium institutum inserendo fragmentum in `CLAUDE.md` semel mutatur: regulas insertas dele et lineam `@CLAUDE-snippet.md` adde. Tabulam praeceptorum impletam serva.
 
 ## Quae omitti possunt
