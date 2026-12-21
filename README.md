@@ -5,7 +5,7 @@
 
 같은 모델이라도 이 하네스를 씌우면 매번 같은 방식으로 일하고, 한 일이 모두 기록으로 남는다.
 
-- **사람은 정해진 곳에서만 결정한다**: 등록에서는 하위 이슈 목록과 초안 확인, 처리에서는 사용자만 정할 수 있는 질문, 버그 재현, 완료 확인, PR 확인, 구조 점검에서는 추천 후보 확인. 나머지는 하네스가 이어서 진행한다.
+- **사람은 정해진 곳에서만 결정한다**: 등록에서는 하위 이슈 목록, 초안, 이슈 순서 확인, 처리에서는 사용자만 정할 수 있는 질문, 버그 재현, 완료 확인, PR 확인, 구조 점검에서는 추천 후보 확인. 나머지는 하네스가 이어서 진행한다.
 - **모든 단계가 기록된다**: 이슈마다 `work_history/` 파일 하나에 한 일, 근거, 멈춘 시간이 쌓인다. 끊겨도 이어서 한다.
 - **AI 의 리뷰도 검증한다**: 리뷰 지적은 사실인지 확인한 것만 반영하고, 더한 테스트는 실제로 실패할 수 있는지 본다.
 - **실제로 돌려 본다**: AI 나 외부 서비스처럼 바깥에 기대는 기능은 PR 전에 실제로 돌려 결과까지 본다. PR 을 확인받을 때 화면이 바뀌었는지와 어떻게 볼 수 있는지를 함께 알린다. "빠르게", "작게" 같은 수치 목표는 잴 방법부터 만들고, 같은 방법으로 잰 이전 값과 이후 값을 남긴다.
@@ -30,10 +30,10 @@ flowchart LR
   R3 --> R4["에픽 초안"] --> R5["하위 이슈 초안"] --> R5L{{"목록 확인<br/>(둘 이상일 때)"}} --> R6["초안 점검"]
   R6 --> R7{{"사용자 확인"}}
   R7 -->|고칠 의견| R4
-  R7 -->|등록해도 됨| R8["발행"] --> R9["프로젝트 등록"] --> R10(["알림"])
+  R7 -->|등록해도 됨| R8["발행"] --> R9["프로젝트 등록"] --> R10G{{"순서 확인<br/>그림 (둘 이상일 때)"}} --> R10(["알림"])
 
   classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
-  class R5L,R7 wait
+  class R5L,R7,R10G wait
 ```
 
 ### 이슈 처리: `/issue <번호>`
@@ -111,7 +111,8 @@ flowchart LR
 | `work_history/README.md` | 기록 파일 양식과 공통코드, 실수 문제집(`mistakes.md`)의 양식 |
 | `scripts/project-status.sh` | GitHub 프로젝트에 상태와 날짜를 넣는 스크립트 |
 | `scripts/work_history.sh` | 기록 파일을 만들고, 이력, 중단, 재개, 머리말 칸을 넣는 스크립트 |
-| `scripts/tests/` | `work_history.sh` 의 테스트 (`scripts/tests/work_history.test.sh`). 복사하지 않아도 된다 |
+| `scripts/issue-graph.sh` | 에픽의 하위 이슈와 막는 관계를, 함께 시작할 수 있는 묶음과 함께 HTML 그림으로 그려 등록에서 순서를 확인하게 하는 스크립트 |
+| `scripts/tests/` | `work_history.sh` 와 `issue-graph.sh` 의 테스트 (`scripts/tests/work_history.test.sh`, `scripts/tests/issue-graph.test.sh`). 복사하지 않아도 된다 |
 | `.claude/skills/issue/`, `.claude/skills/issue-new/`, `.claude/skills/structure/` | `/issue`, `/issue-new`, `/structure` 명령 |
 | `CLAUDE.md`, `work_history/` 의 이슈 기록과 `mistakes.md` | 이 템플릿 저장소 자체의 설정, 기록, 실수 문제집. 복사하지 않는다 |
 
@@ -122,7 +123,7 @@ flowchart LR
    ```bash
    cp -R <이 폴더>/{docs,scripts,.claude,CLAUDE-snippet.md} <저장소>/
    mkdir -p <저장소>/work_history && cp <이 폴더>/work_history/README.md <저장소>/work_history/
-   chmod +x <저장소>/scripts/project-status.sh <저장소>/scripts/work_history.sh
+   chmod +x <저장소>/scripts/project-status.sh <저장소>/scripts/work_history.sh <저장소>/scripts/issue-graph.sh
    ```
 
 2. **`CLAUDE.md` 에서 가져온다.** 저장소의 `CLAUDE.md` 에 `@CLAUDE-snippet.md` 한 줄을 넣어 규칙을 가져온다. 그리고 `CLAUDE-snippet.md` 의 "이슈 워크플로우 설정" 절을 `CLAUDE.md` 로 옮겨 표의 `<...>` 를 채운다 (절 제목은 그대로 둔다). 워크플로우 문서는 프로젝트마다 다른 값을 모두 이 표에서 읽으므로, 다른 문서는 고치지 않아도 된다. 규칙을 붙여 넣지 않고 가져오므로, 템플릿을 업데이트할 때 `CLAUDE.md` 를 다시 맞추지 않아도 된다. 가져온 스니펫의 줄 수도 `CLAUDE.md` 분량 목표(`@` 로 가져오는 것과 `paths` 가 없는 `.claude/rules/` 파일을 모두 합쳐 200줄 이하. `CLAUDE-snippet.md` 의 "CLAUDE.md 분량" 참고)에 들어간다.
@@ -130,7 +131,7 @@ flowchart LR
    ```markdown
    @CLAUDE-snippet.md
 
-   `/issue` 와 `/issue-new` 스킬은 `allowed-tools` 로 워크플로우가 실행하는 `git`, `gh`, `scripts/` 명령만 허용하므로, 커밋, 푸시, PR 에서 권한을 묻지 않는다. "실행과 검사" 설정의 명령은 프로젝트마다 달라 들어 있지 않으니, 원하면 저장소 자체의 권한 설정에서 허용한다. 스킬의 권한은 다음 메시지를 보내면 끝나므로, 멈춘 곳에는 명령 뒤에 답을 붙여 답한다: `/issue <번호> <답>` (피드백, 질문의 답, merge 승인), 확인한 초안을 등록할 때는 `/issue-new publish`.
+   `/issue` 와 `/issue-new` 스킬은 `allowed-tools` 로 워크플로우가 실행하는 `git`, `gh`, `scripts/` 명령만 허용하므로, 커밋, 푸시, PR 에서 권한을 묻지 않는다. "실행과 검사" 설정의 명령은 프로젝트마다 달라 들어 있지 않으니, 원하면 저장소 자체의 권한 설정에서 허용한다. 스킬의 권한은 다음 메시지를 보내면 끝나므로, 멈춘 곳에는 명령 뒤에 답을 붙여 답한다: `/issue <번호> <답>` (피드백, 질문의 답, merge 승인), 확인한 초안을 등록할 때는 `/issue-new publish`, 하위 이슈 순서를 확인하거나 바꿀 때는 `/issue-new order <답>`.
 
    ### 이슈 워크플로우 설정
 
@@ -163,7 +164,7 @@ flowchart LR
 
 1. 설치 1단계의 복사 명령을 다시 돌린다. `docs`, `scripts`, `.claude`, `CLAUDE-snippet.md`, `work_history/README.md` 가 새것으로 바뀐다. `CLAUDE.md` 와 `work_history/` 의 이슈 기록, 실수 문제집(`mistakes.md`)은 건드리지 않는다.
 2. 복사가 `scripts/project-status.sh` 를 덮어쓰므로, 맨 위의 `OWNER` 와 `PROJECT_NUMBER` 를 다시 채운다 (GitHub 프로젝트를 쓰지 않으면 건너뛴다).
-3. `git diff CLAUDE-snippet.md` 로 "이슈 워크플로우 설정" 표에 새 항목이 생겼는지 본다. 생겼으면 `CLAUDE.md` 의 표에 그 항목을 더해 채운다.
+3. `git diff CLAUDE-snippet.md` 로 "이슈 워크플로우 설정" 표에 새 항목이 생겼는지 본다. 생겼으면 `CLAUDE.md` 의 표에 그 항목을 더해 채운다 (예: "그림 도구": 등록에서 하위 이슈 순서를 그리는 도구, 스크립트의 HTML 을 그대로 쓰면 `없음`).
 4. `CLAUDE.md` 에 스니펫을 붙여 넣어 설치한 저장소는 한 번만 바꾼다: 붙여 넣은 규칙을 지우고 `@CLAUDE-snippet.md` 한 줄을 넣는다. 채운 설정 표는 남긴다.
 
 ## 쓰지 않아도 되는 것

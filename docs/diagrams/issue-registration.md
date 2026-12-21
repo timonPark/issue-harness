@@ -24,10 +24,15 @@ flowchart TD
   R6 --> R7{{"7. 사용자 확인 대기"}}
   R7 -->|고칠 의견| R4
   R7 -->|등록해도 됨| R8["8. 발행<br/>에픽 → 막는 이슈부터 하위 이슈"]
-  R8 --> R9["9. 프로젝트 등록 (todo)"] --> R10(["10. 알림<br/>번호 · 주소 · 바로 시작할 이슈"])
+  R8 --> R9["9. 프로젝트 등록 (todo)"] --> R10A["10. 번호 · 주소"]
+  R10A -. "하위 이슈가 둘 이상" .-> R10G["순서 그림<br/>scripts/issue-graph.sh · 그림 도구"]
+  R10G --> ORDER{{"순서 확인 대기<br/>상자 · 막는 관계 화살표 · 시작 묶음"}}
+  ORDER -->|순서 바뀜: 막는 관계 고침| R10G
+  ORDER -->|순서 확인| R10(["알림<br/>바로 시작할 이슈"])
+  R10A -->|하위 이슈가 하나| R10
 
   classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
-  class ASK,LIST,R7 wait
+  class ASK,LIST,R7,ORDER wait
 ```
 
 ## 에픽과 하위 이슈
