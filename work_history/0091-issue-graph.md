@@ -7,12 +7,13 @@
 | Category | FEAT |
 | Started | 2026-12-21 14:27 |
 | Finished | |
-| PR | |
+| PR | https://github.com/timonPark/issue-harness/pull/92 |
 
 ## Pauses
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
+| 2026-12-21 14:43 | after 3. Waiting for PR review (main #92, ko #93) | |
 
 ## History
 
