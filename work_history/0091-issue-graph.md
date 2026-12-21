@@ -107,3 +107,10 @@ Run against real GitHub with the real gh (output files in the session scratchpad
 - Output from brainstorming: `scripts/issue-graph.sh <epic number> [output file]` exists.
 - Grading (workflow documents changed: registration step 10, the /issue-new skill): none. No mistake book entry is about registration step 10 or the order of sub-issues; entry 1 (diagrams not updated) and 15 (allowed-tools listed from backticked commands only) concern how changes are made, and this issue changes no rule about them.
 - ko PR not yet made: it follows this PR as the issue asks.
+
+### 2026-12-21 14:43 after 2. Commit · push · PR
+
+- PR (main): https://github.com/timonPark/issue-harness/pull/92
+- PR (ko): https://github.com/timonPark/issue-harness/pull/93, from origin/ko as issue/91-issue-graph-ko in worktree ../issue-workflow-91-issue-graph-ko. The script's comments, messages and page text, the test names, registration step 10 and its new section, the diagram, the snippet (the new setting row), CLAUDE.md (the setting set to none in Korean, Run and check), README.md and the skill, all in Korean.
+- Run now on ko: `scripts/tests/work_history.test.sh` → 20 passed, 0 failed; `scripts/tests/issue-graph.test.sh` → 50 passed, 0 failed; `bash -n` on the three scripts → exit 0; real run on epic #6 → Korean page, #3 marked outside, arrow #3→#9 (closed).
+- The first try of this entry quoted the Korean names and was refused by the script's Hangul check; nothing was written then. The PR cell and the pause row were committed before this entry (commit "docs: #91 PR urls and review pause").
