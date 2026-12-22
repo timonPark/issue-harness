@@ -119,10 +119,10 @@ flowchart LR
 | `docs/issue-workflow/structure-review.md` | 结构检查顺序、寻找候选项的标准、报告模板 |
 | `docs/diagrams/` | 处理、登记、结构检查的流程图（Mermaid，GitHub 和大多数 Markdown 编辑器都能渲染） |
 | `work_history/README.md` | 记录文件格式、分类代码，以及错题本（`mistakes.md`）的格式 |
-| `scripts/project-status.sh` | 把状态和日期写入 GitHub 项目的脚本 |
+| `scripts/project-status.sh` | 把状态和日期写入 GitHub 项目的脚本。项目从 `CLAUDE.md` 的 "GitHub project" 设置中读取 |
 | `scripts/work_history.sh` | 创建记录文件并写入历史、暂停、恢复和表头单元格，并检查记录中是否有韩文的脚本 |
 | `scripts/issue-graph.sh` | 把史诗的子议题及其阻塞关系连同可以一起开始的分组画成 HTML 图，供登记时确认顺序的脚本 |
-| `scripts/tests/` | `work_history.sh` 和 `issue-graph.sh` 的测试（`scripts/tests/work_history.test.sh`、`scripts/tests/issue-graph.test.sh`）。不必复制 |
+| `scripts/tests/` | `work_history.sh`、`issue-graph.sh` 和 `project-status.sh` 的测试（`scripts/tests/work_history.test.sh`、`scripts/tests/issue-graph.test.sh`、`scripts/tests/project-status.test.sh`）。不必复制 |
 | `.claude/skills/issue/`, `.claude/skills/issue-new/`, `.claude/skills/structure/` | `/issue`、`/issue-new`、`/structure` 命令 |
 | `README.ko.md`, `README.zh.md`, `README.ja.md`, `README.la.md` | 本 README 的韩语、中文、日语和拉丁语版本。不必复制 |
 | `CLAUDE.md`, `work_history/` 中的议题记录和 `mistakes.md` | 本模板仓库自身的设置、记录和错题本。不复制 |
@@ -165,7 +165,7 @@ flowchart LR
    gh project link <project number> --owner <owner> --repo <owner>/<repository>
    ```
 
-   然后填写 `scripts/project-status.sh` 顶部的 `OWNER` 和 `PROJECT_NUMBER`。看板（按状态分组）、WBS（路线图视图：`Start date` · `Target date`）和仪表盘（洞察）视图在 GitHub 网页上添加。
+   然后把项目的网址写入 `CLAUDE.md` 的 "GitHub project" 设置：`https://github.com/users/<owner>/projects/<number>`，组织的项目则为 `https://github.com/orgs/<owner>/projects/<number>`。`scripts/project-status.sh` 从这里读取项目：使用仓库根目录的 `CLAUDE.md` 中（不读取它引入的文件）第一个含有项目网址的 "GitHub project" 行，所以项目不写在别处。没有这样的行时（设置为 `none` 时也一样），脚本会在调用 GitHub 之前以退出码 2 停止，并说明该设置应填写什么。看板（按状态分组）、WBS（路线图视图：`Start date` · `Target date`）和仪表盘（洞察）视图在 GitHub 网页上添加。
 
 4. **确认。** 对任意一个议题运行 `scripts/project-status.sh <number> todo 2026-01-01 2026-01-02`，看它是否进入项目。
 
@@ -174,7 +174,7 @@ flowchart LR
 把本模板的变更带入已经安装过的仓库。
 
 1. 再次运行安装第 1 步的复制命令。`docs`、`scripts`、`.claude`、`CLAUDE-snippet.md` 和 `work_history/README.md` 会被替换。`CLAUDE.md`、`work_history/` 中的议题记录和错题本（`mistakes.md`）不受影响。
-2. 复制会覆盖 `scripts/project-status.sh`，所以要重新填写顶部的 `OWNER` 和 `PROJECT_NUMBER`（不使用 GitHub 项目则跳过）。如果项目的日期字段是用早期的韩语名称（见 [README.ko.md](README.ko.md)）创建的，请在 GitHub 网页的项目设置中把它们分别改名为 `Start date`、`Target date`、`Actual start` 和 `Actual finish`。不改的话，脚本会列出找不到的字段和项目现有的字段，并在把议题加入项目之前停止。缺少 `Status` 选项（Todo、In Progress、Done）时也一样。
+2. 更新之后，关于 GitHub 项目不需要再填写任何内容：`scripts/project-status.sh` 顶部不再有需要填写的值，脚本按安装第 3 步所述从 "GitHub project" 设置读取项目。在所有者和编号还填写在那里的时期安装的仓库，请确认一次该设置中写的是项目的网址；如果写的是别的内容，就把网址写进去。不使用 GitHub 项目则跳过这一步。如果项目的日期字段是用早期的韩语名称（见 [README.ko.md](README.ko.md)）创建的，请在 GitHub 网页的项目设置中把它们分别改名为 `Start date`、`Target date`、`Actual start` 和 `Actual finish`。不改的话，脚本会列出找不到的字段和项目现有的字段，并在把议题加入项目之前停止。缺少 `Status` 选项（Todo、In Progress、Done）时也一样。
 3. 用 `git diff CLAUDE-snippet.md` 查看 "Issue workflow settings" 表是否有新条目。如有，把它们加到 `CLAUDE.md` 的表中并填写（例如 `Worktree setup`：准备新 worktree 的命令，缺少该条目时按 `none` 处理；`Decision records`：存放决策记录的文件夹，缺少该条目时按 `none` 处理；`Diagram tool`：登记时画子议题顺序的工具，直接使用脚本自带的 HTML 则写 `none`）。如果你的表中仍是早期的韩语条目名，请改为片段中的英文名（Default branch, Read first, Glossary, Unconfirmed facts, Run and check, Review server, Code rules, User-only decisions, Riskiest failure, Irreversible actions, Structure review scope, GitHub project, Milestones, Gates, Code review tools），并把表示"无"的旧写法改为 `none`。
 4. 以把片段粘贴进 `CLAUDE.md` 的方式安装的仓库，只需修改一次：删除粘贴的规则，加入一行 `@CLAUDE-snippet.md`。保留已填写的设置表。
 

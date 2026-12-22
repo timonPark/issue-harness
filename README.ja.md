@@ -119,10 +119,10 @@ flowchart LR
 | `docs/issue-workflow/structure-review.md` | 構造点検の順序、候補を探す基準、報告書のひな形 |
 | `docs/diagrams/` | 処理、登録、構造点検の流れ図（Mermaid。GitHub と多くの Markdown エディタで描画される） |
 | `work_history/README.md` | 記録ファイルの形式、カテゴリコード、間違い帳（`mistakes.md`）の形式 |
-| `scripts/project-status.sh` | GitHub プロジェクトに状態と日付を入れるスクリプト |
+| `scripts/project-status.sh` | GitHub プロジェクトに状態と日付を入れるスクリプト。プロジェクトは `CLAUDE.md` の設定 "GitHub project" から読む |
 | `scripts/work_history.sh` | 記録ファイルを作り、履歴、中断、再開、ヘッダの欄を書き込み、記録にハングルがないか検査するスクリプト |
 | `scripts/issue-graph.sh` | エピックのサブ Issue とブロック関係を、一緒に始められるグループとともに HTML の図に描き、登録で順序を確認させるスクリプト |
-| `scripts/tests/` | `work_history.sh` と `issue-graph.sh` のテスト（`scripts/tests/work_history.test.sh`、`scripts/tests/issue-graph.test.sh`）。コピーしなくてよい |
+| `scripts/tests/` | `work_history.sh`、`issue-graph.sh`、`project-status.sh` のテスト（`scripts/tests/work_history.test.sh`、`scripts/tests/issue-graph.test.sh`、`scripts/tests/project-status.test.sh`）。コピーしなくてよい |
 | `.claude/skills/issue/`, `.claude/skills/issue-new/`, `.claude/skills/structure/` | `/issue`、`/issue-new`、`/structure` コマンド |
 | `README.ko.md`, `README.zh.md`, `README.ja.md`, `README.la.md` | この README の韓国語、中国語、日本語、ラテン語版。コピーしなくてよい |
 | `CLAUDE.md`、`work_history/` の Issue 記録と `mistakes.md` | このテンプレートリポジトリ自身の設定、記録、間違い帳。コピーしない |
@@ -165,7 +165,7 @@ flowchart LR
    gh project link <project number> --owner <owner> --repo <owner>/<repository>
    ```
 
-   次に `scripts/project-status.sh` の先頭の `OWNER` と `PROJECT_NUMBER` を埋める。カンバン（状態でグループ化）、WBS（ロードマップ表示：`Start date` · `Target date`）、ダッシュボード（インサイト）の画面は GitHub の Web でビューを追加して作る。
+   次に `CLAUDE.md` の設定 "GitHub project" にプロジェクトの URL を書く：`https://github.com/users/<owner>/projects/<number>`、組織のプロジェクトなら `https://github.com/orgs/<owner>/projects/<number>`。`scripts/project-status.sh` はプロジェクトをここから読む：リポジトリのルートにある `CLAUDE.md`（`CLAUDE.md` が取り込むファイルは読まない）の、プロジェクトの URL がある最初の "GitHub project" 行を使う。だからプロジェクトはほかの場所には書かない。そういう行がなければ、設定が `none` のときも、スクリプトは GitHub を呼ぶ前に終了コード 2 で止まり、設定に何を書くかを知らせる。カンバン（状態でグループ化）、WBS（ロードマップ表示：`Start date` · `Target date`）、ダッシュボード（インサイト）の画面は GitHub の Web でビューを追加して作る。
 
 4. **確認する。** 任意の Issue で `scripts/project-status.sh <number> todo 2026-01-01 2026-01-02` を実行し、プロジェクトに入るか確かめる。
 
@@ -174,7 +174,7 @@ flowchart LR
 すでにインストールしたリポジトリにこのテンプレートの変更を取り込む。
 
 1. インストール手順 1 のコピーコマンドをもう一度実行する。`docs`、`scripts`、`.claude`、`CLAUDE-snippet.md`、`work_history/README.md` が新しくなる。`CLAUDE.md`、`work_history/` の Issue 記録、間違い帳（`mistakes.md`）には触れない。
-2. コピーで `scripts/project-status.sh` が上書きされるので、先頭の `OWNER` と `PROJECT_NUMBER` をもう一度埋める（GitHub プロジェクトを使わないなら飛ばす）。日付フィールドを以前の韓国語の名前（[README.ko.md](README.ko.md) を参照）で作ったプロジェクトは、GitHub の Web のプロジェクト設定で、それぞれ `Start date`、`Target date`、`Actual start`、`Actual finish` に名前を変える。変えないと、スクリプトは見つからなかったフィールドとプロジェクトのフィールド一覧を知らせ、Issue をプロジェクトに入れる前に止まる。`Status` の選択肢（Todo、In Progress、Done）がないときも同じ。
+2. 更新のあとに GitHub プロジェクトについて埋め直すものはない：`scripts/project-status.sh` の先頭に埋める値はなくなり、スクリプトはインストール手順 3 のとおり設定 "GitHub project" からプロジェクトを読む。所有者と番号をそこに埋めていた頃にインストールしたリポジトリは、設定にプロジェクトの URL が書かれているかを一度確かめ、ほかのものが書かれていれば URL を書く。GitHub プロジェクトを使わないならこの手順を飛ばす。日付フィールドを以前の韓国語の名前（[README.ko.md](README.ko.md) を参照）で作ったプロジェクトは、GitHub の Web のプロジェクト設定で、それぞれ `Start date`、`Target date`、`Actual start`、`Actual finish` に名前を変える。変えないと、スクリプトは見つからなかったフィールドとプロジェクトのフィールド一覧を知らせ、Issue をプロジェクトに入れる前に止まる。`Status` の選択肢（Todo、In Progress、Done）がないときも同じ。
 3. `git diff CLAUDE-snippet.md` で "Issue workflow settings" 表に新しい項目ができたか確認する。できていれば `CLAUDE.md` の表にその項目を足して埋める（例：`Worktree setup`：新しい worktree を準備するコマンド。項目がなければ `none` として読む。`Decision records`：決定記録を置くフォルダー。項目がなければ `none` として読む。`Diagram tool`：登録でサブ Issue の順序を描くツール。スクリプト自身の HTML を使うなら `none`）。表にまだ以前の韓国語の項目名があれば、スニペットの英語名（Default branch, Read first, Glossary, Unconfirmed facts, Run and check, Review server, Code rules, User-only decisions, Riskiest failure, Irreversible actions, Structure review scope, GitHub project, Milestones, Gates, Code review tools）に変え、「なし」を表す以前の書き方は `none` にする。
 4. スニペットを `CLAUDE.md` に貼り付けてインストールしたリポジトリは、一度だけ変更する：貼り付けたルールを消し、`@CLAUDE-snippet.md` の一行を入れる。埋めた設定表は残す。
 
