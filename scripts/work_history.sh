@@ -11,6 +11,7 @@
 # section, header cells are filled only when empty, and earlier history is never changed.
 # Records are in English: text containing Hangul is refused and nothing is changed. check scans
 # whole files (records and the mistake book edited by hand) with the same test and changes nothing.
+# Each step gets its own entry: append refuses a title that names more than one step ("before 1-5.").
 # Uses only bash, awk and date, so it runs whatever the repository's language.
 # The record folder can be changed with WORK_HISTORY_DIR (for tests).
 set -euo pipefail
@@ -37,6 +38,22 @@ reject_hangul() {
   local hit
   hit=$(first_hangul <<<"$2")
   [[ -z "$hit" ]] || fail "The record must be in English. Hangul in the $1: ${hit#*$'\t'}"
+}
+
+# Two step numbers joined in a title: a part name and a number, one or more joiners, and another
+# number with or without its own part name ("before 1-5", "DOCS 1 · after 1"). Lowercase, matched
+# byte by byte as above; \342\200\223 is the en dash and \302\267 the middle dot.
+STEP_PART='(before|after|feat|fix|refactor|data|docs|chore|research)[ \t]+'
+STEP_JOINER='(-|\342\200\223|~|,|\302\267|&|/|and|to)[ \t]*'
+JOINED_STEPS="(^|[^a-z])${STEP_PART}[0-9][0-9]?[ \t]*(${STEP_JOINER})+(${STEP_PART})?[0-9][0-9]?([^0-9a-z]|\$)"
+
+# Fail when the entry title names more than one step. Only the part before the first full stop is
+# read (the whole title if it has none), so numbers in the step name or after it are accepted.
+reject_joined_steps() {
+  TITLE="$1" LC_ALL=C awk -v re="$JOINED_STEPS" '
+    BEGIN { head = tolower(ENVIRON["TITLE"]); sub(/[.].*/, "", head); exit (head ~ re) }' \
+    || fail "The title names more than one step: $1
+Each step gets its own entry, added when that step ends."
 }
 
 # Check whole files for Hangul without changing them. For each file with Hangul, print
@@ -112,6 +129,7 @@ append_entry() {
   local file="$1" body
   body=$(if [[ "$3" == "-" ]]; then cat; else cat -- "$3"; fi) || fail "Cannot read the body file: $3"
   reject_hangul "step name" "$2"
+  reject_joined_steps "$2"
   reject_hangul "body" "$body"
   TITLE="$2" NOW="$(now_text)" BODY="$body" rewrite "$file" '
     { lines[NR] = $0 }

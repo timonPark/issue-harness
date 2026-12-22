@@ -180,6 +180,55 @@ check "text with → · — ≤ and no Hangul is accepted" \
 "$SCRIPT" append 7 "Neighbours" - <<<"日 あ ㄅ ㆐ ｱ"
 check "CJK, kana and bopomofo next to the Hangul ranges are accepted" '[[ "$(tail -1 "$RECORD")" == "日 あ ㄅ ㆐ ｱ" ]]'
 
+# One entry per step: append refuses each title, prints it with the reason, and leaves the record unchanged.
+joined_steps_fail() {
+  local title out
+  for title in "$@"; do
+    reset_record
+    if out=$("$SCRIPT" append 7 "$title" - <<<"Body." 2>&1) || [[ "$out" != *"$title"* || "$out" != *"its own entry"* ]] \
+      || [[ "$(cat "$RECORD")" != "$ORIGINAL" ]]; then
+      echo "  not refused as expected: $title" >&2
+      return 1
+    fi
+  done
+}
+# append accepts each title: the entry is at the end of the record.
+titles_pass() {
+  local title
+  for title in "$@"; do
+    reset_record
+    if ! "$SCRIPT" append 7 "$title" - <<<"Body." || [[ "$(tail -3 "$RECORD")" != "### $TODAY "*" $title"$'\n\nBody.' ]]; then
+      echo "  not accepted: $title" >&2
+      return 1
+    fi
+  done
+}
+
+check "append rejects a range of steps joined by -" 'joined_steps_fail "before 1-5. Receive and read"'
+check "append rejects a range of steps joined by an en dash" 'joined_steps_fail "before 7–9. Category, past records, plan"'
+check "append rejects a range of steps joined by ~" 'joined_steps_fail "before 7~9. Category, past records, plan"'
+check "append rejects steps joined by a comma" 'joined_steps_fail "before 7, 8. Category, past records"'
+check "append rejects steps joined by and" 'joined_steps_fail "before 7 and 8. Category, past records"'
+check "append rejects steps joined by a middle dot, each with its part" 'joined_steps_fail "DOCS 1 · after 1. Write the documents · checks"'
+check "append rejects a range of steps in a title without a full stop" 'joined_steps_fail "before 1-5 Receive"'
+check "append rejects steps joined by &, / and to" \
+  'joined_steps_fail "before 7 & 8. Category" "before 7/8. Category" "before 7 to 9. Category"'
+check "append rejects joined steps with two digits, other spacing, other case and a list" \
+  'joined_steps_fail "before 9-10. Plan" "after 3 - 4. Review" "After 3-4. Review" "before 7, 8, and 9. Plan" "FEAT 5 and FEAT 6. Verify, apply"'
+check "append accepts a title with one step number" \
+  'titles_pass "before 6. Brainstorming" "DOCS 1. Write the documents" "after 2. Commit · push · PR"'
+check "append accepts a title without a step number" \
+  'titles_pass "Correction" "Correction of 2026-12-22" "Notes after 2026-12-22" "Merge conflicts with #12, #13"'
+check "append accepts one step number joined to a longer number" 'titles_pass "after 2 - 2026-12-22 retry"'
+check "append accepts hyphens and numbers after the first full stop" \
+  'titles_pass "after 6. Final record (correction)" "after 2. Commit · push · PR - retry 2-3" "after 1. Tests of before 7-9"'
+reset_record
+printf '\n### 2026-12-09 12:00 before 7-9. Category, past records, plan\n\nOld.\n' >>"$RECORD"
+OLD_TITLE_TEXT=$(cat "$RECORD")
+"$SCRIPT" append 7 "after 1. Tests and checks pass" - <<<"Body."
+check "append adds to a record that already has an entry for several steps" \
+  '[[ "$(cat "$RECORD")" == "$OLD_TITLE_TEXT"$'"'"'\n\n### '"'"'"$TODAY "*" after 1. Tests and checks pass"$'"'"'\n\nBody.'"'"' ]]'
+
 # check: scans whole files, needs no record number, and never changes a file.
 CLEAN="$WORK_HISTORY_DIR/clean.md"
 DIRTY="$WORK_HISTORY_DIR/dirty.md"
