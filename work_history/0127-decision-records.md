@@ -13,6 +13,7 @@
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
+| 2026-12-22 16:22 | after 3. Waiting for PR review of #149 (main) and #150 (ko) | 2026-12-22 16:25 |
 
 ## History
 
@@ -129,3 +130,7 @@ The cold read gave seven points, not nine: six valid and applied, one not valid 
 
 - main: https://github.com/timonPark/issue-harness/pull/149 (commit b41afac).
 - ko: https://github.com/timonPark/issue-harness/pull/150, from `origin/ko` as `issue/127-decision-records-ko` in worktree `../issue-workflow-127-decision-records-ko` (commit 47f1e0f). The same change in Korean; this branch has one README. On ko: 35 and 50 tests passed, 0 failed, no skipped tests; `bash -n` exit 0 for the three scripts; Mermaid parse 6 diagrams, 0 failed; 116 lines together.
+
+### 2026-12-22 16:25 after 3. PR review
+
+Told the user both pull request urls, what was decided on the implementation side and what was not checked, and stopped. No screen change. The user's reply in the conversation approved the merge of both.
