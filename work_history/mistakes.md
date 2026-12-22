@@ -279,3 +279,19 @@
 - What should have been done: one entry per step with the step's name exactly as in the workflow documents, each added when that step ends
 - Source: 0124-commit-registration-docs.md before 1-5, after 5
 - Rule that prevents it: work_history/README.md "History entry titles use the part and step names exactly", docs/issue-workflow/README.md "Rules for the whole workflow" → "Record"
+
+## 35. Left out registration's fresh-eyes check when told to proceed at once
+
+- Situation: registering #137 and #138 after the user said to register the proposal and proceed at once
+- What was done: published the drafts without the fresh-eyes check of step 6, and wrote in the epic that it was not run
+- What should have been done: skip only the stop for the user confirmation, which the user had waived, and run the check, which needs no one's answer
+- Source: 0138-message-language.md after 5
+- Rule that prevents it: docs/issue-workflow/registration.md step 6 and "Fresh eyes"
+
+## 36. Started the cold read before all "Run and check" commands had passed
+
+- Situation: #138 after 1
+- What was done: started the cold read subagent in the same turn as the first test script, before the second test script and the syntax checks had run
+- What should have been done: run every command of the "Run and check" setting first, then start the cold read
+- Source: 0138-message-language.md after 1, after 5
+- Rule that prevents it: docs/issue-workflow/README.md "Cold read" ("after the commands pass")

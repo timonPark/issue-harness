@@ -6,7 +6,7 @@
 | Branch | issue/138-message-language |
 | Category | DOCS |
 | Started | 2026-12-22 15:40 |
-| Finished | |
+| Finished | 2026-12-22 15:47 |
 | PR | https://github.com/timonPark/issue-harness/pull/139 |
 
 ## Pauses
@@ -100,3 +100,21 @@ Told the user the pull request url and stopped. No screen change. Not checked: w
 ### 2026-12-22 15:46 after 4. More work or merge
 
 The pull request was OPEN with no reviews and no comments on GitHub. The user's reply in the conversation approved the merge.
+
+### 2026-12-22 15:47 after 4. More work or merge
+
+After the push of the approval record the pull request read UNKNOWN, then MERGEABLE. Merged with squash; `gh pr view --json state`: MERGED.
+
+### 2026-12-22 15:47 after 5. Retrospective
+
+Proposals: none.
+
+Not raised:
+- Registration of this issue did not run the fresh-eyes check: my mistake; registration.md step 6 asks for it, and the user's "proceed at once" removed the confirmation stop, not the check. Written in the epic's "Notes". Mistake book entry 35.
+- The cold read was started before the last "Run and check" command had passed: my mistake; "Cold read" says after the commands pass. The commands passed and were run again after its point was applied. Mistake book entry 36.
+
+Mistake book: added entries 35 and 36.
+
+### 2026-12-22 15:47 after 6. Final record
+
+Result: messages to the user follow a language the user asks for, for the rest of the conversation or until the user says otherwise; issues, PRs, commit messages and records stay English. Changed in `CLAUDE-snippet.md` "Language" and the "Language" bullet of `docs/issue-workflow/README.md` (#139). The Korean edition has no language rule and is unchanged.
