@@ -147,3 +147,7 @@ Mistake book: added entries 30, 31 and 32.
 ### 2026-12-22 15:35 after 6. Final record
 
 Result: registration writes its document changes in a worktree of the remote default branch (`../<repository folder name>-registration`, local branch `registration/doc-changes`), shows them at step 7, and "Publish" commits and pushes them to the default branch in the new step "Commit the document changes" before any label or issue is created. The `/issue-new` skill allows the step's fourteen `git` commands; the push is one exact text without a wildcard. Applied on main (#133) and ko (#134).
+
+### 2026-12-22 15:36 after 6. Final record (correction)
+
+The push of the final record was refused twice because the default branch moved: first by the merge of #132, then by its final record, which added mistake book entries 30 and 31. Brought in with `git pull --rebase origin main`; the conflict in the mistake book was resolved by keeping both, and this issue's entries, not yet on the default branch, were renumbered: 30 → 32, 31 → 33, 32 → 34. Where after 5 above says entries 30, 31 and 32, read 32, 33 and 34.
