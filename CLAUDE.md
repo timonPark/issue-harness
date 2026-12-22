@@ -25,6 +25,7 @@ The **settings** the workflow documents mean is this table.
 | Default branch | `main` |
 | Read first | `README.md`, `CLAUDE-snippet.md`, `docs/issue-workflow/`, `work_history/README.md` |
 | Glossary | none |
+| Decision records | none |
 | Unconfirmed facts | none |
 | Worktree setup | none |
 | Run and check | `scripts/tests/work_history.test.sh && scripts/tests/issue-graph.test.sh && bash -n scripts/work_history.sh && bash -n scripts/project-status.sh && bash -n scripts/issue-graph.sh` |
