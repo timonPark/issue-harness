@@ -61,9 +61,17 @@ When the last issue of a milestone is closed, the structure review runs too. Its
 
 ```mermaid
 flowchart LR
-  CALL(["/issue number"]) --> HAS{"Is there a record file<br/>in work_history?"}
-  HAS -->|no| NEW["From before 1"]
-  HAS -->|yes| RESUME["Write the resume time in the pauses table<br/>and continue after the last history entry"]
+  CALL(["/issue number"]) --> TREE{"1. Does a worktree of this issue<br/>have the record?"}
+  TREE -->|yes| RESUME["Write the resume time in the pauses table<br/>and continue after the last history entry"]
+  TREE -->|no| MERGED{"2. Is the record in<br/>origin's default branch?"}
+  MERGED -->|"yes, Finished filled"| DONE(["Say it is already processed<br/>do what is left of after 7–9"])
+  MERGED -->|"yes, Finished empty"| MISSING(["Say the worktree is missing"])
+  MERGED -->|no| BRANCH{"3. Is there an issue or explore branch<br/>of this issue?"}
+  BRANCH -->|"record on it, worktree exists"| SWITCH["Switch to it in the worktree"] --> RESUME
+  BRANCH -->|"no worktree"| MISSING
+  BRANCH -->|"no branch, or no record on it"| NONE{"4. Is there a worktree?"}
+  NONE -->|yes| SETUP["From before 4"]
+  NONE -->|no| NEW["From before 1"]
 ```
 
 ## Code review (FEAT · FIX · REFACTOR)

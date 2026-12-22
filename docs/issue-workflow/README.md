@@ -17,7 +17,11 @@ In this document, **settings** means the "Issue workflow settings" table in `CLA
   - The completion check of `DATA` and `RESEARCH`, and of `CHORE` when the user did something themselves
   - after: PR review
 - **When stopping**: write the pause time and reason in the record's pauses table, and tell the user in one line what you are waiting for. When called again, write the resume time and continue from the step where you stopped.
-- **Continuing**: if the issue's worktree already exists (`git worktree list`), go into it; if the issue already has a record file there, do not start over. Continue from the step after the file's last history entry.
+- **Continuing**: before starting an issue, look for earlier work and do not start over when there is any. First run `git fetch origin`, read the issue again (before 2), and remember the original folder: the folder the call came from, or the first one in `git worktree list` when the call came from inside the issue's worktree. Then go through this order and stop at the first that applies.
+  1. **A worktree with the record**: look in `git worktree list` for folders named `<repository folder name>-<number>-...` with this issue's number, by folder name and not by branch (during an exploration the branch is another one, and after the merge the worktree is detached). If one has the issue's record file, go into it and continue from the step after the record's last history entry.
+  2. **The record in `origin/<default branch>`**: look with `git ls-tree --name-only origin/<default branch> work_history/` and `git show origin/<default branch>:<record file>`, not in the original folder's files, which may be old. If its "Finished" cell is filled, say that the issue is already processed, do only what is left of after 7–9 (the issue still open, a worktree or work branch left), and stop. If not, say that the worktree is missing and stop.
+  3. **A branch of the issue**: look in `git branch -a` for `issue/<number>-...` and `explore/<number>-...`, and for the record on them in the same way as in 2. If a branch has the record and the issue's worktree exists, switch to that branch in the worktree and continue as in 1. If there is a branch but no worktree, say that the worktree is missing, name the branch, and stop.
+  4. **No record anywhere**: with a worktree, the work stopped before the record was created, so go into it and continue from before 4. Without one, start from before 1.
 
 ## GitHub project
 
