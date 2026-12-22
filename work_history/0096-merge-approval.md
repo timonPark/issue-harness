@@ -13,6 +13,7 @@
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
+| 2026-12-22 09:54 | after 3. Waiting for PR review (main 103, ko 104) | 2026-12-22 09:58 |
 
 ## History
 
@@ -85,3 +86,7 @@ Asked the user, with the plan:
 - PR (main): https://github.com/timonPark/issue-harness/pull/103
 - PR (ko): https://github.com/timonPark/issue-harness/pull/104, from origin/ko as issue/96-merge-approval-ko in worktree ../issue-workflow-96-merge-approval-ko. The same change in Korean, six files. Run on ko: work_history tests 20 passed, issue-graph tests 50 passed, `bash -n` on each script exit 0.
 - Looked at the whole-flow diagram as GitHub renders it, on both branches: the wait before the real environment is on the DATA path, and the replies are at after 3.
+
+### 2026-12-22 09:58 after 3. PR review
+
+Said "no screen change", what changed, that the no-reply rule covers only the two stops that need an approval, and what was not checked. The user approved with "Yes, please merge". Both pull requests were open, with no reviews or comments on GitHub. No change to them.
