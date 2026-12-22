@@ -52,6 +52,7 @@ flowchart TD
   A3 -. "GitHub 에서 이미 머지됨" .-> A5
   A4 -. "CONFLICTING" .-> CONFLICT["기본 브랜치를 merge<br/>해결 · 기록과 PR 에 적기"] --> A1
   A1 -. "문서 · 규칙을 고친 이슈" .-> GRADE["실수 문제집으로 채점<br/>막힘 · 안 막힘을 기록에"]
+  A1 -. "문서 · 규칙을 고친 이슈" .-> COLD["새 서브에이전트가 문서만 읽기, 한 번<br/>지적은 검증해서 반영"]
   A5 -. "에이전트의 실수가 있었음" .-> MISTAKES["실수 문제집에 쌓기<br/>work_history/mistakes.md"]
 
   A9 --> FINISH(["끝: 회고 제안 · 탐색의 제안 목록 · 닫을 수 있는 마일스톤 알림"])

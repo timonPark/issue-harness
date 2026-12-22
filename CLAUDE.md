@@ -40,3 +40,4 @@
 
 - 스크립트는 `bash`, `awk`, `date`, `gh`, `jq`, `git` 만 쓴다. 템플릿은 어떤 언어의 저장소에서도 돌아야 한다.
 - 워크플로우의 단계나 흐름을 바꾸면 `docs/diagrams/` 의 그림과 `README.md`, `CLAUDE-snippet.md` 의 요약을 함께 고친다. 글과 그림이 어긋나면 글을 따른다.
+- 이슈가 Mermaid 그림(`docs/diagrams/` 나 README 의 그림)을 고쳤으면, after 1단계에서 PR 전에 고친 파일의 그림을 모두 파서로 확인한다: 저장소 밖 임시 폴더에 npm 패키지 `mermaid` 와 `jsdom` 을 설치하고, `jsdom` 의 `window` 와 `document` 를 Mermaid 에 주고, `mermaid` 블록마다 `mermaid.parse` 를 부른다. 결과를 기록과 PR 의 "작동한다는 증거"에 적는다. node 나 npm 이 없거나 설치가 실패하면 그 두 곳에 "확인하지 못함: Mermaid 파서"라고 적는다. "실행과 검사"에는 넣지 않는다.
