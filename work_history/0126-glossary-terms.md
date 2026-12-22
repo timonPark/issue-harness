@@ -6,7 +6,7 @@
 | Branch | issue/126-glossary-terms |
 | Category | DOCS |
 | Started | 2026-12-22 16:18 |
-| Finished | |
+| Finished | 2026-12-22 16:29 |
 | PR | https://github.com/timonPark/issue-harness/pull/147 |
 
 ## Pauses
@@ -143,3 +143,35 @@ Asked for the review again: the content the user approved has changed.
 ### 2026-12-22 16:28 after 4. More work or merge
 
 Both pull requests OPEN, no reviews and no comments. The user approved the merge of both again, after the conflict was resolved.
+
+### 2026-12-22 16:29 after 5. Retrospective
+
+Merged after the second approval: #147 (7fcb9f3) and #148 (833feeb), each after reading MERGEABLE.
+
+What happened:
+- Pause at after 3, PR review: Not raised, planned stop
+- Pause at after 3, second PR review after the conflict with #127: Not raised, planned stop ("Merge conflicts" asks for it, and the epic expected the conflict)
+- Corrections, complaints or repeated questions by the user: none
+- Cold read, "account" may be a separate thing: Not raised, not valid
+- Cold read, existing documents that use the other word: Not raised, not valid
+- Cold read, the word appears already in step 1: Not raised, not valid
+- Cold read, the settings row is missing: Not raised, not valid
+- Cold read, a term settled by "Fresh eyes" or step 7: Not raised, not valid
+- Cold read, "timeout" with a domain meaning: Not raised, not valid
+- A term settled before registration ends without registering left the worktree behind (gap found by the cold read, widened at the conflict): fixed in this issue
+- The search for "glossary" stopped on an unquoted pattern in zsh and was run again: Not raised, declined by the user; mistake book entry 49
+- Wrote 9 cold-read points where the report has 10: Not raised, declined by the user; mistake book entry 46
+- Added the entries of two steps in one shell call, three times: Not raised, declined by the user; mistake book entry 47
+- Chained two commits, and two pushes, in one shell call each: Not raised, already registered as #152; mistake book entry 48
+
+Search of the mistake book: for 46, entries 38 and 42; for 47, entries 4, 20, 28, 34, 40 and 43; for 48, entry 44; for 49, entries 3, 29 and 45.
+
+Proposals: none
+
+Not raised:
+- The unquoted pattern, the wrong count and the entries written together: the retrospective of #127 proposed a fix for each today, and epic #151 says the user did not accept them. They happened again here, which the mistake book now shows; the same proposals are not brought again.
+- Chained commits and pushes: open issue #152 already handles it.
+
+### 2026-12-22 16:29 after 6. Final record
+
+Result: registration reads the glossary in the survey, asks about a domain word that can be read two ways, and writes the settled term into the glossary right then; without a glossary it creates `GLOSSARY.md` and fills the setting. The rules are in `docs/issue-workflow/glossary.md`. Merged as #147 (main) and #148 (ko). Mistake book entries 46 to 49 added; no "blocked" line. #128 reads the glossary in issue processing and the structure review.

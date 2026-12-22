@@ -372,3 +372,35 @@
 - What should have been done: quote the pattern, and run the search again when it fails
 - Source: 0127-decision-records.md after 5
 - Rule that prevents it: none
+
+## 46. Wrote a count into the record that did not match what it counts (recurrence of entries 38 and 42)
+
+- Situation: #126 after 1, writing the cold read's result
+- What was done: wrote that 9 points came back; the report has 10. Corrected in the after 2 entry; the commit message and the pull request had the right number
+- What should have been done: count the points in the report before writing the number
+- Source: 0126-glossary-terms.md after 1, after 2 (correction)
+- Rule that prevents it: none
+
+## 47. Added the entries of two steps in one shell call (recurrence of entries 4, 20, 28, 34, 40 and 43)
+
+- Situation: #126 after 2 and after 3, and again after the conflict (after 4 and after 1, after 2 and after 3)
+- What was done: added both entries in one shell call, three times
+- What should have been done: add each entry when its step ends, before going on
+- Source: 0126-glossary-terms.md after 2, after 3, after 4, after 1
+- Rule that prevents it: docs/issue-workflow/README.md "Rules for the whole workflow" → "Record"
+
+## 48. Ran two commits and two pushes in one shell call (related to entry 44)
+
+- Situation: #126 after 2 after the conflict was resolved, for the main and the Korean branch
+- What was done: chained the merge commits of both branches in one call, and pushed both branches in one call. The checks had been read before, and nothing went wrong
+- What should have been done: run each commit and each push in its own command
+- Source: 0126-glossary-terms.md after 5
+- Rule that prevents it: docs/issue-workflow/README.md "Rules for the whole workflow" → "Separate commands"
+
+## 49. Left a file pattern unquoted in zsh (recurrence of entry 45, related to entries 3 and 29)
+
+- Situation: #126 before 2, searching the documents for "glossary"
+- What was done: passed `--include=*.md` unquoted; zsh stopped the search with "no matches found", and it was run again in another form before the brainstorming entry was written
+- What should have been done: quote the pattern
+- Source: 0126-glossary-terms.md after 5
+- Rule that prevents it: none
