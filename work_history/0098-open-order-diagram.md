@@ -7,12 +7,13 @@
 | Category | DOCS |
 | Started | 2026-12-22 09:44 |
 | Finished | |
-| PR | |
+| PR | https://github.com/timonPark/issue-harness/pull/99 |
 
 ## Pauses
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
+| 2026-12-22 09:45 | after 3. Waiting for PR review (main #99, ko #100) | |
 
 ## History
 
@@ -57,3 +58,9 @@ Play back: at registration step 10 the user gets only a file path and must find 
 - Run now: `scripts/tests/work_history.test.sh` → 37 passed, 0 failed; `scripts/tests/issue-graph.test.sh` → 50 passed, 0 failed (run at the same time); `bash -n` on each of the three scripts → exit 0. No skipped tests. CLAUDE.md + CLAUDE-snippet.md = 108 lines.
 - Nothing deleted or renamed. Outputs listed in brainstorming: none.
 - Grading (registration step 10 and the /issue-new skill changed): none. No mistake book entry is about showing the order diagram.
+
+### 2026-12-22 09:45 after 2. Commit · push · PR
+
+- PR (main): https://github.com/timonPark/issue-harness/pull/99 (d69352c)
+- PR (ko): https://github.com/timonPark/issue-harness/pull/100, from origin/ko as issue/98-open-order-diagram-ko in worktree ../issue-workflow-98-open-order-diagram-ko. The same three files in Korean.
+- Run now on ko: `scripts/tests/work_history.test.sh` → 20 passed, 0 failed; `scripts/tests/issue-graph.test.sh` → 50 passed, 0 failed; `bash -n` on each of the three scripts → exit 0; `scripts/issue-graph.sh 94` → exit 0.
