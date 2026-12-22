@@ -114,10 +114,10 @@ flowchart LR
 | `docs/issue-workflow/structure-review.md` | 구조 점검 순서, 후보를 찾는 기준, 보고서 양식 |
 | `docs/diagrams/` | 처리, 등록, 구조 점검의 흐름 그림 (Mermaid. GitHub 과 대부분의 마크다운 편집기에서 그려진다) |
 | `work_history/README.md` | 기록 파일 양식과 공통코드, 실수 문제집(`mistakes.md`)의 양식 |
-| `scripts/project-status.sh` | GitHub 프로젝트에 상태와 날짜를 넣는 스크립트 |
+| `scripts/project-status.sh` | GitHub 프로젝트에 상태와 날짜를 넣는 스크립트. 프로젝트는 `CLAUDE.md` 에 있는 설정의 "GitHub 프로젝트"에서 읽는다 |
 | `scripts/work_history.sh` | 기록 파일을 만들고, 이력, 중단, 재개, 머리말 칸을 넣는 스크립트 |
 | `scripts/issue-graph.sh` | 에픽의 하위 이슈와 막는 관계를, 함께 시작할 수 있는 묶음과 함께 HTML 그림으로 그려 등록에서 순서를 확인하게 하는 스크립트 |
-| `scripts/tests/` | `work_history.sh` 와 `issue-graph.sh` 의 테스트 (`scripts/tests/work_history.test.sh`, `scripts/tests/issue-graph.test.sh`). 복사하지 않아도 된다 |
+| `scripts/tests/` | `work_history.sh`, `issue-graph.sh`, `project-status.sh` 의 테스트 (`scripts/tests/work_history.test.sh`, `scripts/tests/issue-graph.test.sh`, `scripts/tests/project-status.test.sh`). 복사하지 않아도 된다 |
 | `.claude/skills/issue/`, `.claude/skills/issue-new/`, `.claude/skills/structure/` | `/issue`, `/issue-new`, `/structure` 명령 |
 | `CLAUDE.md`, `work_history/` 의 이슈 기록과 `mistakes.md` | 이 템플릿 저장소 자체의 설정, 기록, 실수 문제집. 복사하지 않는다 |
 
@@ -159,7 +159,7 @@ flowchart LR
    gh project link <프로젝트 번호> --owner <소유자> --repo <소유자>/<저장소>
    ```
 
-   그다음 `scripts/project-status.sh` 맨 위의 `OWNER` 와 `PROJECT_NUMBER` 를 채운다. 칸반보드(상태로 묶기), WBS(로드맵 보기: 시작일·마감일), 대시보드(인사이트) 화면은 GitHub 웹에서 보기를 더해 만든다.
+   그다음 `CLAUDE.md` 에 있는 설정의 "GitHub 프로젝트"에 프로젝트 주소를 적는다: `https://github.com/users/<소유자>/projects/<번호>`, 조직의 프로젝트면 `https://github.com/orgs/<소유자>/projects/<번호>`. `scripts/project-status.sh` 는 프로젝트를 여기서 읽는다: 저장소 루트의 `CLAUDE.md` 에서(`CLAUDE.md` 가 가져오는 파일에서는 읽지 않는다) 프로젝트 주소가 있는 첫 "GitHub 프로젝트" 행을 쓴다. 그래서 프로젝트는 다른 곳에 적지 않는다. 그런 행이 없으면, 설정이 `없음` 일 때도, 스크립트는 GitHub 을 부르기 전에 종료 코드 2 로 멈추고 설정에 무엇을 적는지 알린다. 칸반보드(상태로 묶기), WBS(로드맵 보기: 시작일·마감일), 대시보드(인사이트) 화면은 GitHub 웹에서 보기를 더해 만든다.
 
 4. **확인한다.** 아무 이슈 하나로 `scripts/project-status.sh <번호> todo 2026-01-01 2026-01-02` 를 돌려 프로젝트에 들어가는지 본다.
 
@@ -168,7 +168,7 @@ flowchart LR
 이미 설치한 저장소에 이 템플릿의 변경을 받는다.
 
 1. 설치 1단계의 복사 명령을 다시 돌린다. `docs`, `scripts`, `.claude`, `CLAUDE-snippet.md`, `work_history/README.md` 가 새것으로 바뀐다. `CLAUDE.md` 와 `work_history/` 의 이슈 기록, 실수 문제집(`mistakes.md`)은 건드리지 않는다.
-2. 복사가 `scripts/project-status.sh` 를 덮어쓰므로, 맨 위의 `OWNER` 와 `PROJECT_NUMBER` 를 다시 채운다 (GitHub 프로젝트를 쓰지 않으면 건너뛴다).
+2. 업데이트한 뒤에 GitHub 프로젝트에 관해 다시 채울 것은 없다: `scripts/project-status.sh` 맨 위에 채우던 값은 없어졌고, 스크립트는 설치 3단계대로 설정의 "GitHub 프로젝트"에서 프로젝트를 읽는다. 소유자와 번호를 거기에 채우던 때에 설치한 저장소는 설정에 프로젝트 주소가 적혀 있는지 한 번 확인하고, 다른 것이 적혀 있으면 주소를 적는다. GitHub 프로젝트를 쓰지 않으면 이 단계를 건너뛴다.
 3. `git diff CLAUDE-snippet.md` 로 "이슈 워크플로우 설정" 표에 새 항목이 생겼는지 본다. 생겼으면 `CLAUDE.md` 의 표에 그 항목을 더해 채운다 (예: "worktree 준비": 새 worktree 를 준비하는 명령, 항목이 없으면 `없음` 으로 읽는다. "결정 기록": 결정 기록을 두는 폴더, 항목이 없으면 `없음` 으로 읽는다. "그림 도구": 등록에서 하위 이슈 순서를 그리는 도구, 스크립트의 HTML 을 그대로 쓰면 `없음`).
 4. `CLAUDE.md` 에 스니펫을 붙여 넣어 설치한 저장소는 한 번만 바꾼다: 붙여 넣은 규칙을 지우고 `@CLAUDE-snippet.md` 한 줄을 넣는다. 채운 설정 표는 남긴다.
 
