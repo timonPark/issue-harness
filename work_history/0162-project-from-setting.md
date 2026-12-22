@@ -13,6 +13,7 @@
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
+| 2026-12-23 08:28 | after 3. Waiting for PR review of #163 (main) and #164 (ko) | 2026-12-23 08:36 |
 
 ## History
 
@@ -175,3 +176,11 @@ After applying, the commands were run again: the results at the top of this entr
 - ko: https://github.com/timonPark/issue-harness/pull/164, from `origin/ko` (8e539dc) as `issue/162-project-from-setting-ko` in `../issue-workflow-162-project-from-setting-ko` (474d17b).
 
 The Korean edition, checked in its own worktree: its script reads the row name and the word for none of the Korean snippet; its test file has 111 tests (the fields section is left out because that script has no field check; a test with `LC_ALL=C` and two tests that the English row name and `none` are not read are added). Before the change `scripts/tests/work_history.test.sh` 35 passed and `scripts/tests/issue-graph.test.sh` 50 passed there; the new test file on a copy of that script with its two values filled gave 41 passed, 62 failed, every failure a test of the setting, and all 25 tests of the commands and arguments passed. After the last edit: 35, 50 and 111 passed, 0 failed, 111 also with `LC_ALL=C`, `bash -n` exit 0 for the three scripts, the `git grep` for the old names nothing, `wc -l` of `CLAUDE.md` and its import 117. The five tests added after the code review were seen failing there in the same way. The code review and the cold read ran on main's change only.
+
+### 2026-12-23 08:28 after 3. PR review
+
+Both pull request urls given to the user, no screen change. Two true points outside the scope listed for the user to decide whether they become issues: a "GitHub project" row inside a fenced code block or an html comment of `CLAUDE.md` is read like any other row; a repository that does not track `CLAUDE.md` in git has none in an issue worktree, so the script stops there, and the READMEs do not say so.
+
+### 2026-12-23 08:36 after 4. More work or merge
+
+Both pull requests read first: #163 and #164 are OPEN with no review and no comment. The user approved the merge of both in the conversation ("yes, please merge"). The user gave no answer on the two points outside the scope, so neither is registered as an issue.
