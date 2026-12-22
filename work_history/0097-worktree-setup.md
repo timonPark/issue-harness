@@ -7,7 +7,7 @@
 | Category | DOCS |
 | Started | 2026-12-22 10:00 |
 | Finished | |
-| PR | |
+| PR | https://github.com/timonPark/issue-harness/pull/105 |
 
 ## Pauses
 
@@ -66,3 +66,9 @@ Mismatches and missed cases:
 - The item name "Worktree setup" is in all nine documents that need it. No file or function deleted or renamed.
 - Not checked: `npm ci` in the example (this repository has no packages); the diagram as GitHub renders it (looked at after the push); a real `/issue` run in a new session.
 - Grading (workflow document rules changed: before 4): none. No mistake book entry is about preparing a worktree.
+
+### 2026-12-22 10:02 after 2. Commit · push · PR
+
+- PR (main): https://github.com/timonPark/issue-harness/pull/105
+- PR (ko): https://github.com/timonPark/issue-harness/pull/106, from origin/ko as issue/97-worktree-setup-ko in worktree ../issue-workflow-97-worktree-setup-ko. The same change in Korean, five files. Run on ko: work_history tests 20 passed, issue-graph tests 50 passed, `bash -n` on each script exit 0.
+- Looked at the whole-flow diagram as GitHub renders it: it draws without an error on both branches. In the part seen, the ko diagram shows the setup in the before 4 box and the main diagram shows the new stop's label.
