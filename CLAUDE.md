@@ -23,7 +23,7 @@
 | 용어집 | 없음 |
 | 확인하지 못한 사실 | 없음 |
 | worktree 준비 | 없음 |
-| 실행과 검사 | `scripts/tests/work_history.test.sh && scripts/tests/issue-graph.test.sh && bash -n scripts/work_history.sh scripts/project-status.sh scripts/issue-graph.sh` |
+| 실행과 검사 | `scripts/tests/work_history.test.sh && scripts/tests/issue-graph.test.sh && bash -n scripts/work_history.sh && bash -n scripts/project-status.sh && bash -n scripts/issue-graph.sh` |
 | 확인용 서버 | 없음 |
 | 코드 규칙 | 이 문서의 "코드 규칙" 절 |
 | 사용자만 정하는 것 | 워크플로우에서 멈추는 곳, 사용자에게 묻는 것과 묻지 않는 것, 템플릿에 넣을 규칙과 뺄 규칙 |
