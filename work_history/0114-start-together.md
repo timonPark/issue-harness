@@ -6,7 +6,7 @@
 | Branch | issue/114-start-together |
 | Category | DOCS |
 | Started | 2026-12-22 11:22 |
-| Finished | |
+| Finished | 2026-12-22 11:23 |
 | PR | https://github.com/timonPark/issue-harness/pull/115 |
 
 ## Pauses
@@ -58,3 +58,18 @@
 ### 2026-12-22 11:23 after 3. PR review
 
 No stop: the user saw the rule in the conversation before the work and asked for it to be done and merged, then checked in a new session. No screen change.
+
+### 2026-12-22 11:23 after 4. Merge
+
+Both pull requests were MERGEABLE, then merged with squash: #115 (main), #116 (ko).
+
+### 2026-12-22 11:23 after 5. Retrospective
+
+Proposals: none.
+
+Not raised:
+- Picked one issue although three could start: already prevented by this issue's rule. Added as mistake book entry 23.
+
+### 2026-12-22 11:23 after 6. Final record
+
+Result: CLAUDE-snippet.md and registration step 10 say that all issues that can start now start at the same time, each in its own session, on main and ko. Not checked: the behaviour in a new session; the user checks it.

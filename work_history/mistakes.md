@@ -179,3 +179,13 @@
 - What should have been done: break each script in a throwaway copy and run the whole command before writing the draft
 - Source: 0107-syntax-check.md after 5
 - Rule that prevents it: docs/issue-workflow/registration.md, the survey step and the draft check
+
+## 23. Picked one of several issues that could all start now
+
+- Situation: after registering #111, #112 and #113 (no blockers); the user said to start
+- What was done: began with #111 only and recommended one at a time with a reason made up afterwards, although I had just reported that all three can start at the same time
+- What should have been done: start all three at the same time, each in its own session
+- Source: 0114-start-together.md before 6, after 5
+- Rule that prevents it: none
+
+- 23 blocked: CLAUDE-snippet.md "Issue processing", docs/issue-workflow/registration.md step 10 (#114)
