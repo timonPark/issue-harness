@@ -52,6 +52,7 @@ flowchart TD
   A3 -. "already merged on GitHub" .-> A5
   A4 -. "CONFLICTING" .-> CONFLICT["Merge the default branch in<br/>resolve · record it in the record and PR"] --> A1
   A1 -. "issue changed docs · rules" .-> GRADE["Grade with the mistake book<br/>blocked · not blocked in the record"]
+  A1 -. "issue changed docs · rules" .-> COLD["Cold read by a new subagent, once<br/>documents only · points verified and applied"]
   A5 -. "the agent made a mistake" .-> MISTAKES["Add to the mistake book<br/>work_history/mistakes.md"]
 
   A9 --> FINISH(["End: retrospective proposals · exploration proposals · milestones that can close"])
