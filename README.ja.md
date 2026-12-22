@@ -11,14 +11,14 @@
 - **すべての段階が記録される**：Issue ごとに `work_history/` のファイルひとつに、行ったこと、根拠、中断した時刻が積み重なる。途中で切れても続きから再開できる。
 - **AI のレビューも検証する**：レビューの指摘は事実と確認できたものだけを反映し、追加したテストは実際に失敗し得るかを確かめる。ワークフローのルールを変えた Issue は、PR の前に、ドキュメントだけを渡されたエージェントが一度読む。
 - **実際に動かしてみる**：AI や外部サービスのように外部に依存する機能は、PR の前に実際に動かして結果まで確認する。PR レビューを依頼するときは、画面が変わったかとその見方も伝える。「速く」「小さく」のような数値目標は、まず測り方を作り、同じ方法で測った前後の値を残す。リファクタリングでは前後のテスト結果を記録し、差があれば理由を明らかにして、壊れたテストや消えたテストを見逃さない。
-- **ハーネスが自ら良くなる**：Issue ごとの振り返りで作業環境を直し、マイルストーンごとの構造点検でコード構造を整える。エージェントの間違いは間違い帳に記録し、繰り返されていないかを見て、ルールを直したあとに防げるかを採点する。
+- **ハーネスが自ら良くなる**：Issue ごとの振り返りで作業環境を直し、マイルストーンごとの構造点検でコード構造を整える。エージェントの間違いは間違い帳に記録し、繰り返されていないかを見て、ルールを直したあとに防げるかを採点する。振り返りは起きたことを一度ですべて見直し、その提案を処理する Issue は新しい提案を出さない。
 - **言語に依存しない**：Markdown 文書とシェルスクリプトだけ。プロジェクトごとに違う値は設定表ひとつに書く。
 
 文書、スクリプト、Issue、PR、記録は英語である（`docs/` も英語）。韓国語テンプレート全体は [`ko` ブランチ](https://github.com/timonPark/issue-harness/tree/ko) にあり、変更はまず英語版（`main`）に入れ、その韓国語版を `ko` に反映する。
 
 ## コマンド
 
-- `/issue-new <状況またはファイル>`：依頼を **エピック** ひとつと **サブ Issue** に分けて GitHub に登録する。
+- `/issue-new <状況またはファイル>`：依頼を **エピック** ひとつと **サブ Issue** に分けて GitHub に登録する。すでに受け入れた振り返りの提案は、一覧・ユーザー・順序の確認で止まらずにまとめて登録する。登録で文書を変えたときは、ユーザー確認を省かない。
 - `/issue <番号>`：サブ Issue ひとつを **before → 分岐 → after** の順に処理する。リポジトリの隣に Issue 専用の worktree とブランチを作り、実装し、レビューし、PR を出し、マージし、振り返る。
 - `/structure`：コード全体を読み、**深くできる候補** を見つけて報告書で示す。コードは直さない。マイルストーンの終わりにも実行する。
 
@@ -33,8 +33,12 @@ flowchart LR
   IN(["situation or file"]) --> R1["Read the input"] --> R2["Survey"] --> R3["Play back<br/>ask in rounds until<br/>no question is left"]
   R3 --> R4["Epic draft"] --> R5["Sub-issue drafts"] --> R5L{{"List confirmation<br/>(two or more)"}} --> R6["Draft check"]
   R6 --> R7{{"User confirmation"}}
+  R5 -. "accepted retrospective<br/>proposals: no stop" .-> R6
+  R6 -. "accepted retrospective proposals,<br/>no document changed" .-> R8
   R7 -->|feedback to fix| R4
   R7 -->|may register| R8["Publish<br/>changed documents first (if any),<br/>then the issues"] --> R9["Add to the project"] --> R10G{{"Order confirmation<br/>diagram (two or more)"}} --> R10(["Notify"])
+
+  R9 -. "accepted retrospective proposals:<br/>diagram, no stop" .-> R10
 
   classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
   class R5L,R7,R10G wait

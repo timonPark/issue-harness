@@ -32,7 +32,7 @@ If a tool does not run, try once more. If it still does not, stop and tell the u
 
 ## Review verification
 
-Check each finding directly in the code and judge it valid or not valid. Merge identical findings into one.
+Check each finding directly in the code and judge it valid, not valid, or true but outside the scope. Merge identical findings into one.
 
 Valid means all three:
 
@@ -40,9 +40,14 @@ Valid means all three:
 2. It is within this issue's scope.
 3. It agrees with `CLAUDE.md` and the project documents.
 
+**True but outside the scope.** A point that meets 1 and 3 but not 2 is not dropped.
+
+- If it is small and in a file this issue already changes, fix it here and write it in the table as "outside the scope, fixed here". It counts as applied.
+- Otherwise do not fix it. Write it in the table as "true, outside the scope" and list it in the PR review message of after 3, so the user sees it once and decides there whether it becomes an issue.
+
 ## Applying
 
-Apply only findings judged valid.
+Apply only findings judged valid, and the small points outside the scope that are fixed here.
 
 Tests added while applying were never seen failing first, so check for each test that it can fail.
 

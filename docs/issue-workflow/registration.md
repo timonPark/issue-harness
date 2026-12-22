@@ -30,7 +30,7 @@ Diagram: [docs/diagrams/issue-registration.md](../diagrams/issue-registration.md
 4. **Pave the road first.** Cleanup that makes the implementation easier (`REFACTOR`), needed fact-finding (`RESEARCH`) and setup (`CHORE`) become separate sub-issues that block the implementation issues. An issue that depends on the "Unconfirmed facts" setting is blocked by a `RESEARCH` issue that confirms those facts.
 5. **Set the blockers.** A sub-issue blocks another only in these two cases:
    - The other issue needs its result before it can start. This includes the blockers that rules 4 and 7 set.
-   - Both change the same part in different ways, keeping both needs a decision from the user, and the user left that decision open at registration. When you see such a conflict, ask the user at the sub-issue list confirmation (step 5), or at step 7 if you find it later. If the user decides, write the decision in the epic and set no blocker. If the user leaves it open, set the blocker and write the open question in the later issue's body; that issue asks it in its brainstorming.
+   - Both change the same part in different ways, keeping both needs a decision from the user, and the user left that decision open at registration. When you see such a conflict, ask the user at the sub-issue list confirmation (step 5), or at step 7 if you find it later. If the user decides, write the decision in the epic and set no blocker. If the user leaves it open, set the blocker and write the question under "Open questions" in the later issue's body; that issue asks it in its brainstorming.
 
    Changing the same file is not a reason by itself. Write in the epic's "Implementation decisions" which part of the file each sub-issue handles; conflicts that still appear are resolved at merge ("Merge conflicts" in [README.md](README.md)).
 6. **One category code.** Each sub-issue gets one issue category as a label. If two are mixed, split it.
@@ -46,20 +46,31 @@ Diagram: [docs/diagrams/issue-registration.md](../diagrams/issue-registration.md
 |---|---|---|---|
 | 1 | Read the input | Read the situation the user described, or the given markdown file and the documents it points to, to the end | You know what is wanted |
 | 2 | Survey | Read the "Read first" documents and the related code. Check whether it is already implemented and whether it overlaps open issues (`gh issue list --state open`) | You can explain how it works now and where this change reaches |
-| 3 | Play back | Play the request back in your own words as in "Play-back" below, and ask in rounds until no question is left open | What is made, for whom and why is confirmed in the user's words, and no question is left open: each one is answered by the user, or the user said to leave it open |
+| 3 | Play back | Play the request back in your own words as in "Play-back" below, and ask in rounds until no question is left | What is made, for whom and why is confirmed in the user's words, and no question is left: each one is answered by the user, or the user said to leave it open |
 | 4 | Epic draft | Write it in the epic template. Combine what is decided. Choose one milestone for the epic ("Milestones" in [README.md](README.md)) | The epic body exists and a milestone, or "no milestone", is chosen |
-| 5 | Sub-issue drafts | Cut by the rules above, and give each issue one category code, its blockers, and a start date and target date | There is a sub-issue list and each issue has a start date and target date |
+| 5 | Sub-issue drafts | Cut by the rules above, and give each issue one category code, its blockers, and a start date and target date. With two or more, confirm the list (below the table), except as in "Retrospective proposals" below | There is a sub-issue list and each issue has a start date and target date |
 | 6 | Draft check | Run "Draft check" and then "Fresh eyes" below | What the two checks found is in the drafts |
-| 7 | User confirmation | Show the epic summary and the sub-issue list, and stop. If there is feedback, fix and show again | The user said it can be registered |
+| 7 | User confirmation | Show the epic summary and the sub-issue list, and stop. If there is feedback, fix and show again. Accepted retrospective proposals do not stop here unless this registration changed documents ("Retrospective proposals" below) | The user said it can be registered, or the step does not stop |
 | 8 | Publish | If this registration changed documents, commit and push them first, as in "Commit the document changes" under "Publish". Then create the epic, then the sub-issues, blockers first | The document changes, if any, are on the remote default branch, and every issue is on GitHub |
 | 9 | Add to the project | Add the epic and each sub-issue to the GitHub project with `scripts/project-status.sh <number> todo <start date> <target date>`. Skip if the "GitHub project" setting is `none` | Every issue is Todo in the project with `Start date` and `Target date` filled |
-| 10 | Confirm the order · notify | Give the numbers and urls of the epic and sub-issues and the project url. If the epic has two or more sub-issues, draw the order and open it in the browser as in "Order diagram" below, give the user the file path, and stop until the user confirms the order. Then give the issues that can start now (start group 1 of the diagram). If there are two or more, say that they start at the same time, each in its own session, with the command for each | The user confirmed the order (two or more sub-issues) and knows which issues start now |
+| 10 | Confirm the order · notify | Give the numbers and urls of the epic and sub-issues and the project url. If the epic has two or more sub-issues, draw the order and open it in the browser as in "Order diagram" below, give the user the file path, and stop until the user confirms the order (accepted retrospective proposals do not stop here). Then give the issues that can start now (start group 1 of the diagram). If there are two or more, say that they start at the same time, each in its own session, with the command for each | The user confirmed the order (two or more sub-issues, except accepted retrospective proposals) and knows which issues start now |
 
 - If step 2 finds the request already implemented or the same as an open issue, do not register; say so.
 - Steps 4 and 5 are done in the same conversation, one after the other. Do not publish the epic and read it back later to cut it.
 - When cutting sub-issues for an epic registered earlier without sub-issues, step 1's input is that epic. Step 4 does not write a new epic; it updates that epic's body to the current code and research, step 8 applies it with `gh issue edit <epic number> --body-file <file>` and creates the sub-issues under that epic. The epic's start and target dates are set again to match the sub-issues.
-- If step 5 has two or more sub-issues, show the list before writing bodies and confirm the cut. The list has, per issue, the title, category code, blockers, and start and target dates; ask here about conflicts between sub-issues (rule 5). This confirmation does not replace step 7's. Skip it if there is one sub-issue.
+- If step 5 has two or more sub-issues, show the list before writing bodies and confirm the cut. The list has, per issue, the title, category code, blockers, and start and target dates; ask here about conflicts between sub-issues (rule 5). This confirmation does not replace step 7's. Skip it if there is one sub-issue or if the input is accepted retrospective proposals.
 - What the user said "good" to is only what was shown at that time. Step 7's confirmation comes after the finished drafts are shown.
+
+## Retrospective proposals
+
+When the input is proposals of a retrospective ("Retrospective" in [README.md](README.md)) that the user has already seen and accepted, they are not confirmed a second time.
+
+- **One registration.** Register them together as one epic. The first line of each sub-issue's "What to make" is "From a retrospective", which tells whoever processes it that its own retrospective raises no proposal. The epic's "Notes" name the source records.
+- **No stop at steps 5, 7 and 10.** The list confirmation, the user confirmation and the order confirmation are not asked for. Only the stops are left out: every other part of the order still runs, the draft check and "Fresh eyes" included. The dates proposed in the drafts stand. Before publishing, say in a few lines what is registered and what was decided on the implementation side. After publishing, draw the order diagram if there are two or more sub-issues, give its path, and name the issues that start now.
+- **A question that is the user's is still asked and waited for**, wherever it comes up: in play-back, from "Fresh eyes" (then before publishing), or a conflict between sub-issues (rule 5).
+- **Changed documents are still confirmed.** If this registration changed documents, step 7 stops as usual and shows everything it normally shows, the changes included, because publishing pushes them to the default branch.
+
+A request the user has not accepted as a proposal is registered separately, with the usual stops.
 
 ## Play-back
 
@@ -85,7 +96,7 @@ The ground to cover in conversation is below. Do not read it out as a question l
 - What exists now, what has been tried
 - Details the user cares about
 
-If the input already has all of this, do only steps 1 and 2 and move on. For things that have to be seen to be decided, such as screens or flows, attach a sketch drawn in text.
+If the input already has all of this, do only items 1 and 2 and move on. For things that have to be seen to be decided, such as screens or flows, attach a sketch drawn in text.
 
 ### Rounds
 
@@ -94,7 +105,7 @@ Every question play-back puts to the user is asked in rounds, whatever it is abo
 - **A request that leaves nothing to ask gets no question.** When the request itself says why and no decision that is the user's is left, like fixing a typo in a title, play-back is items 1 and 2 and no round is asked.
 - **A round has every question that can be asked now**: those whose answer does not depend on another open question. A question that depends on an open one waits for a later round. One question is a round of one.
 - **Number the questions.** Give each with a recommended answer and a one-line reason, and word it so that "yes" accepts the recommendation.
-- **Play-back ends when no question is left open**: each one is answered by the user, or the user said to leave it open. A decision left open goes into the drafts: in the epic's "Notes" with the sub-issue that will ask it in its brainstorming, and in that sub-issue's body as an open question.
+- **Play-back ends when no question is left**: each one is answered by the user, or the user said to leave it open. A decision left open goes into the drafts: in the epic's "Notes" with the sub-issue that will ask it in its brainstorming, and in that sub-issue's body under "Open questions".
 
 Example: for a request to export a list, the file format and who may export can both be asked now, so they are one round. If the answer "CSV, everyone" opens which columns go into the file, that question is the next round.
 
@@ -121,15 +132,15 @@ When the draft check is done, give only the epic and sub-issue drafts to a new s
 
 Sort the returned questions into three:
 
-- **Already answered**: the conversation or the documents have the answer. Put it into the drafts.
+- **Already answered**: the conversation or the documents have the answer. Put it into the drafts. A decision the user left open in play-back counts as answered too: it stays written as open and is not asked again.
 - **Minor**: the result is the same whoever decides. Decide it and write in the drafts that it was decided on the implementation side.
-- **The user's**: only the user can answer and the answer changes what is made. Ask at step 7 together with the drafts, most important first.
+- **The user's**: only the user can answer and the answer changes what is made. Ask at step 7 together with the drafts, most important first. If step 7 does not stop ("Retrospective proposals"), ask it on its own and wait before publishing.
 
 This check runs once.
 
 ## What to show at user confirmation
 
-Summarize the epic's problem and solution in two or three lines and give its milestone. List the sub-issues by number with, for each:
+Say in the first one or two lines what is made and that you are asking whether it can be registered. Then summarize the epic's problem and solution in two or three lines and give its milestone. List the sub-issues by number with, for each:
 
 - Title
 - Category code
@@ -186,7 +197,7 @@ At step 10, before naming the issues that can start now, show the user how the p
 1. Run `scripts/issue-graph.sh <epic number>`. It reads the epic's sub-issues and their blockers from GitHub and writes one HTML file: a box per sub-issue, an arrow per blocker (blockers outside the epic are marked as outside), and the start groups (issues that can start together, in order). It prints the file's path.
 2. If the "Diagram tool" setting is not `none`, draw the same data with that tool, and open it and give its path instead: the boxes, arrows and start groups are in the HTML, and as JSON in its `graph-data` script.
 3. Open the file in the user's default browser: `open <file path>` on macOS, `xdg-open <file path>` on Linux. If there is no such command or it fails (for example a remote session without a screen), say in one line that it could not be opened and go on. What a "Diagram tool" made can have any name, so opening it may ask for permission.
-4. Give the user the file path and the start groups, and stop.
+4. Give the user the file path and the start groups, and stop. For accepted retrospective proposals, do not stop; go on to naming the issues that start now.
 5. If the user changes the order, fix the blockers with `gh issue edit <number> --add-blocked-by <number>` or `--remove-blocked-by <number>`, draw again (the same file is overwritten), open it again and give the path again. Repeat until the user confirms.
 
 If the script reports a blocker cycle, it still writes the file with the cycle marked and exits with an error: open it the same way, say which issues are in the cycle, and ask which blocker to remove. Issues waiting on an open issue outside the epic are in a "waiting outside" group, not a start group.
@@ -256,6 +267,10 @@ How it works now. For `FIX`, the wrong behaviour; otherwise the current state th
 ## What to make
 
 The behaviour when this issue is done, from the user's point of view, from start to end. Include boundary conditions and behaviour on failure. Not a per-layer implementation list.
+
+## Open questions
+
+- The decisions the user left open at registration, each as a question. Brainstorming asks them. Drop this section when there are none.
 
 ## Done criteria
 

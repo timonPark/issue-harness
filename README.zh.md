@@ -11,14 +11,14 @@
 - **每一步都有记录**：每个议题在 `work_history/` 中有一个文件，记录做了什么、依据和暂停的时间。中断后可以接着做。
 - **AI 的评审也要核实**：只采纳确认属实的评审意见，新增的测试要确认它确实可能失败。修改了工作流规则的议题，在 PR 之前由只拿到文档的智能体（agent）通读一次。
 - **真实运行**：依赖外部的功能（如 AI 或外部服务）在 PR 之前真实运行并检查结果。提交 PR 供评审时，会说明界面是否变化以及如何查看。"更快"、"更小"这类数值目标，先建立测量方法，并保留用同一方法测得的前后数值。重构会记录前后的测试结果并说明差异的原因，因此不会漏掉失败或消失的测试。
-- **harness 会自我改进**：每个议题结束后通过回顾改进工作环境，每个里程碑结束时通过结构检查整理代码结构。智能体（agent）犯的错误记入错题本，用来观察是否重复出现，并在规则修改后评判是否已被阻止。
+- **harness 会自我改进**：每个议题结束后通过回顾改进工作环境，每个里程碑结束时通过结构检查整理代码结构。智能体（agent）犯的错误记入错题本，用来观察是否重复出现，并在规则修改后评判是否已被阻止。回顾一次就把发生过的事全部过一遍，处理回顾提案的议题不再提出新提案。
 - **与语言无关**：只有 Markdown 文档和 shell 脚本。各项目不同的值都填在一张设置表里。
 
 文档、脚本、议题、PR 和记录都是英文（`docs/` 也是英文）。完整的韩语模板保存在 [`ko` 分支](https://github.com/timonPark/issue-harness/tree/ko)，每次变更先进入英文版（`main`），再把其韩语版本应用到 `ko`。
 
 ## 命令
 
-- `/issue-new <情况或文件>`：把请求拆成一个 **Epic** 和若干 **子议题**，登记到 GitHub。
+- `/issue-new <情况或文件>`：把请求拆成一个 **Epic** 和若干 **子议题**，登记到 GitHub。您已经接受的回顾提案会一并登记，不在列表确认、用户确认和顺序确认处停下；如果登记时修改了文档，则仍需用户确认。
 - `/issue <编号>`：按 **before → 分类处理 → after** 的顺序处理一个子议题。在仓库旁为该议题创建独立的 worktree 和分支、实现、评审、提交 PR、合并并回顾。
 - `/structure`：通读全部代码，找出 **可以加深的候选项**，以报告形式展示。不修改代码。里程碑结束时也会一并运行。
 
@@ -33,8 +33,12 @@ flowchart LR
   IN(["situation or file"]) --> R1["Read the input"] --> R2["Survey"] --> R3["Play back<br/>ask in rounds until<br/>no question is left"]
   R3 --> R4["Epic draft"] --> R5["Sub-issue drafts"] --> R5L{{"List confirmation<br/>(two or more)"}} --> R6["Draft check"]
   R6 --> R7{{"User confirmation"}}
+  R5 -. "accepted retrospective<br/>proposals: no stop" .-> R6
+  R6 -. "accepted retrospective proposals,<br/>no document changed" .-> R8
   R7 -->|feedback to fix| R4
   R7 -->|may register| R8["Publish<br/>changed documents first (if any),<br/>then the issues"] --> R9["Add to the project"] --> R10G{{"Order confirmation<br/>diagram (two or more)"}} --> R10(["Notify"])
+
+  R9 -. "accepted retrospective proposals:<br/>diagram, no stop" .-> R10
 
   classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
   class R5L,R7,R10G wait

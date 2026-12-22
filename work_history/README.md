@@ -32,7 +32,7 @@ The issue category is written only with these codes: uppercase in records, lower
 `work_history/mistakes.md` collects the mistakes the agent made. The retrospective adds to it; the retrospective and grading read it. When to write and the grading table are in the "Retrospective" section of [docs/issue-workflow/README.md](../docs/issue-workflow/README.md).
 
 - Like the issue records, it belongs to each repository. It is not copied on install or update. The retrospective creates it the first time it adds an entry.
-- **It accumulates.** New entries and "blocked" lines are added at the end. Earlier entries and lines are never changed. If something earlier was wrong, add a correcting line.
+- **It accumulates.** New entries and "blocked" lines are added at the end. Earlier entries and lines are never changed. If something earlier was wrong, add a correcting line. When two sessions added entries with the same number, both are kept and the entries not yet on the default branch are renumbered before they are pushed (after 6 of the workflow).
 - Entries are added by hand, without a script. Before committing, check the file with `scripts/work_history.sh check work_history/mistakes.md` (see below).
 
 ```markdown

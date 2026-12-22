@@ -6,6 +6,10 @@ This repository is the issue harness **template itself**. Changing its documents
 - Template documents do not contain values of a specific project (tool names, paths, ports, services). Values that differ per project are referred to as "the '<item>' setting".
 - The Korean edition is on the `ko` branch. Changes are made on `main` first, then the Korean version of the same change is applied to `ko` in a separate PR.
 
+## Language in this repository
+
+Messages to the user are in Korean from the first message of a session: the user has asked for it. Issues, PRs, commit messages and records stay in English.
+
 ## Harness rules
 
 The rules for issue processing, issue registration and structure review follow the template's snippet as is. The "Issue workflow settings" table inside the snippet is a placeholder, so **use the "Settings for this repository" table below instead.**

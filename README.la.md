@@ -11,14 +11,14 @@ Etiam idem modulus (model), hoc instrumento indutus, semper eodem modo laborat, 
 - **Omnis gradus in acta refertur**: cuique quaestioni unus fasciculus (file) in `work_history/` est, ubi quid factum sit, qua ratione, et quando opus intermissum sit, accumulantur. Interruptum opus inde resumitur.
 - **Etiam recensiones machinae (AI) probantur**: monita recensionis tantum adhibentur si vera esse comprobata sunt, et probationes (tests) additae examinantur num re vera deficere possint. Quaestio quae regulas operis mutavit ante petitionem (PR) semel ab agente legitur qui sola documenta habet.
 - **Res vere exercentur**: functiones quae ab externis pendent, ut machina (AI) vel servitia externa, ante petitionem (PR) vere exercentur et eventus inspiciuntur. Cum petitio probanda offertur, dicitur num aspectus (screen) mutatus sit et quomodo videri possit. Proposita numeralia, ut "celerius" vel "minus", a modo metiendi incipiunt, et valores ante et post eodem modo mensi servantur. In refectione eventus probationum ante et post notantur et omnis differentia explicatur, ne probationes fractae vel amissae lateant.
-- **Instrumentum se ipsum emendat**: post quamque quaestionem retrospectio ambitum laboris corrigit, et ad quemque terminum (milestone) recognitio structurae codicem componit. Errata agentis (agent) in librum erratorum referuntur, ut videatur num redeant et num mutatis regulis prohibeantur.
+- **Instrumentum se ipsum emendat**: post quamque quaestionem retrospectio ambitum laboris corrigit, et ad quemque terminum (milestone) recognitio structurae codicem componit. Errata agentis (agent) in librum erratorum referuntur, ut videatur num redeant et num mutatis regulis prohibeantur. Retrospectio omnia quae acciderunt semel percurrit, et quaestio quae proposita eius tractat nulla nova proponit.
 - **A lingua non pendet**: tantum documenta Markdown et scripta testae (shell). Valores qui per opera differunt in una tabula praeceptorum (settings) scribuntur.
 
 Documenta, scripta, quaestiones, petitiones et acta Anglice scripta sunt (etiam `docs/`). Exemplar Coreanum totum in [ramo `ko`](https://github.com/timonPark/issue-harness/tree/ko) servatur; quaeque mutatio primum in editionem Anglicam (`main`) infertur, deinde eius versio Coreana in `ko` adhibetur.
 
 ## Mandata
 
-- `/issue-new <res vel fasciculus>`: postulatum in unam **epicam (epic)** et eius **subquaestiones** dividit et in GitHub inscribit.
+- `/issue-new <res vel fasciculus>`: postulatum in unam **epicam (epic)** et eius **subquaestiones** dividit et in GitHub inscribit. Proposita retrospectionis iam accepta una inscribuntur, neque ad confirmationem indicis, usoris (user) vel ordinis consistitur; confirmatio usoris manet, si inscriptio documenta mutavit.
 - `/issue <numerus>`: unam subquaestionem ordine **before → divisio (branch) → after** tractat. Ramum (branch) in suo arbore operis (worktree) iuxta repositorium creat, efficit, recenset, petitionem (PR) mittit, coniungit (merge) et retrospicit.
 - `/structure`: totum codicem perlegit, **candidatos altius faciendos** invenit et in relatione ostendit. Codicem non mutat. Etiam in fine cuiusque termini (milestone) exercetur.
 
@@ -33,8 +33,12 @@ flowchart LR
   IN(["situation or file"]) --> R1["Read the input"] --> R2["Survey"] --> R3["Play back<br/>ask in rounds until<br/>no question is left"]
   R3 --> R4["Epic draft"] --> R5["Sub-issue drafts"] --> R5L{{"List confirmation<br/>(two or more)"}} --> R6["Draft check"]
   R6 --> R7{{"User confirmation"}}
+  R5 -. "accepted retrospective<br/>proposals: no stop" .-> R6
+  R6 -. "accepted retrospective proposals,<br/>no document changed" .-> R8
   R7 -->|feedback to fix| R4
   R7 -->|may register| R8["Publish<br/>changed documents first (if any),<br/>then the issues"] --> R9["Add to the project"] --> R10G{{"Order confirmation<br/>diagram (two or more)"}} --> R10(["Notify"])
+
+  R9 -. "accepted retrospective proposals:<br/>diagram, no stop" .-> R10
 
   classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
   class R5L,R7,R10G wait

@@ -26,6 +26,7 @@ after (common)   tests and checks pass → commit · push · PR → the user's P
 - A `RESEARCH` issue marked as an exploration keeps its bold code on an `explore/<number>-<English name>` branch and does not merge it. Only the summary is merged, with a proposal to rebuild the core as small issues.
 - The commits, pushes, PRs, merges, issue closing, project status changes and worktree and branch deletion that this workflow defines are done without asking.
 - When asking the user to choose or asking a question, write my recommendation and a one-line reason first. Do not lay out a bare list and hand over the whole choosing.
+- A message at a stop says in its first one or two lines what is asked or what was made. The basis and details follow.
 - When telling the user results (tests, checks, verification), say only what was run now. Separate results run now from earlier results in the record, and give an earlier result with its date as "according to the record". If a check was not run again, say so. Skipped tests are not a pass.
 - When telling the user that something was done, exists, does not exist or never happened (in the work, the repository or on GitHub), give what the claim is based on: the command run and its result in short, or the file read. Say what was not checked, and do not write a guess as a fact. When only part was checked, say which part was and which was not, above all for "there is none" and "it never happened". Put the answer first and keep the basis short; one basis can cover several claims. Plans, opinions and recommendations need no basis.
 
@@ -35,6 +36,7 @@ When the user describes a situation or gives a markdown file and asks to registe
 
 ```
 read the input → survey (check existing implementation · overlap with open issues) → play back (ask in rounds until no question is left) → epic draft → sub-issue drafts (confirm the list first if two or more) → draft check → user confirmation → publish (commit and push the changed documents first, if any) → add to the project → confirm the order on a diagram (if two or more) → notify
+accepted retrospective proposals: the same order, registered together as one epic, without stopping at the list, user and order confirmations (the user confirmation stays when documents changed)
 ```
 
 ### Structure review
