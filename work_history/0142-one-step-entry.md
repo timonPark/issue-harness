@@ -14,6 +14,7 @@
 | Paused at | Reason | Resumed at |
 |---|---|---|
 | 2026-12-22 16:01 | The user stopped the session that started this issue; handed over to a new session (row written at the hand-over, the exact stop time is not known) | 2026-12-22 16:01 |
+| 2026-12-22 16:06 | after 3. Waiting for PR review (main #143, ko #144) | 2026-12-22 16:13 |
 
 ## History
 
@@ -134,3 +135,7 @@ Committed as da037aa and pushed. PR to main: https://github.com/timonPark/issue-
 
 PR to ko: https://github.com/timonPark/issue-harness/pull/144, from `origin/ko` as issue/142-one-step-entry-ko in worktree ../issue-workflow-142-one-step-entry-ko. The same check with the three Korean joining words of the issue, the message, tests and README bullet in Korean.
 Run there: before the change work_history.test.sh 25 passed, 10 failed (the refusals); after, the whole "Run and check" command → exit 0, 35 and 50 passed, 0 failed. By hand in a temporary folder: a "before 1-5." title → exit 1, record unchanged.
+
+### 2026-12-22 16:13 after 3. PR review
+
+Gave both PR urls, said "no screen change" and that a title without a full stop such as "after 3 - 2 findings" is refused too. The user approved the merge of both.
