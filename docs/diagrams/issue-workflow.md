@@ -13,14 +13,15 @@ flowchart TD
   subgraph BEFORE["before (common)"]
     B1["1. Receive the issue identifier"] --> B2["2. Read the issue"]
     B2 --> B3["3. Create the branch<br/>in a worktree beside the repository"] --> B4["4. Go into the worktree<br/>run the worktree setup"] --> B5["5. Create the record · mark in progress"]
-    B5 --> B6["6. Brainstorming"] --> B7["7. Confirm the category"] --> B8["8. Check past records"] --> B9["9. Write the plan"]
+    B5 --> B6["6. Brainstorming<br/>with the glossary and the decision records"] --> B7["7. Confirm the category"] --> B8["8. Check past records"] --> B9["9. Write the plan"]
   end
 
   B2 -. "epic · open blocker · gated" .-> HALT(["Stop and say so"])
   B3 -. "worktree folder taken by something else" .-> HALT
   B4 -. "setup failed · left files in git status" .-> HALT
-  B6 -. "user-only decision · awkward spot on screen" .-> ASK{{"Waiting for an answer"}}
+  B6 -. "user-only decision · awkward spot on screen<br/>against a decision record" .-> ASK{{"Waiting for an answer"}}
   ASK --> B6
+  B6 -. "new term · decision hard to undo" .-> WRITE["Glossary entry · decision record<br/>in this issue's change"]
 
   B9 --> CAT{"Category code"}
   CAT -->|FEAT| FEAT["TDD → checks → real check → review → verify → apply"]
@@ -53,6 +54,7 @@ flowchart TD
   A4 -. "CONFLICTING" .-> CONFLICT["Merge the default branch in<br/>resolve · record it in the record and PR"] --> A1
   A1 -. "issue changed docs · rules" .-> GRADE["Grade with the mistake book<br/>blocked · not blocked in the record"]
   A1 -. "issue changed docs · rules" .-> COLD["Cold read by a new subagent, once<br/>documents only · points verified and applied"]
+  A1 -. "issue adds a decision record" .-> NUM["Check its number against the default branch<br/>renumber if taken (again before the merge)"]
   A5 -. "the agent made a mistake" .-> MISTAKES["Add to the mistake book<br/>work_history/mistakes.md"]
 
   A5 -. "issue from a retrospective" .-> NOPROP["Raises no proposal<br/>fixed in the issue, or Not raised"]

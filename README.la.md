@@ -8,7 +8,7 @@
 Etiam idem modulus (model), hoc instrumento indutus, semper eodem modo laborat, et omnia quae facit in actis manent.
 
 - **Homines tantum certis locis decernunt**: in inscriptione quaestionibus repetitionis (play-back) respondent, indicem subquaestionum, adumbrationes (drafts) et ordinem quaestionum confirmant; in tractatione quaestionibus respondent quas solus usor (user) decernere potest, vitium (bug) iterant, perfectionem et petitionem (PR) probant; in recognitione structurae candidatos commendatos confirmant. Cetera instrumentum ipsum persequitur.
-- **Omnis gradus in acta refertur**: cuique quaestioni unus fasciculus (file) in `work_history/` est, ubi quid factum sit, qua ratione, et quando opus intermissum sit, accumulantur. Interruptum opus inde resumitur. Decretum in inscriptione factum, quod difficile revocatur, brevi commentario proprio cum ratione servatur.
+- **Omnis gradus in acta refertur**: cuique quaestioni unus fasciculus (file) in `work_history/` est, ubi quid factum sit, qua ratione, et quando opus intermissum sit, accumulantur. Interruptum opus inde resumitur. Decretum quod difficile revocatur brevi commentario proprio cum ratione servatur, vocabula in glossarium referuntur, et quaestiones recognitionesque structurae posteriores utrumque sequuntur.
 - **Etiam recensiones machinae (AI) probantur**: monita recensionis tantum adhibentur si vera esse comprobata sunt, et probationes (tests) additae examinantur num re vera deficere possint. Quaestio quae regulas operis mutavit ante petitionem (PR) semel ab agente legitur qui sola documenta habet.
 - **Res vere exercentur**: functiones quae ab externis pendent, ut machina (AI) vel servitia externa, ante petitionem (PR) vere exercentur et eventus inspiciuntur. Cum petitio probanda offertur, dicitur num aspectus (screen) mutatus sit et quomodo videri possit. Proposita numeralia, ut "celerius" vel "minus", a modo metiendi incipiunt, et valores ante et post eodem modo mensi servantur. In refectione eventus probationum ante et post notantur et omnis differentia explicatur, ne probationes fractae vel amissae lateant.
 - **Instrumentum se ipsum emendat**: post quamque quaestionem retrospectio ambitum laboris corrigit, et ad quemque terminum (milestone) recognitio structurae codicem componit. Errata agentis (agent) in librum erratorum referuntur, ut videatur num redeant et num mutatis regulis prohibeantur. Retrospectio omnia quae acciderunt semel percurrit, et quaestio quae proposita eius tractat nulla nova proponit.
@@ -52,7 +52,7 @@ flowchart TD
 
   subgraph BEFORE["before (common)"]
     direction LR
-    B1["Read the issue"] --> B2["Worktree · branch"] --> B3["Create the record · mark in progress"] --> B4["Brainstorming"] --> B5["Confirm the category"] --> B6["Check past records"] --> B7["Plan"]
+    B1["Read the issue"] --> B2["Worktree · branch"] --> B3["Create the record · mark in progress"] --> B4["Brainstorming<br/>with the glossary and<br/>the decision records"] --> B5["Confirm the category"] --> B6["Check past records"] --> B7["Plan"]
   end
 
   BEFORE --> CAT{"One category code"}
@@ -92,9 +92,9 @@ Quinque loca sunt ubi opus consistit et usorem exspectat: cum in cogitatione lib
 
 ```mermaid
 flowchart LR
-  S1["Read<br/>whole code and git log"] --> S2["Find candidates"] --> S3["Filter<br/>deletion test · strength"] --> S4["Report"] --> S5{{"Confirm the recommendation"}}
+  S1["Read<br/>whole code and git log,<br/>glossary, decision records"] --> S2["Find candidates"] --> S3["Filter<br/>deletion test · strength"] --> S4["Report"] --> S5{{"Confirm the recommendation"}}
   S5 -->|do| S6{{"Shape<br/>conversation"}} --> S7["Register issues<br/>REFACTOR"]
-  S5 -.->|none| S8(["End"])
+  S5 -.->|none| S7D["Commit recorded<br/>rejections (if any)"] --> S8(["End"])
 
   classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
   class S5,S6 wait
@@ -137,7 +137,7 @@ Quid quisque gradus faciat et quando perfectus sit, in [docs/issue-workflow/READ
    chmod +x <repository>/scripts/project-status.sh <repository>/scripts/work_history.sh <repository>/scripts/issue-graph.sh
    ```
 
-   Artes (skills) `/issue` et `/issue-new` per `allowed-tools` sola mandata `git`, `gh` et `scripts/` permittunt quae ordo exsequitur, itaque commissiones, pulsus (push) et PR licentiam non rogant. Mandata optionum "Worktree setup" et "Run and check" per opera differunt nec includuntur; si vis, ea in propriis licentiae optionibus repositorii permitte. Licentia artis finitur cum nuntium proximum mittis, itaque ad moram responde mandato cum responso tuo post id: `/issue <numerum> <responsum>` (sententia, responsum quaestionis, aut assensus ad coniungendum (merge)), `/issue-new publish` ut schemata confirmata inscribantur, et `/issue-new order <responsum>` ut ordo subquaestionum confirmetur aut mutetur.
+   Artes (skills) `/issue`, `/issue-new` et `/structure` per `allowed-tools` sola mandata `git`, `gh` et `scripts/` permittunt quae ordo exsequitur, itaque commissiones, pulsus (push) et PR licentiam non rogant. Mandata optionum "Worktree setup" et "Run and check" per opera differunt nec includuntur; si vis, ea in propriis licentiae optionibus repositorii permitte. Licentia artis finitur cum nuntium proximum mittis, itaque ad moram responde mandato cum responso tuo post id: `/issue <numerum> <responsum>` (sententia, responsum quaestionis, aut assensus ad coniungendum (merge)), `/issue-new publish` ut schemata confirmata inscribantur, `/issue-new order <responsum>` ut ordo subquaestionum confirmetur aut mutetur, et `/structure <responsum>` ut recognitioni structurae respondeas.
 
 2. **Ex `CLAUDE.md` importa.** In `CLAUDE.md` repositorii lineam `@CLAUDE-snippet.md` adde ut regulae importentur. Deinde sectionem "Issue workflow settings" ex `CLAUDE-snippet.md` in `CLAUDE.md` transfer et `<...>` in tabula imple (titulum sectionis serva). Documenta ordinis omnes valores per opera differentes ex hac tabula legunt, itaque alia documenta mutanda non sunt. Quia regulae importantur, non inseruntur, `CLAUDE.md` iterum componere non oportet cum exemplar renovatur. Lineae fragmenti importati in finem magnitudinis `CLAUDE.md` numerantur (200 lineae aut pauciores, omnibus importationibus `@` et omnibus fasciculis `.claude/rules/` sine `paths` simul numeratis; vide "CLAUDE.md size" in `CLAUDE-snippet.md`).
 

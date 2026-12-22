@@ -8,7 +8,7 @@
 即使是同一个模型，使用这套 harness 后每次都会以相同的方式工作，所做的一切都会留下记录。
 
 - **人只在固定的地方做决定**：登记时回答复述中的问题，确认子议题列表、草稿和议题顺序；处理时回答只有用户能决定的问题、复现缺陷、完成确认、PR 评审；结构检查时确认推荐的候选项。其余部分由 harness 继续推进。
-- **每一步都有记录**：每个议题在 `work_history/` 中有一个文件，记录做了什么、依据和暂停的时间。中断后可以接着做。登记时做出的难以撤销的决定，会连同理由单独写成一份简短的决策记录。
+- **每一步都有记录**：每个议题在 `work_history/` 中有一个文件，记录做了什么、依据和暂停的时间。中断后可以接着做。难以撤销的决定会连同理由单独写成一份简短的决策记录，术语写入术语表，之后的议题和结构检查都遵循这两者。
 - **AI 的评审也要核实**：只采纳确认属实的评审意见，新增的测试要确认它确实可能失败。修改了工作流规则的议题，在 PR 之前由只拿到文档的智能体（agent）通读一次。
 - **真实运行**：依赖外部的功能（如 AI 或外部服务）在 PR 之前真实运行并检查结果。提交 PR 供评审时，会说明界面是否变化以及如何查看。"更快"、"更小"这类数值目标，先建立测量方法，并保留用同一方法测得的前后数值。重构会记录前后的测试结果并说明差异的原因，因此不会漏掉失败或消失的测试。
 - **harness 会自我改进**：每个议题结束后通过回顾改进工作环境，每个里程碑结束时通过结构检查整理代码结构。智能体（agent）犯的错误记入错题本，用来观察是否重复出现，并在规则修改后评判是否已被阻止。回顾一次就把发生过的事全部过一遍，处理回顾提案的议题不再提出新提案。
@@ -52,7 +52,7 @@ flowchart TD
 
   subgraph BEFORE["before (common)"]
     direction LR
-    B1["Read the issue"] --> B2["Worktree · branch"] --> B3["Create the record · mark in progress"] --> B4["Brainstorming"] --> B5["Confirm the category"] --> B6["Check past records"] --> B7["Plan"]
+    B1["Read the issue"] --> B2["Worktree · branch"] --> B3["Create the record · mark in progress"] --> B4["Brainstorming<br/>with the glossary and<br/>the decision records"] --> B5["Confirm the category"] --> B6["Check past records"] --> B7["Plan"]
   end
 
   BEFORE --> CAT{"One category code"}
@@ -92,9 +92,9 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-  S1["Read<br/>whole code and git log"] --> S2["Find candidates"] --> S3["Filter<br/>deletion test · strength"] --> S4["Report"] --> S5{{"Confirm the recommendation"}}
+  S1["Read<br/>whole code and git log,<br/>glossary, decision records"] --> S2["Find candidates"] --> S3["Filter<br/>deletion test · strength"] --> S4["Report"] --> S5{{"Confirm the recommendation"}}
   S5 -->|do| S6{{"Shape<br/>conversation"}} --> S7["Register issues<br/>REFACTOR"]
-  S5 -.->|none| S8(["End"])
+  S5 -.->|none| S7D["Commit recorded<br/>rejections (if any)"] --> S8(["End"])
 
   classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
   class S5,S6 wait
@@ -137,7 +137,7 @@ flowchart LR
    chmod +x <repository>/scripts/project-status.sh <repository>/scripts/work_history.sh <repository>/scripts/issue-graph.sh
    ```
 
-   技能 `/issue` 和 `/issue-new` 通过 `allowed-tools` 只允许工作流运行的 `git`、`gh` 和 `scripts/` 命令，所以提交、推送和 PR 不会请求权限。"Worktree setup" 和 "Run and check" 设置中的命令因项目而异，没有包含在内；需要时请在仓库自己的权限设置中允许。技能的权限在你发送下一条消息时结束，所以在停下的地方，请在命令后面附上回复：`/issue <编号> <回复>`（反馈、问题的回答或合并批准），注册已确认的草稿时用 `/issue-new publish`，确认或修改子议题顺序时用 `/issue-new order <回复>`。
+   技能 `/issue`、`/issue-new` 和 `/structure` 通过 `allowed-tools` 只允许工作流运行的 `git`、`gh` 和 `scripts/` 命令，所以提交、推送和 PR 不会请求权限。"Worktree setup" 和 "Run and check" 设置中的命令因项目而异，没有包含在内；需要时请在仓库自己的权限设置中允许。技能的权限在你发送下一条消息时结束，所以在停下的地方，请在命令后面附上回复：`/issue <编号> <回复>`（反馈、问题的回答或合并批准），注册已确认的草稿时用 `/issue-new publish`，确认或修改子议题顺序时用 `/issue-new order <回复>`，回复结构检查时用 `/structure <回复>`。
 
 2. **在 `CLAUDE.md` 中引入。** 在仓库的 `CLAUDE.md` 中加入一行 `@CLAUDE-snippet.md` 以引入规则。然后把 `CLAUDE-snippet.md` 的 "Issue workflow settings" 一节移到 `CLAUDE.md`，填写表中的 `<...>`（节标题保持不变）。工作流文档从这张表读取所有因项目而异的值，所以不必修改其他文档。由于规则是引入而不是粘贴的，更新模板时不需要重新同步 `CLAUDE.md`。引入的片段的行数也计入 `CLAUDE.md` 的篇幅目标（连同所有 `@` 引入的文件和所有没有 `paths` 的 `.claude/rules/` 文件合计不超过 200 行，见 `CLAUDE-snippet.md` 的 "CLAUDE.md size"）。
 

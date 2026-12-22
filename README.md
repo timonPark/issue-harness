@@ -8,7 +8,7 @@
 With this harness, the same model works the same way every time, and everything it does is recorded.
 
 - **People decide only at fixed points**: the questions of play-back, the sub-issue list, the drafts and the issue order in registration; questions only the user can answer, bug reproduction, completion checks and PR review in processing; confirming the recommended candidates in the structure review. The harness carries on through everything else.
-- **Every step is recorded**: each issue gets one file in `work_history/` with what was done, why, and when it paused. Work can be picked up where it stopped. A decision made at registration that is hard to undo gets a short record of its own with the reason.
+- **Every step is recorded**: each issue gets one file in `work_history/` with what was done, why, and when it paused. Work can be picked up where it stopped. A decision that is hard to undo gets a short record of its own with the reason, terms go into a glossary, and later issues and structure reviews keep to both.
 - **AI reviews are verified too**: only review findings confirmed as true are applied, and added tests are checked to be able to fail. An issue that changed the workflow rules is read once before the PR by an agent that has only the documents.
 - **It runs things for real**: features that depend on the outside, like AI or external services, are run for real before the PR and their results checked. At PR review it says whether the screen changed and how to see it. Numeric goals like "faster" or "smaller" start with a way to measure, and the before and after values measured the same way are kept. A refactoring records its test results before and after and explains any difference, so tests that broke or disappeared are noticed.
 - **The harness improves itself**: a retrospective after each issue fixes the working environment, and a structure review at each milestone refines the code structure. The agent's mistakes go into a mistake book to see whether they recur and to grade whether rule changes block them. A retrospective goes through everything that happened once, and the issue that handles its proposals raises none.
@@ -52,7 +52,7 @@ flowchart TD
 
   subgraph BEFORE["before (common)"]
     direction LR
-    B1["Read the issue"] --> B2["Worktree · branch"] --> B3["Create the record · mark in progress"] --> B4["Brainstorming"] --> B5["Confirm the category"] --> B6["Check past records"] --> B7["Plan"]
+    B1["Read the issue"] --> B2["Worktree · branch"] --> B3["Create the record · mark in progress"] --> B4["Brainstorming<br/>with the glossary and<br/>the decision records"] --> B5["Confirm the category"] --> B6["Check past records"] --> B7["Plan"]
   end
 
   BEFORE --> CAT{"One category code"}
@@ -92,9 +92,9 @@ There are five places that stop and wait for the user: when brainstorming finds 
 
 ```mermaid
 flowchart LR
-  S1["Read<br/>whole code and git log"] --> S2["Find candidates"] --> S3["Filter<br/>deletion test · strength"] --> S4["Report"] --> S5{{"Confirm the recommendation"}}
+  S1["Read<br/>whole code and git log,<br/>glossary, decision records"] --> S2["Find candidates"] --> S3["Filter<br/>deletion test · strength"] --> S4["Report"] --> S5{{"Confirm the recommendation"}}
   S5 -->|do| S6{{"Shape<br/>conversation"}} --> S7["Register issues<br/>REFACTOR"]
-  S5 -.->|none| S8(["End"])
+  S5 -.->|none| S7D["Commit recorded<br/>rejections (if any)"] --> S8(["End"])
 
   classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
   class S5,S6 wait
@@ -137,7 +137,7 @@ What each step does and when it is done are in [docs/issue-workflow/README.md](d
    chmod +x <repository>/scripts/project-status.sh <repository>/scripts/work_history.sh <repository>/scripts/issue-graph.sh
    ```
 
-   The skills `/issue` and `/issue-new` allow, through `allowed-tools`, only the `git`, `gh` and `scripts/` commands the workflow runs, so commits, pushes and PRs do not ask for permission. The commands of the "Worktree setup" and "Run and check" settings differ per project and are not included; allow them in the repository's own permission settings if wanted. The skill's permission ends when you send the next message, so reply to a stop with the command and your reply after it: `/issue <number> <reply>` (feedback, an answer, or approval to merge), `/issue-new publish` to register the confirmed drafts, and `/issue-new order <reply>` to confirm or change the sub-issue order.
+   The skills `/issue`, `/issue-new` and `/structure` allow, through `allowed-tools`, only the `git`, `gh` and `scripts/` commands the workflow runs, so commits, pushes and PRs do not ask for permission. The commands of the "Worktree setup" and "Run and check" settings differ per project and are not included; allow them in the repository's own permission settings if wanted. The skill's permission ends when you send the next message, so reply to a stop with the command and your reply after it: `/issue <number> <reply>` (feedback, an answer, or approval to merge), `/issue-new publish` to register the confirmed drafts, `/issue-new order <reply>` to confirm or change the sub-issue order, and `/structure <reply>` to answer the structure review.
 
 2. **Import from `CLAUDE.md`.** Add the line `@CLAUDE-snippet.md` to the repository's `CLAUDE.md` to import the rules. Then move the "Issue workflow settings" section of `CLAUDE-snippet.md` into `CLAUDE.md` and fill the `<...>` in the table (keep the section title). The workflow documents read every per-project value from this table, so no other document needs changing. Because the rules are imported rather than pasted, `CLAUDE.md` does not need re-syncing when the template is updated. The imported snippet's lines count toward the `CLAUDE.md` size target (200 lines or fewer, counting every `@` import and every `.claude/rules/` file without `paths`; see "CLAUDE.md size" in `CLAUDE-snippet.md`).
 

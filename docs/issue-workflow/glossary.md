@@ -1,6 +1,6 @@
 # Glossary
 
-The **glossary** is the documents named in the "Glossary" setting. It fixes one word for each thing of this project's domain, so that a session that did not see the conversation reads the word the same way. [Issue registration](registration.md) writes it. **Settings** means the "Issue workflow settings" table in `CLAUDE.md`.
+The **glossary** is the documents named in the "Glossary" setting. It fixes one word for each thing of this project's domain, so that a session that did not see the conversation reads the word the same way. [Issue registration](registration.md) writes it. Issue processing ([brainstorming.md](brainstorming.md), [code-review.md](code-review.md)) and the [structure review](structure-review.md) follow it and add the new terms they bring in; those documents say when they ask and where they write. **Settings** means the "Issue workflow settings" table in `CLAUDE.md`.
 
 ## Entry
 

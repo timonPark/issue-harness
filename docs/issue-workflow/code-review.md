@@ -9,14 +9,14 @@ Each tool listed in the "Code review tools" setting reviews the whole change on 
 - **Claude Code** (default): hand it to a new subagent that does not know this work's conversation.
 - **Other tools**: run them with the command in the settings. Use a read-only option if there is one; if not, check that `git status` is the same before and after.
 
-Give every tool the same review instructions. Fill the `<...>` in the template below. Under "especially", write in one line the part of the "Riskiest failure" setting that this issue touches.
+Give every tool the same review instructions. Fill the `<...>` in the template below. Under "especially", write in one line the part of the "Riskiest failure" setting that this issue touches. When the "Glossary" or the "Decision records" setting is `none`, leave out its sentence and its point (6 or 7).
 
 ```text
 Please review the changes on the work branch <branch> of this repository (<repository name>). Only read; do not change code or files. Do not run tests or checks either: two reviews running at once share test resources and break each other, and the check results are already in the "Tests and checks pass" entry of <record file>.
 
 How to see what to review: from the root of the issue's worktree, <worktree path>, look at `git diff --merge-base origin/<default branch>` and `git status`. Do not compare with the local default branch: it may be old, and then other issues' changes show up. Read new (untracked) files directly: every file git status shows as ??.
 
-Issue: #<number> "<title>". The issue body is at `gh issue view <number>`; the brainstorming result, plan and progress are in <record file>. Project rules are in CLAUDE.md.
+Issue: #<number> "<title>". The issue body is at `gh issue view <number>`; the brainstorming result, plan and progress are in <record file>. Project rules are in CLAUDE.md. The glossary is <the documents of the "Glossary" setting>. The decision records are in <the folder of the "Decision records" setting>; one with a "replaced by" status is not in force.
 
 Look for:
 1. Whether the issue's done criteria are met
@@ -24,6 +24,8 @@ Look for:
 3. Violations of the rules in CLAUDE.md and the code rules (<where the code rules are>)
 4. Missing tests
 5. Places where what this issue outputs (shape, names, behaviour) does not match how an open issue that receives it (find with `gh issue list`) uses it, so it would have to change again
+6. Names in the change that differ from the glossary: a word it lists under "Avoid", used for that entry's thing, or another word for a thing it has a term for
+7. Changes that go against a decision record in force
 
 Answer format: for each finding, `file:line`, severity (high · medium · low), and the finding. In English. If there are no findings, "no findings".
 ```
