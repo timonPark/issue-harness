@@ -7,13 +7,14 @@
 | Category | DOCS |
 | Started | 2026-12-22 14:36 |
 | Finished | |
-| PR | |
+| PR | https://github.com/timonPark/issue-harness/pull/133 |
 
 ## Pauses
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
 | 2026-12-22 14:41 | before 6: waiting for the user to confirm the plan and three choices (how git runs in the registration worktree, the limit of the push rule, the cancel path) | 2026-12-22 15:18 |
+| 2026-12-22 15:32 | after 3. Waiting for PR review of #133 (main) and #134 (ko) | |
 
 ## History
 
@@ -101,3 +102,13 @@ Grading with the mistake book (a skill and a workflow document changed):
 | 15 | Listed a skill's allowed commands from the backticked commands only | `/issue-new` `allowed-tools`; the subsection now writes every command it runs in backticks, the conflict commands included | not blocked | Nothing in the changed documents makes the next change to a skill list commands described only in words |
 
 No other entry is about registration's publish step or about documents changed during registration.
+
+### 2026-12-22 15:32 after 2. Commit · push · PR
+
+- main: https://github.com/timonPark/issue-harness/pull/133 (commit 480340b; body starts with "Refs #124").
+- ko: https://github.com/timonPark/issue-harness/pull/134, from `origin/ko` as `issue/124-commit-registration-docs-ko` in worktree `../issue-workflow-124-commit-registration-docs-ko` (commit 147653e). The same change in Korean; this branch has one README. The skill's `allowed-tools` line is the same as main's (`diff` of the two lines). "Run and check" on ko, each command on its own: 20 and 50 tests passed, 0 failed, no skipped tests; `bash -n` exit 0 for the three scripts; `CLAUDE.md` with the snippet 107 lines.
+- Mermaid parser (the `mermaid` npm package with `jsdom`, in the scratch folder outside the repository) after the commits: main, the registration diagram and five READMEs, 18 diagrams, 0 failed; ko, the registration diagram and the README, 6 diagrams, 0 failed. A diagram broken on purpose was reported as failed. Not checked: how they look when drawn.
+
+### 2026-12-22 15:32 after 3. PR review
+
+Told the user both pull request urls and stopped. No screen change. Said what was not checked: a real `/issue-new` run in a repository without its own permission rules.
