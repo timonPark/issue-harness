@@ -7,12 +7,13 @@
 | Category | DOCS |
 | Started | 2026-12-22 15:29 |
 | Finished | |
-| PR | |
+| PR | https://github.com/timonPark/issue-harness/pull/135 |
 
 ## Pauses
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
+| 2026-12-22 15:33 | after 3. Waiting for PR review of #135 (main) and #136 (ko) | |
 
 ## History
 
@@ -125,3 +126,8 @@ Mistake book grading:
 | 21 | Wrote a rule wider than the issue asked, which would have broken another stop | `docs/issue-workflow/README.md` "Cold read" | Not blocked | The cold read answers only the issue's own cases; a stop the issue does not mention is not among them |
 
 Not checked: how the diagrams look when drawn; whether a new session follows the rule.
+
+### 2026-12-22 15:33 after 2. Commit · push · PR
+
+- main: https://github.com/timonPark/issue-harness/pull/135 (commit 46d400f).
+- ko: https://github.com/timonPark/issue-harness/pull/136, from `origin/ko` as `issue/132-cold-read-ko` in worktree `../issue-workflow-132-cold-read-ko` (commit 1259214). The same change in Korean; this branch has one README. "Run and check" on ko after its last edit: 20 and 50 tests passed, 0 failed, no skipped tests; `bash -n` exit 0 for each script; 108 lines together; Mermaid parse 7 diagrams, 0 failed. The cold read ran on the English text only.
