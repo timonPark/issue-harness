@@ -61,9 +61,17 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-  CALL(["/issue 번호"]) --> HAS{"work_history 에<br/>기록 파일이 있는가"}
-  HAS -->|없음| NEW["before 1단계부터"]
-  HAS -->|있음| RESUME["중단 표에 재개 시간을 적고<br/>마지막 이력의 다음 단계부터"]
+  CALL(["/issue 번호"]) --> TREE{"1. 이 이슈의 worktree 에<br/>기록이 있는가"}
+  TREE -->|있음| RESUME["중단 표에 재개 시간을 적고<br/>마지막 이력의 다음 단계부터"]
+  TREE -->|없음| MERGED{"2. origin 의 기본 브랜치에<br/>기록이 있는가"}
+  MERGED -->|"있음, 완료 시간 칸이 참"| DONE(["이미 처리했다고 알림<br/>after 7~9단계 중 남은 것만"])
+  MERGED -->|"있음, 완료 시간 칸이 빔"| MISSING(["worktree 가 없다고 알림"])
+  MERGED -->|없음| BRANCH{"3. 이 이슈의 issue · explore<br/>브랜치가 있는가"}
+  BRANCH -->|"기록이 있고 worktree 도 있음"| SWITCH["worktree 에서 그 브랜치로 바꿈"] --> RESUME
+  BRANCH -->|"worktree 가 없음"| MISSING
+  BRANCH -->|"브랜치가 없거나 기록이 없음"| NONE{"4. worktree 가 있는가"}
+  NONE -->|있음| SETUP["before 4단계부터"]
+  NONE -->|없음| NEW["before 1단계부터"]
 ```
 
 ## 코드 리뷰 (FEAT · FIX · REFACTOR)
