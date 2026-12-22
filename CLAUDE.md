@@ -22,6 +22,7 @@
 | 먼저 읽을 문서 | `README.md`, `CLAUDE-snippet.md`, `docs/issue-workflow/`, `work_history/README.md` |
 | 용어집 | 없음 |
 | 확인하지 못한 사실 | 없음 |
+| worktree 준비 | 없음 |
 | 실행과 검사 | `scripts/tests/work_history.test.sh && scripts/tests/issue-graph.test.sh && bash -n scripts/work_history.sh scripts/project-status.sh scripts/issue-graph.sh` |
 | 확인용 서버 | 없음 |
 | 코드 규칙 | 이 문서의 "코드 규칙" 절 |
