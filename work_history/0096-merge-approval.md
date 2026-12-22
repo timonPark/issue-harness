@@ -7,7 +7,7 @@
 | Category | DOCS |
 | Started | 2026-12-22 09:51 |
 | Finished | |
-| PR | |
+| PR | https://github.com/timonPark/issue-harness/pull/103 |
 
 ## Pauses
 
@@ -79,3 +79,9 @@ Asked the user, with the plan:
 | 12 | Merged after a mergeable check that did not say MERGEABLE | "Separate commands", after 4 | blocked | The merge is its own command, after the mergeable value was read |
 | 16 | Pushed in the same command as the check | "Separate commands" | blocked | The push waits until the check's result was read. The Hangul itself is not covered by this rule |
 | 19 | Put the commit and push on later lines of the same shell call as the record command | "Separate commands" | blocked | The rule names one shell call and the record command |
+
+### 2026-12-22 09:54 after 2. Commit · push · PR
+
+- PR (main): https://github.com/timonPark/issue-harness/pull/103
+- PR (ko): https://github.com/timonPark/issue-harness/pull/104, from origin/ko as issue/96-merge-approval-ko in worktree ../issue-workflow-96-merge-approval-ko. The same change in Korean, six files. Run on ko: work_history tests 20 passed, issue-graph tests 50 passed, `bash -n` on each script exit 0.
+- Looked at the whole-flow diagram as GitHub renders it, on both branches: the wait before the real environment is on the DATA path, and the replies are at after 3.
