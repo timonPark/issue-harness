@@ -8,7 +8,7 @@
 同じモデルでもこのハーネスを適用すると毎回同じやり方で働き、行ったことはすべて記録に残る。
 
 - **人が決めるのは決まった場所だけ**：登録では復唱（play-back）での質問、サブ Issue の一覧、下書き、Issue の順序の確認；処理ではユーザーにしか決められない質問、バグの再現、完了確認、PR レビュー；構造点検では推薦された候補の確認。それ以外はハーネスが進める。
-- **すべての段階が記録される**：Issue ごとに `work_history/` のファイルひとつに、行ったこと、根拠、中断した時刻が積み重なる。途中で切れても続きから再開できる。
+- **すべての段階が記録される**：Issue ごとに `work_history/` のファイルひとつに、行ったこと、根拠、中断した時刻が積み重なる。途中で切れても続きから再開できる。登録で下した、元に戻しにくい決定は、理由とともに短い決定記録として別に残す。
 - **AI のレビューも検証する**：レビューの指摘は事実と確認できたものだけを反映し、追加したテストは実際に失敗し得るかを確かめる。ワークフローのルールを変えた Issue は、PR の前に、ドキュメントだけを渡されたエージェントが一度読む。
 - **実際に動かしてみる**：AI や外部サービスのように外部に依存する機能は、PR の前に実際に動かして結果まで確認する。PR レビューを依頼するときは、画面が変わったかとその見方も伝える。「速く」「小さく」のような数値目標は、まず測り方を作り、同じ方法で測った前後の値を残す。リファクタリングでは前後のテスト結果を記録し、差があれば理由を明らかにして、壊れたテストや消えたテストを見逃さない。
 - **ハーネスが自ら良くなる**：Issue ごとの振り返りで作業環境を直し、マイルストーンごとの構造点検でコード構造を整える。エージェントの間違いは間違い帳に記録し、繰り返されていないかを見て、ルールを直したあとに防げるかを採点する。振り返りは起きたことを一度ですべて見直し、その提案を処理する Issue は新しい提案を出さない。
@@ -111,6 +111,7 @@ flowchart LR
 | `CLAUDE-snippet.md` | リポジトリの `CLAUDE.md` が `@CLAUDE-snippet.md` で取り込むルール。**プロジェクト設定表** のひな形もある |
 | `docs/issue-workflow/README.md` | Issue 処理の順序（before → 分岐 → after）、振り返り |
 | `docs/issue-workflow/registration.md` | Issue 登録の順序、内容の復唱（play-back）、下書き点検、エピックとサブ Issue のひな形 |
+| `docs/issue-workflow/decision-records.md` | 決定記録：いつ残すか、書式、依頼が以前の決定と食い違うときにすること |
 | `docs/issue-workflow/brainstorming.md` | before 6：Issue に書かれた内容のまま実施できるかの確認 |
 | `docs/issue-workflow/categories.md` | 七つの Issue カテゴリの段階 |
 | `docs/issue-workflow/code-review.md` | コードレビュー、レビューの検証、反映 |
@@ -173,7 +174,7 @@ flowchart LR
 
 1. インストール手順 1 のコピーコマンドをもう一度実行する。`docs`、`scripts`、`.claude`、`CLAUDE-snippet.md`、`work_history/README.md` が新しくなる。`CLAUDE.md`、`work_history/` の Issue 記録、間違い帳（`mistakes.md`）には触れない。
 2. コピーで `scripts/project-status.sh` が上書きされるので、先頭の `OWNER` と `PROJECT_NUMBER` をもう一度埋める（GitHub プロジェクトを使わないなら飛ばす）。日付フィールドを以前の韓国語の名前（[README.ko.md](README.ko.md) を参照）で作ったプロジェクトは、GitHub の Web のプロジェクト設定で、それぞれ `Start date`、`Target date`、`Actual start`、`Actual finish` に名前を変える。変えないと、スクリプトは見つからなかったフィールドとプロジェクトのフィールド一覧を知らせ、Issue をプロジェクトに入れる前に止まる。`Status` の選択肢（Todo、In Progress、Done）がないときも同じ。
-3. `git diff CLAUDE-snippet.md` で "Issue workflow settings" 表に新しい項目ができたか確認する。できていれば `CLAUDE.md` の表にその項目を足して埋める（例：`Worktree setup`：新しい worktree を準備するコマンド。項目がなければ `none` として読む。`Diagram tool`：登録でサブ Issue の順序を描くツール。スクリプト自身の HTML を使うなら `none`）。表にまだ以前の韓国語の項目名があれば、スニペットの英語名（Default branch, Read first, Glossary, Unconfirmed facts, Run and check, Review server, Code rules, User-only decisions, Riskiest failure, Irreversible actions, Structure review scope, GitHub project, Milestones, Gates, Code review tools）に変え、「なし」を表す以前の書き方は `none` にする。
+3. `git diff CLAUDE-snippet.md` で "Issue workflow settings" 表に新しい項目ができたか確認する。できていれば `CLAUDE.md` の表にその項目を足して埋める（例：`Worktree setup`：新しい worktree を準備するコマンド。項目がなければ `none` として読む。`Decision records`：決定記録を置くフォルダー。項目がなければ `none` として読む。`Diagram tool`：登録でサブ Issue の順序を描くツール。スクリプト自身の HTML を使うなら `none`）。表にまだ以前の韓国語の項目名があれば、スニペットの英語名（Default branch, Read first, Glossary, Unconfirmed facts, Run and check, Review server, Code rules, User-only decisions, Riskiest failure, Irreversible actions, Structure review scope, GitHub project, Milestones, Gates, Code review tools）に変え、「なし」を表す以前の書き方は `none` にする。
 4. スニペットを `CLAUDE.md` に貼り付けてインストールしたリポジトリは、一度だけ変更する：貼り付けたルールを消し、`@CLAUDE-snippet.md` の一行を入れる。埋めた設定表は残す。
 
 ## 使わなくてもよいもの
