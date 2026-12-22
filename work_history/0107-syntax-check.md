@@ -7,7 +7,7 @@
 | Category | CHORE |
 | Started | 2026-12-22 10:08 |
 | Finished | |
-| PR | |
+| PR | https://github.com/timonPark/issue-harness/pull/108 |
 
 ## Pauses
 
@@ -62,3 +62,8 @@ CLAUDE.md, "Run and check": `bash -n` runs once per script, joined with `&&`. Th
 
 - No file or function deleted or renamed. Outputs: none.
 - Grading (CLAUDE.md changed): none. No mistake book entry is about what "Run and check" covers.
+
+### 2026-12-22 10:09 after 2. Commit · push · PR
+
+- PR (main): https://github.com/timonPark/issue-harness/pull/108
+- PR (ko): https://github.com/timonPark/issue-harness/pull/109, from origin/ko as issue/107-syntax-check-ko in worktree ../issue-workflow-107-syntax-check-ko.
