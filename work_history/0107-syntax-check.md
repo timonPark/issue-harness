@@ -6,7 +6,7 @@
 | Branch | issue/107-syntax-check |
 | Category | CHORE |
 | Started | 2026-12-22 10:08 |
-| Finished | |
+| Finished | 2026-12-22 10:10 |
 | PR | https://github.com/timonPark/issue-harness/pull/108 |
 
 ## Pauses
@@ -72,3 +72,18 @@ CLAUDE.md, "Run and check": `bash -n` runs once per script, joined with `&&`. Th
 ### 2026-12-22 10:09 after 3. PR review
 
 Said "no screen change", what changed and what was checked. The user approved with "Yes, please merge". Both pull requests were open, with no reviews or comments on GitHub. No change to them.
+
+### 2026-12-22 10:10 after 4. Merge
+
+Main 108 was UNKNOWN right after the push of the pause record; merged after a later check said MERGEABLE. 108 and 109 merged by squash, each in its own command.
+
+### 2026-12-22 10:10 after 5. Retrospective
+
+Proposals: none.
+
+Not raised:
+- The first draft shown to the user said a broken issue-graph.sh also passes the check; trying each script showed that its tests catch it. My mistake, corrected before the issue was registered (mistake book 22).
+
+### 2026-12-22 10:10 after 6. Final record
+
+Result: "Run and check" checks the syntax of all three scripts on main (#108) and ko (#109); a broken project-status.sh no longer passes. Mistake book entry 22 added.

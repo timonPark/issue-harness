@@ -171,3 +171,11 @@
 - 12 blocked: docs/issue-workflow/README.md "Rules for the whole workflow" → "Separate commands", after 4 (#96)
 - 16 blocked: docs/issue-workflow/README.md "Rules for the whole workflow" → "Separate commands" (#96)
 - 19 blocked: docs/issue-workflow/README.md "Rules for the whole workflow" → "Separate commands" (#96)
+
+## 22. Wrote in an issue draft what a check misses without trying each case
+
+- Situation: before registering #107, drafting the issue about `bash -n` checking only the first script
+- What was done: wrote that a syntax error in project-status.sh or issue-graph.sh passes "Run and check", from the behaviour of `bash -n` alone. The whole command also runs the tests, which catch issue-graph.sh. Found when the user asked for a review of the draft
+- What should have been done: break each script in a throwaway copy and run the whole command before writing the draft
+- Source: 0107-syntax-check.md after 5
+- Rule that prevents it: docs/issue-workflow/registration.md, the survey step and the draft check
