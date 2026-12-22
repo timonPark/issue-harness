@@ -6,7 +6,7 @@
 | Branch | issue/127-decision-records |
 | Category | DOCS |
 | Started | 2026-12-22 16:18 |
-| Finished | |
+| Finished | 2026-12-22 16:26 |
 | PR | https://github.com/timonPark/issue-harness/pull/149 |
 
 ## Pauses
@@ -134,3 +134,52 @@ The cold read gave seven points, not nine: six valid and applied, one not valid 
 ### 2026-12-22 16:25 after 3. PR review
 
 Told the user both pull request urls, what was decided on the implementation side and what was not checked, and stopped. No screen change. The user's reply in the conversation approved the merge of both.
+
+### 2026-12-22 16:26 after 4. More work or merge
+
+Both pull requests OPEN with no reviews and no comments on GitHub; the approval is the user's reply in the conversation. #149 read UNKNOWN after the push of the approval record, then MERGEABLE, and was merged with squash (2fce7b9). #150 read MERGEABLE and was merged with squash (a3dffc6). `gh pr view --json state`: MERGED for both.
+
+### 2026-12-22 16:26 after 5. Retrospective
+
+What happened:
+- Pause at after 3, PR review: Not raised, planned stop
+- Corrections, complaints or repeated questions by the user: none
+- One cold-read point not applied (condition 3 and asking for the reason): Not raised, not valid
+- Commands fixed and run again: none
+- Wrote nine cold-read points where the table has seven (after 1): proposal 1, mistake book entry 42
+- Added the entries of before 6 and before 7 in one shell call: proposal 2, mistake book entry 43
+- Committed and pushed in one shell call twice, and pushed and opened #150 in one: proposal 3, mistake book entry 44
+- A search with an unquoted `--include=*.md` failed in zsh and was not run again (before 5): proposal 4, mistake book entry 45
+- Two records with the same number give no git conflict (gap met in before 6): fixed in this issue
+
+Search of the mistake book: for 42, entry 38; for 43, entries 4, 20, 28, 34 and 40; for 44, entries 12, 16, 19 and 41; for 45, entries 3 and 29.
+
+Proposals:
+1. Guidance: a count written into a record, commit message or PR is copied from a command's output or counted from the rows it sums up
+   - What happened: "Nine points" above a table of seven (after 1, corrected in the next entry)
+   - Where to fix: docs/issue-workflow/README.md, "Record" in "Rules for the whole workflow"
+   - Already prevented?: No. No document says how a count is obtained
+   - Caused by the environment?: Yes. Following the documents does not avoid it
+   - Will it recur?: Yes. Mistake book entry 38 is the same mistake, in #142
+2. Automated checks: `scripts/work_history.sh append` prints a warning, without refusing, when the record's last entry has the same minute, except among before 1 to before 5
+   - What happened: before 6 and before 7 were added in one call
+   - Where to fix: `scripts/work_history.sh` and its test
+   - Already prevented?: No. The sentence in "Record" has not stopped it, and the title check of #142 sees only titles
+   - Caused by the environment?: Yes. The rule is far from the moment the entries are written
+   - Will it recur?: Yes. Mistake book entries 4, 20, 28, 34 and 40
+3. Workflow: the row of after 2 says that the commit, the push and creating the PR each run in their own command
+   - What happened: commit and push were chained in after 2 and after 4, and push and `gh pr create` in after 2
+   - Where to fix: docs/issue-workflow/README.md, the after 2 row
+   - Already prevented?: No. "Separate commands" is in the general rules and did not stop it
+   - Caused by the environment?: Yes. The row where the commands are run does not say it
+   - Will it recur?: Yes. Mistake book entries 12, 16, 19 and 41
+4. Guidance: "Shell" also names a pattern that matches no file, which stops the command in zsh
+   - What happened: the search printed "no matches found" and did not run
+   - Where to fix: docs/issue-workflow/README.md, "Shell" in "Rules for the whole workflow"
+   - Already prevented?: No. The sentence lists word splitting, array indexes and `PIPESTATUS`
+   - Caused by the environment?: Yes. The listed cases do not cover it
+   - Will it recur?: Yes. Mistake book entries 3 and 29 are the same kind
+
+### 2026-12-22 16:26 after 6. Final record
+
+Result: registration writes a decision record for a decision that is hard to undo, reads the earlier ones in the survey, and asks before going against one. The rules are in `docs/issue-workflow/decision-records.md`; the setting is "Decision records". Merged as #149 (main) and #150 (ko). Mistake book entries 42 to 45 added; no "blocked" line. #128 reads the records in issue processing and the structure review.

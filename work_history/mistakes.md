@@ -340,3 +340,35 @@
 - 29 blocked: docs/issue-workflow/README.md "Rules for the whole workflow" → "Shell" (#141)
 - 30 blocked: docs/issue-workflow/registration.md "Retrospective proposals", CLAUDE-snippet.md "Issue processing" (#141)
 - 35 blocked: docs/issue-workflow/registration.md "Retrospective proposals" (#141)
+
+## 42. Wrote a count into the record without counting (recurrence of entry 38)
+
+- Situation: #127 after 1, writing the cold read's result
+- What was done: wrote "Nine points" above a table of seven rows; found right after and corrected in a new entry before the commit
+- What should have been done: count the rows of the table and write that number
+- Source: 0127-decision-records.md after 1 (correction)
+- Rule that prevents it: none
+
+## 43. Added the entries of two steps in one shell call (recurrence of entries 4, 20, 28, 34 and 40)
+
+- Situation: #127 before 6 and before 7, and again after 5 and after 6
+- What was done: wrote the brainstorming entry, set the category and wrote the before 7 entry in one shell call; the entries of after 5 and after 6 were written the same way
+- What should have been done: add the before 6 entry, then do before 7 and add its entry
+- Source: 0127-decision-records.md before 6, before 7, after 5
+- Rule that prevents it: docs/issue-workflow/README.md "Rules for the whole workflow" → "Record"
+
+## 44. Ran a commit and a push in one shell call (related to entries 12, 16, 19 and 41)
+
+- Situation: #127 after 2 and after 4, pushing the record; after 2, opening the Korean pull request
+- What was done: chained `git commit` and `git push` twice, and `git push` and `gh pr create` once. The record had been checked in an earlier call, and nothing went wrong
+- What should have been done: run each in its own command after reading the result of the one before
+- Source: 0127-decision-records.md after 5
+- Rule that prevents it: docs/issue-workflow/README.md "Rules for the whole workflow" → "Separate commands"
+
+## 45. Left a file pattern unquoted in zsh (related to entries 3 and 29)
+
+- Situation: #127 before 5, searching the documents for "glossary" and "decision record"
+- What was done: passed `--include=*.md` unquoted; zsh stopped the command with "no matches found", and the search was not run again
+- What should have been done: quote the pattern, and run the search again when it fails
+- Source: 0127-decision-records.md after 5
+- Rule that prevents it: none
