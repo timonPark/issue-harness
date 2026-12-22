@@ -14,6 +14,7 @@
 | Paused at | Reason | Resumed at |
 |---|---|---|
 | 2026-12-22 16:22 | after 3. Waiting for PR review of #147 (main) and #148 (ko) | 2026-12-22 16:25 |
+| 2026-12-22 16:27 | after 3. Waiting for the second PR review of #147 and #148 after the conflict with #127 | |
 
 ## History
 
@@ -130,3 +131,11 @@ One sentence changed because the two rules meet: decision-records.md adds an end
 ### 2026-12-22 16:26 after 1. Tests and checks pass
 
 Run again after the conflicts were resolved. main: 51 and 50 tests passed, 0 failed; `mermaid.parse` 18 diagrams, 0 failed; `CLAUDE.md` with its import 121 lines. ko: 35 and 50 passed, 0 failed; 6 diagrams, 0 failed; 116 lines. Both: no skipped tests, `bash -n` exit 0 for the three scripts, no conflict marker left. The grading does not change. The cold read is not run again (once per issue), so the merged text of the two issues was read only by me.
+
+### 2026-12-22 16:27 after 2. Commit · push · PR
+
+Pushed the resolved branches (main 3bdf7c9, ko 997bc85). The bodies of #147 and #148 now say what the conflict was and how it was resolved, with the new results.
+
+### 2026-12-22 16:27 after 3. PR review
+
+Asked for the review again: the content the user approved has changed.
