@@ -6,7 +6,7 @@
 | Branch | issue/124-commit-registration-docs |
 | Category | DOCS |
 | Started | 2026-12-22 14:36 |
-| Finished | |
+| Finished | 2026-12-22 15:35 |
 | PR | https://github.com/timonPark/issue-harness/pull/133 |
 
 ## Pauses
@@ -116,3 +116,34 @@ Told the user both pull request urls and stopped. No screen change. Said what wa
 ### 2026-12-22 15:34 after 4. More work or merge
 
 Both pull requests OPEN with no reviews and no comments on GitHub. The user's reply in the conversation approved the merge of both.
+
+### 2026-12-22 15:35 after 4. More work or merge
+
+After the push of the approval record #133 read UNKNOWN, then MERGEABLE; #134 MERGEABLE. Merged with squash, each in its own command. `gh pr view --json state`: MERGED for both.
+
+### 2026-12-22 15:35 after 5. Retrospective
+
+1. Guidance: let messages to the user follow the language the user asks for
+   - What happened: the user asked for Korean ("in Korean") after the plan was sent in English; the plan had to be sent again (pause row 1).
+   - Where to fix: `CLAUDE-snippet.md` "Language": issues, PRs, commits and records stay English; messages to the user follow the user's request.
+   - Already prevented?: No. The rule says English whatever language the user writes in.
+   - Caused by the environment?: Yes. Following the rule produced the message the user did not want.
+   - Will it recur?: Yes. 0125-ask-in-rounds.md after 5 records the same request ("Not raised", once then); this is the second time.
+2. Automated checks: `scripts/work_history.sh append` refuses a title that is not one step (for example "before 1-5")
+   - What happened: before 1-5 written as one entry, and before 7, 8, 9 in one shell call (mistake book entry 32).
+   - Where to fix: `scripts/work_history.sh` `append`, with a test.
+   - Already prevented?: No. `work_history/README.md` has the sentence; no check enforces it.
+   - Caused by the environment?: Yes. The sentence did not change behaviour four times, and the newest record used as an example (0114) has the same shape.
+   - Will it recur?: Yes. Mistake book entries 4, 20, 28 and now 32.
+
+Not raised:
+- Brought the user three "choices" of which two were obvious and one was a done criterion not yet tried, ran a lookup when asked a question, and moved on after misreading a short reply: my mistake; brainstorming.md step 4 says to decide implementation details and not ask. Mistake book entry 30.
+- Wrote that the first push rule allowed only the documented form without trying to fill its wildcards; the review ran a force push through it: my mistake, the same kind as entry 22. Mistake book entry 31. Proposal 1 of 0125 (a cold read for DOCS issues) would cover it; not proposed again.
+- Pushed the record and edited the PR body in one shell call: my mistake; "Separate commands" says a push runs in its own command. The push output was read before the edit took effect on nothing that depends on it. Once in this issue.
+- before 6 said the grant reaches only the registration worktree; corrected in the review entry of DOCS 1.
+
+Mistake book: added entries 30, 31 and 32.
+
+### 2026-12-22 15:35 after 6. Final record
+
+Result: registration writes its document changes in a worktree of the remote default branch (`../<repository folder name>-registration`, local branch `registration/doc-changes`), shows them at step 7, and "Publish" commits and pushes them to the default branch in the new step "Commit the document changes" before any label or issue is created. The `/issue-new` skill allows the step's fourteen `git` commands; the push is one exact text without a wildcard. Applied on main (#133) and ko (#134).

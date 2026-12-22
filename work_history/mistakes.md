@@ -255,3 +255,27 @@
 - What should have been done: read the issue number in the command before running it; an empty cell in the other record would have been filled
 - Source: 0132-cold-read.md after 5
 - Rule that prevents it: work_history/README.md "`set` fails without changing a filled cell" (only when the cell is filled)
+
+## 32. Brought obvious details and an unsolved problem to the user as choices, and worked when asked to answer
+
+- Situation: #124 before 6, asking the user to confirm the plan
+- What was done: asked the user to choose on three points: two had an obvious answer, and the third proposed accepting that a done criterion ("no form that allows a force push") could not be met, without having tried to meet it. When the user asked whether it was a problem, ran a GitHub lookup instead of answering, then went on to the next point after misreading a short reply
+- What should have been done: decide the obvious details and report them in one line; find and check a way to meet the criterion before saying anything (a rule without a wildcard did meet it); answer a question with an answer and run nothing until told; ask what a reply means when it can be read two ways
+- Source: 0124-commit-registration-docs.md before 6, after 5
+- Rule that prevents it: docs/issue-workflow/brainstorming.md step 4 ("Is it an implementation detail?", "Can I check it myself?")
+
+## 33. Claimed a permission rule allowed only one form without trying to fill its wildcards (related to entry 22)
+
+- Situation: #124 before 6 and DOCS 1, writing the push rule of the `/issue-new` skill
+- What was done: wrote in the record and in the document that the rule ended in fixed text and so allowed no force push; the rule had two wildcards before that text, and the review ran a force push and a branch deletion through them
+- What should have been done: for each wildcard, try a command that fills it with more options before claiming what the rule excludes; prefer a rule with no wildcard for a push
+- Source: 0124-commit-registration-docs.md DOCS 1 (review)
+- Rule that prevents it: none
+
+## 34. Wrote steps 1 to 5 as one history entry and three steps in one shell call again (recurrence of entries 4, 20 and 28)
+
+- Situation: #124 before 1-5 and before 7-9
+- What was done: added one entry titled "before 1-5. Issue read, worktree and record created", copying the shape of record 0114, and added the entries of before 7, 8 and 9 in one shell call
+- What should have been done: one entry per step with the step's name exactly as in the workflow documents, each added when that step ends
+- Source: 0124-commit-registration-docs.md before 1-5, after 5
+- Rule that prevents it: work_history/README.md "History entry titles use the part and step names exactly", docs/issue-workflow/README.md "Rules for the whole workflow" → "Record"
