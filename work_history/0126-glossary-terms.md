@@ -14,7 +14,7 @@
 | Paused at | Reason | Resumed at |
 |---|---|---|
 | 2026-12-22 16:22 | after 3. Waiting for PR review of #147 (main) and #148 (ko) | 2026-12-22 16:25 |
-| 2026-12-22 16:27 | after 3. Waiting for the second PR review of #147 and #148 after the conflict with #127 | |
+| 2026-12-22 16:27 | after 3. Waiting for the second PR review of #147 and #148 after the conflict with #127 | 2026-12-22 16:28 |
 
 ## History
 
@@ -139,3 +139,7 @@ Pushed the resolved branches (main 3bdf7c9, ko 997bc85). The bodies of #147 and 
 ### 2026-12-22 16:27 after 3. PR review
 
 Asked for the review again: the content the user approved has changed.
+
+### 2026-12-22 16:28 after 4. More work or merge
+
+Both pull requests OPEN, no reviews and no comments. The user approved the merge of both again, after the conflict was resolved.
