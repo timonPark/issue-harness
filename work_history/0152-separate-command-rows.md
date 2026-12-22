@@ -7,7 +7,7 @@
 | Category | DOCS |
 | Started | 2026-12-22 16:29 |
 | Finished | |
-| PR | |
+| PR | https://github.com/timonPark/issue-harness/pull/153 |
 
 ## Pauses
 
@@ -96,3 +96,8 @@ Run after the last edit:
 | 19 | Put the commit and push after a refused record command | the same | blocked | The same |
 | 41 | Ran a merge in the same call as the check | after 4 row | blocked | The same as 12 |
 | 44 | Ran a commit and a push in one call | after 2 and after 4 rows | blocked | Both rows name them |
+
+### 2026-12-22 16:31 after 2. Commit · push · PR
+
+- main: https://github.com/timonPark/issue-harness/pull/153 (commit 25baf29).
+- ko: https://github.com/timonPark/issue-harness/pull/154, from `origin/ko` as `issue/152-separate-command-rows-ko` in worktree `../issue-workflow-152-separate-command-rows-ko` (commit 6007d97).
