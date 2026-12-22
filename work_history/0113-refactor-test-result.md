@@ -7,13 +7,14 @@
 | Category | DOCS |
 | Started | 2026-12-22 11:41 |
 | Finished | |
-| PR | |
+| PR | https://github.com/timonPark/issue-harness/pull/121 |
 
 ## Pauses
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
 | 2026-12-22 11:41 | before 6: the README question is asked again, because the first recommendation rested on a wrong precedent | 2026-12-22 12:49 |
+| 2026-12-22 12:51 | after 3: waiting for the PR review of #121 and #122 | |
 
 ## History
 
@@ -54,3 +55,12 @@
 - The REFACTOR box text is in all five root READMEs (grep: 1 each).
 - Not checked: Mermaid rendering (mmdc is not installed here); to be seen on the PR page.
 - Grading: none. No entry of the mistake book (1 to 25) is about comparing test results around a refactoring.
+
+### 2026-12-22 12:51 after 2. Commit · push · PR
+
+- main: https://github.com/timonPark/issue-harness/pull/121
+- ko: https://github.com/timonPark/issue-harness/pull/122 ("Run and check" on ko: 20 and 50 tests passed, 0 failed; `bash -n` passed)
+
+### 2026-12-22 12:51 after 1. Tests and checks pass (addition)
+
+Ran the Mermaid parser (npm package, in a temporary folder outside the repository) over the processing diagram and READMEs of both branches after opening the pull requests: every diagram parses. Not checked: how they look when drawn.
