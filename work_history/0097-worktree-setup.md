@@ -13,6 +13,7 @@
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
+| 2026-12-22 10:02 | after 3. Waiting for PR review (main 105, ko 106) | 2026-12-22 10:03 |
 
 ## History
 
@@ -72,3 +73,7 @@ Mismatches and missed cases:
 - PR (main): https://github.com/timonPark/issue-harness/pull/105
 - PR (ko): https://github.com/timonPark/issue-harness/pull/106, from origin/ko as issue/97-worktree-setup-ko in worktree ../issue-workflow-97-worktree-setup-ko. The same change in Korean, five files. Run on ko: work_history tests 20 passed, issue-graph tests 50 passed, `bash -n` on each script exit 0.
 - Looked at the whole-flow diagram as GitHub renders it: it draws without an error on both branches. In the part seen, the ko diagram shows the setup in the before 4 box and the main diagram shows the new stop's label.
+
+### 2026-12-22 10:03 after 3. PR review
+
+Said "no screen change", what changed, that the stop also covers changed files, and what was not checked. The user approved with "Yes, merge it". Both pull requests were open, with no reviews or comments on GitHub. No change to them.
