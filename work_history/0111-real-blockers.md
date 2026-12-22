@@ -7,7 +7,7 @@
 | Category | DOCS |
 | Started | 2026-12-22 11:30 |
 | Finished | |
-| PR | |
+| PR | https://github.com/timonPark/issue-harness/pull/119 |
 
 ## Pauses
 
@@ -61,3 +61,7 @@ Review by a new subagent that did not know the conversation (Claude Code, Opus 5
 - CLAUDE.md and CLAUDE-snippet.md together: 111 lines (limit 200), not changed.
 - "same files" is no longer in the READMEs, CLAUDE files or docs/. Outputs: none in the issue.
 - Grading: none. No mistake book entry is about setting blockers.
+
+### 2026-12-22 11:32 after 2. Commit · push · PR
+
+main: https://github.com/timonPark/issue-harness/pull/119. The ko PR follows after this one is merged.
