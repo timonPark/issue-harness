@@ -10,7 +10,7 @@ With this harness, the same model works the same way every time, and everything 
 - **People decide only at fixed points**: the sub-issue list, the drafts and the issue order in registration; questions only the user can answer, bug reproduction, completion checks and PR review in processing; confirming the recommended candidates in the structure review. The harness carries on through everything else.
 - **Every step is recorded**: each issue gets one file in `work_history/` with what was done, why, and when it paused. Work can be picked up where it stopped.
 - **AI reviews are verified too**: only review findings confirmed as true are applied, and added tests are checked to be able to fail.
-- **It runs things for real**: features that depend on the outside, like AI or external services, are run for real before the PR and their results checked. At PR review it says whether the screen changed and how to see it. Numeric goals like "faster" or "smaller" start with a way to measure, and the before and after values measured the same way are kept.
+- **It runs things for real**: features that depend on the outside, like AI or external services, are run for real before the PR and their results checked. At PR review it says whether the screen changed and how to see it. Numeric goals like "faster" or "smaller" start with a way to measure, and the before and after values measured the same way are kept. A refactoring records its test results before and after and explains any difference, so tests that broke or disappeared are noticed.
 - **The harness improves itself**: a retrospective after each issue fixes the working environment, and a structure review at each milestone refines the code structure. The agent's mistakes go into a mistake book to see whether they recur and to grade whether rule changes block them.
 - **Language-agnostic**: only markdown documents and shell scripts. Values that differ per project go into one settings table.
 
@@ -54,7 +54,7 @@ flowchart TD
   BEFORE --> CAT{"One category code"}
   CAT --> FEAT["FEAT<br/>TDD → real check"]
   CAT --> FIX["FIX<br/>wait for reproduction → fix"]
-  CAT --> REF["REFACTOR<br/>refactor"]
+  CAT --> REF["REFACTOR<br/>record test result → refactor → compare"]
   CAT --> DATA["DATA<br/>patch → completion check"]
   CAT --> DOCS["DOCS<br/>write the documents"]
   CAT --> CHORE["CHORE<br/>set up the environment"]

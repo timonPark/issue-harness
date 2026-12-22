@@ -10,7 +10,7 @@ Etiam idem modulus (model), hoc instrumento indutus, semper eodem modo laborat, 
 - **Homines tantum certis locis decernunt**: in inscriptione indicem subquaestionum, adumbrationes (drafts) et ordinem quaestionum confirmant; in tractatione quaestionibus respondent quas solus usor (user) decernere potest, vitium (bug) iterant, perfectionem et petitionem (PR) probant; in recognitione structurae candidatos commendatos confirmant. Cetera instrumentum ipsum persequitur.
 - **Omnis gradus in acta refertur**: cuique quaestioni unus fasciculus (file) in `work_history/` est, ubi quid factum sit, qua ratione, et quando opus intermissum sit, accumulantur. Interruptum opus inde resumitur.
 - **Etiam recensiones machinae (AI) probantur**: monita recensionis tantum adhibentur si vera esse comprobata sunt, et probationes (tests) additae examinantur num re vera deficere possint.
-- **Res vere exercentur**: functiones quae ab externis pendent, ut machina (AI) vel servitia externa, ante petitionem (PR) vere exercentur et eventus inspiciuntur. Cum petitio probanda offertur, dicitur num aspectus (screen) mutatus sit et quomodo videri possit. Proposita numeralia, ut "celerius" vel "minus", a modo metiendi incipiunt, et valores ante et post eodem modo mensi servantur.
+- **Res vere exercentur**: functiones quae ab externis pendent, ut machina (AI) vel servitia externa, ante petitionem (PR) vere exercentur et eventus inspiciuntur. Cum petitio probanda offertur, dicitur num aspectus (screen) mutatus sit et quomodo videri possit. Proposita numeralia, ut "celerius" vel "minus", a modo metiendi incipiunt, et valores ante et post eodem modo mensi servantur. In refectione eventus probationum ante et post notantur et omnis differentia explicatur, ne probationes fractae vel amissae lateant.
 - **Instrumentum se ipsum emendat**: post quamque quaestionem retrospectio ambitum laboris corrigit, et ad quemque terminum (milestone) recognitio structurae codicem componit. Errata agentis (agent) in librum erratorum referuntur, ut videatur num redeant et num mutatis regulis prohibeantur.
 - **A lingua non pendet**: tantum documenta Markdown et scripta testae (shell). Valores qui per opera differunt in una tabula praeceptorum (settings) scribuntur.
 
@@ -54,7 +54,7 @@ flowchart TD
   BEFORE --> CAT{"One category code"}
   CAT --> FEAT["FEAT<br/>TDD → real check"]
   CAT --> FIX["FIX<br/>wait for reproduction → fix"]
-  CAT --> REF["REFACTOR<br/>refactor"]
+  CAT --> REF["REFACTOR<br/>record test result → refactor → compare"]
   CAT --> DATA["DATA<br/>patch → completion check"]
   CAT --> DOCS["DOCS<br/>write the documents"]
   CAT --> CHORE["CHORE<br/>set up the environment"]

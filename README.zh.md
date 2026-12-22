@@ -10,7 +10,7 @@
 - **人只在固定的地方做决定**：登记时确认子议题列表、草稿和议题顺序；处理时回答只有用户能决定的问题、复现缺陷、完成确认、PR 评审；结构检查时确认推荐的候选项。其余部分由 harness 继续推进。
 - **每一步都有记录**：每个议题在 `work_history/` 中有一个文件，记录做了什么、依据和暂停的时间。中断后可以接着做。
 - **AI 的评审也要核实**：只采纳确认属实的评审意见，新增的测试要确认它确实可能失败。
-- **真实运行**：依赖外部的功能（如 AI 或外部服务）在 PR 之前真实运行并检查结果。提交 PR 供评审时，会说明界面是否变化以及如何查看。"更快"、"更小"这类数值目标，先建立测量方法，并保留用同一方法测得的前后数值。
+- **真实运行**：依赖外部的功能（如 AI 或外部服务）在 PR 之前真实运行并检查结果。提交 PR 供评审时，会说明界面是否变化以及如何查看。"更快"、"更小"这类数值目标，先建立测量方法，并保留用同一方法测得的前后数值。重构会记录前后的测试结果并说明差异的原因，因此不会漏掉失败或消失的测试。
 - **harness 会自我改进**：每个议题结束后通过回顾改进工作环境，每个里程碑结束时通过结构检查整理代码结构。智能体（agent）犯的错误记入错题本，用来观察是否重复出现，并在规则修改后评判是否已被阻止。
 - **与语言无关**：只有 Markdown 文档和 shell 脚本。各项目不同的值都填在一张设置表里。
 
@@ -54,7 +54,7 @@ flowchart TD
   BEFORE --> CAT{"One category code"}
   CAT --> FEAT["FEAT<br/>TDD → real check"]
   CAT --> FIX["FIX<br/>wait for reproduction → fix"]
-  CAT --> REF["REFACTOR<br/>refactor"]
+  CAT --> REF["REFACTOR<br/>record test result → refactor → compare"]
   CAT --> DATA["DATA<br/>patch → completion check"]
   CAT --> DOCS["DOCS<br/>write the documents"]
   CAT --> CHORE["CHORE<br/>set up the environment"]
