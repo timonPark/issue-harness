@@ -14,7 +14,7 @@
 | Paused at | Reason | Resumed at |
 |---|---|---|
 | 2026-12-22 14:38 | before 6. Plan confirmation (asked for by the user in this session) and three questions only the user can decide: README and snippet summaries, the README list of fixed points, where an open decision is also written | 2026-12-22 14:52 |
-| 2026-12-22 14:59 | after 3. Waiting for PR review of #129 (main) and #130 (ko) | |
+| 2026-12-22 14:59 | after 3. Waiting for PR review of #129 (main) and #130 (ko) | 2026-12-22 15:16 |
 
 ## History
 
@@ -123,3 +123,7 @@ Mistake book grading: none. No entry is about how questions are put to the user.
 - ko: https://github.com/timonPark/issue-harness/pull/130, from `origin/ko` as `issue/125-ask-in-rounds-ko` in worktree `../issue-workflow-125-ask-in-rounds-ko` (commit 857e5be). The same change in Korean; this branch has one README. "Run and check" on ko: 20 and 50 tests passed, 0 failed, no skipped tests; `bash -n` exit 0 for each script; 107 lines together. The tests ran before a one-word wording fix in `brainstorming.md`.
 - Mermaid parser (npm package, in a temporary folder outside the repository) after the commits: main, the registration diagram and five READMEs, 18 diagrams, 0 failed; ko, the registration diagram and the README, 6 diagrams, 0 failed. A diagram broken on purpose was reported as failed. Not checked: how they look when drawn.
 - Session hooks read before asking for the merge (mistake book entry 7): `~/.claude/settings.json` has one command for every hook type, not a merge check; the repository has no `.claude/settings.json`.
+
+### 2026-12-22 15:16 after 3. PR review
+
+Told the user both pull request urls, "no screen change", what was run and what was not checked, and the one sentence added beyond the issue (a request that leaves nothing to ask). The user replied with a clear approval to merge both. `gh pr view --json state,reviews,comments` for #129 and #130: OPEN, no reviews, no comments.
