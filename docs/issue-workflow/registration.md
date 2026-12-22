@@ -19,7 +19,7 @@ Diagram: [docs/diagrams/issue-registration.md](../diagrams/issue-registration.md
 - For each decision, write who decided it. Do not write something the user did not say as the user's decision.
 - Write everything decided against under "Out of scope", without omission.
 - Decisions that narrow the scope below the requirements (targets, languages, users and so on) are not made on the implementation side; ask the user. Examples the user gave are not the scope.
-- Rules that also apply to issues outside this epic and to existing code are not kept only in the epic. Put them directly into the "Read first" documents or `CLAUDE.md` when publishing, and write their location in the epic.
+- Rules that also apply to issues outside this epic and to existing code are not kept only in the epic. Write them into the "Read first" documents or `CLAUDE.md` during registration, in the place "Commit the document changes" under "Publish" gives; that step pushes them to the default branch when publishing. Write their location in the epic.
 - The epic is a record of the moment of registration. Lasting knowledge learned while implementing goes into the "Read first" documents, not the epic.
 
 **Rules for cutting sub-issues.**
@@ -51,7 +51,7 @@ Diagram: [docs/diagrams/issue-registration.md](../diagrams/issue-registration.md
 | 5 | Sub-issue drafts | Cut by the rules above, and give each issue one category code, its blockers, and a start date and target date | There is a sub-issue list and each issue has a start date and target date |
 | 6 | Draft check | Run "Draft check" and then "Fresh eyes" below | What the two checks found is in the drafts |
 | 7 | User confirmation | Show the epic summary and the sub-issue list, and stop. If there is feedback, fix and show again | The user said it can be registered |
-| 8 | Publish | Create the epic first, then the sub-issues, blockers first | Every issue is on GitHub |
+| 8 | Publish | If this registration changed documents, commit and push them first, as in "Commit the document changes" under "Publish". Then create the epic, then the sub-issues, blockers first | The document changes, if any, are on the remote default branch, and every issue is on GitHub |
 | 9 | Add to the project | Add the epic and each sub-issue to the GitHub project with `scripts/project-status.sh <number> todo <start date> <target date>`. Skip if the "GitHub project" setting is `none` | Every issue is Todo in the project with `Start date` and `Target date` filled |
 | 10 | Confirm the order · notify | Give the numbers and urls of the epic and sub-issues and the project url. If the epic has two or more sub-issues, draw the order and open it in the browser as in "Order diagram" below, give the user the file path, and stop until the user confirms the order. Then give the issues that can start now (start group 1 of the diagram). If there are two or more, say that they start at the same time, each in its own session, with the command for each | The user confirmed the order (two or more sub-issues) and knows which issues start now |
 
@@ -139,6 +139,8 @@ Summarize the epic's problem and solution in two or three lines and give its mil
 
 Then attach a short list of what was decided on the implementation side while registering, so it can be checked while reading. If "Fresh eyes" left questions that are the user's, ask them here.
 
+If this registration changed documents, list each changed document with what changed in one line, and say that they are pushed to the default branch when publishing. How to list them, what happens to a change the user does not want, and what happens when the user says not to register are in step 2 of "Commit the document changes" under "Publish".
+
 Ask for feedback on whether the sizes are right, the blockers are right, the schedule is right, and whether any issues should be merged or split.
 
 ### Start date and target date
@@ -153,12 +155,29 @@ Give each sub-issue a planned start date and target date as `YYYY-MM-DD` in the 
 ## Publish
 
 1. Confirm the target repository: `gh repo view --json nameWithOwner`
-2. Create missing labels: `epic` and the seven category codes (`FEAT`, `FIX`, `REFACTOR`, `DATA`, `DOCS`, `CHORE`, `RESEARCH`).
-3. Create the epic: `gh issue create --title "[EPIC] <title>" --label epic --milestone "<milestone>" --body-file <file>`
-4. Create the sub-issues, blockers first: `gh issue create --title "<title>" --label <category code> --parent <epic number> --blocked-by <number,number> --milestone "<milestone>" --body-file <file>`
-5. Add each created issue to the project: `scripts/project-status.sh <number> todo <start date> <target date>`
+2. Commit the document changes: if this registration changed documents, commit and push them as in "Commit the document changes" below. If that step stops because the changes cannot be pushed, stop here; no label and no issue is created.
+3. Create missing labels: `epic` and the seven category codes (`FEAT`, `FIX`, `REFACTOR`, `DATA`, `DOCS`, `CHORE`, `RESEARCH`).
+4. Create the epic: `gh issue create --title "[EPIC] <title>" --label epic --milestone "<milestone>" --body-file <file>`
+5. Create the sub-issues, blockers first: `gh issue create --title "<title>" --label <category code> --parent <epic number> --blocked-by <number,number> --milestone "<milestone>" --body-file <file>`
+6. Add each created issue to the project: `scripts/project-status.sh <number> todo <start date> <target date>`
 
 Sub-issues have the same milestone as the epic. For an epic without a milestone, leave out `--milestone`. The parent relation is set as a GitHub sub-issue and blockers as GitHub issue dependencies; they are not repeated in the body.
+
+### Commit the document changes
+
+Registration can change documents, for example the "Read first" documents and `CLAUDE.md` (the principle "The epic is a record of decisions"). Issues start in worktrees made from the remote default branch, so these changes are pushed there before any issue is created. If this registration changed no document, there is no worktree and no commit; skip this.
+
+Below, the **calling folder** is the root of the folder registration was called from, `<worktree>` is `../<repository folder name>-registration` seen from there (a sibling folder, as an issue's worktree is), and `registration/doc-changes` is a branch on this machine that only this step uses. Run the commands from the calling folder, written as they are here.
+
+1. **Where the changes are written.** Not in the calling folder. When the first document change is needed, at whatever step, look whether `<worktree>` is already there (`git worktree list`). If it is, and neither this registration nor the process that handed over to it made it, stop and tell the user. Otherwise make it from the remote default branch: `git fetch origin`, then `git worktree add --track -B registration/doc-changes <worktree> origin/<default branch>`. Write every document change of this registration there. So the commit holds only registration's edits, they apply to the default branch's version of each document, and the calling folder's branch, files and uncommitted changes are never touched.
+2. **Until the user confirms.** Nothing is committed until the user confirms at step 7. To list the changed documents for step 7 ("What to show at user confirmation"), new files included: `git -C <worktree> add -A`, then `git -C <worktree> status --short` and `git -C <worktree> diff --cached`. A change the user does not want is undone by editing the file back in the worktree. If the user says not to register, remove the worktree together with its uncommitted changes, `git worktree remove --force <worktree>`, and commit nothing.
+3. **Commit.** One commit with every change: `git -C <worktree> add -A`, then `git -C <worktree> commit -m "<title>" -m "<body>"`. No issue number exists yet, so the title is `docs: <one-line summary> (registration)`. The body has one line per changed document, saying what changed.
+4. **Push.** To the default branch, without a pull request and without asking again, because the user saw the changes at step 7: `git -c push.default=upstream push origin registration/doc-changes`. It pushes only that branch, to the default branch it was made from, whatever branch the calling folder is on. Write the command exactly so: the `/issue-new` skill allows this one text and no other push, so no push it allows can be a force push or delete a branch.
+   - **Refused because the default branch moved**: bring the changes in with `git -C <worktree> pull --rebase` and push again, as after 6 of the [issue workflow](README.md) does. If they conflict, resolve the files so that both changes are kept, then `git -C <worktree> add -A` and `git -C <worktree> -c core.editor=true rebase --continue`.
+   - **Any other failure** (for example a default branch that does not accept direct pushes), or a conflict that needs a choice the documents do not settle: stop before creating any label or issue, tell the user with the output, and keep the worktree so the changes are not lost. When publishing is called again after the cause is fixed, the commit is already made; continue from the push.
+5. **Clean up.** After the push, remove the worktree: `git worktree remove <worktree>`. The branch `registration/doc-changes` stays; nothing deletes it, and step 1 resets it the next time (`-B`). If the calling folder is on the default branch with no uncommitted changes (`git branch --show-current`, `git status --short`), pull it with `git pull --ff-only`, as after 8 does; otherwise leave it as it is.
+
+Another process that changes documents runs these five steps alone: the user's confirmation in that process stands for step 7, and its own name for `registration` in the commit title.
 
 ## Order diagram
 
