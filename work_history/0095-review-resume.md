@@ -6,7 +6,7 @@
 | Branch | issue/95-review-resume |
 | Category | FIX |
 | Started | 2026-12-22 09:43 |
-| Finished | |
+| Finished | 2026-12-22 09:49 |
 | PR | https://github.com/timonPark/issue-harness/pull/101 |
 
 ## Pauses
@@ -111,3 +111,20 @@ This differs from the four steps written in the issue body: there, a worktree wi
 ### 2026-12-22 09:48 after 3. PR review
 
 Said "no screen change", what changed, the difference from the issue body (the order for finding earlier work) and what was not checked. The user said to merge. No change to the PRs.
+
+### 2026-12-22 09:49 after 5. Retrospective
+
+1. Automated checks: make "Run and check" check the syntax of every script
+   - What happened: the setting's `bash -n a.sh b.sh c.sh` checks only the first file; the rest are passed as arguments. A broken second file still gave exit 0 (after 1, correction to FIX 3). The subagent on #98 noticed it.
+   - Where to fix: CLAUDE.md, the "Run and check" setting: run `bash -n` once per script, for example with a for loop.
+   - Already prevented?: No. The command passes whatever the second and third scripts contain.
+   - Caused by the environment?: Yes. Running the setting exactly as written gives the wrong result.
+   - Will it recur?: Yes. Every issue runs it; 0091-issue-graph.md recorded the same three-file command as passed.
+
+Not raised:
+- FIX 1 to 3 were recorded together after the edits: my mistake; "Record" in the workflow document already asks for an entry when each step ends (mistake book 20, recurrence of 4).
+- The four steps in the issue body could start a finished issue over: caught by the code review, as that step is meant to.
+
+### 2026-12-22 09:49 after 6. Final record
+
+Result: the code review compares with where the branch left origin/<default branch>, and calling /issue again looks for earlier work in one order (a worktree with the record, origin's default branch, a branch of the issue, nothing) in the workflow document, the /issue skill and the diagram. Merged on main (#101) and ko (#102). Tests at after 1: 37 and 50 passed on main, 20 and 50 on ko. Mistake book entry 20 added.

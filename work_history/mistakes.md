@@ -151,3 +151,11 @@
 - What should have been done: name Korean text by what it is ("the new setting row") instead of quoting it, and run the commit and push in a separate call after the record commands succeed
 - Source: 0091-issue-graph.md after 2
 - Rule that prevents it: docs/issue-workflow/README.md "Record" (records in English, `check` before committing); work_history.sh refuses Hangul
+
+## 20. Recorded several steps together after the work instead of at each step (recurrence of entry 4)
+
+- Situation: #95 FIX 1 to FIX 3
+- What was done: ran the reproduction, edited the four documents and ran the checks, then wrote the three entries at once
+- What should have been done: add the FIX 1 entry before editing, and each later entry when its step ended
+- Source: 0095-review-resume.md FIX 1, FIX 2, FIX 3
+- Rule that prevents it: docs/issue-workflow/README.md "Rules for the whole workflow" → "Record"
