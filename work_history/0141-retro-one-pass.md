@@ -7,13 +7,14 @@
 | Category | DOCS |
 | Started | 2026-12-22 15:55 |
 | Finished | |
-| PR | |
+| PR | https://github.com/timonPark/issue-harness/pull/145 |
 
 ## Pauses
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
 | 2026-12-22 16:01 | The user stopped the session that processed this issue, after before 9; the stop was before 16:00, the time the handover to a new session was checked (this row was written by the new session) | 2026-12-22 16:01 |
+| 2026-12-22 16:06 | PR review (#145, #146) | |
 
 ## History
 
@@ -148,3 +149,9 @@ Grading with the mistake book:
 | 30 | Stopped with a long summary after "register and proceed" | "Retrospective proposals", the bullet on stop messages | blocked | No stop for accepted proposals; the point comes first |
 | 32 | Brought obvious details to the user as choices | the bullet on stop messages | not blocked | It orders the message, it does not say what to ask |
 | 35 | Left out "Fresh eyes" when told to proceed | "Retrospective proposals" | blocked | Only the stops are left out, "Fresh eyes" is named |
+
+### 2026-12-22 16:06 after 2. Commit · push · PR
+
+main: https://github.com/timonPark/issue-harness/pull/145 (commit 483cea7).
+ko: https://github.com/timonPark/issue-harness/pull/146 (commit d32c1f7), from its own worktree `../issue-workflow-141-retro-one-pass-ko`, branch `issue/141-retro-one-pass-ko`. The same changes in Korean. Checks there: 20 and 50 tests passed, the three `bash -n` 0, 10 Mermaid diagrams parsed with 0 failed, `CLAUDE.md` with its import 114 lines. No cold read of the Korean text; it runs once per issue and ran on the English text.
+The edit script for ko stopped once on a sentence that occurs twice; the target was made longer, the three files it had already changed were restored, and it was run again.
