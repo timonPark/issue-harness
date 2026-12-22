@@ -199,3 +199,11 @@
 - Rule that prevents it: docs/issue-workflow/README.md before 2
 
 - 18 blocked: CLAUDE-snippet.md "Issue processing", the bullet on claims (#112)
+
+## 25. Read an issue without comments with the comments-only option again (recurrence of entry 24)
+
+- Situation: #111 before 2, reading the issue and its epic
+- What was done: ran `gh issue view <number> --comments` for both, which printed nothing, and had to read them again with `--json`. The workflow document with the right command was read in the same turn, not before
+- What should have been done: read the workflow document first, then use the `--json` command written in before 2
+- Source: 0111-real-blockers.md after 5
+- Rule that prevents it: docs/issue-workflow/README.md before 2

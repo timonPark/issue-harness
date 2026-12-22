@@ -6,7 +6,7 @@
 | Branch | issue/111-real-blockers |
 | Category | DOCS |
 | Started | 2026-12-22 11:30 |
-| Finished | |
+| Finished | 2026-12-22 12:48 |
 | PR | https://github.com/timonPark/issue-harness/pull/119 |
 
 ## Pauses
@@ -14,6 +14,7 @@
 | Paused at | Reason | Resumed at |
 |---|---|---|
 | 2026-12-22 11:32 | PR review (#119) | 2026-12-22 11:40 |
+| 2026-12-22 11:41 | PR review of the ko version | 2026-12-22 12:48 |
 
 ## History
 
@@ -70,3 +71,27 @@ main: https://github.com/timonPark/issue-harness/pull/119. The ko PR follows aft
 ### 2026-12-22 11:40 after 3. PR review
 
 The user asked what the core of the issue is, got the answer, and then approved the merge. No changes requested. No screen change.
+
+### 2026-12-22 11:41 after 4. Merge
+
+#119 was MERGEABLE and was merged into main with squash (9ad1ee7) after the user's approval.
+
+### 2026-12-22 11:41 after 2. Commit · push · PR (ko)
+
+ko: https://github.com/timonPark/issue-harness/pull/120 ("Run and check" on ko: 20 and 50 tests passed, 0 failed; `bash -n` passed)
+
+### 2026-12-22 12:48 after 3-4. PR review and merge (ko)
+
+The user approved the ko PR. #120 was MERGEABLE and was merged into ko with squash (7c6ef17).
+
+### 2026-12-22 12:48 after 5. Retrospective
+
+Proposals: none.
+
+Not raised:
+- Read the issue and the epic with the comments-only option, which printed nothing: already prevented by before 2 in docs/issue-workflow/README.md; my mistake. Same as mistake book entry 24 (#112), added as entry 25.
+- The entries for before 1-9 were written together: the user wanted to see the plan before anything was created, so the record did not exist while planning. Caused by that request, not by the documents.
+
+### 2026-12-22 12:48 after 6. Final record
+
+Result: on main (#119) and ko (#120), sub-issues block each other only when a result is needed first or when the user left a conflicting choice open; the same file alone is not a reason. The user is asked about such a conflict at registration, and the epic says who handles which part of a shared file. Not checked: a real registration with the new rule.
