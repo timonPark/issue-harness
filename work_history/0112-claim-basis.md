@@ -13,6 +13,7 @@
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
+| 2026-12-22 11:31 | PR review of #117 (main) and #118 (ko) | 2026-12-22 11:41 |
 
 ## History
 
@@ -59,3 +60,7 @@ CLAUDE-snippet.md "Issue processing": one new bullet after the one on telling re
 
 - main: https://github.com/timonPark/issue-harness/pull/117
 - ko: https://github.com/timonPark/issue-harness/pull/118, from origin/ko as issue/112-claim-basis-ko in worktree ../issue-workflow-112-claim-basis-ko. The same bullet in Korean. "Run and check" on ko: 20 and 50 tests passed, 0 failed, no skipped tests; `bash -n` exit 0 for each script; 107 lines together.
+
+### 2026-12-22 11:41 after 3. PR review
+
+Said "no screen change", what changed, the results on both branches, entry 22 not blocked and what was not checked. The user asked what the core of the issue is, got an answer, then approved merging both pull requests and finishing. No change to them.
