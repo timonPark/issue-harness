@@ -13,7 +13,7 @@
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
-| 2026-12-22 16:22 | after 3. Waiting for PR review of #147 (main) and #148 (ko) | |
+| 2026-12-22 16:22 | after 3. Waiting for PR review of #147 (main) and #148 (ko) | 2026-12-22 16:25 |
 
 ## History
 
@@ -117,3 +117,7 @@ The point that a domain can give "timeout" a meaning of its own was not counted:
 ### 2026-12-22 16:22 after 3. PR review
 
 Both pull request urls given to the user, no screen change. No true point outside the scope was left unfixed.
+
+### 2026-12-22 16:25 after 4. More work or merge
+
+Both pull requests read before merging (`gh pr view --json state,reviews,comments`). The user approved the merge of both in the conversation.
