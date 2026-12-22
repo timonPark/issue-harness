@@ -7,7 +7,7 @@
 | Category | DOCS |
 | Started | 2026-12-22 16:18 |
 | Finished | |
-| PR | |
+| PR | https://github.com/timonPark/issue-harness/pull/149 |
 
 ## Pauses
 
@@ -124,3 +124,8 @@ Nothing was deleted or renamed. Outputs: `decision-records.md` with "When to wri
 ### 2026-12-22 16:21 after 1. Tests and checks pass (correction)
 
 The cold read gave seven points, not nine: six valid and applied, one not valid (the rows of the table above).
+
+### 2026-12-22 16:22 after 2. Commit · push · PR
+
+- main: https://github.com/timonPark/issue-harness/pull/149 (commit b41afac).
+- ko: https://github.com/timonPark/issue-harness/pull/150, from `origin/ko` as `issue/127-decision-records-ko` in worktree `../issue-workflow-127-decision-records-ko` (commit 47f1e0f). The same change in Korean; this branch has one README. On ko: 35 and 50 tests passed, 0 failed, no skipped tests; `bash -n` exit 0 for the three scripts; Mermaid parse 6 diagrams, 0 failed; 116 lines together.
