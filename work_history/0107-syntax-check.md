@@ -13,6 +13,7 @@
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
+| 2026-12-22 10:09 | after 3. Waiting for PR review (main 108, ko 109) | 2026-12-22 10:09 |
 
 ## History
 
@@ -67,3 +68,7 @@ CLAUDE.md, "Run and check": `bash -n` runs once per script, joined with `&&`. Th
 
 - PR (main): https://github.com/timonPark/issue-harness/pull/108
 - PR (ko): https://github.com/timonPark/issue-harness/pull/109, from origin/ko as issue/107-syntax-check-ko in worktree ../issue-workflow-107-syntax-check-ko.
+
+### 2026-12-22 10:09 after 3. PR review
+
+Said "no screen change", what changed and what was checked. The user approved with "Yes, please merge". Both pull requests were open, with no reviews or comments on GitHub. No change to them.
