@@ -6,16 +6,49 @@
 #   todo         프로젝트에 넣고 Todo 로 두며, 계획한 시작일과 마감일(YYYY-MM-DD)을 채운다
 #   in-progress  In Progress 로 바꾸고, 실제 시작일이 비어 있으면 오늘로 채운다
 #   done         Done 으로 바꾸고 실제 완료일을 오늘로 채운다
+#
+# 프로젝트는 "GitHub 프로젝트" 설정에서 읽는다: CLAUDE.md 의 설정 표에 적은 프로젝트 주소다.
 set -euo pipefail
 
-# 설치할 때 채운다: 프로젝트 소유자(사용자 또는 조직)와 프로젝트 번호(프로젝트 주소의 마지막 숫자)
-OWNER=""
-PROJECT_NUMBER=""
+# 설정의 행 이름과, 프로젝트를 쓰지 않을 때의 값. CLAUDE-snippet.md 가 적는 그대로다.
+SETTING="GitHub 프로젝트"
+NONE="없음"
+# 이 스크립트가 있는 저장소의 CLAUDE.md. 현재 폴더가 어디든 같다. CLAUDE.md 가 가져오는 파일은 읽지 않는다.
+SETTINGS_FILE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/CLAUDE.md"
+URL_FORM='https://github.com/users/<소유자>/projects/<번호> 또는 https://github.com/orgs/<소유자>/projects/<번호>'
 
-if [[ -z "$OWNER" || -z "$PROJECT_NUMBER" ]]; then
-  echo "scripts/project-status.sh 맨 위의 OWNER 와 PROJECT_NUMBER 를 채워야 한다" >&2
+no_project() {
+  echo "$1" >&2
+  echo "$SETTINGS_FILE 의 \"$SETTING\" 설정에는 프로젝트 주소를 적는다: $URL_FORM" >&2
   exit 2
-fi
+}
+
+# 표의 "GitHub 프로젝트" 행 가운데 프로젝트 주소가 있는 첫 행에서 OWNER 와 PROJECT_NUMBER 를 채운다.
+# 번호 뒤에 붙은 것(보기, 쿼리)은 읽지 않는다. 그런 행이 없으면 gh 를 부르기 전에 실패한다.
+read_project() {
+  local line value found=()
+  local row="^[[:space:]]*\|[[:space:]]*${SETTING}[[:space:]]*\|[[:space:]]*(.*[^[:space:]|])?[[:space:]|]*\$"
+  local url='https://github\.com/(users|orgs)/([A-Za-z0-9_-]+)/projects/([0-9]+)'
+  [[ -f "$SETTINGS_FILE" ]] || no_project "GitHub 프로젝트를 읽을 $SETTINGS_FILE 이 없다"
+  while IFS= read -r line || [[ -n "$line" ]]; do
+    [[ "$line" =~ $row ]] || continue
+    value="${BASH_REMATCH[1]:-}"
+    if [[ "$value" =~ $url ]]; then
+      OWNER="${BASH_REMATCH[2]}"
+      PROJECT_NUMBER="${BASH_REMATCH[3]}"
+      return
+    fi
+    found+=("${value:-(빈 칸)}")
+  done <"$SETTINGS_FILE"
+  ((${#found[@]} > 0)) || no_project "$SETTINGS_FILE 의 표에 \"$SETTING\" 행이 없다"
+  for value in "${found[@]}"; do
+    if [[ "${value//\`/}" == "$NONE" ]]; then
+      no_project "\"$SETTING\" 설정이 \`$NONE\` 이다: 이 저장소는 GitHub 프로젝트를 쓰지 않으므로 scripts/project-status.sh 가 바꿀 것이 없다. 이 호출은 건너뛴다"
+    fi
+  done
+  no_project "\"$SETTING\" 설정에 프로젝트 주소가 없다: $(printf '%s\n' "${found[@]}")"
+}
+read_project
 
 status_name() {
   case "$1" in
