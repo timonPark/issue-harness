@@ -13,6 +13,7 @@
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
+| 2026-12-22 16:31 | after 3. Waiting for PR review of #153 (main) and #154 (ko) | 2026-12-22 16:31 |
 
 ## History
 
@@ -101,3 +102,7 @@ Run after the last edit:
 
 - main: https://github.com/timonPark/issue-harness/pull/153 (commit 25baf29).
 - ko: https://github.com/timonPark/issue-harness/pull/154, from `origin/ko` as `issue/152-separate-command-rows-ko` in worktree `../issue-workflow-152-separate-command-rows-ko` (commit 6007d97).
+
+### 2026-12-22 16:31 after 3. PR review
+
+Told the user both pull request urls, what changed and what was not checked, and stopped. No screen change. The user's reply in the conversation approved the merge of both.
