@@ -14,7 +14,7 @@
 | Paused at | Reason | Resumed at |
 |---|---|---|
 | 2026-12-22 11:41 | before 6: the README question is asked again, because the first recommendation rested on a wrong precedent | 2026-12-22 12:49 |
-| 2026-12-22 12:51 | after 3: waiting for the PR review of #121 and #122 | |
+| 2026-12-22 12:51 | after 3: waiting for the PR review of #121 and #122 | 2026-12-22 14:04 |
 
 ## History
 
@@ -64,3 +64,7 @@
 ### 2026-12-22 12:51 after 1. Tests and checks pass (addition)
 
 Ran the Mermaid parser (npm package, in a temporary folder outside the repository) over the processing diagram and READMEs of both branches after opening the pull requests: every diagram parses. Not checked: how they look when drawn.
+
+### 2026-12-22 14:04 after 3. PR review
+
+The user approved merging both pull requests ("yes, please merge"). No screen change.
