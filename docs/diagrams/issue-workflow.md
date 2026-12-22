@@ -55,6 +55,8 @@ flowchart TD
   A1 -. "issue changed docs · rules" .-> COLD["Cold read by a new subagent, once<br/>documents only · points verified and applied"]
   A5 -. "the agent made a mistake" .-> MISTAKES["Add to the mistake book<br/>work_history/mistakes.md"]
 
+  A5 -. "issue from a retrospective" .-> NOPROP["Raises no proposal<br/>fixed in the issue, or Not raised"]
+
   A9 --> FINISH(["End: retrospective proposals · exploration proposals · milestones that can close"])
   A7 -. "last issue of a milestone" .-> STRUCT(["Structure review"])
 
@@ -90,6 +92,9 @@ flowchart LR
   R1 & R2 --> VERIFY{"Verify each finding<br/>true? · in scope? · fits the documents?"}
   VERIFY -->|valid| APPLY["Apply"]
   VERIFY -->|not valid| SKIP["Record the reason"]
+  VERIFY -->|"true, outside the scope"| SMALL{"Small, in a file<br/>this issue changes?"}
+  SMALL -->|yes| APPLY
+  SMALL -->|no| SHOW["List it at the PR review (after 3)"]
 ```
 
 With two or more review tools, they run at the same time without knowing each other's results.

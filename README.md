@@ -11,14 +11,14 @@ With this harness, the same model works the same way every time, and everything 
 - **Every step is recorded**: each issue gets one file in `work_history/` with what was done, why, and when it paused. Work can be picked up where it stopped.
 - **AI reviews are verified too**: only review findings confirmed as true are applied, and added tests are checked to be able to fail. An issue that changed the workflow rules is read once before the PR by an agent that has only the documents.
 - **It runs things for real**: features that depend on the outside, like AI or external services, are run for real before the PR and their results checked. At PR review it says whether the screen changed and how to see it. Numeric goals like "faster" or "smaller" start with a way to measure, and the before and after values measured the same way are kept. A refactoring records its test results before and after and explains any difference, so tests that broke or disappeared are noticed.
-- **The harness improves itself**: a retrospective after each issue fixes the working environment, and a structure review at each milestone refines the code structure. The agent's mistakes go into a mistake book to see whether they recur and to grade whether rule changes block them.
+- **The harness improves itself**: a retrospective after each issue fixes the working environment, and a structure review at each milestone refines the code structure. The agent's mistakes go into a mistake book to see whether they recur and to grade whether rule changes block them. A retrospective goes through everything that happened once, and the issue that handles its proposals raises none.
 - **Language-agnostic**: only markdown documents and shell scripts. Values that differ per project go into one settings table.
 
 Documents, scripts, issues, PRs and records are in English. The Korean edition of the whole template is kept on the [`ko` branch](https://github.com/timonPark/issue-harness/tree/ko); each change is made here (`main`) first, then its Korean version is applied to `ko`.
 
 ## Commands
 
-- `/issue-new <situation or file>`: split a request into one **epic** and its **sub-issues** and register them on GitHub.
+- `/issue-new <situation or file>`: split a request into one **epic** and its **sub-issues** and register them on GitHub. Retrospective proposals you have already accepted are registered together without stopping at the list, user and order confirmations; the user confirmation stays when the registration changed documents.
 - `/issue <number>`: process one sub-issue in the order **before → branch → after**. It creates a branch in its own worktree beside the repository, implements, reviews, opens a PR, merges and runs a retrospective.
 - `/structure`: read the whole code, find **candidates to deepen** and show them in a report. It does not change code. It also runs at the end of each milestone.
 
@@ -33,8 +33,12 @@ flowchart LR
   IN(["situation or file"]) --> R1["Read the input"] --> R2["Survey"] --> R3["Play back<br/>ask in rounds until<br/>no question is left"]
   R3 --> R4["Epic draft"] --> R5["Sub-issue drafts"] --> R5L{{"List confirmation<br/>(two or more)"}} --> R6["Draft check"]
   R6 --> R7{{"User confirmation"}}
+  R5 -. "accepted retrospective<br/>proposals: no stop" .-> R6
+  R6 -. "accepted retrospective proposals,<br/>no document changed" .-> R8
   R7 -->|feedback to fix| R4
   R7 -->|may register| R8["Publish<br/>changed documents first (if any),<br/>then the issues"] --> R9["Add to the project"] --> R10G{{"Order confirmation<br/>diagram (two or more)"}} --> R10(["Notify"])
+
+  R9 -. "accepted retrospective proposals:<br/>diagram, no stop" .-> R10
 
   classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
   class R5L,R7,R10G wait

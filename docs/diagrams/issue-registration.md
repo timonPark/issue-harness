@@ -14,14 +14,17 @@ flowchart TD
   R3 -. "why it is needed, if not known: first, alone, no recommended answer · then rounds: every question that can be asked now, each with a recommended answer" .-> ASK{{"Waiting for an answer"}}
   ASK -->|look for the decisions the answer opens| R3
 
-  R3 -->|no question left open| R4["4. Epic draft · milestone"]
+  R3 -->|no question left| R4["4. Epic draft · milestone"]
   R4 --> R5["5. Sub-issue drafts<br/>category code · blockers (needs its result · conflict the user left open) · start and target dates"]
   R5 -. "two or more sub-issues" .-> LIST{{"Waiting for list confirmation<br/>title · category code · blockers · dates"}}
   LIST -->|feedback to fix| R5
   LIST -->|cut confirmed| R5B["Sub-issue bodies"]
-  R5 -->|one sub-issue| R5B
+  R5 -->|"one sub-issue · accepted retrospective proposals"| R5B
   R5B --> R6["6. Draft check<br/>own check → fresh eyes (once)"]
   R6 --> R7{{"7. Waiting for user confirmation"}}
+  R6 -->|"accepted retrospective proposals,<br/>no document changed"| SAY["7. No stop<br/>say in a few lines what is registered and decided"] --> R8
+  R6 -. "accepted retrospective proposals:<br/>a question that is the user's" .-> ASK7{{"Waiting for an answer"}}
+  ASK7 --> R6
   R7 -->|feedback to fix| R4
   R7 -->|do not register| NOREG(["Remove the registration's worktree, if any<br/>nothing is committed"])
   R7 -->|may register| R8["8. Publish<br/>commit and push the document changes, if any → epic → sub-issues, blockers first"]
@@ -29,12 +32,13 @@ flowchart TD
   R8 --> R9["9. Add to the project (todo)"] --> R10A["10. Numbers · urls"]
   R10A -. "two or more sub-issues" .-> R10G["Order diagram<br/>scripts/issue-graph.sh · Diagram tool<br/>opened in the browser"]
   R10G --> ORDER{{"Waiting for order confirmation<br/>boxes · blocker arrows · start groups"}}
+  R10G -->|"accepted retrospective proposals:<br/>give the path, no stop"| R10
   ORDER -->|order changed: fix blockers| R10G
   ORDER -->|order confirmed| R10(["Notify<br/>issues to start now, at the same time"])
   R10A -->|one sub-issue| R10
 
   classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
-  class ASK,LIST,R7,ORDER wait
+  class ASK,ASK7,LIST,R7,ORDER wait
 ```
 
 ## Epic and sub-issues
@@ -61,6 +65,7 @@ flowchart TD
 flowchart LR
   Q["Questions the subagent returned"] --> K{"Who answers?"}
   K -->|conversation · documents answer it| A1["Put that answer into the drafts"]
+  K -->|the user left it open in play-back| A4["It stays written as open<br/>not asked again"]
   K -->|same whoever decides| A2["Decide it and write<br/>that the implementation side decided"]
   K -->|only the user can answer| A3["Ask at step 7<br/>most important first"]
 ```
