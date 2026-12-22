@@ -6,7 +6,7 @@
 | Branch | issue/97-worktree-setup |
 | Category | DOCS |
 | Started | 2026-12-22 10:00 |
-| Finished | |
+| Finished | 2026-12-22 10:03 |
 | PR | https://github.com/timonPark/issue-harness/pull/105 |
 
 ## Pauses
@@ -77,3 +77,18 @@ Mismatches and missed cases:
 ### 2026-12-22 10:03 after 3. PR review
 
 Said "no screen change", what changed, that the stop also covers changed files, and what was not checked. The user approved with "Yes, merge it". Both pull requests were open, with no reviews or comments on GitHub. No change to them.
+
+### 2026-12-22 10:03 after 4. Merge
+
+Main 105 was UNKNOWN right after the push of the pause record; merged after a later check said MERGEABLE. 105 and 106 merged by squash, each in its own command; both states read as MERGED.
+
+### 2026-12-22 10:03 after 5. Retrospective
+
+Proposals: none new.
+
+Not raised:
+- "Run and check" checks the syntax of only the first script: already proposed in 0095-review-resume.md after 5 and not registered yet; the user will be shown a draft after this issue.
+
+### 2026-12-22 10:03 after 6. Final record
+
+Result: a "Worktree setup" setting names the commands that prepare a new worktree, before 4 runs them and stops when one fails or `git status --short` prints anything, and a table without the item is read as none. Merged on main (#105) and ko (#106). No mistake book entry. This was the last open sub-issue of epic #94.
