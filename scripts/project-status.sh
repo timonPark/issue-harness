@@ -6,11 +6,16 @@
 #   todo         add to the project as Todo and fill the planned Start date and Target date (YYYY-MM-DD)
 #   in-progress  set to In Progress and fill Actual start with today if it is empty
 #   done         set to Done and fill Actual finish with today
+#
+# The project is read from the "GitHub project" setting: the url of the project in the settings table of CLAUDE.md.
 set -euo pipefail
 
-# Fill in when installing: the project owner (user or organization) and the project number (the last number in the project url)
-OWNER=""
-PROJECT_NUMBER=""
+# The setting's row name and its value when no project is used, as CLAUDE-snippet.md writes them.
+SETTING="GitHub project"
+NONE="none"
+# The CLAUDE.md of the repository this script is in, whatever the current folder is. Files it imports are not read.
+SETTINGS_FILE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/CLAUDE.md"
+URL_FORM='https://github.com/users/<owner>/projects/<number> or https://github.com/orgs/<owner>/projects/<number>'
 
 # Date field names in the project. The install step in README.md creates them with these names.
 START_FIELD="Start date"
@@ -18,10 +23,38 @@ TARGET_FIELD="Target date"
 ACTUAL_START_FIELD="Actual start"
 ACTUAL_FINISH_FIELD="Actual finish"
 
-if [[ -z "$OWNER" || -z "$PROJECT_NUMBER" ]]; then
-  echo "Fill in OWNER and PROJECT_NUMBER at the top of scripts/project-status.sh" >&2
+no_project() {
+  echo "$1" >&2
+  echo "The \"$SETTING\" setting in $SETTINGS_FILE takes the project's url: $URL_FORM" >&2
   exit 2
-fi
+}
+
+# Set OWNER and PROJECT_NUMBER from the first "GitHub project" row of a table that has a project url.
+# Anything after the number (a view, a query) is ignored. Fail before gh is called if there is no such row.
+read_project() {
+  local line value found=()
+  local row="^[[:space:]]*\|[[:space:]]*${SETTING}[[:space:]]*\|[[:space:]]*(.*[^[:space:]|])?[[:space:]|]*\$"
+  local url='https://github\.com/(users|orgs)/([A-Za-z0-9_-]+)/projects/([0-9]+)'
+  [[ -f "$SETTINGS_FILE" ]] || no_project "There is no $SETTINGS_FILE to read the GitHub project from"
+  while IFS= read -r line || [[ -n "$line" ]]; do
+    [[ "$line" =~ $row ]] || continue
+    value="${BASH_REMATCH[1]:-}"
+    if [[ "$value" =~ $url ]]; then
+      OWNER="${BASH_REMATCH[2]}"
+      PROJECT_NUMBER="${BASH_REMATCH[3]}"
+      return
+    fi
+    found+=("${value:-(empty)}")
+  done <"$SETTINGS_FILE"
+  ((${#found[@]} > 0)) || no_project "$SETTINGS_FILE has no \"$SETTING\" row in a table"
+  for value in "${found[@]}"; do
+    if [[ "${value//\`/}" == "$NONE" ]]; then
+      no_project "The \"$SETTING\" setting is \`$NONE\`: this repository uses no GitHub project, so scripts/project-status.sh has nothing to change. Skip the call"
+    fi
+  done
+  no_project "The \"$SETTING\" setting has no project url: $(printf '%s\n' "${found[@]}")"
+}
+read_project
 
 status_name() {
   case "$1" in

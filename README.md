@@ -119,10 +119,10 @@ What each step does and when it is done are in [docs/issue-workflow/README.md](d
 | `docs/issue-workflow/structure-review.md` | Structure review order, how to find candidates, report template |
 | `docs/diagrams/` | Flow diagrams of processing, registration and structure review (Mermaid; rendered by GitHub and most markdown editors) |
 | `work_history/README.md` | Record file format, category codes, and the mistake book (`mistakes.md`) format |
-| `scripts/project-status.sh` | Script that puts status and dates into the GitHub project |
+| `scripts/project-status.sh` | Script that puts status and dates into the GitHub project. It reads the project from the "GitHub project" setting in `CLAUDE.md` |
 | `scripts/work_history.sh` | Script that creates record files and adds history, pauses, resumes and header cells, and checks records for Hangul |
 | `scripts/issue-graph.sh` | Script that draws an epic's sub-issues and blockers as an HTML diagram with the groups that can start together, for confirming the order at registration |
-| `scripts/tests/` | Tests for `work_history.sh` and `issue-graph.sh` (`scripts/tests/work_history.test.sh`, `scripts/tests/issue-graph.test.sh`). No need to copy |
+| `scripts/tests/` | Tests for `work_history.sh`, `issue-graph.sh` and `project-status.sh` (`scripts/tests/work_history.test.sh`, `scripts/tests/issue-graph.test.sh`, `scripts/tests/project-status.test.sh`). No need to copy |
 | `.claude/skills/issue/`, `.claude/skills/issue-new/`, `.claude/skills/structure/` | The `/issue`, `/issue-new` and `/structure` commands |
 | `README.ko.md`, `README.zh.md`, `README.ja.md`, `README.la.md` | This README in Korean, Chinese, Japanese and Latin. No need to copy |
 | `CLAUDE.md`, the issue records and `mistakes.md` in `work_history/` | This template repository's own settings, records and mistake book. Not copied |
@@ -165,7 +165,7 @@ What each step does and when it is done are in [docs/issue-workflow/README.md](d
    gh project link <project number> --owner <owner> --repo <owner>/<repository>
    ```
 
-   Then fill `OWNER` and `PROJECT_NUMBER` at the top of `scripts/project-status.sh`. The board (grouped by status), WBS (roadmap view: `Start date` · `Target date`) and dashboard (insights) views are added on the GitHub web.
+   Then write the project's url in the "GitHub project" setting of `CLAUDE.md`: `https://github.com/users/<owner>/projects/<number>`, or `https://github.com/orgs/<owner>/projects/<number>` for an organization's project. `scripts/project-status.sh` reads the project from there: it takes the first "GitHub project" row with a project url in the `CLAUDE.md` at the repository root (not in a file it imports), so the project is written nowhere else. Without such a row, also when the setting is `none`, the script stops with exit code 2 before it calls GitHub and says what the setting takes. The board (grouped by status), WBS (roadmap view: `Start date` · `Target date`) and dashboard (insights) views are added on the GitHub web.
 
 4. **Check.** Run `scripts/project-status.sh <number> todo 2026-01-01 2026-01-02` on any issue and see that it lands in the project.
 
@@ -174,7 +174,7 @@ What each step does and when it is done are in [docs/issue-workflow/README.md](d
 Bring this template's changes into a repository where it is already installed.
 
 1. Run install step 1's copy commands again. `docs`, `scripts`, `.claude`, `CLAUDE-snippet.md` and `work_history/README.md` are replaced. `CLAUDE.md`, the issue records in `work_history/` and the mistake book (`mistakes.md`) are not touched.
-2. The copy overwrites `scripts/project-status.sh`, so fill `OWNER` and `PROJECT_NUMBER` at the top again (skip if you do not use a GitHub project). For a project whose date fields were created with the earlier Korean names (listed in [README.ko.md](README.ko.md)), rename them in the project settings on the GitHub web to `Start date`, `Target date`, `Actual start` and `Actual finish`. Without that, the script lists the fields it could not find and the fields the project has, and stops before adding the issue to the project. The same happens when a `Status` option (Todo, In Progress, Done) is missing.
+2. Nothing about the GitHub project is filled in again after an update: `scripts/project-status.sh` has no values at its top any more and reads the project from the "GitHub project" setting, as in install step 3. A repository installed when the owner and the number were filled in there checks once that the setting holds the project's url, and writes it there if it holds anything else. Skip this step if you do not use a GitHub project. For a project whose date fields were created with the earlier Korean names (listed in [README.ko.md](README.ko.md)), rename them in the project settings on the GitHub web to `Start date`, `Target date`, `Actual start` and `Actual finish`. Without that, the script lists the fields it could not find and the fields the project has, and stops before adding the issue to the project. The same happens when a `Status` option (Todo, In Progress, Done) is missing.
 3. Check with `git diff CLAUDE-snippet.md` whether the "Issue workflow settings" table has new items. If so, add them to the table in `CLAUDE.md` and fill them (for example `Worktree setup`: the commands that prepare a new worktree, read as `none` while the row is missing; `Decision records`: the folder of the decision records, read as `none` while the row is missing; `Diagram tool`: the tool that draws the sub-issue order at registration, or `none` for the script's own HTML). If your table still has the earlier Korean item names, rename them to the English names in the snippet (Default branch, Read first, Glossary, Unconfirmed facts, Run and check, Review server, Code rules, User-only decisions, Riskiest failure, Irreversible actions, Structure review scope, GitHub project, Milestones, Gates, Code review tools) and write `none` instead of the earlier word for none.
 4. A repository installed by pasting the snippet into `CLAUDE.md` changes once: delete the pasted rules and add the line `@CLAUDE-snippet.md`. Keep the filled settings table.
 

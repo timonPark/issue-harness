@@ -28,7 +28,7 @@ The **settings** the workflow documents mean is this table.
 | Decision records | none |
 | Unconfirmed facts | none |
 | Worktree setup | none |
-| Run and check | `scripts/tests/work_history.test.sh && scripts/tests/issue-graph.test.sh && bash -n scripts/work_history.sh && bash -n scripts/project-status.sh && bash -n scripts/issue-graph.sh` |
+| Run and check | `scripts/tests/work_history.test.sh && scripts/tests/issue-graph.test.sh && scripts/tests/project-status.test.sh && bash -n scripts/work_history.sh && bash -n scripts/project-status.sh && bash -n scripts/issue-graph.sh` |
 | Review server | none |
 | Code rules | the "Code rules" section of this document |
 | User-only decisions | where the workflow stops, what to ask the user and what not to ask, rules to put into or take out of the template |

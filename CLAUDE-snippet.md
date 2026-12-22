@@ -66,7 +66,7 @@ The workflow documents read every value that differs per project from this table
 | Riskiest failure | <what the review looks at especially. Example: data loss, leaked secrets, access beyond permissions> |
 | Irreversible actions | <actions to check in a test environment first, like production changes or outgoing requests. `none` if there are none> |
 | Structure review scope | <source and test folders the structure review reads, generated files it does not read, documents that set module roles and boundaries. Example: `src/`, `tests/` (excluding `*.gen.ts`), the components section of `docs/design.md`> |
-| GitHub project | <project url. `none` if not used> |
+| GitHub project | <the project's url; `scripts/project-status.sh` reads it from this row of the `CLAUDE.md` at the repository root. Form: `https://github.com/users/<owner>/projects/<number>`, or `https://github.com/orgs/<owner>/projects/<number>` for an organization's project. `none` if not used> |
 | Milestones | <the milestone list or the document that sets it. `none` if not used> |
 | Gates | <milestones that must close before others can start. Example: "<milestone B> after <milestone A> closes". `none` if there are none> |
 | Code review tools | Claude Code subagent <add other review tools with their name and run command> |
