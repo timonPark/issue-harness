@@ -7,7 +7,7 @@
 | Category | DOCS |
 | Started | 2026-12-22 11:22 |
 | Finished | |
-| PR | |
+| PR | https://github.com/timonPark/issue-harness/pull/115 |
 
 ## Pauses
 
@@ -49,3 +49,12 @@
 - CLAUDE.md and CLAUDE-snippet.md together: 111 lines (limit 200).
 - Nothing deleted or renamed. Outputs: none in the issue.
 - Grading: none. No mistake book entry is about how to start several issues.
+
+### 2026-12-22 11:23 after 2. Commit · push · PR
+
+- main: https://github.com/timonPark/issue-harness/pull/115
+- ko: https://github.com/timonPark/issue-harness/pull/116 ("Run and check" on ko: 20 and 50 tests passed, 0 failed; `bash -n` passed; 106 lines)
+
+### 2026-12-22 11:23 after 3. PR review
+
+No stop: the user saw the rule in the conversation before the work and asked for it to be done and merged, then checked in a new session. No screen change.
