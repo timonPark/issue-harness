@@ -6,7 +6,7 @@
 | Branch | issue/125-ask-in-rounds |
 | Category | DOCS |
 | Started | 2026-12-22 14:37 |
-| Finished | |
+| Finished | 2026-12-22 15:17 |
 | PR | https://github.com/timonPark/issue-harness/pull/129 |
 
 ## Pauses
@@ -127,3 +127,32 @@ Mistake book grading: none. No entry is about how questions are put to the user.
 ### 2026-12-22 15:16 after 3. PR review
 
 Told the user both pull request urls, "no screen change", what was run and what was not checked, and the one sentence added beyond the issue (a request that leaves nothing to ask). The user replied with a clear approval to merge both. `gh pr view --json state,reviews,comments` for #129 and #130: OPEN, no reviews, no comments.
+
+### 2026-12-22 15:17 after 4. More work or merge
+
+The reply approved the merge. After the push of the pause record #129 read UNKNOWN, then MERGEABLE; #130 MERGEABLE. Merged with squash, each in its own command: #129 (main) and #130 (ko). `gh pr view --json state`: MERGED for both.
+
+### 2026-12-22 15:17 after 5. Retrospective
+
+1. Workflow: a DOCS issue that changes workflow rules gets a cold read by a subagent that has only the documents and answers the issue's "How to verify" cases
+   - What happened: my own reading against the done criteria passed. A subagent with only the documents could not answer the typo case of "How to verify" from the text, and found three more true points (after 1, the table).
+   - Where to fix: `docs/issue-workflow/categories.md` DOCS, or after 1 beside the mistake book grading.
+   - Already prevented?: No. DOCS has one step, and the code review covers only FEAT, FIX and REFACTOR.
+   - Caused by the environment?: Yes. The author reads the text with the conversation in mind; the documents ask for no reader without it.
+   - Will it recur?: Yes. 0111-real-blockers.md ran the same review on its own ("not required for DOCS"), and most issues of this repository change rules.
+2. Tools: write the confirmed way to parse Mermaid diagrams where this repository's checks are listed
+   - What happened: brainstorming wrote that there is no Mermaid tool here; the way was found only later in 0113's record and rebuilt by hand (after 2).
+   - Where to fix: this repository's `CLAUDE.md`, a line under "Code rules" or "Run and check" (not the template: it needs node and npm).
+   - Already prevented?: No. No document names the parser.
+   - Caused by the environment?: Yes. `which mmdc` finds nothing and the documents say nothing more.
+   - Will it recur?: Yes. 0043-diagram-sync.md and 0113-refactor-test-result.md wrote the same "mmdc not found", and every flow change touches a diagram.
+
+Not raised:
+- The user asked for messages in Korean while the "Language" rule says English whatever language the user writes in: happened once; no earlier record shows it (`grep -i "in Korean" work_history/0*.md` found only edition work). Followed the user's request for this session.
+- Steps 1 to 5 written as one history entry with a title that is not a step name: my mistake; `work_history/README.md` says titles use the step names exactly. Mistake book entry 28.
+- A check's exit code read with a bash-only variable in zsh, printed empty and run again: my mistake, caught at once. Mistake book entry 29.
+- Session instruction to confirm the plan before starting added one stop: the user's own instruction for this session, not the documents.
+
+### 2026-12-22 15:17 after 6. Final record
+
+Result: registration's play-back asks in rounds until no question is left (every question that can be asked now, numbered, each with a recommended answer; the why question alone and without one), follows the decisions an answer opens, and writes a decision the user leaves open in the epic's "Notes" and the sub-issue's body. Brainstorming step 4 asks its questions together in the same form. The registration diagram, the READMEs and the snippet say the same, on main (#129) and in Korean on ko (#130). The list of five stops is unchanged. Mistake book entries 28 and 29 added; no "blocked" line (no entry was graded). Not checked: how the diagrams look when drawn; whether a new session follows the rules.

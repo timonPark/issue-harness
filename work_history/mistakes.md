@@ -223,3 +223,19 @@
 - What should have been done: read the workflow document first, then use the `--json` command written in before 2
 - Source: 0113-refactor-test-result.md after 5
 - Rule that prevents it: docs/issue-workflow/README.md before 2
+
+## 28. Wrote steps 1 to 5 as one history entry with a title that is not a step name (related to entries 4 and 20)
+
+- Situation: #125 before 5, creating the record after the worktree
+- What was done: added one entry titled "before 1-5. Receive · read · branch · worktree · record" for five steps, and added the entries of before 7, 8 and 9 in the same shell call as before 6
+- What should have been done: one entry per step with the step's name exactly as in the workflow documents, each added when that step ends
+- Source: 0125-ask-in-rounds.md before 1-5, after 5
+- Rule that prevents it: work_history/README.md "History entry titles use the part and step names exactly", docs/issue-workflow/README.md "Rules for the whole workflow" → "Record"
+
+## 29. Read a check's exit code with a bash-only variable in zsh (related to entry 3)
+
+- Situation: #125 after 1, running the "Run and check" commands through a pipe
+- What was done: printed `${PIPESTATUS[0]}` in the zsh shell; it was empty, so the run showed the test counts but no exit code. Ran each command again and read `$?` one by one
+- What should have been done: read each command's exit code with `$?` right after it, without a pipe
+- Source: 0125-ask-in-rounds.md after 5
+- Rule that prevents it: none
