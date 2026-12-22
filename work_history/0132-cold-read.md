@@ -13,7 +13,7 @@
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
-| 2026-12-22 15:33 | after 3. Waiting for PR review of #135 (main) and #136 (ko) | |
+| 2026-12-22 15:33 | after 3. Waiting for PR review of #135 (main) and #136 (ko) | 2026-12-22 15:35 |
 
 ## History
 
@@ -131,3 +131,7 @@ Not checked: how the diagrams look when drawn; whether a new session follows the
 
 - main: https://github.com/timonPark/issue-harness/pull/135 (commit 46d400f).
 - ko: https://github.com/timonPark/issue-harness/pull/136, from `origin/ko` as `issue/132-cold-read-ko` in worktree `../issue-workflow-132-cold-read-ko` (commit 1259214). The same change in Korean; this branch has one README. "Run and check" on ko after its last edit: 20 and 50 tests passed, 0 failed, no skipped tests; `bash -n` exit 0 for each script; 108 lines together; Mermaid parse 7 diagrams, 0 failed. The cold read ran on the English text only.
+
+### 2026-12-22 15:35 after 3. PR review
+
+Told the user both pull request urls, "no screen change", what was run and what was not checked. The user replied with a clear approval to merge both. `gh pr view --json state,reviews,comments` for #135 and #136: OPEN, no reviews, no comments.
