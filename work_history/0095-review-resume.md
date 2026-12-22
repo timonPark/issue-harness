@@ -7,12 +7,13 @@
 | Category | FIX |
 | Started | 2026-12-22 09:43 |
 | Finished | |
-| PR | |
+| PR | https://github.com/timonPark/issue-harness/pull/101 |
 
 ## Pauses
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
+| 2026-12-22 09:47 | after 3. Waiting for PR review (main 101, ko 102) | |
 
 ## History
 
@@ -101,3 +102,8 @@ This differs from the four steps written in the issue body: there, a worktree wi
 - No file or function deleted or renamed. Output from brainstorming: the four-step order exists in the three places.
 - Not checked: the diagram as GitHub renders it (looked at after the push); a whole `/issue` run in a new session.
 - Grading (workflow document rules changed: "Continuing", the review instructions): none. No mistake book entry is about resuming an issue or the review's diff.
+
+### 2026-12-22 09:47 after 2. Commit · push · PR
+
+- PR (main): https://github.com/timonPark/issue-harness/pull/101
+- PR (ko): https://github.com/timonPark/issue-harness/pull/102, from origin/ko as issue/95-review-resume-ko in worktree ../issue-workflow-95-review-resume-ko. The same four files in Korean. Run now on ko: work_history tests 20 passed, issue-graph tests 50 passed, `bash -n` on each script exit 0.
