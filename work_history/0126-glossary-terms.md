@@ -7,12 +7,13 @@
 | Category | DOCS |
 | Started | 2026-12-22 16:18 |
 | Finished | |
-| PR | |
+| PR | https://github.com/timonPark/issue-harness/pull/147 |
 
 ## Pauses
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
+| 2026-12-22 16:22 | after 3. Waiting for PR review of #147 (main) and #148 (ko) | |
 
 ## History
 
@@ -106,3 +107,13 @@ Cold read, once, by a new subagent with the three situations of "How to verify" 
 | 3 | "Play-back" item 7 lacks the limit to words that could be an entry | valid, applied | Item 7 now says "a word particular to this project's domain" |
 
 The point that a domain can give "timeout" a meaning of its own was not counted: "particular to this project's domain" already decides it.
+
+### 2026-12-22 16:22 after 2. Commit · push · PR
+
+- main: https://github.com/timonPark/issue-harness/pull/147 (commit 4c9e994).
+- ko: https://github.com/timonPark/issue-harness/pull/148, from `origin/ko` as `issue/126-glossary-terms-ko` in `../issue-workflow-126-glossary-terms-ko` (commit 44b78a8). The same change in Korean; entries are written in Korean in that edition. Checks there: 35 and 50 tests passed, 0 failed, no skipped tests; `bash -n` exit 0 for the three scripts; `mermaid.parse` 6 diagrams, 0 failed; `CLAUDE.md` with its import 114 lines. Not checked: cold read of the Korean text.
+- Correction to after 1: the cold read returned 10 points, not 9. The tenth is the "timeout" one named below the table; 4 applied.
+
+### 2026-12-22 16:22 after 3. PR review
+
+Both pull request urls given to the user, no screen change. No true point outside the scope was left unfixed.
