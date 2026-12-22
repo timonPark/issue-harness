@@ -52,6 +52,7 @@ When checking a screen in a browser, start it with the "Review server" setting's
 1. **Run the data patch**: depends on before 8's result.
    - If there is a record of the same kind of patch: follow the procedure in that record.
    - If it is the first time: do it together, following the user's instructions one at a time. Write the commands run, what changed and how many, and how it was checked, in order, so it can be followed next time.
+   - If the patch touches the "Irreversible actions" setting, run it in a test environment first, show the user the result, and ask before running it in the real environment. This also applies when following a past record's procedure. If there is no test environment, say so when asking.
 2. **Completion check**: report the result and stop. Go to after once the user says the data patch is complete.
 
 ## DOCS (Documentation)

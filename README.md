@@ -72,7 +72,7 @@ flowchart TD
   class A3 wait
 ```
 
-There are four places that stop and wait for the user: when brainstorming finds something only the user can decide, `FIX`'s bug reproduction (except an issue that reproduces it with a test), the completion check of `DATA` and `RESEARCH` (and of `CHORE` when the user did something themselves), and PR review. Everything else continues without stopping.
+There are five places that stop and wait for the user: when brainstorming finds something only the user can decide, `FIX`'s bug reproduction (except an issue that reproduces it with a test), before an irreversible action runs in the real environment (`FEAT`'s real check, `DATA`'s patch), the completion check of `DATA` and `RESEARCH` (and of `CHORE` when the user did something themselves), and PR review. Everything else continues without stopping.
 
 | Category code | Issue category |
 |---|---|

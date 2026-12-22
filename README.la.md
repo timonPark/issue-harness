@@ -72,7 +72,7 @@ flowchart TD
   class A3 wait
 ```
 
-Quattuor loca sunt ubi opus consistit et usorem exspectat: cum in cogitatione libera (brainstorming) aliquid apparet quod solus usor decernere potest, iteratio vitii in `FIX` (nisi quaestio vitium probatione iterat), probatio perfectionis in `DATA` et `RESEARCH` (etiam in `CHORE` si usor ipse aliquid egit), et probatio petitionis (PR). Cetera sine intermissione procedunt.
+Quinque loca sunt ubi opus consistit et usorem exspectat: cum in cogitatione libera (brainstorming) aliquid apparet quod solus usor decernere potest, iteratio vitii in `FIX` (nisi quaestio vitium probatione iterat), antequam actio irrevocabilis in ambitu vero fit (probatio vera in `FEAT`, emendatio datorum in `DATA`), probatio perfectionis in `DATA` et `RESEARCH` (etiam in `CHORE` si usor ipse aliquid egit), et probatio petitionis (PR). Cetera sine intermissione procedunt.
 
 | Nota generis | Genus quaestionis |
 |---|---|
