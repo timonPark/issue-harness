@@ -19,6 +19,7 @@ after (common)   tests and checks pass → commit · push · PR → the user's P
 ```
 
 - Each issue runs in its own git worktree beside the repository, and scripts run from inside it. A `CONFLICTING` PR is brought up to date, resolved, checked again and sent back to the user's review.
+- When two or more issues can start now (no open blocker) and the user says to start without naming one, start all of them at the same time, each in its own session; do not pick one. If you cannot open sessions yourself, give the user the command for each issue. Process them one at a time only when the user says so. When the user names one issue, process only that one.
 - When a step ends, add a history entry to the issue record in `work_history/`. Format and category codes: [work_history/README.md](work_history/README.md). Records are created and edited with `scripts/work_history.sh`.
 - There are five places that stop and wait for the user: when brainstorming finds something only the user can decide, `FIX`'s bug reproduction (except an issue that reproduces it with a test), before an irreversible action runs in the real environment (`FEAT`'s real check, `DATA`'s patch), the completion check of `DATA` and `RESEARCH` (and of `CHORE` when the user did something themselves), and after's PR review. Everything else continues without stopping.
 - An issue's state goes into the GitHub project with `scripts/project-status.sh`: `todo` with the planned `Start date` and `Target date` on registration, `in-progress` when processing starts, `done` when closed.

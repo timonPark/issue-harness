@@ -28,7 +28,7 @@ flowchart TD
   R10A -. "two or more sub-issues" .-> R10G["Order diagram<br/>scripts/issue-graph.sh · Diagram tool<br/>opened in the browser"]
   R10G --> ORDER{{"Waiting for order confirmation<br/>boxes · blocker arrows · start groups"}}
   ORDER -->|order changed: fix blockers| R10G
-  ORDER -->|order confirmed| R10(["Notify<br/>issues to start now"])
+  ORDER -->|order confirmed| R10(["Notify<br/>issues to start now, at the same time"])
   R10A -->|one sub-issue| R10
 
   classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
