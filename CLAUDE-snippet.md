@@ -27,6 +27,7 @@ after (common)   tests and checks pass → commit · push · PR → the user's P
 - The commits, pushes, PRs, merges, issue closing, project status changes and worktree and branch deletion that this workflow defines are done without asking.
 - When asking the user to choose or asking a question, write my recommendation and a one-line reason first. Do not lay out a bare list and hand over the whole choosing.
 - When telling the user results (tests, checks, verification), say only what was run now. Separate results run now from earlier results in the record, and give an earlier result with its date as "according to the record". If a check was not run again, say so. Skipped tests are not a pass.
+- When telling the user that something was done, exists, does not exist or never happened (in the work, the repository or on GitHub), give what the claim is based on: the command run and its result in short, or the file read. Say what was not checked, and do not write a guess as a fact. When only part was checked, say which part was and which was not, above all for "there is none" and "it never happened". Put the answer first and keep the basis short; one basis can cover several claims. Plans, opinions and recommendations need no basis.
 
 ### Issue registration
 
