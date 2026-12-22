@@ -25,7 +25,7 @@ flowchart TD
   R7 -->|feedback to fix| R4
   R7 -->|may register| R8["8. Publish<br/>epic → sub-issues, blockers first"]
   R8 --> R9["9. Add to the project (todo)"] --> R10A["10. Numbers · urls"]
-  R10A -. "two or more sub-issues" .-> R10G["Order diagram<br/>scripts/issue-graph.sh · Diagram tool"]
+  R10A -. "two or more sub-issues" .-> R10G["Order diagram<br/>scripts/issue-graph.sh · Diagram tool<br/>opened in the browser"]
   R10G --> ORDER{{"Waiting for order confirmation<br/>boxes · blocker arrows · start groups"}}
   ORDER -->|order changed: fix blockers| R10G
   ORDER -->|order confirmed| R10(["Notify<br/>issues to start now"])
