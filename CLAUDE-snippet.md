@@ -2,7 +2,7 @@
 
 ## Language
 
-Issues, PRs, commit messages, `work_history` records and messages to the user are written in English, whatever language the user writes in.
+Issues, PRs, commit messages and `work_history` records are written in English, whatever language the user writes in or asks for. Messages to the user are in English too, unless the user asks for another language: then messages are written in that language for the rest of the conversation, or until the user says otherwise. Writing in another language is not a request for it.
 
 ## CLAUDE.md size
 
