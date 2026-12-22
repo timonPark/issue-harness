@@ -7,7 +7,7 @@
 | Category | DOCS |
 | Started | 2026-12-22 16:42 |
 | Finished | |
-| PR | |
+| PR | https://github.com/timonPark/issue-harness/pull/159 |
 
 ## Pauses
 
@@ -124,3 +124,8 @@ Cold read, once, by a new subagent with the three situations of "How to verify" 
 | 3 | The commit title when candidates were chosen | not valid | Registration commits it with its own title |
 | 3 | The first record of a project in a review | valid, applied | "Document changes" points to the rule |
 | 3 | The calling folder when a review runs at the end of an issue | valid, applied | The issue's original folder |
+
+### 2026-12-22 16:47 after 2. Commit · push · PR
+
+- main: https://github.com/timonPark/issue-harness/pull/159 (commit 5b2322e).
+- ko: https://github.com/timonPark/issue-harness/pull/160, from `origin/ko` as `issue/128-follow-glossary-ko` in `../issue-workflow-128-follow-glossary-ko` (commit 707fedd). The same change in Korean. Checks there: 35 and 50 tests passed, 0 failed, no skipped tests; `bash -n` exit 0 for the three scripts; `mermaid.parse` 8 diagrams, 0 failed; `CLAUDE.md` with its import 117 lines; the `allowed-tools` line of `/structure` equal to main's. Not checked: cold read of the Korean text.
