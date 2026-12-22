@@ -28,6 +28,8 @@ flowchart TD
   CAT -->|FIX| FIXW{{"버그 재현 대기<br/>(테스트로 재현하면 건너뜀)"}} --> FIX["수정 → 검사 → 리뷰 → 검증 → 반영"]
   CAT -->|REFACTOR| REF["리팩토링 → 검사 → 리뷰 → 검증 → 반영"]
   CAT -->|DATA| DATA["데이터패치"] --> DATAW{{"완료 확인 대기"}}
+  DATA -. "되돌릴 수 없는 동작" .-> DREALW{{"실제 환경 전 확인 대기"}}
+  DREALW --> DATA
   CAT -->|DOCS| DOCS["문서 작성"]
   CAT -->|CHORE| CHORE["환경설정"]
   CHORE -->|사용자가 한 일 있음| CHOREW{{"완료 확인 대기"}}
@@ -40,10 +42,12 @@ flowchart TD
 
   subgraph AFTER["after (공통)"]
     A1["1. 테스트·검사 통과"] --> A2["2. 커밋 · 푸시 · PR"] --> A3{{"3. PR 확인 대기"}}
-    A3 -->|의견 없음| A4["4. 머지"] --> A5["5. 회고"] --> A6["6. 최종 기록"]
+    A3 -->|분명한 승인| A4["4. 머지"] --> A5["5. 회고"] --> A6["6. 최종 기록"]
     A6 --> A7["7. 이슈 닫기 · 완료 표시"] --> A8["8. 원래 폴더로"] --> A9["9. worktree · 브랜치 삭제"]
   end
-  A3 -->|추가 의견| A1
+  A3 -->|수정 요청| A1
+  A3 -->|"답 없음 · 질문"| A3
+  A3 -. "GitHub 에서 이미 머지됨" .-> A5
   A4 -. "CONFLICTING" .-> CONFLICT["기본 브랜치를 merge<br/>해결 · 기록과 PR 에 적기"] --> A1
   A1 -. "문서 · 규칙을 고친 이슈" .-> GRADE["실수 문제집으로 채점<br/>막힘 · 안 막힘을 기록에"]
   A5 -. "에이전트의 실수가 있었음" .-> MISTAKES["실수 문제집에 쌓기<br/>work_history/mistakes.md"]
@@ -52,7 +56,7 @@ flowchart TD
   A7 -. "마일스톤의 마지막 이슈" .-> STRUCT(["구조 점검"])
 
   classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
-  class ASK,FIXW,DATAW,CHOREW,RESW,REALW,A3 wait
+  class ASK,FIXW,DATAW,CHOREW,RESW,REALW,DREALW,A3 wait
 ```
 
 마일스톤의 마지막 이슈를 닫으면 구조 점검을 함께 돌린다. 그 흐름은 [structure-review.md](structure-review.md) 에 있다.
@@ -62,7 +66,7 @@ flowchart TD
 ```mermaid
 flowchart LR
   CALL(["/issue 번호"]) --> TREE{"1. 이 이슈의 worktree 에<br/>기록이 있는가"}
-  TREE -->|있음| RESUME["중단 표에 재개 시간을 적고<br/>마지막 이력의 다음 단계부터"]
+  TREE -->|있음| RESUME["중단 표에 재개 시간을 적고<br/>마지막 이력의 다음 단계부터<br/>(승인을 기다리는데 답이 없으면 멈춰 있음)"]
   TREE -->|없음| MERGED{"2. origin 의 기본 브랜치에<br/>기록이 있는가"}
   MERGED -->|"있음, 완료 시간 칸이 참"| DONE(["이미 처리했다고 알림<br/>after 7~9단계 중 남은 것만"])
   MERGED -->|"있음, 완료 시간 칸이 빔"| MISSING(["worktree 가 없다고 알림"])
