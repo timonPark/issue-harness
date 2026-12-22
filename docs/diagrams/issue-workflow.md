@@ -28,6 +28,8 @@ flowchart TD
   CAT -->|FIX| FIXW{{"Waiting for bug reproduction<br/>(not when a test reproduces it)"}} --> FIX["fix → checks → review → verify → apply"]
   CAT -->|REFACTOR| REF["refactor → checks → review → verify → apply"]
   CAT -->|DATA| DATA["Data patch"] --> DATAW{{"Waiting for completion check"}}
+  DATA -. "irreversible action" .-> DREALW{{"Waiting before the real environment"}}
+  DREALW --> DATA
   CAT -->|DOCS| DOCS["Write the documents"]
   CAT -->|CHORE| CHORE["Set up the environment"]
   CHORE -->|user did something| CHOREW{{"Waiting for completion check"}}
@@ -40,10 +42,12 @@ flowchart TD
 
   subgraph AFTER["after (common)"]
     A1["1. Tests and checks pass"] --> A2["2. Commit · push · PR"] --> A3{{"3. Waiting for PR review"}}
-    A3 -->|no feedback| A4["4. Merge"] --> A5["5. Retrospective"] --> A6["6. Final record"]
+    A3 -->|clear approval| A4["4. Merge"] --> A5["5. Retrospective"] --> A6["6. Final record"]
     A6 --> A7["7. Close the issue · mark done"] --> A8["8. Back to the original folder"] --> A9["9. Delete the worktree and the branch"]
   end
-  A3 -->|more feedback| A1
+  A3 -->|request for changes| A1
+  A3 -->|"no reply · question"| A3
+  A3 -. "already merged on GitHub" .-> A5
   A4 -. "CONFLICTING" .-> CONFLICT["Merge the default branch in<br/>resolve · record it in the record and PR"] --> A1
   A1 -. "issue changed docs · rules" .-> GRADE["Grade with the mistake book<br/>blocked · not blocked in the record"]
   A5 -. "the agent made a mistake" .-> MISTAKES["Add to the mistake book<br/>work_history/mistakes.md"]
@@ -52,7 +56,7 @@ flowchart TD
   A7 -. "last issue of a milestone" .-> STRUCT(["Structure review"])
 
   classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
-  class ASK,FIXW,DATAW,CHOREW,RESW,REALW,A3 wait
+  class ASK,FIXW,DATAW,CHOREW,RESW,REALW,DREALW,A3 wait
 ```
 
 When the last issue of a milestone is closed, the structure review runs too. Its flow is in [structure-review.md](structure-review.md).
@@ -62,7 +66,7 @@ When the last issue of a milestone is closed, the structure review runs too. Its
 ```mermaid
 flowchart LR
   CALL(["/issue number"]) --> TREE{"1. Does a worktree of this issue<br/>have the record?"}
-  TREE -->|yes| RESUME["Write the resume time in the pauses table<br/>and continue after the last history entry"]
+  TREE -->|yes| RESUME["Write the resume time in the pauses table<br/>and continue after the last history entry<br/>(waiting for an approval and no reply: stay stopped)"]
   TREE -->|no| MERGED{"2. Is the record in<br/>origin's default branch?"}
   MERGED -->|"yes, Finished filled"| DONE(["Say it is already processed<br/>do what is left of after 7–9"])
   MERGED -->|"yes, Finished empty"| MISSING(["Say the worktree is missing"])
