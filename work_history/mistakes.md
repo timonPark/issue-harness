@@ -311,3 +311,32 @@
 - What should have been done: let a command print the total and copy it
 - Source: 0142-one-step-entry.md before 6 (correction)
 - Rule that prevents it: none
+
+## 39. Planned to process two issues one after the other although neither blocked the other (recurrence of entry 23)
+
+- Situation: #141 before 1, right after registering #141 and #142
+- What was done: was going to process the two issues one after the other; the user asked why, and it was changed to both at the same time
+- What should have been done: start both at the same time, each in its own session
+- Source: 0141-retro-one-pass.md before 1, after 5
+- Rule that prevents it: CLAUDE-snippet.md "Issue processing", docs/issue-workflow/registration.md step 10
+
+## 40. Wrote the entries of several steps together again (recurrence of entries 4, 20, 28 and 34)
+
+- Situation: #141 before 2 to before 9
+- What was done: wrote one entry per step, but all of them at the same minute, after the steps were done
+- What should have been done: add each entry when its step ends, before going on
+- Source: 0141-retro-one-pass.md before 2 to before 9, after 5
+- Rule that prevents it: docs/issue-workflow/README.md "Rules for the whole workflow" → "Record"
+
+## 41. Ran a merge in the same shell call as the check of its state (recurrence of entry 12)
+
+- Situation: #141 after 4, merging the Korean pull request after the main one
+- What was done: printed the mergeable value of #146 and ran the merge on the same line without reading the value first. An earlier call had shown MERGEABLE, and it still was, so nothing went wrong
+- What should have been done: read the value, then merge in a separate command
+- Source: 0141-retro-one-pass.md after 4, after 5
+- Rule that prevents it: docs/issue-workflow/README.md "Rules for the whole workflow" → "Separate commands"
+
+- 3 blocked: docs/issue-workflow/README.md "Rules for the whole workflow" → "Shell" (#141)
+- 29 blocked: docs/issue-workflow/README.md "Rules for the whole workflow" → "Shell" (#141)
+- 30 blocked: docs/issue-workflow/registration.md "Retrospective proposals", CLAUDE-snippet.md "Issue processing" (#141)
+- 35 blocked: docs/issue-workflow/registration.md "Retrospective proposals" (#141)

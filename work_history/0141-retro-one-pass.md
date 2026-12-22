@@ -6,7 +6,7 @@
 | Branch | issue/141-retro-one-pass |
 | Category | DOCS |
 | Started | 2026-12-22 15:55 |
-| Finished | |
+| Finished | 2026-12-22 16:16 |
 | PR | https://github.com/timonPark/issue-harness/pull/145 |
 
 ## Pauses
@@ -159,3 +159,32 @@ The edit script for ko stopped once on a sentence that occurs twice; the target 
 ### 2026-12-22 16:14 after 3. PR review
 
 Told the user both PR urls, "no screen change", the new text of the command file, and that no point was left true and outside the scope. The user approved merging both.
+
+### 2026-12-22 16:16 after 4. More work or merge
+
+#145 was `MERGEABLE` and merged to `main` with squash (470f952), then #146 to `ko` (d80c267); both read back as `MERGED`. No conflict, although #142 was merged to `main` first (0bbc3fc). On the merged `main` the tests pass (50 and 51) and the three `bash -n` give 0.
+
+### 2026-12-22 16:16 after 5. Retrospective
+
+What happened:
+- Pause 16:01, the user stopped the earlier session after before 9; the reason is not in the record or in this conversation: Not raised, retrospective issue
+- Pause 16:06, PR review: Not raised, planned stop
+- The user asked why the two issues would be processed one after the other when neither blocks the other (before 1): mistake book entry 39
+- Nine cold-read points not applied (cases 4, 5, 6, 7 and 8): Not raised, not valid
+- The edit script for the Korean files stopped on a sentence that occurs twice and was run again (after 2): Not raised, retrospective issue
+- The entries of before 2 to before 9 all have the time 15:56, so they were written together and not as each step ended: mistake book entry 40
+- The state of #146 was printed and the merge run in the same shell call (after 4): mistake book entry 41
+- An entry written before its step has ended would have made a later session skip the step (gap met in DOCS 1): fixed in this issue
+- The first text for two mistake book entries with the same number conflicted with the rule that earlier entries stay (cold read, case 8): fixed in this issue
+
+Search of the mistake book: for entry 39, entry 23; for entry 40, entries 4, 20, 28 and 34; for entry 41, entry 12, and 16 and 19 for commands in one shell call.
+
+Proposals: none
+
+Not raised:
+- The stopped session: retrospective issue. The reason is not known, so there would be nothing to propose either
+- The edit script: retrospective issue. It happened once, and it changed nothing in the file it stopped on
+
+### 2026-12-22 16:16 after 6. Final record
+
+Result: a retrospective starts with the list of everything that happened, accepted proposals are registered without the three confirmations, and an issue from a retrospective raises no proposals. On `main` (#145) and in Korean on `ko` (#146). This issue's own retrospective has the list and no proposal. Mistake book: entries 39 to 41 added; 3, 29, 30 and 35 blocked, 32 not blocked. Not checked: whether a later session follows the rules.
