@@ -25,6 +25,7 @@
 | 기본 브랜치 | `main` |
 | 먼저 읽을 문서 | `README.md`, `CLAUDE-snippet.md`, `docs/issue-workflow/`, `work_history/README.md` |
 | 용어집 | 없음 |
+| 결정 기록 | 없음 |
 | 확인하지 못한 사실 | 없음 |
 | worktree 준비 | 없음 |
 | 실행과 검사 | `scripts/tests/work_history.test.sh && scripts/tests/issue-graph.test.sh && bash -n scripts/work_history.sh && bash -n scripts/project-status.sh && bash -n scripts/issue-graph.sh` |
