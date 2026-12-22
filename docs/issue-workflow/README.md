@@ -70,7 +70,7 @@ Milestones show how far the whole program has come. The list is in the "Mileston
 | 1 | Receive the issue identifier | Confirm the number the user gave | There is exactly one number |
 | 2 | Read the issue | Read body, labels, milestone, blockers and comments at once with `gh issue view <number> --json title,body,labels,milestone,blockedBy,comments` (reading with the comments-only option hides the body of an issue without comments). If it is an epic, it is not processed; ask for a sub-issue number. Check the blockers' numbers and states (OPEN·CLOSED) in `blockedBy.nodes`; if any is OPEN, stop and say so. If the milestone is under a "Gates" setting and the earlier milestone is open, stop and say so | You know the title, body and attached issue category |
 | 3 | Create the branch | Remember the current folder as the "original folder". Fetch the default branch and create `issue/<number>-<English name>` from it in a new worktree: `git fetch origin && git worktree add -b issue/<number>-<English name> ../<repository folder name>-<number>-<English name> origin/<default branch>` | The branch and the worktree exist (`git worktree list`) |
-| 4 | Go into the worktree | Go into the worktree folder; every later step runs there ("Worktree" above) | `git branch --show-current` inside the worktree is that branch |
+| 4 | Go into the worktree | Go into the worktree folder; every later step runs there ("Worktree" above). Then prepare it with the commands of the "Worktree setup" setting, as in "Worktree setup" below; skip this if the setting is `none` | `git branch --show-current` inside the worktree is that branch. If setup commands ran, all succeeded and `git status --short` prints nothing |
 | 5 | Create the record · mark in progress | Create `work_history/<4-digit number>-<English name>.md` with `scripts/work_history.sh new <number> <English name> "<issue title>" <issue url>` (the English name is the same as in step 3's branch; the script fills the branch and start time). Mark it in progress in the project with `scripts/project-status.sh <number> in-progress`. If there is a parent epic, mark the epic the same way | The file exists and steps 1–4 are in the history. The issue is In Progress in the project |
 | 6 | Brainstorming | Check, as in [brainstorming.md](brainstorming.md), whether the issue can be done as written | What to make, what not to make, done criteria and means of verification are in the record |
 | 7 | Confirm the category | Choose one category code from the brainstorming result. If it differs from the issue's, change it and write why | The category code is in the record header |
@@ -79,6 +79,16 @@ Milestones show how far the whole program has come. The list is in the "Mileston
 
 - The English name is the issue title in two or three English words. Only lowercase letters, digits and `-`, up to 30 characters. Example: "Sort search results" → `search-sort`. No non-ASCII letters (they show as broken characters in git and GitHub and need quotes in every command).
 - Uncommitted changes in the original folder do not block step 3: the worktree starts clean from the default branch, and the original folder is left as it is. If the worktree folder already exists but is not this issue's worktree, stop and tell the user.
+
+### Worktree setup
+
+A new worktree has only the files git tracks: installed packages and local files git ignores (such as `.env`) are missing. The "Worktree setup" setting holds the commands that prepare it. A settings table without this item is read as `none`.
+
+1. Run the commands inside the worktree, with `<original folder>` replaced by the path remembered in step 3.
+2. If a command fails, stop and tell the user which command failed and its output.
+3. Run `git status --short`. If it prints anything, stop and tell the user which files: a new file git does not ignore may hold secrets, and it or a changed file (such as a lock file) would be committed with the issue.
+
+At these stops there is no record yet, so there is no pauses table to fill. The record is created in step 5, so a worktree with a record is already prepared: do not run the commands again when continuing in it. A worktree without a record continues from step 4 and the commands run again, so they must be safe to run twice.
 
 ## Branch
 

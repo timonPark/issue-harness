@@ -1,0 +1,68 @@
+# #97 Prepare each new worktree with a "Worktree setup" setting
+
+| Item | Value |
+|---|---|
+| Issue | https://github.com/timonPark/issue-harness/issues/97 |
+| Branch | issue/97-worktree-setup |
+| Category | DOCS |
+| Started | 2026-12-22 10:00 |
+| Finished | |
+| PR | |
+
+## Pauses
+
+| Paused at | Reason | Resumed at |
+|---|---|---|
+
+## History
+
+### 2026-12-22 10:00 before 1-5. Issue, worktree, record
+
+- Issue #97, label DOCS, no milestone, blocker #96 CLOSED, no comments. Parent epic #94; this is its last open sub-issue.
+- Worktree ../issue-workflow-97-worktree-setup on branch issue/97-worktree-setup from origin/main (c9d56c3). Original folder: the repository folder, on main.
+- GitHub project setting is none: project-status.sh skipped.
+
+### 2026-12-22 10:00 before 6. Brainstorming
+
+Play back: a new worktree has only tracked files, so packages and ignored local files are missing and checks fail for reasons unrelated to the issue. A setting names the commands that prepare it, and before 4 runs them.
+
+Read: docs/issue-workflow/README.md, docs/diagrams/issue-workflow.md, CLAUDE-snippet.md, CLAUDE.md, README.md and its four translations, 0078-worktree-per-issue.md, 0095-review-resume.md.
+
+Mismatches and missed cases:
+- The issue checks only for new files. A setup command can also change a tracked file (a lock file), which would be committed the same way, so `git status --short` must print nothing at all.
+- A stop in before 4 comes before the record exists, so there is no pauses table to fill: only tell the user.
+- `cp -n` can fail when the file already exists, depending on the version, so the example uses plain `cp`, which is safe to run twice.
+- README.md's install text says the "Run and check" commands are not in the skills' allowed-tools; the same is true for the new item, so it is named there too.
+
+- What to make: the points of the issue body plus the above. Output: the settings item name "Worktree setup".
+- What not to make: setup commands in allowed-tools, port or database conflicts, a setup script.
+- Done criteria: the seven checkboxes of the issue.
+- Means of verification: the throwaway repository from "How to verify", also a second run, a failing command and a file git does not ignore; line count; "Run and check" with bash -n once per script; the diagram on GitHub after the push.
+- Category: DOCS, as labelled.
+- Nothing only the user can decide: no stop.
+
+### 2026-12-22 10:00 before 7-9. Category, past records, plan
+
+- Category DOCS.
+- Past records: 0078-worktree-per-issue.md (introduced the worktrees), 0095-review-resume.md (a worktree without a record continues from before 4), 0091-issue-graph.md (added the last settings item, "Diagram tool", and its line in "Update").
+- Plan:
+  1. The item in CLAUDE-snippet.md and CLAUDE.md; before 4 and its notes in the workflow document. Check: the throwaway repository.
+  2. The diagram's before 4 box, "Update" and the install text in README.md and the four translations. Check: grep for the item name in every file.
+  3. after 1 with grading, the main pull request and the Korean one for ko.
+- Size judgement: just right. One settings row and one step; no script.
+
+### 2026-12-22 10:01 DOCS 1. Write the documents
+
+- CLAUDE-snippet.md: the "Worktree setup" row with its description and example. CLAUDE.md: the row with none.
+- docs/issue-workflow/README.md: before 4 runs the commands; a new part "Worktree setup" says what `<original folder>` is, the two stops (a command fails, `git status --short` prints anything), a missing item read as none, and that the commands run again only without a record.
+- docs/diagrams/issue-workflow.md: the before 4 box and the stop from it.
+- README.md and the four translations: the item in "Update" and in the install text about permissions.
+
+### 2026-12-22 10:01 after 1. Tests and checks pass
+
+- `scripts/tests/work_history.test.sh` → 37 passed, 0 failed. `scripts/tests/issue-graph.test.sh` → 50 passed, 0 failed. No skipped tests. `bash -n` once per script: work_history.sh, project-status.sh, issue-graph.sh → exit 0 each.
+- Throwaway repository with `.env` in .gitignore and a space in the original folder's path: the example's copy command from inside the worktree puts `.env` there and `git status --short` prints nothing; a second run gives the same; a missing source file gives exit 1; copying a file git does not ignore shows `?? local.cfg`.
+- CLAUDE.md and CLAUDE-snippet.md → 110 lines together.
+- The item name "Worktree setup" is in all nine documents that need it. No file or function deleted or renamed.
+- Not checked: `npm ci` in the example (this repository has no packages); the diagram as GitHub renders it (looked at after the push); a real `/issue` run in a new session.
+- Grading (workflow document rules changed: before 4): none. No mistake book entry is about preparing a worktree.
