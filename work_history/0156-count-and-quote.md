@@ -7,12 +7,13 @@
 | Category | DOCS |
 | Started | 2026-12-22 16:31 |
 | Finished | |
-| PR | |
+| PR | https://github.com/timonPark/issue-harness/pull/157 |
 
 ## Pauses
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
+| 2026-12-22 16:33 | after 3. Waiting for PR review of #157 (main) and #158 (ko) | |
 
 ## History
 
@@ -94,3 +95,12 @@ Cold read, once, by a new subagent with the two situations: both answers match t
 ### 2026-12-22 16:33 after 1. Tests and checks pass
 
 Brought in `origin/main` and `origin/ko` before the pull requests, because #152 had merged. One conflict in each, in the lines "Separate commands" and "Shell": #152's first line and this issue's second are kept. Checks run again: main 51 and 50 passed, ko 35 and 50 passed, 0 failed, no skipped tests, `bash -n` exit 0 for the three scripts in both.
+
+### 2026-12-22 16:33 after 2. Commit · push · PR
+
+- main: https://github.com/timonPark/issue-harness/pull/157 (575621d, with `main` merged in a8ac174).
+- ko: https://github.com/timonPark/issue-harness/pull/158, from `origin/ko` as `issue/156-count-and-quote-ko` in `../issue-workflow-156-count-and-quote-ko` (9633c1d, with `ko` merged in 3326985).
+
+### 2026-12-22 16:33 after 3. PR review
+
+Both pull request urls given to the user, no screen change. No true point outside the scope was left.
