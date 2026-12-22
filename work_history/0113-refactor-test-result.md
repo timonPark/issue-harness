@@ -6,7 +6,7 @@
 | Branch | issue/113-refactor-test-result |
 | Category | DOCS |
 | Started | 2026-12-22 11:41 |
-| Finished | |
+| Finished | 2026-12-22 14:05 |
 | PR | https://github.com/timonPark/issue-harness/pull/121 |
 
 ## Pauses
@@ -68,3 +68,23 @@ Ran the Mermaid parser (npm package, in a temporary folder outside the repositor
 ### 2026-12-22 14:04 after 3. PR review
 
 The user approved merging both pull requests ("yes, please merge"). No screen change.
+
+### 2026-12-22 14:05 after 4. Merge
+
+Both pull requests were OPEN without reviews or comments, and MERGEABLE. Merged with squash: #121 (main), #122 (ko); `gh pr view` says MERGED for both.
+
+### 2026-12-22 14:05 after 5. Retrospective
+
+1. Guidance: put the command that reads an issue into the snippet, which every session has loaded from the start
+   - What happened: `gh issue view <number> --comments` was run for #113 and #110 and printed nothing, so both were read again with `--json` (before 2; mistake book entry 27)
+   - Where to fix: CLAUDE-snippet.md "Issue processing", the first paragraph: read the issue with `gh issue view <number> --json title,body,labels,milestone,blockedBy,comments`
+   - Already prevented?: No. before 2 has the command, but the agent reads that document in the same turn as the issue, so the sentence comes too late
+   - Caused by the environment?: Yes. The command is only in a document that is opened after the work has begun
+   - Will it recur?: Yes. Three sessions in one day: entries 24 (#112), 25 (#111) and 27 (#113)
+
+Not raised:
+- Gave #35 as a precedent for leaving the READMEs alone: already prevented by the code rule on diagrams and summaries; my mistake. Added as mistake book entry 26.
+
+### 2026-12-22 14:05 after 6. Final record
+
+Result: on main (#121) and ko (#122), a refactoring records its test result before and after, does not start when something already fails, and explains any difference; the pull request shows both results. Mistake book entries 26 and 27 added. Not checked: a real refactoring with the new rule, and how the diagrams look when drawn.

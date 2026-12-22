@@ -207,3 +207,19 @@
 - What should have been done: read the workflow document first, then use the `--json` command written in before 2
 - Source: 0111-real-blockers.md after 5
 - Rule that prevents it: docs/issue-workflow/README.md before 2
+
+## 26. Recommended leaving the READMEs alone, with a past judgement as precedent that the mistake book records as a mistake (related to entry 1)
+
+- Situation: #113 before 6, presenting the plan before the worktree existed
+- What was done: recommended not changing the README summaries because #35 left them alone, and the user agreed. Entry 1 of this file says that judgement of #35 was wrong and was fixed in #43. Found when reading the file in full, after the user had agreed; told the user and asked again
+- What should have been done: read the mistake book entries and later records on a past decision before giving it as a precedent
+- Source: 0113-refactor-test-result.md before 6
+- Rule that prevents it: CLAUDE.md code rule "When a workflow step or flow changes, change the diagrams in docs/diagrams/ and the summaries in README.md and CLAUDE-snippet.md together"
+
+## 27. Read an issue without comments with the comments-only option a third time (recurrence of entries 24 and 25)
+
+- Situation: #113 before 2, reading the issue and its epic
+- What was done: ran `gh issue view <number> --comments` in the same turn as reading the workflow document; it printed nothing and both were read again with `--json`
+- What should have been done: read the workflow document first, then use the `--json` command written in before 2
+- Source: 0113-refactor-test-result.md after 5
+- Rule that prevents it: docs/issue-workflow/README.md before 2
