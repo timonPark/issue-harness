@@ -14,7 +14,7 @@
 | Paused at | Reason | Resumed at |
 |---|---|---|
 | 2026-12-22 14:41 | before 6: waiting for the user to confirm the plan and three choices (how git runs in the registration worktree, the limit of the push rule, the cancel path) | 2026-12-22 15:18 |
-| 2026-12-22 15:32 | after 3. Waiting for PR review of #133 (main) and #134 (ko) | |
+| 2026-12-22 15:32 | after 3. Waiting for PR review of #133 (main) and #134 (ko) | 2026-12-22 15:34 |
 
 ## History
 
@@ -112,3 +112,7 @@ No other entry is about registration's publish step or about documents changed d
 ### 2026-12-22 15:32 after 3. PR review
 
 Told the user both pull request urls and stopped. No screen change. Said what was not checked: a real `/issue-new` run in a repository without its own permission rules.
+
+### 2026-12-22 15:34 after 4. More work or merge
+
+Both pull requests OPEN with no reviews and no comments on GitHub. The user's reply in the conversation approved the merge of both.
