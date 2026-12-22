@@ -7,12 +7,13 @@
 | Category | DOCS |
 | Started | 2026-12-22 15:40 |
 | Finished | |
-| PR | |
+| PR | https://github.com/timonPark/issue-harness/pull/139 |
 
 ## Pauses
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
+| 2026-12-22 15:42 | after 3. Waiting for PR review of #139 | |
 
 ## History
 
@@ -87,3 +88,11 @@ Cold read (one new subagent with only the documents; the three situations of "Ho
 The "Run and check" commands were run again after applying (the results above).
 
 Grading with the mistake book: none. No entry is about the language of messages to the user; the entries on Hangul in records (2, 5, 8, 13, 16, 19) concern records, whose rule is unchanged.
+
+### 2026-12-22 15:42 after 2. Commit · push · PR
+
+https://github.com/timonPark/issue-harness/pull/139 (body starts with "Refs #138"). No `ko` pull request: that edition has no language rule.
+
+### 2026-12-22 15:42 after 3. PR review
+
+Told the user the pull request url and stopped. No screen change. Not checked: whether a new session follows the rule.
