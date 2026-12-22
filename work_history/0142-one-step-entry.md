@@ -6,7 +6,7 @@
 | Branch | issue/142-one-step-entry |
 | Category | FEAT |
 | Started | 2026-12-22 15:56 |
-| Finished | |
+| Finished | 2026-12-22 16:14 |
 | PR | https://github.com/timonPark/issue-harness/pull/143 |
 
 ## Pauses
@@ -139,3 +139,29 @@ Run there: before the change work_history.test.sh 25 passed, 10 failed (the refu
 ### 2026-12-22 16:13 after 3. PR review
 
 Gave both PR urls, said "no screen change" and that a title without a full stop such as "after 3 - 2 findings" is refused too. The user approved the merge of both.
+
+### 2026-12-22 16:14 after 4. More work or merge
+
+Both PRs were MERGEABLE, read before and in a separate command from each merge. #143 merged to main (squash, 0bbc3fc), #144 merged to ko (squash, 38a7600).
+
+### 2026-12-22 16:14 after 5. Retrospective
+
+What happened, each with its outcome:
+- Pause 16:01: the user stopped the first session and this one took over. Not raised: the record let the new session continue from before 6.
+- Pause at after 3, PR review. Not raised: a planned stop.
+- The user asked four times about Docker, which nobody had asked for, and then said to tell only what is needed. Mistake book entry 37.
+- A count in the before 6 entry was wrong (28 for 29). Mistake book entry 38; corrected in the next entry.
+- Review point not applied: joined numbers without a part name are accepted. Not raised: decided in before 6 and described in the README.
+- Review point not applied: a title without a full stop is refused when a short number follows. Not raised: the issue's own rule; told to the user at the PR review.
+- Review point applied: a missing test. Fixed in this issue.
+- Commands run again: the long outputs of the workflow document and of earlier records were cut off and read a second time in parts. Not raised: nothing was lost.
+
+Proposals: none (this issue comes from a retrospective, so it raises none).
+
+Not raised:
+- Telling the user more than needed: mistake book entries 30 and 32 are related (long messages, explaining instead of answering). Handled in #141, which changes how messages at a stop are written.
+- awk on Linux was not run: written as not checked in both PRs.
+
+### 2026-12-22 16:14 after 6. Final record
+
+Result: `scripts/work_history.sh append` refuses a title that names more than one step, on main (#143) and on ko (#144). Tests at after 1: 51 and 50 passed on main; 35 and 50 on ko. Mistake book entries 37 and 38 added.

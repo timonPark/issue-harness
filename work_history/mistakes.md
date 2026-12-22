@@ -295,3 +295,19 @@
 - What should have been done: run every command of the "Run and check" setting first, then start the cold read
 - Source: 0138-message-language.md after 1, after 5
 - Rule that prevents it: docs/issue-workflow/README.md "Cold read" ("after the commands pass")
+
+## 37. Reported an extra check nobody asked for and defended it when asked why (related to entries 30 and 32)
+
+- Situation: #142 after FEAT 3, telling the user the state while the review ran
+- What was done: wrote that Linux could not be checked because Docker was not running. The issue does not ask for that check. When the user asked why Docker came up, gave long reasons three times before saying it was not needed
+- What should have been done: tell only the result and what the user has to know or decide; when asked why something was said, answer that in one sentence
+- Source: 0142-one-step-entry.md after 5
+- Rule that prevents it: none
+
+## 38. Wrote a count into the record without adding it up
+
+- Situation: #142 before 6, writing how many earlier titles name several steps
+- What was done: wrote 28 from a list of counts that adds up to 29; found right after and corrected in a new entry
+- What should have been done: let a command print the total and copy it
+- Source: 0142-one-step-entry.md before 6 (correction)
+- Rule that prevents it: none
