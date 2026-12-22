@@ -121,3 +121,12 @@ Both pull request urls given to the user, no screen change. No true point outsid
 ### 2026-12-22 16:25 after 4. More work or merge
 
 Both pull requests read before merging (`gh pr view --json state,reviews,comments`). The user approved the merge of both in the conversation.
+
+### 2026-12-22 16:26 after 4. More work or merge
+
+Not merged: #147 and #148 read CONFLICTING, because #127 (#149, #150) merged first. Merged `origin/main` and `origin/ko` into the work branches. Conflicts: the survey row of registration.md, the flow line and settings rows of CLAUDE-snippet.md, the survey box of the registration diagram, the "What's inside" row of the READMEs. In each, both changes are kept; no choice was left for the user.
+One sentence changed because the two rules meet: decision-records.md adds an end without registration in play-back ("If nothing of the request is left then, do not register"), so removing the registration's worktree now covers that end too, not only the one in step 2.
+
+### 2026-12-22 16:26 after 1. Tests and checks pass
+
+Run again after the conflicts were resolved. main: 51 and 50 tests passed, 0 failed; `mermaid.parse` 18 diagrams, 0 failed; `CLAUDE.md` with its import 121 lines. ko: 35 and 50 passed, 0 failed; 6 diagrams, 0 failed; 116 lines. Both: no skipped tests, `bash -n` exit 0 for the three scripts, no conflict marker left. The grading does not change. The cold read is not run again (once per issue), so the merged text of the two issues was read only by me.
