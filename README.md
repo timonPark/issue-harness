@@ -26,7 +26,7 @@
 
 ```mermaid
 flowchart LR
-  IN(["상황 또는 파일"]) --> R1["입력 읽기"] --> R2["살피기"] --> R3["되짚기<br/>남은 질문이 없을 때까지<br/>라운드로 여쭘"]
+  IN(["상황 또는 파일"]) --> R1["입력 읽기"] --> R2["살피기"] --> R3["되짚기<br/>남은 질문이 없을 때까지<br/>라운드로 여쭘,<br/>정해진 용어는 용어집에"]
   R3 --> R4["에픽 초안"] --> R5["하위 이슈 초안"] --> R5L{{"목록 확인<br/>(둘 이상일 때)"}} --> R6["초안 점검"]
   R6 --> R7{{"사용자 확인"}}
   R5 -. "받아들인 회고 제안:<br/>멈추지 않음" .-> R6
@@ -106,6 +106,7 @@ flowchart LR
 | `CLAUDE-snippet.md` | 저장소의 `CLAUDE.md` 가 `@CLAUDE-snippet.md` 로 가져오는 규칙. **프로젝트 설정 표**의 양식도 있다 |
 | `docs/issue-workflow/README.md` | 이슈 처리 순서 (before → 분기 → after), 회고 |
 | `docs/issue-workflow/registration.md` | 이슈 등록 순서, 되짚기, 초안 점검, 에픽·하위 이슈 양식 |
+| `docs/issue-workflow/glossary.md` | 용어집: 항목 형식, 넣지 않는 것, 등록할 때 용어를 묻고 적는 때 |
 | `docs/issue-workflow/decision-records.md` | 결정 기록: 언제 남기는지, 양식, 요청이 이전 결정과 어긋날 때 하는 일 |
 | `docs/issue-workflow/brainstorming.md` | before 6단계: 이슈대로 진행해도 되는지 검증 |
 | `docs/issue-workflow/categories.md` | 이슈 카테고리 일곱 개의 단계 |
