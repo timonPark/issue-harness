@@ -448,3 +448,35 @@
 - What should have been done: add each entry when its step ends, before going on
 - Source: 0128-follow-glossary.md before 1 to before 9, after 5
 - Rule that prevents it: docs/issue-workflow/README.md "Rules for the whole workflow" → "Record"
+
+## 54. Left the Category cell of the record empty at before 7
+
+- Situation: #162 before 7, confirming the category
+- What was done: added the history entry "REFACTOR, same as the label" and went on without `scripts/work_history.sh set 162 Category REFACTOR`; the code review found the empty cell
+- What should have been done: fill the header cell in the same step, as the step's "Done when" says
+- Source: 0162-project-from-setting.md REFACTOR 3, after 5
+- Rule that prevents it: docs/issue-workflow/README.md before 7 "Done when"
+
+## 55. Wrote the number of cases as the number of tests added (recurrence of entries 38, 42 and 46)
+
+- Situation: #162 REFACTOR 5 and after 2, writing how many tests were added after the code review
+- What was done: wrote "five tests" in the record and in both pull requests; the test command's count had gone from 99 to 107, so eight were added, and three of them had not been seen failing
+- What should have been done: take the number from the test command's count before and after, and see each added test fail
+- Source: 0162-project-from-setting.md REFACTOR 5, after 5
+- Rule that prevents it: docs/issue-workflow/README.md "Rules for the whole workflow" → "Record"
+
+## 56. Wrote the entries of several steps together after the work (recurrence of entries 4, 20, 28, 34, 40, 43, 47 and 53)
+
+- Situation: #162 REFACTOR 1, 2 and 4
+- What was done: added the entries of REFACTOR 1 and 2 together after both were done, and the entry of REFACTOR 4 after its findings had been applied
+- What should have been done: add each entry when its step ends, before going on
+- Source: 0162-project-from-setting.md REFACTOR 1 to 5, after 5
+- Rule that prevents it: docs/issue-workflow/README.md "Rules for the whole workflow" → "Record"
+
+## 57. Named a setting in the Korean edition in a form of my own (recurrence of entry 51)
+
+- Situation: #162, writing the Korean edition's README for the pull request on `ko`
+- What was done: wrote the reference to the setting in a form the Korean edition does not use; found when reading the diff before the commit and changed to the edition's form
+- What should have been done: copy the form from the edition's own sentences before writing
+- Source: 0162-project-from-setting.md after 5
+- Rule that prevents it: none

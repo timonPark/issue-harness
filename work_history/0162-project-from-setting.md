@@ -6,7 +6,7 @@
 | Branch | issue/162-project-from-setting |
 | Category | REFACTOR |
 | Started | 2026-12-23 08:07 |
-| Finished | |
+| Finished | 2026-12-23 08:40 |
 | PR | https://github.com/timonPark/issue-harness/pull/163 |
 
 ## Pauses
@@ -184,3 +184,49 @@ Both pull request urls given to the user, no screen change. Two true points outs
 ### 2026-12-23 08:36 after 4. More work or merge
 
 Both pull requests read first: #163 and #164 are OPEN with no review and no comment. The user approved the merge of both in the conversation ("yes, please merge"). The user gave no answer on the two points outside the scope, so neither is registered as an issue.
+
+### 2026-12-23 08:40 after 5. Retrospective
+
+Merged: #163 (40f34d7) and #164 (b60a438), each after reading MERGEABLE.
+
+What happened:
+- Pause at after 3, PR review: Not raised, planned stop
+- Corrections, complaints or repeated questions by the user: none
+- Code review, two filled rows with different projects: Not raised, not valid
+- Code review, other spellings of `none`: Not raised, not valid
+- Code review, a row inside a code block or a comment: shown at the PR review
+- Code review, `CLAUDE.md` not tracked by git: shown at the PR review
+- Code review, `<project number>` in the READMEs, first judged not valid: fixed in this issue (applied when the cold read raised it again)
+- Cold read, the skip is not repeated in before 5 and after 7: Not raised, not valid
+- Cold read, ways of writing the url are not listed: Not raised, not valid
+- Cold read, whether the section title matters to the script: Not raised, not valid
+- The Category cell was left empty at before 7 and found by the code review: fixed in this issue, mistake book entry 54
+- The record and both pull requests said "five tests" were added after the code review; the count of the test file went from 99 to 107, so eight were added, in five cases, and only five had been seen failing: proposal 1, mistake book entry 55. Corrected here: the other three were seen failing now, on main and on the Korean edition (exit code 3 instead of 2, the line with the file and the form removed, `gh` called before the project is read; each made the matching test of the case "the shipped snippet row, then a row with none" fail), the script restored from a copy and compared with `cmp`; both pull request bodies now say eight
+- The entries of REFACTOR 1 and 2 were added together after both steps, and the entry of REFACTOR 4 after its findings were already applied: Not raised, already declined by the user; mistake book entry 56
+- In the Korean edition's README the setting was first named in a form of my own, found when reading the diff before the commit: fixed in this issue, mistake book entry 57
+- A Latin word for "folder" where the README says "file", found by searching the README for its own words before the commit: fixed in this issue
+- The Korean edition's script has no check for missing fields and reads only the first page of fields, unlike main's (met in brainstorming): Not raised, it is not about the working environment; written in the pull request of the Korean edition and told to the user
+- Commands fixed and run again: none
+
+Search of the mistake book: for 54, "Category", "header cell" and "`set`" found only entry 31 (another issue's number in the command), not an empty cell; for 55, entries 38, 42 and 46, all with a "blocked" line from #156; for 56, entries 4, 20, 28, 34, 40, 43, 47 and 53; for 57, entry 51.
+
+Proposals:
+1. Workflow: in "Applying" of `docs/issue-workflow/code-review.md`, say that the number of tests added is the test command's count after applying minus the count before
+   - What happened: REFACTOR 5 and both pull requests said "five tests" where the command's count rose by eight; five was the number of cases written
+   - Where to fix: `docs/issue-workflow/code-review.md`, "Applying", step 4: "Write the failure seen ... and the number of tests added, which is the test command's count after minus before"
+   - Already prevented?: No. The rule in "Record" (#156) says a count is copied from a command's output or counted from the items; it was in force, entries 38, 42 and 46 carry its "blocked" lines, and it did not stop this
+   - Caused by the environment?: Yes, in the sense of "A mistake that keeps coming back": the general rule sits far from the step, and the step itself asks for no number
+   - Will it recur?: Yes. Mistake book entries 38, 42, 46 and now 55
+
+Not raised:
+- The empty Category cell: my mistake. before 7's "Done when" says the code is in the record header.
+- Entries written together: it has come back often, but the user already declined a warning for it (retrospective of #127, mistake book entry 50), and nothing new here makes another check better than that one.
+- The name of the setting in the Korean README: my mistake; the Korean edition's own lines show its form, and it was read before the commit.
+
+### 2026-12-23 08:40 after 6. Final record
+
+Result: `scripts/project-status.sh` reads the project from the "GitHub project" setting and has no values to fill in; it stops with exit code 2 before any `gh` call when the setting holds no project url. `scripts/tests/project-status.test.sh` tests it (107 tests on main, 111 on the Korean edition) and is part of "Run and check". The READMEs and the snippet's row say where the project is written. Merged as #163 (main) and #164 (ko). No real GitHub project was used in any check.
+
+Correction: REFACTOR 5 and after 2 say that five tests were added after the code review. Eight were added, in five cases; all eight have been seen failing (five in REFACTOR 5, three in after 5).
+
+Mistake book entries 54 to 57 added; no "blocked" line. This was the only sub-issue of epic #161.
