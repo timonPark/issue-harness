@@ -8,6 +8,7 @@
 #   scripts/work_history.sh set    <번호> <이슈 카테고리 | 완료 시간 | PR> <값>
 # 시각은 지금 시각(YYYY-MM-DD HH:MM)이다. 표는 "## 중단" 절 안에서만 고치고,
 # 머리말의 칸은 비어 있을 때만 채운다. 앞의 이력은 바꾸지 않는다.
+# 단계마다 항목을 따로 남긴다: append 는 여러 단계를 묶은 제목("before 1-5.")을 받지 않는다.
 # bash, awk, date 만 쓴다. 저장소의 언어와 상관없이 돈다.
 # 기록 폴더는 WORK_HISTORY_DIR 로 바꿀 수 있다 (테스트용).
 set -euo pipefail
@@ -17,6 +18,23 @@ USAGE="사용법은 scripts/work_history.sh 의 맨 위 설명을 본다"
 
 fail() { echo "$1" >&2; exit 1; }
 now_text() { date '+%Y-%m-%d %H:%M'; }
+
+# 제목에서 묶인 두 단계 번호: 구간 이름과 번호, 잇는 말 하나 이상, 그리고 구간 이름이 있거나 없는
+# 다음 번호 ("before 1-5", "DOCS 1 · after 1"). 소문자로 바꾸고 LC_ALL=C 에서 바이트로 견주므로
+# 로캘과 awk 종류에 따라 달라지지 않는다. \342\200\223 은 –, \302\267 은 ·,
+# \352\263\274 는 과, \354\231\200 은 와, \353\260\217 은 및.
+STEP_PART='(before|after|feat|fix|refactor|data|docs|chore|research)[ \t]+'
+STEP_JOINER='(-|\342\200\223|~|,|\302\267|&|/|and|to|\352\263\274|\354\231\200|\353\260\217)[ \t]*'
+JOINED_STEPS="(^|[^a-z])${STEP_PART}[0-9][0-9]?[ \t]*(${STEP_JOINER})+(${STEP_PART})?[0-9][0-9]?([^0-9a-z]|\$)"
+
+# 항목의 제목이 여러 단계를 가리키면 실패한다. 첫 마침표 앞(없으면 제목 전체)만 보므로
+# 단계 이름이나 그 뒤에 있는 숫자는 받는다.
+reject_joined_steps() {
+  TITLE="$1" LC_ALL=C awk -v re="$JOINED_STEPS" '
+    BEGIN { head = tolower(ENVIRON["TITLE"]); sub(/[.].*/, "", head); exit (head ~ re) }' \
+    || fail "제목이 여러 단계를 가리킨다: $1
+단계마다 항목을 따로, 그 단계가 끝날 때 남긴다."
+}
 
 # 번호 4자리로 시작하는 기록 파일들을 MATCHES 에 담는다.
 records_for() {
@@ -71,6 +89,7 @@ rewrite() {
 append_entry() {
   local file="$1" body
   body=$(if [[ "$3" == "-" ]]; then cat; else cat -- "$3"; fi) || fail "본문 파일을 읽을 수 없다: $3"
+  reject_joined_steps "$2"
   TITLE="$2" NOW="$(now_text)" BODY="$body" rewrite "$file" '
     { lines[NR] = $0 }
     END {
