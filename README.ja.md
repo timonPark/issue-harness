@@ -30,7 +30,7 @@
 
 ```mermaid
 flowchart LR
-  IN(["situation or file"]) --> R1["Read the input"] --> R2["Survey"] --> R3["Play back<br/>ask in rounds until<br/>no question is left"]
+  IN(["situation or file"]) --> R1["Read the input"] --> R2["Survey"] --> R3["Play back<br/>ask in rounds until<br/>no question is left,<br/>settled terms into<br/>the glossary"]
   R3 --> R4["Epic draft"] --> R5["Sub-issue drafts"] --> R5L{{"List confirmation<br/>(two or more)"}} --> R6["Draft check"]
   R6 --> R7{{"User confirmation"}}
   R5 -. "accepted retrospective<br/>proposals: no stop" .-> R6
@@ -111,6 +111,7 @@ flowchart LR
 | `CLAUDE-snippet.md` | リポジトリの `CLAUDE.md` が `@CLAUDE-snippet.md` で取り込むルール。**プロジェクト設定表** のひな形もある |
 | `docs/issue-workflow/README.md` | Issue 処理の順序（before → 分岐 → after）、振り返り |
 | `docs/issue-workflow/registration.md` | Issue 登録の順序、内容の復唱（play-back）、下書き点検、エピックとサブ Issue のひな形 |
+| `docs/issue-workflow/glossary.md` | 用語集：項目の形式、載せないもの、登録で用語を尋ねて書き込む時点 |
 | `docs/issue-workflow/brainstorming.md` | before 6：Issue に書かれた内容のまま実施できるかの確認 |
 | `docs/issue-workflow/categories.md` | 七つの Issue カテゴリの段階 |
 | `docs/issue-workflow/code-review.md` | コードレビュー、レビューの検証、反映 |

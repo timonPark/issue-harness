@@ -30,7 +30,7 @@
 
 ```mermaid
 flowchart LR
-  IN(["situation or file"]) --> R1["Read the input"] --> R2["Survey"] --> R3["Play back<br/>ask in rounds until<br/>no question is left"]
+  IN(["situation or file"]) --> R1["Read the input"] --> R2["Survey"] --> R3["Play back<br/>ask in rounds until<br/>no question is left,<br/>settled terms into<br/>the glossary"]
   R3 --> R4["Epic draft"] --> R5["Sub-issue drafts"] --> R5L{{"List confirmation<br/>(two or more)"}} --> R6["Draft check"]
   R6 --> R7{{"User confirmation"}}
   R5 -. "accepted retrospective<br/>proposals: no stop" .-> R6
@@ -111,6 +111,7 @@ flowchart LR
 | `CLAUDE-snippet.md` | 저장소의 `CLAUDE.md` 가 `@CLAUDE-snippet.md` 로 가져오는 규칙. **프로젝트 설정 표**의 양식도 있다 |
 | `docs/issue-workflow/README.md` | 이슈 처리 순서 (before → 분기 → after), 회고 |
 | `docs/issue-workflow/registration.md` | 이슈 등록 순서, 되짚기, 초안 점검, 에픽·하위 이슈 양식 |
+| `docs/issue-workflow/glossary.md` | 용어집: 항목 형식, 넣지 않는 것, 등록할 때 용어를 묻고 적는 때 |
 | `docs/issue-workflow/brainstorming.md` | before 6단계: 이슈대로 진행해도 되는지 검증 |
 | `docs/issue-workflow/categories.md` | 이슈 카테고리 일곱 개의 단계 |
 | `docs/issue-workflow/code-review.md` | 코드 리뷰, 리뷰 검증, 반영 |

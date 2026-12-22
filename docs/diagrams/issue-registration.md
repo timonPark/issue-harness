@@ -9,10 +9,11 @@ Yellow boxes are where it stops and waits for the user.
 ```mermaid
 flowchart TD
   IN(["/issue-new situation or file"]) --> R1["1. Read the input"] --> R2["2. Survey"]
-  R2 -->|already implemented · same as an open issue| STOP(["Do not register; say so"])
+  R2 -->|already implemented · same as an open issue| STOP(["Do not register; say so<br/>remove the registration's worktree, if any"])
   R2 --> R3["3. Play back"]
   R3 -. "why it is needed, if not known: first, alone, no recommended answer · then rounds: every question that can be asked now, each with a recommended answer" .-> ASK{{"Waiting for an answer"}}
   ASK -->|look for the decisions the answer opens| R3
+  ASK -. "a term is settled" .-> TERM["Write it into the glossary right then<br/>no glossary yet: create GLOSSARY.md, fill the setting"] --> R3
 
   R3 -->|no question left| R4["4. Epic draft · milestone"]
   R4 --> R5["5. Sub-issue drafts<br/>category code · blockers (needs its result · conflict the user left open) · start and target dates"]
@@ -20,6 +21,7 @@ flowchart TD
   LIST -->|feedback to fix| R5
   LIST -->|cut confirmed| R5B["Sub-issue bodies"]
   R5 -->|"one sub-issue · accepted retrospective proposals"| R5B
+  R4 & R5 & R5B -. "a term that can be read two ways" .-> ASK
   R5B --> R6["6. Draft check<br/>own check → fresh eyes (once)"]
   R6 --> R7{{"7. Waiting for user confirmation"}}
   R6 -->|"accepted retrospective proposals,<br/>no document changed"| SAY["7. No stop<br/>say in a few lines what is registered and decided"] --> R8
