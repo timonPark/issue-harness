@@ -6,7 +6,7 @@
 | Branch | issue/152-separate-command-rows |
 | Category | DOCS |
 | Started | 2026-12-22 16:29 |
-| Finished | |
+| Finished | 2026-12-22 16:32 |
 | PR | https://github.com/timonPark/issue-harness/pull/153 |
 
 ## Pauses
@@ -106,3 +106,27 @@ Run after the last edit:
 ### 2026-12-22 16:31 after 3. PR review
 
 Told the user both pull request urls, what changed and what was not checked, and stopped. No screen change. The user's reply in the conversation approved the merge of both.
+
+### 2026-12-22 16:32 after 4. More work or merge
+
+Both OPEN with no reviews and no comments on GitHub; the approval is the user's reply in the conversation. #153 read UNKNOWN after the push of the approval record, then MERGEABLE; merged with squash, then #154 (MERGEABLE) the same way, each commit, push, check and merge in its own command. `gh pr view --json state`: MERGED for both.
+
+### 2026-12-22 16:32 after 5. Retrospective
+
+What happened:
+- Pause at after 3, PR review: Not raised, planned stop
+- User: review the retrospective proposals and mark each as suitable or not. Three of the four of #127 that I had recommended did not hold up (before 1): Not raised, retrospective issue; mistake book entry 50
+- Seven cold-read points not applied: Not raised, not valid
+- Commands fixed and run again: none
+- "Separate commands" said only "check or record command before it", which left out a commit before a push (gap met in before 6): fixed in this issue
+
+Search of the mistake book for "recommend": entries 23, 26 and 30 have the word; 26 is related (a recommendation given without checking its grounds).
+
+Proposals: none
+
+Not raised:
+- Proposals recommended without weighing whether they would work: retrospective issue
+
+### 2026-12-22 16:32 after 6. Final record
+
+Result: the after 2 and after 4 rows say that each commit, push, PR creation, `mergeable` check and merge runs in its own command, and point to "Separate commands". Merged as #153 (main) and #154 (ko). Mistake book: entry 50, and entries 12, 16, 19, 41 and 44 marked blocked.
