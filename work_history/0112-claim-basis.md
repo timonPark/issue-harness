@@ -6,7 +6,7 @@
 | Branch | issue/112-claim-basis |
 | Category | DOCS |
 | Started | 2026-12-22 11:30 |
-| Finished | |
+| Finished | 2026-12-22 11:41 |
 | PR | https://github.com/timonPark/issue-harness/pull/117 |
 
 ## Pauses
@@ -64,3 +64,18 @@ CLAUDE-snippet.md "Issue processing": one new bullet after the one on telling re
 ### 2026-12-22 11:41 after 3. PR review
 
 Said "no screen change", what changed, the results on both branches, entry 22 not blocked and what was not checked. The user asked what the core of the issue is, got an answer, then approved merging both pull requests and finishing. No change to them.
+
+### 2026-12-22 11:41 after 4. Merge
+
+Both pull requests were MERGEABLE, then merged with squash: #117 (main), #118 (ko). State MERGED for both.
+
+### 2026-12-22 11:41 after 5. Retrospective
+
+Proposals: none.
+
+Not raised:
+- Read the issue first with `gh issue view 112 --comments`, which printed nothing because the issue has no comments; read it again with `--json`: already prevented by before 2, my mistake. Added as mistake book entry 24.
+
+### 2026-12-22 11:41 after 6. Final record
+
+Result: CLAUDE-snippet.md says on main and ko that a claim that something was done, exists, does not exist or never happened comes with a short basis, and that what was not checked is said. The bullet on test and check results is unchanged. Mistake book entry 18 blocked. Not checked: whether a new session follows the rule.

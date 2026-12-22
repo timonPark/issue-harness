@@ -189,3 +189,13 @@
 - Rule that prevents it: none
 
 - 23 blocked: CLAUDE-snippet.md "Issue processing", docs/issue-workflow/registration.md step 10 (#114)
+
+## 24. Read an issue without comments with the comments-only option
+
+- Situation: #112 before 2, reading the issue and its epic
+- What was done: ran `gh issue view <number> --comments`, which printed nothing for both issues, and had to read them again with `--json`
+- What should have been done: use the `--json` command written in before 2
+- Source: 0112-claim-basis.md after 5
+- Rule that prevents it: docs/issue-workflow/README.md before 2
+
+- 18 blocked: CLAUDE-snippet.md "Issue processing", the bullet on claims (#112)
