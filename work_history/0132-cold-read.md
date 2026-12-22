@@ -6,7 +6,7 @@
 | Branch | issue/132-cold-read |
 | Category | DOCS |
 | Started | 2026-12-22 15:29 |
-| Finished | |
+| Finished | 2026-12-22 15:36 |
 | PR | https://github.com/timonPark/issue-harness/pull/135 |
 
 ## Pauses
@@ -135,3 +135,30 @@ Not checked: how the diagrams look when drawn; whether a new session follows the
 ### 2026-12-22 15:35 after 3. PR review
 
 Told the user both pull request urls, "no screen change", what was run and what was not checked. The user replied with a clear approval to merge both. `gh pr view --json state,reviews,comments` for #135 and #136: OPEN, no reviews, no comments.
+
+### 2026-12-22 15:36 after 4. More work or merge
+
+The reply approved the merge. After the push of the pause record #135 read MERGEABLE and was merged with squash; #136 read UNKNOWN, then MERGEABLE, and was merged with squash. Each merge in its own command. `gh pr view --json state`: MERGED for both.
+
+### 2026-12-22 15:36 after 5. Retrospective
+
+1. Workflow: registration of work the user has already ordered should not stop again at the user confirmation (step 7)
+   - What happened: the user said to register the two accepted proposals and proceed. Registration stopped at step 7 with the drafts and one minor question; the user asked three times what the point was and then said such things are mine to decide (registration, before 1).
+   - Where to fix: `docs/issue-workflow/registration.md` step 7 and "What to show at user confirmation": when the user already said to register and proceed, show the core in a few lines and go on; in every case put what is made in the first two lines.
+   - Already prevented?: No. Step 7 says to stop, and "What the user said good to is only what was shown at that time".
+   - Caused by the environment?: Partly. The stop is the documents'; the length of the message was mine (mistake book entry 30).
+   - Will it recur?: Yes. The retrospective says accepted proposals are registered as new issues, so this happens after every accepted proposal.
+2. Guidance: say which files "workflow documents or rules" means in the condition of the grading and the cold read
+   - What happened: the cold reader could not tell whether a README, a diagram or `CLAUDE-snippet.md` counts (after 1, cases 2 and 5).
+   - Where to fix: `docs/issue-workflow/README.md` after 1 and "Mistake book" → "Grading".
+   - Already prevented?: No. The words are used and not defined.
+   - Caused by the environment?: Yes.
+   - Will it recur?: Yes. Every issue that changes a document has to decide it, and the cold read now costs a subagent run on the same condition.
+
+Not raised:
+- A record command typed with another issue's number (`set 125` instead of `set 132`): my mistake; the script refused because the cell was filled. Mistake book entry 31.
+- Pull request numbers 133 and 134 were taken by another session while this one worked: nothing to fix.
+
+### 2026-12-22 15:36 after 6. Final record
+
+Result: an issue that changed workflow documents or rules is read once in after 1 by a new subagent that has only the documents; its points are verified and applied like review findings, with a table in the record and one line in the PR's "Evidence"; no stop is added. This repository's `CLAUDE.md` names the way to parse changed Mermaid diagrams. On main (#135) and in Korean on ko (#136). Mistake book entries 30 and 31 added; entry 21 graded not blocked, so no "blocked" line. Not checked: how the diagrams look when drawn; whether a new session follows the rule.

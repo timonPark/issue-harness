@@ -239,3 +239,19 @@
 - What should have been done: read each command's exit code with `$?` right after it, without a pipe
 - Source: 0125-ask-in-rounds.md after 5
 - Rule that prevents it: none
+
+## 30. Stopped for a confirmation with a long summary after the user had said to register and proceed
+
+- Situation: registration of #131 and #132, step 7, after the user said to register the two accepted retrospective proposals and proceed
+- What was done: showed a long summary of the drafts with a list of decisions and one minor question, and stopped. The user asked three times what the point was, and the answers stayed long until the third
+- What should have been done: say in two or three lines what is made, decide the minor point with the recommendation, and go on; when asked what the point is, answer with what is made, not with the procedure
+- Source: 0132-cold-read.md before 1, after 5
+- Rule that prevents it: none
+
+## 31. Ran a record command with another issue's number
+
+- Situation: #132 before 7, setting the category in the record
+- What was done: typed `scripts/work_history.sh set 125 Category DOCS` before the same command for 132. The script refused because the cell of #125 was filled; nothing changed
+- What should have been done: read the issue number in the command before running it; an empty cell in the other record would have been filled
+- Source: 0132-cold-read.md after 5
+- Rule that prevents it: work_history/README.md "`set` fails without changing a filled cell" (only when the cell is filled)
