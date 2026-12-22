@@ -7,7 +7,7 @@
 
 即使是同一个模型，使用这套 harness 后每次都会以相同的方式工作，所做的一切都会留下记录。
 
-- **人只在固定的地方做决定**：登记时确认子议题列表、草稿和议题顺序；处理时回答只有用户能决定的问题、复现缺陷、完成确认、PR 评审；结构检查时确认推荐的候选项。其余部分由 harness 继续推进。
+- **人只在固定的地方做决定**：登记时回答复述中的问题，确认子议题列表、草稿和议题顺序；处理时回答只有用户能决定的问题、复现缺陷、完成确认、PR 评审；结构检查时确认推荐的候选项。其余部分由 harness 继续推进。
 - **每一步都有记录**：每个议题在 `work_history/` 中有一个文件，记录做了什么、依据和暂停的时间。中断后可以接着做。
 - **AI 的评审也要核实**：只采纳确认属实的评审意见，新增的测试要确认它确实可能失败。
 - **真实运行**：依赖外部的功能（如 AI 或外部服务）在 PR 之前真实运行并检查结果。提交 PR 供评审时，会说明界面是否变化以及如何查看。"更快"、"更小"这类数值目标，先建立测量方法，并保留用同一方法测得的前后数值。重构会记录前后的测试结果并说明差异的原因，因此不会漏掉失败或消失的测试。
@@ -30,7 +30,7 @@
 
 ```mermaid
 flowchart LR
-  IN(["situation or file"]) --> R1["Read the input"] --> R2["Survey"] --> R3["Play back"]
+  IN(["situation or file"]) --> R1["Read the input"] --> R2["Survey"] --> R3["Play back<br/>ask in rounds until<br/>no question is left"]
   R3 --> R4["Epic draft"] --> R5["Sub-issue drafts"] --> R5L{{"List confirmation<br/>(two or more)"}} --> R6["Draft check"]
   R6 --> R7{{"User confirmation"}}
   R7 -->|feedback to fix| R4

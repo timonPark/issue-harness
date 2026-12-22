@@ -34,7 +34,7 @@ after (common)   tests and checks pass → commit · push · PR → the user's P
 When the user describes a situation or gives a markdown file and asks to register it as issues (`/issue-new`), split it into one **epic** and its **sub-issues** and register them on GitHub. The order, principles, templates and commands are in [docs/issue-workflow/registration.md](docs/issue-workflow/registration.md).
 
 ```
-read the input → survey (check existing implementation · overlap with open issues) → play back → epic draft → sub-issue drafts (confirm the list first if two or more) → draft check → user confirmation → publish → add to the project → confirm the order on a diagram (if two or more) → notify
+read the input → survey (check existing implementation · overlap with open issues) → play back (ask in rounds until no question is left) → epic draft → sub-issue drafts (confirm the list first if two or more) → draft check → user confirmation → publish → add to the project → confirm the order on a diagram (if two or more) → notify
 ```
 
 ### Structure review
