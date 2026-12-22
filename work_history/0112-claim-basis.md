@@ -7,7 +7,7 @@
 | Category | DOCS |
 | Started | 2026-12-22 11:30 |
 | Finished | |
-| PR | |
+| PR | https://github.com/timonPark/issue-harness/pull/117 |
 
 ## Pauses
 
@@ -54,3 +54,8 @@ CLAUDE-snippet.md "Issue processing": one new bullet after the one on telling re
 |---|---|---|---|---|
 | 18 | Stated "it never happened" after checking only part of the files | CLAUDE-snippet.md "Issue processing" | blocked | The bullet names "it never happened" and asks for the part checked and the part not checked |
 | 22 | Wrote in an issue draft what a check misses without trying each case | CLAUDE-snippet.md "Issue processing" | not blocked | The bullet covers what was done, exists or happened; entry 22 is a claim about how a command behaves, in an issue draft |
+
+### 2026-12-22 11:31 after 2. Commit · push · PR
+
+- main: https://github.com/timonPark/issue-harness/pull/117
+- ko: https://github.com/timonPark/issue-harness/pull/118, from origin/ko as issue/112-claim-basis-ko in worktree ../issue-workflow-112-claim-basis-ko. The same bullet in Korean. "Run and check" on ko: 20 and 50 tests passed, 0 failed, no skipped tests; `bash -n` exit 0 for each script; 107 lines together.
