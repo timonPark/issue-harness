@@ -22,16 +22,30 @@ Run it together when you announce that a milestone can be closed after closing i
 
 | # | Step | What to do | Done when |
 |---|---|---|---|
-| 1 | Read | Read the boundary documents in the "Structure review scope" setting, and read the source and test folders to the end (not generated files). With `git log --stat`, look at the files issues changed together since the last structure review (everything on the first review) | For each module, you can say what a caller must know |
+| 1 | Read | Read the boundary documents in the "Structure review scope" setting, and read the source and test folders to the end (not generated files). Read the glossary (the "Glossary" setting) and the decision records (the "Decision records" setting) as they are on the remote default branch, as in "Earlier records" in [decision-records.md](decision-records.md); skip either one whose setting is `none`. With `git log --stat`, look at the files issues changed together since the last structure review (everything on the first review) | For each module, you can say what a caller must know |
 | 2 | Find candidates | Collect candidates with "How to find candidates" below | A candidate list, or "no candidates" |
 | 3 | Filter candidates | Run the deletion test on each (if the module to gather into does not exist yet, write the lines and knowledge that disappear from callers when the scattered places are gathered into one), and drop those that hit "Not candidates" below. Give the remaining ones a recommendation strength | Each candidate has grounds and a strength |
-| 4 | Report | Show it in the template below, strongest first, and end with my recommendation (what to do and in what order, what not to do, a one-line reason each). Do not hand the whole choosing to the user | The user has seen the report and the recommendation |
-| 5 | Confirm the recommendation | Stop and wait for the user to accept or change the recommendation. Deciding to do nothing is fine | The candidates to do, or "none" |
-| 6 | Shape | For each chosen candidate, decide the interface after the change in conversation with the user | Each candidate has a decided shape |
-| 7 | Hand over to registration | Start [issue registration](registration.md) with the decided shape as input. The sub-issues' category code is `REFACTOR` | The registration process is done |
+| 4 | Report | Show it in the template below, strongest first, naming modules and concepts with the glossary's terms, and end with my recommendation (what to do and in what order, what not to do, a one-line reason each). Do not hand the whole choosing to the user | The user has seen the report and the recommendation |
+| 5 | Confirm the recommendation | Stop and wait for the user to accept or change the recommendation. Deciding to do nothing is fine. For a rejected candidate, see "A rejected candidate" below | The candidates to do, or "none", and the user's answer on each rejection that can be recorded |
+| 6 | Shape | For each chosen candidate, decide the interface after the change in conversation with the user. A new term of the project's domain decided here gets a glossary entry, as in [glossary.md](glossary.md) | Each candidate has a decided shape |
+| 7 | Hand over to registration | Start [issue registration](registration.md) with the decided shape as input. The sub-issues' category code is `REFACTOR`. If no candidate goes to registration, skip this. Document changes: "Document changes" below | The registration process is done, or there was nothing to register, and the document changes, if any, are on the remote default branch |
 
 - `REFACTOR` issues registered from a review run at the end of a milestone are processed before the next milestone's first issue. They are not set as blockers of the next milestone's issues at registration; they are recommended first when recommending the next issue.
-- This process does not create a `work_history` record. What remains is the report and the registered issues.
+- This process does not create a `work_history` record. What remains is the report, the registered issues, and the glossary entries and decision records written on the way.
+
+### A rejected candidate
+
+When the user rejects a candidate at step 5, or agrees with a "Do not" of the recommendation, for a reason that will still hold at the next review, handle it as "A rejected proposal" in [decision-records.md](decision-records.md) says: say in one line that it can be recorded so it is not proposed again, show the text of the record, and write it only when the user says yes. This belongs to step 5's wait: step 5 ends when the user has answered this too. Without a yes, write nothing and go on.
+
+A candidate marked as going against a decision record already asks whether to reopen that decision. If the user rejects the candidate, change nothing in the record. If the user chooses it, write the new record as "Earlier records" in that document says for a changed decision, when its shape is decided in step 6.
+
+### Document changes
+
+The glossary entries and decision records of a review are written and committed as in "Commit the document changes" in [registration.md](registration.md): in the worktree of its step 1, not in the folder the review was called from. When a review runs at the end of an issue, the calling folder there is the issue's original folder. When a setting is `none`, the first entry or record creates the file or folder and fills the setting, as [glossary.md](glossary.md) and [decision-records.md](decision-records.md) say.
+
+- **Candidates go to registration**: leave the changes in that worktree. Registration shows them at its step 7 and commits them with its own.
+- **No candidate goes to registration**: run that step alone, with the title `docs: <one-line summary> (structure review)`. The user has already seen and accepted the text at step 5, so it is not asked again. Undo first what was written in step 6 for a shape that is not made. If no change is left, remove the worktree and commit nothing.
+- **Registration ends without registering**: its rule to remove the worktree would also drop the rejections the user said yes to. Undo the other changes, and commit these as when no candidate goes to registration.
 
 ## How to find candidates
 
@@ -45,6 +59,7 @@ Use only what is visible in the real code as grounds. Give `file:line` for each.
 
 ## Not candidates
 
+- What a decision record in force decided, a recorded rejection included. Keep the candidate only when the friction seen in the code is real enough to reopen the decision, that is, new or larger than what the record's reason already weighed, and mark it in the report as going against that record.
 - Adding an abstraction where there is only one caller (abstract when there are two). Except where the documents decided from the start to have several implementations.
 - Extension points for features later than the current milestone.
 - What linters and code review catch, like function length, types and names. Duplication within one file is code review's job too.
@@ -73,6 +88,7 @@ Scope: <folders read, git log range>
 - After: <what a caller must know shrinks to. The interface's shape>
 - Grounds: <which criterion above. The deletion test's result>
 - Gains: <what shrinks for callers, maintainers and tests>
+- Goes against: <only when it goes against a decision record: the record's file name, what it decided, and why the friction is enough to reopen it. Otherwise leave this line out>
 - Cost and risk: <files to change, tests that change, whether it touches the "Riskiest failure" setting>
 
 (If there are no candidates) No candidates. <What was looked at and why, in one or two lines>

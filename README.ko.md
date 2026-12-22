@@ -8,7 +8,7 @@
 같은 모델이라도 이 하네스를 씌우면 매번 같은 방식으로 일하고, 한 일이 모두 기록으로 남는다.
 
 - **사람은 정해진 곳에서만 결정한다**: 등록에서는 되짚기의 질문, 하위 이슈 목록, 초안, 이슈 순서 확인, 처리에서는 사용자만 정할 수 있는 질문, 버그 재현, 완료 확인, PR 확인, 구조 점검에서는 추천 후보 확인. 나머지는 하네스가 이어서 진행한다.
-- **모든 단계가 기록된다**: 이슈마다 `work_history/` 파일 하나에 한 일, 근거, 멈춘 시각이 쌓인다. 끊겨도 이어서 한다. 등록에서 내린, 되돌리기 어려운 결정은 이유와 함께 짧은 결정 기록으로 따로 남긴다.
+- **모든 단계가 기록된다**: 이슈마다 `work_history/` 파일 하나에 한 일, 근거, 멈춘 시각이 쌓인다. 끊겨도 이어서 한다. 되돌리기 어려운 결정은 이유와 함께 짧은 결정 기록으로, 용어는 용어집에 남기고, 이후의 이슈와 구조 점검이 둘을 따른다.
 - **AI 의 리뷰도 검증한다**: 리뷰 지적은 사실인지 확인한 것만 반영하고, 더한 테스트는 실제로 실패할 수 있는지 본다. 워크플로 규칙을 바꾼 이슈는 PR 전에, 문서만 받은 에이전트가 한 번 읽어 본다.
 - **실제로 돌려 본다**: AI 나 외부 서비스처럼 바깥에 기대는 기능은 PR 전에 실제로 돌려 결과까지 본다. PR 을 확인받을 때 화면이 바뀌었는지와 어떻게 볼 수 있는지를 함께 알린다. "빠르게", "작게" 같은 수치 목표는 잴 방법부터 만들고, 같은 방법으로 잰 이전 값과 이후 값을 남긴다. 리팩토링은 전후의 테스트 결과를 기록하고 차이가 있으면 이유를 밝혀, 깨지거나 사라진 테스트를 놓치지 않는다.
 - **하네스가 스스로 나아진다**: 이슈마다 회고로 일하는 환경을 고치고, 마일스톤마다 구조 점검으로 코드 구조를 다듬는다. 에이전트가 한 실수는 실수 문제집에 쌓아, 되풀이되는지 보고 규칙을 고친 뒤 막히는지 채점한다. 회고는 있었던 일을 한 번에 모두 훑고, 회고 제안을 처리하는 이슈는 새 제안을 내지 않는다.
@@ -52,7 +52,7 @@ flowchart TD
 
   subgraph BEFORE["before (common)"]
     direction LR
-    B1["Read the issue"] --> B2["Worktree · branch"] --> B3["Create the record · mark in progress"] --> B4["Brainstorming"] --> B5["Confirm the category"] --> B6["Check past records"] --> B7["Plan"]
+    B1["Read the issue"] --> B2["Worktree · branch"] --> B3["Create the record · mark in progress"] --> B4["Brainstorming<br/>with the glossary and<br/>the decision records"] --> B5["Confirm the category"] --> B6["Check past records"] --> B7["Plan"]
   end
 
   BEFORE --> CAT{"One category code"}
@@ -92,9 +92,9 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-  S1["Read<br/>whole code and git log"] --> S2["Find candidates"] --> S3["Filter<br/>deletion test · strength"] --> S4["Report"] --> S5{{"Confirm the recommendation"}}
+  S1["Read<br/>whole code and git log,<br/>glossary, decision records"] --> S2["Find candidates"] --> S3["Filter<br/>deletion test · strength"] --> S4["Report"] --> S5{{"Confirm the recommendation"}}
   S5 -->|do| S6{{"Shape<br/>conversation"}} --> S7["Register issues<br/>REFACTOR"]
-  S5 -.->|none| S8(["End"])
+  S5 -.->|none| S7D["Commit recorded<br/>rejections (if any)"] --> S8(["End"])
 
   classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
   class S5,S6 wait
@@ -137,7 +137,7 @@ flowchart LR
    chmod +x <repository>/scripts/project-status.sh <repository>/scripts/work_history.sh <repository>/scripts/issue-graph.sh
    ```
 
-   `/issue` 와 `/issue-new` 스킬은 `allowed-tools` 로 워크플로우가 실행하는 `git`, `gh`, `scripts/` 명령만 허용하므로, 커밋, 푸시, PR 에서 권한을 묻지 않는다. "Worktree setup" 과 "Run and check" 설정의 명령은 프로젝트마다 달라 들어 있지 않으니, 원하면 저장소 자체의 권한 설정에서 허용한다. 스킬의 권한은 다음 메시지를 보내면 끝나므로, 멈춘 곳에는 명령 뒤에 답을 붙여 답한다: `/issue <번호> <답>` (피드백, 질문의 답, merge 승인), 확인한 초안을 등록할 때는 `/issue-new publish`, 하위 이슈 순서를 확인하거나 바꿀 때는 `/issue-new order <답>`.
+   `/issue`, `/issue-new`, `/structure` 스킬은 `allowed-tools` 로 워크플로우가 실행하는 `git`, `gh`, `scripts/` 명령만 허용하므로, 커밋, 푸시, PR 에서 권한을 묻지 않는다. "Worktree setup" 과 "Run and check" 설정의 명령은 프로젝트마다 달라 들어 있지 않으니, 원하면 저장소 자체의 권한 설정에서 허용한다. 스킬의 권한은 다음 메시지를 보내면 끝나므로, 멈춘 곳에는 명령 뒤에 답을 붙여 답한다: `/issue <번호> <답>` (피드백, 질문의 답, merge 승인), 확인한 초안을 등록할 때는 `/issue-new publish`, 하위 이슈 순서를 확인하거나 바꿀 때는 `/issue-new order <답>`, 구조 점검에 답할 때는 `/structure <답>`.
 
 2. **`CLAUDE.md` 에서 가져온다.** 저장소의 `CLAUDE.md` 에 `@CLAUDE-snippet.md` 한 줄을 넣어 규칙을 가져온다. 그리고 `CLAUDE-snippet.md` 의 "Issue workflow settings" 절을 `CLAUDE.md` 로 옮겨 표의 `<...>` 를 채운다 (절 제목은 그대로 둔다). 워크플로우 문서는 프로젝트마다 다른 값을 모두 이 표에서 읽으므로, 다른 문서는 고치지 않아도 된다. 규칙을 붙여 넣지 않고 가져오므로, 템플릿을 업데이트할 때 `CLAUDE.md` 를 다시 맞추지 않아도 된다. 가져온 스니펫의 줄 수도 `CLAUDE.md` 분량 목표(`@` 로 가져오는 것과 `paths` 가 없는 `.claude/rules/` 파일을 모두 합쳐 200줄 이하. `CLAUDE-snippet.md` 의 "CLAUDE.md size" 참고)에 들어간다.
 

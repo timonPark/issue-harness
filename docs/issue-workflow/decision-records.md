@@ -1,6 +1,6 @@
 # Decision records
 
-A decision record is a short file that says what was decided and why, so that a later session does not question the decision again or undo it without knowing the reason. [Issue registration](registration.md) writes and reads them. In this document, **settings** means the "Issue workflow settings" table in `CLAUDE.md`.
+A decision record is a short file that says what was decided and why, so that a later session does not question the decision again or undo it without knowing the reason. [Issue registration](registration.md), issue processing ([brainstorming.md](brainstorming.md), [code-review.md](code-review.md)) and the [structure review](structure-review.md) read them and add to them; for the last two, those documents say when they ask and where they write. In this document, **settings** means the "Issue workflow settings" table in `CLAUDE.md`.
 
 The "Decision records" setting names the folder they are in. It is `none` while there is no record; a settings table without this item is read as `none`.
 

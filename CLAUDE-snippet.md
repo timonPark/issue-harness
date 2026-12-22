@@ -22,6 +22,7 @@ after (common)   tests and checks pass → commit · push · PR → the user's P
 - When two or more issues can start now (no open blocker) and the user says to start without naming one, start all of them at the same time, each in its own session; do not pick one. If you cannot open sessions yourself, give the user the command for each issue. Process them one at a time only when the user says so. When the user names one issue, process only that one.
 - When a step ends, add a history entry to the issue record in `work_history/`. Format and category codes: [work_history/README.md](work_history/README.md). Records are created and edited with `scripts/work_history.sh`.
 - There are five places that stop and wait for the user: when brainstorming finds something only the user can decide, `FIX`'s bug reproduction (except an issue that reproduces it with a test), before an irreversible action runs in the real environment (`FEAT`'s real check, `DATA`'s patch), the completion check of `DATA` and `RESEARCH` (and of `CHORE` when the user did something themselves), and after's PR review. Everything else continues without stopping.
+- Brainstorming, the code review and the structure review follow the glossary and the decision records. A word that differs from the glossary is replaced without asking; going against a decision record is asked in brainstorming. A new term and a decision that is hard to undo are written down in the issue's own change.
 - An issue's state goes into the GitHub project with `scripts/project-status.sh`: `todo` with the planned `Start date` and `Target date` on registration, `in-progress` when processing starts, `done` when closed.
 - A `RESEARCH` issue marked as an exploration keeps its bold code on an `explore/<number>-<English name>` branch and does not merge it. Only the summary is merged, with a proposal to rebuild the core as small issues.
 - The commits, pushes, PRs, merges, issue closing, project status changes and worktree and branch deletion that this workflow defines are done without asking.
@@ -44,7 +45,7 @@ accepted retrospective proposals: the same order, registered together as one epi
 Read through the whole code to find candidates to deepen and show them in a report (`/structure`). It does not change code. The order, criteria and report template are in [docs/issue-workflow/structure-review.md](docs/issue-workflow/structure-review.md).
 
 - Run it together when you announce that a milestone can be closed after closing its last issue. Also run it when the user calls `/structure`.
-- Show the report with my recommendation and wait for the user to accept or change it. Chosen candidates get their shape decided in conversation and become `REFACTOR` issues through issue registration, processed before the next milestone starts.
+- Show the report with my recommendation and wait for the user to accept or change it. What a decision record decided is not proposed again, and a candidate rejected for a lasting reason is recorded when the user says yes. Chosen candidates get their shape decided in conversation and become `REFACTOR` issues through issue registration, processed before the next milestone starts.
 
 ### Issue workflow settings
 
@@ -54,8 +55,8 @@ The workflow documents read every value that differs per project from this table
 |---|---|
 | Default branch | `main` |
 | Read first | <documents read in brainstorming and registration. Example: `README.md`, `docs/requirements.md`, `docs/design.md`> |
-| Glossary | <the documents that names follow. `none` if there is none yet: registration creates `GLOSSARY.md` with the first settled term and writes it here> |
-| Decision records | <the folder of the decision records. `none` while there is none: registration creates `docs/adr/` with the first record and writes it here> |
+| Glossary | <the documents that names follow. `none` if there is none yet: `GLOSSARY.md` is created with the first settled term and written here> |
+| Decision records | <the folder of the decision records. `none` while there is none: `docs/adr/` is created with the first record and written here> |
 | Unconfirmed facts | <where facts not yet confirmed are collected. `RESEARCH` updates it. `none` if there is none> |
 | Worktree setup | <commands that prepare a new worktree, which has only the files git tracks. They must be safe to run twice; `<original folder>` stands for the folder the issue was started from. Example: `npm ci && cp "<original folder>/.env" .env`. `none` if there are none> |
 | Run and check | <commands that must all pass before saying the work is done. Example: `npm test && npm run lint && npm run build`> |

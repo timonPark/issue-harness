@@ -8,7 +8,7 @@
 同じモデルでもこのハーネスを適用すると毎回同じやり方で働き、行ったことはすべて記録に残る。
 
 - **人が決めるのは決まった場所だけ**：登録では復唱（play-back）での質問、サブ Issue の一覧、下書き、Issue の順序の確認；処理ではユーザーにしか決められない質問、バグの再現、完了確認、PR レビュー；構造点検では推薦された候補の確認。それ以外はハーネスが進める。
-- **すべての段階が記録される**：Issue ごとに `work_history/` のファイルひとつに、行ったこと、根拠、中断した時刻が積み重なる。途中で切れても続きから再開できる。登録で下した、元に戻しにくい決定は、理由とともに短い決定記録として別に残す。
+- **すべての段階が記録される**：Issue ごとに `work_history/` のファイルひとつに、行ったこと、根拠、中断した時刻が積み重なる。途中で切れても続きから再開できる。元に戻しにくい決定は理由とともに短い決定記録として、用語は用語集に残し、その後の Issue と構造点検は両方に従う。
 - **AI のレビューも検証する**：レビューの指摘は事実と確認できたものだけを反映し、追加したテストは実際に失敗し得るかを確かめる。ワークフローのルールを変えた Issue は、PR の前に、ドキュメントだけを渡されたエージェントが一度読む。
 - **実際に動かしてみる**：AI や外部サービスのように外部に依存する機能は、PR の前に実際に動かして結果まで確認する。PR レビューを依頼するときは、画面が変わったかとその見方も伝える。「速く」「小さく」のような数値目標は、まず測り方を作り、同じ方法で測った前後の値を残す。リファクタリングでは前後のテスト結果を記録し、差があれば理由を明らかにして、壊れたテストや消えたテストを見逃さない。
 - **ハーネスが自ら良くなる**：Issue ごとの振り返りで作業環境を直し、マイルストーンごとの構造点検でコード構造を整える。エージェントの間違いは間違い帳に記録し、繰り返されていないかを見て、ルールを直したあとに防げるかを採点する。振り返りは起きたことを一度ですべて見直し、その提案を処理する Issue は新しい提案を出さない。
@@ -52,7 +52,7 @@ flowchart TD
 
   subgraph BEFORE["before (common)"]
     direction LR
-    B1["Read the issue"] --> B2["Worktree · branch"] --> B3["Create the record · mark in progress"] --> B4["Brainstorming"] --> B5["Confirm the category"] --> B6["Check past records"] --> B7["Plan"]
+    B1["Read the issue"] --> B2["Worktree · branch"] --> B3["Create the record · mark in progress"] --> B4["Brainstorming<br/>with the glossary and<br/>the decision records"] --> B5["Confirm the category"] --> B6["Check past records"] --> B7["Plan"]
   end
 
   BEFORE --> CAT{"One category code"}
@@ -92,9 +92,9 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-  S1["Read<br/>whole code and git log"] --> S2["Find candidates"] --> S3["Filter<br/>deletion test · strength"] --> S4["Report"] --> S5{{"Confirm the recommendation"}}
+  S1["Read<br/>whole code and git log,<br/>glossary, decision records"] --> S2["Find candidates"] --> S3["Filter<br/>deletion test · strength"] --> S4["Report"] --> S5{{"Confirm the recommendation"}}
   S5 -->|do| S6{{"Shape<br/>conversation"}} --> S7["Register issues<br/>REFACTOR"]
-  S5 -.->|none| S8(["End"])
+  S5 -.->|none| S7D["Commit recorded<br/>rejections (if any)"] --> S8(["End"])
 
   classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
   class S5,S6 wait
@@ -137,7 +137,7 @@ flowchart LR
    chmod +x <repository>/scripts/project-status.sh <repository>/scripts/work_history.sh <repository>/scripts/issue-graph.sh
    ```
 
-   スキル `/issue` と `/issue-new` は `allowed-tools` でワークフローが実行する `git`、`gh`、`scripts/` のコマンドだけを許可するので、コミット、プッシュ、PR で権限を聞かれない。"Worktree setup" と "Run and check" 設定のコマンドはプロジェクトごとに違うので含めていない。必要ならリポジトリ自身の権限設定で許可する。スキルの権限は次のメッセージを送ると終わるので、止まったところにはコマンドの後に返事を付けて答える：`/issue <番号> <返事>`（フィードバック、質問の答え、マージの承認）、確認した下書きを登録するときは `/issue-new publish`、サブ Issue の順序を確認または変更するときは `/issue-new order <返事>`。
+   スキル `/issue`、`/issue-new`、`/structure` は `allowed-tools` でワークフローが実行する `git`、`gh`、`scripts/` のコマンドだけを許可するので、コミット、プッシュ、PR で権限を聞かれない。"Worktree setup" と "Run and check" 設定のコマンドはプロジェクトごとに違うので含めていない。必要ならリポジトリ自身の権限設定で許可する。スキルの権限は次のメッセージを送ると終わるので、止まったところにはコマンドの後に返事を付けて答える：`/issue <番号> <返事>`（フィードバック、質問の答え、マージの承認）、確認した下書きを登録するときは `/issue-new publish`、サブ Issue の順序を確認または変更するときは `/issue-new order <返事>`、構造点検に答えるときは `/structure <返事>`。
 
 2. **`CLAUDE.md` で取り込む。** リポジトリの `CLAUDE.md` に `@CLAUDE-snippet.md` の一行を入れてルールを取り込む。そして `CLAUDE-snippet.md` の "Issue workflow settings" 節を `CLAUDE.md` に移し、表の `<...>` を埋める（節の見出しはそのまま）。ワークフロー文書はプロジェクトごとに違う値をすべてこの表から読むので、ほかの文書は直さなくてよい。ルールを貼り付けずに取り込むので、テンプレートを更新しても `CLAUDE.md` を合わせ直す必要はない。取り込んだスニペットの行数も `CLAUDE.md` の分量の目標（`@` で取り込むものと `paths` のない `.claude/rules/` のファイルをすべて合わせて 200 行以下。`CLAUDE-snippet.md` の "CLAUDE.md size" を参照）に数える。
 
