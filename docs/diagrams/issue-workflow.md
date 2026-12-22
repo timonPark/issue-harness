@@ -12,12 +12,13 @@ flowchart TD
 
   subgraph BEFORE["before (common)"]
     B1["1. Receive the issue identifier"] --> B2["2. Read the issue"]
-    B2 --> B3["3. Create the branch<br/>in a worktree beside the repository"] --> B4["4. Go into the worktree"] --> B5["5. Create the record · mark in progress"]
+    B2 --> B3["3. Create the branch<br/>in a worktree beside the repository"] --> B4["4. Go into the worktree<br/>run the worktree setup"] --> B5["5. Create the record · mark in progress"]
     B5 --> B6["6. Brainstorming"] --> B7["7. Confirm the category"] --> B8["8. Check past records"] --> B9["9. Write the plan"]
   end
 
   B2 -. "epic · open blocker · gated" .-> HALT(["Stop and say so"])
   B3 -. "worktree folder taken by something else" .-> HALT
+  B4 -. "setup failed · left files in git status" .-> HALT
   B6 -. "user-only decision · awkward spot on screen" .-> ASK{{"Waiting for an answer"}}
   ASK --> B6
 

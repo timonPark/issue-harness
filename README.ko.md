@@ -131,7 +131,7 @@ flowchart LR
    chmod +x <repository>/scripts/project-status.sh <repository>/scripts/work_history.sh <repository>/scripts/issue-graph.sh
    ```
 
-   `/issue` 와 `/issue-new` 스킬은 `allowed-tools` 로 워크플로우가 실행하는 `git`, `gh`, `scripts/` 명령만 허용하므로, 커밋, 푸시, PR 에서 권한을 묻지 않는다. "Run and check" 설정의 명령은 프로젝트마다 달라 들어 있지 않으니, 원하면 저장소 자체의 권한 설정에서 허용한다. 스킬의 권한은 다음 메시지를 보내면 끝나므로, 멈춘 곳에는 명령 뒤에 답을 붙여 답한다: `/issue <번호> <답>` (피드백, 질문의 답, merge 승인), 확인한 초안을 등록할 때는 `/issue-new publish`, 하위 이슈 순서를 확인하거나 바꿀 때는 `/issue-new order <답>`.
+   `/issue` 와 `/issue-new` 스킬은 `allowed-tools` 로 워크플로우가 실행하는 `git`, `gh`, `scripts/` 명령만 허용하므로, 커밋, 푸시, PR 에서 권한을 묻지 않는다. "Worktree setup" 과 "Run and check" 설정의 명령은 프로젝트마다 달라 들어 있지 않으니, 원하면 저장소 자체의 권한 설정에서 허용한다. 스킬의 권한은 다음 메시지를 보내면 끝나므로, 멈춘 곳에는 명령 뒤에 답을 붙여 답한다: `/issue <번호> <답>` (피드백, 질문의 답, merge 승인), 확인한 초안을 등록할 때는 `/issue-new publish`, 하위 이슈 순서를 확인하거나 바꿀 때는 `/issue-new order <답>`.
 
 2. **`CLAUDE.md` 에서 가져온다.** 저장소의 `CLAUDE.md` 에 `@CLAUDE-snippet.md` 한 줄을 넣어 규칙을 가져온다. 그리고 `CLAUDE-snippet.md` 의 "Issue workflow settings" 절을 `CLAUDE.md` 로 옮겨 표의 `<...>` 를 채운다 (절 제목은 그대로 둔다). 워크플로우 문서는 프로젝트마다 다른 값을 모두 이 표에서 읽으므로, 다른 문서는 고치지 않아도 된다. 규칙을 붙여 넣지 않고 가져오므로, 템플릿을 업데이트할 때 `CLAUDE.md` 를 다시 맞추지 않아도 된다. 가져온 스니펫의 줄 수도 `CLAUDE.md` 분량 목표(`@` 로 가져오는 것과 `paths` 가 없는 `.claude/rules/` 파일을 모두 합쳐 200줄 이하. `CLAUDE-snippet.md` 의 "CLAUDE.md size" 참고)에 들어간다.
 
@@ -169,7 +169,7 @@ flowchart LR
 
 1. 설치 1단계의 복사 명령을 다시 돌린다. `docs`, `scripts`, `.claude`, `CLAUDE-snippet.md`, `work_history/README.md` 가 새것으로 바뀐다. `CLAUDE.md` 와 `work_history/` 의 이슈 기록, 실수 문제집(`mistakes.md`)은 건드리지 않는다.
 2. 복사가 `scripts/project-status.sh` 를 덮어쓰므로, 맨 위의 `OWNER` 와 `PROJECT_NUMBER` 를 다시 채운다 (GitHub 프로젝트를 쓰지 않으면 건너뛴다). 날짜 필드를 예전 한국어 이름(시작일, 마감일, 실제 시작일, 실제 완료일)으로 만든 프로젝트는, GitHub 웹의 프로젝트 설정에서 필드 이름을 각각 `Start date`, `Target date`, `Actual start`, `Actual finish` 로 바꾼다. 바꾸지 않으면 스크립트가 찾지 못한 필드와 프로젝트의 필드 목록을 알리고, 이슈를 프로젝트에 넣기 전에 멈춘다. `Status` 선택지(Todo, In Progress, Done)가 없을 때도 같다.
-3. `git diff CLAUDE-snippet.md` 로 "Issue workflow settings" 표에 새 항목이 생겼는지 본다. 생겼으면 `CLAUDE.md` 의 표에 그 항목을 더해 채운다 (예: `Diagram tool`: 등록에서 하위 이슈 순서를 그리는 도구, 스크립트의 HTML 을 그대로 쓰면 `none`). 표에 아직 예전 한국어 항목 이름이 있으면 스니펫의 영어 이름(Default branch, Read first, Glossary, Unconfirmed facts, Run and check, Review server, Code rules, User-only decisions, Riskiest failure, Irreversible actions, Structure review scope, GitHub project, Milestones, Gates, Code review tools)으로 바꾸고, "없음"은 `none` 으로 적는다.
+3. `git diff CLAUDE-snippet.md` 로 "Issue workflow settings" 표에 새 항목이 생겼는지 본다. 생겼으면 `CLAUDE.md` 의 표에 그 항목을 더해 채운다 (예: `Worktree setup`: 새 worktree 를 준비하는 명령, 항목이 없으면 `none` 으로 읽는다. `Diagram tool`: 등록에서 하위 이슈 순서를 그리는 도구, 스크립트의 HTML 을 그대로 쓰면 `none`). 표에 아직 예전 한국어 항목 이름이 있으면 스니펫의 영어 이름(Default branch, Read first, Glossary, Unconfirmed facts, Run and check, Review server, Code rules, User-only decisions, Riskiest failure, Irreversible actions, Structure review scope, GitHub project, Milestones, Gates, Code review tools)으로 바꾸고, "없음"은 `none` 으로 적는다.
 4. `CLAUDE.md` 에 스니펫을 붙여 넣어 설치한 저장소는 한 번만 바꾼다: 붙여 넣은 규칙을 지우고 `@CLAUDE-snippet.md` 한 줄을 넣는다. 채운 설정 표는 남긴다.
 
 ## 쓰지 않아도 되는 것

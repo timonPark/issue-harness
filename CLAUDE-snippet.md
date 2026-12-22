@@ -52,6 +52,7 @@ The workflow documents read every value that differs per project from this table
 | Read first | <documents read in brainstorming and registration. Example: `README.md`, `docs/requirements.md`, `docs/design.md`> |
 | Glossary | <the document names follow. `none` if there is none> |
 | Unconfirmed facts | <where facts not yet confirmed are collected. `RESEARCH` updates it. `none` if there is none> |
+| Worktree setup | <commands that prepare a new worktree, which has only the files git tracks. They must be safe to run twice; `<original folder>` stands for the folder the issue was started from. Example: `npm ci && cp "<original folder>/.env" .env`. `none` if there are none> |
 | Run and check | <commands that must all pass before saying the work is done. Example: `npm test && npm run lint && npm run build`> |
 | Review server | <commands to start and stop the server for checking screens in a browser. Example: `scripts/dev-servers.sh start` / `stop`. `none` if there is none> |
 | Code rules | <where the rules the review checks are. Example: the "Code rules" section of this document> |

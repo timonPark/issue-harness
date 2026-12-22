@@ -131,7 +131,7 @@ flowchart LR
    chmod +x <repository>/scripts/project-status.sh <repository>/scripts/work_history.sh <repository>/scripts/issue-graph.sh
    ```
 
-   スキル `/issue` と `/issue-new` は `allowed-tools` でワークフローが実行する `git`、`gh`、`scripts/` のコマンドだけを許可するので、コミット、プッシュ、PR で権限を聞かれない。"Run and check" 設定のコマンドはプロジェクトごとに違うので含めていない。必要ならリポジトリ自身の権限設定で許可する。スキルの権限は次のメッセージを送ると終わるので、止まったところにはコマンドの後に返事を付けて答える：`/issue <番号> <返事>`（フィードバック、質問の答え、マージの承認）、確認した下書きを登録するときは `/issue-new publish`、サブ Issue の順序を確認または変更するときは `/issue-new order <返事>`。
+   スキル `/issue` と `/issue-new` は `allowed-tools` でワークフローが実行する `git`、`gh`、`scripts/` のコマンドだけを許可するので、コミット、プッシュ、PR で権限を聞かれない。"Worktree setup" と "Run and check" 設定のコマンドはプロジェクトごとに違うので含めていない。必要ならリポジトリ自身の権限設定で許可する。スキルの権限は次のメッセージを送ると終わるので、止まったところにはコマンドの後に返事を付けて答える：`/issue <番号> <返事>`（フィードバック、質問の答え、マージの承認）、確認した下書きを登録するときは `/issue-new publish`、サブ Issue の順序を確認または変更するときは `/issue-new order <返事>`。
 
 2. **`CLAUDE.md` で取り込む。** リポジトリの `CLAUDE.md` に `@CLAUDE-snippet.md` の一行を入れてルールを取り込む。そして `CLAUDE-snippet.md` の "Issue workflow settings" 節を `CLAUDE.md` に移し、表の `<...>` を埋める（節の見出しはそのまま）。ワークフロー文書はプロジェクトごとに違う値をすべてこの表から読むので、ほかの文書は直さなくてよい。ルールを貼り付けずに取り込むので、テンプレートを更新しても `CLAUDE.md` を合わせ直す必要はない。取り込んだスニペットの行数も `CLAUDE.md` の分量の目標（`@` で取り込むものと `paths` のない `.claude/rules/` のファイルをすべて合わせて 200 行以下。`CLAUDE-snippet.md` の "CLAUDE.md size" を参照）に数える。
 
@@ -169,7 +169,7 @@ flowchart LR
 
 1. インストール手順 1 のコピーコマンドをもう一度実行する。`docs`、`scripts`、`.claude`、`CLAUDE-snippet.md`、`work_history/README.md` が新しくなる。`CLAUDE.md`、`work_history/` の Issue 記録、間違い帳（`mistakes.md`）には触れない。
 2. コピーで `scripts/project-status.sh` が上書きされるので、先頭の `OWNER` と `PROJECT_NUMBER` をもう一度埋める（GitHub プロジェクトを使わないなら飛ばす）。日付フィールドを以前の韓国語の名前（[README.ko.md](README.ko.md) を参照）で作ったプロジェクトは、GitHub の Web のプロジェクト設定で、それぞれ `Start date`、`Target date`、`Actual start`、`Actual finish` に名前を変える。変えないと、スクリプトは見つからなかったフィールドとプロジェクトのフィールド一覧を知らせ、Issue をプロジェクトに入れる前に止まる。`Status` の選択肢（Todo、In Progress、Done）がないときも同じ。
-3. `git diff CLAUDE-snippet.md` で "Issue workflow settings" 表に新しい項目ができたか確認する。できていれば `CLAUDE.md` の表にその項目を足して埋める（例：`Diagram tool`：登録でサブ Issue の順序を描くツール。スクリプト自身の HTML を使うなら `none`）。表にまだ以前の韓国語の項目名があれば、スニペットの英語名（Default branch, Read first, Glossary, Unconfirmed facts, Run and check, Review server, Code rules, User-only decisions, Riskiest failure, Irreversible actions, Structure review scope, GitHub project, Milestones, Gates, Code review tools）に変え、「なし」を表す以前の書き方は `none` にする。
+3. `git diff CLAUDE-snippet.md` で "Issue workflow settings" 表に新しい項目ができたか確認する。できていれば `CLAUDE.md` の表にその項目を足して埋める（例：`Worktree setup`：新しい worktree を準備するコマンド。項目がなければ `none` として読む。`Diagram tool`：登録でサブ Issue の順序を描くツール。スクリプト自身の HTML を使うなら `none`）。表にまだ以前の韓国語の項目名があれば、スニペットの英語名（Default branch, Read first, Glossary, Unconfirmed facts, Run and check, Review server, Code rules, User-only decisions, Riskiest failure, Irreversible actions, Structure review scope, GitHub project, Milestones, Gates, Code review tools）に変え、「なし」を表す以前の書き方は `none` にする。
 4. スニペットを `CLAUDE.md` に貼り付けてインストールしたリポジトリは、一度だけ変更する：貼り付けたルールを消し、`@CLAUDE-snippet.md` の一行を入れる。埋めた設定表は残す。
 
 ## 使わなくてもよいもの

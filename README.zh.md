@@ -131,7 +131,7 @@ flowchart LR
    chmod +x <repository>/scripts/project-status.sh <repository>/scripts/work_history.sh <repository>/scripts/issue-graph.sh
    ```
 
-   技能 `/issue` 和 `/issue-new` 通过 `allowed-tools` 只允许工作流运行的 `git`、`gh` 和 `scripts/` 命令，所以提交、推送和 PR 不会请求权限。"Run and check" 设置中的命令因项目而异，没有包含在内；需要时请在仓库自己的权限设置中允许。技能的权限在你发送下一条消息时结束，所以在停下的地方，请在命令后面附上回复：`/issue <编号> <回复>`（反馈、问题的回答或合并批准），注册已确认的草稿时用 `/issue-new publish`，确认或修改子议题顺序时用 `/issue-new order <回复>`。
+   技能 `/issue` 和 `/issue-new` 通过 `allowed-tools` 只允许工作流运行的 `git`、`gh` 和 `scripts/` 命令，所以提交、推送和 PR 不会请求权限。"Worktree setup" 和 "Run and check" 设置中的命令因项目而异，没有包含在内；需要时请在仓库自己的权限设置中允许。技能的权限在你发送下一条消息时结束，所以在停下的地方，请在命令后面附上回复：`/issue <编号> <回复>`（反馈、问题的回答或合并批准），注册已确认的草稿时用 `/issue-new publish`，确认或修改子议题顺序时用 `/issue-new order <回复>`。
 
 2. **在 `CLAUDE.md` 中引入。** 在仓库的 `CLAUDE.md` 中加入一行 `@CLAUDE-snippet.md` 以引入规则。然后把 `CLAUDE-snippet.md` 的 "Issue workflow settings" 一节移到 `CLAUDE.md`，填写表中的 `<...>`（节标题保持不变）。工作流文档从这张表读取所有因项目而异的值，所以不必修改其他文档。由于规则是引入而不是粘贴的，更新模板时不需要重新同步 `CLAUDE.md`。引入的片段的行数也计入 `CLAUDE.md` 的篇幅目标（连同所有 `@` 引入的文件和所有没有 `paths` 的 `.claude/rules/` 文件合计不超过 200 行，见 `CLAUDE-snippet.md` 的 "CLAUDE.md size"）。
 
@@ -169,7 +169,7 @@ flowchart LR
 
 1. 再次运行安装第 1 步的复制命令。`docs`、`scripts`、`.claude`、`CLAUDE-snippet.md` 和 `work_history/README.md` 会被替换。`CLAUDE.md`、`work_history/` 中的议题记录和错题本（`mistakes.md`）不受影响。
 2. 复制会覆盖 `scripts/project-status.sh`，所以要重新填写顶部的 `OWNER` 和 `PROJECT_NUMBER`（不使用 GitHub 项目则跳过）。如果项目的日期字段是用早期的韩语名称（见 [README.ko.md](README.ko.md)）创建的，请在 GitHub 网页的项目设置中把它们分别改名为 `Start date`、`Target date`、`Actual start` 和 `Actual finish`。不改的话，脚本会列出找不到的字段和项目现有的字段，并在把议题加入项目之前停止。缺少 `Status` 选项（Todo、In Progress、Done）时也一样。
-3. 用 `git diff CLAUDE-snippet.md` 查看 "Issue workflow settings" 表是否有新条目。如有，把它们加到 `CLAUDE.md` 的表中并填写（例如 `Diagram tool`：登记时画子议题顺序的工具，直接使用脚本自带的 HTML 则写 `none`）。如果你的表中仍是早期的韩语条目名，请改为片段中的英文名（Default branch, Read first, Glossary, Unconfirmed facts, Run and check, Review server, Code rules, User-only decisions, Riskiest failure, Irreversible actions, Structure review scope, GitHub project, Milestones, Gates, Code review tools），并把表示"无"的旧写法改为 `none`。
+3. 用 `git diff CLAUDE-snippet.md` 查看 "Issue workflow settings" 表是否有新条目。如有，把它们加到 `CLAUDE.md` 的表中并填写（例如 `Worktree setup`：准备新 worktree 的命令，缺少该条目时按 `none` 处理；`Diagram tool`：登记时画子议题顺序的工具，直接使用脚本自带的 HTML 则写 `none`）。如果你的表中仍是早期的韩语条目名，请改为片段中的英文名（Default branch, Read first, Glossary, Unconfirmed facts, Run and check, Review server, Code rules, User-only decisions, Riskiest failure, Irreversible actions, Structure review scope, GitHub project, Milestones, Gates, Code review tools），并把表示"无"的旧写法改为 `none`。
 4. 以把片段粘贴进 `CLAUDE.md` 的方式安装的仓库，只需修改一次：删除粘贴的规则，加入一行 `@CLAUDE-snippet.md`。保留已填写的设置表。
 
 ## 可以不用的部分
