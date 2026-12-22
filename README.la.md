@@ -7,7 +7,7 @@
 
 Etiam idem modulus (model), hoc instrumento indutus, semper eodem modo laborat, et omnia quae facit in actis manent.
 
-- **Homines tantum certis locis decernunt**: in inscriptione indicem subquaestionum, adumbrationes (drafts) et ordinem quaestionum confirmant; in tractatione quaestionibus respondent quas solus usor (user) decernere potest, vitium (bug) iterant, perfectionem et petitionem (PR) probant; in recognitione structurae candidatos commendatos confirmant. Cetera instrumentum ipsum persequitur.
+- **Homines tantum certis locis decernunt**: in inscriptione quaestionibus repetitionis (play-back) respondent, indicem subquaestionum, adumbrationes (drafts) et ordinem quaestionum confirmant; in tractatione quaestionibus respondent quas solus usor (user) decernere potest, vitium (bug) iterant, perfectionem et petitionem (PR) probant; in recognitione structurae candidatos commendatos confirmant. Cetera instrumentum ipsum persequitur.
 - **Omnis gradus in acta refertur**: cuique quaestioni unus fasciculus (file) in `work_history/` est, ubi quid factum sit, qua ratione, et quando opus intermissum sit, accumulantur. Interruptum opus inde resumitur.
 - **Etiam recensiones machinae (AI) probantur**: monita recensionis tantum adhibentur si vera esse comprobata sunt, et probationes (tests) additae examinantur num re vera deficere possint.
 - **Res vere exercentur**: functiones quae ab externis pendent, ut machina (AI) vel servitia externa, ante petitionem (PR) vere exercentur et eventus inspiciuntur. Cum petitio probanda offertur, dicitur num aspectus (screen) mutatus sit et quomodo videri possit. Proposita numeralia, ut "celerius" vel "minus", a modo metiendi incipiunt, et valores ante et post eodem modo mensi servantur. In refectione eventus probationum ante et post notantur et omnis differentia explicatur, ne probationes fractae vel amissae lateant.
@@ -30,7 +30,7 @@ Progressus in uno fasciculo actorum per quaestionem in `work_history/` accumulat
 
 ```mermaid
 flowchart LR
-  IN(["situation or file"]) --> R1["Read the input"] --> R2["Survey"] --> R3["Play back"]
+  IN(["situation or file"]) --> R1["Read the input"] --> R2["Survey"] --> R3["Play back<br/>ask in rounds until<br/>no question is left"]
   R3 --> R4["Epic draft"] --> R5["Sub-issue drafts"] --> R5L{{"List confirmation<br/>(two or more)"}} --> R6["Draft check"]
   R6 --> R7{{"User confirmation"}}
   R7 -->|feedback to fix| R4

@@ -11,10 +11,10 @@ flowchart TD
   IN(["/issue-new situation or file"]) --> R1["1. Read the input"] --> R2["2. Survey"]
   R2 -->|already implemented · same as an open issue| STOP(["Do not register; say so"])
   R2 --> R3["3. Play back"]
-  R3 -. "why it is needed · user-only decisions" .-> ASK{{"Waiting for an answer"}}
-  ASK --> R3
+  R3 -. "why it is needed, if not known: first, alone, no recommended answer · then rounds: every question that can be asked now, each with a recommended answer" .-> ASK{{"Waiting for an answer"}}
+  ASK -->|look for the decisions the answer opens| R3
 
-  R3 --> R4["4. Epic draft · milestone"]
+  R3 -->|no question left open| R4["4. Epic draft · milestone"]
   R4 --> R5["5. Sub-issue drafts<br/>category code · blockers (needs its result · conflict the user left open) · start and target dates"]
   R5 -. "two or more sub-issues" .-> LIST{{"Waiting for list confirmation<br/>title · category code · blockers · dates"}}
   LIST -->|feedback to fix| R5

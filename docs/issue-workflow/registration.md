@@ -46,7 +46,7 @@ Diagram: [docs/diagrams/issue-registration.md](../diagrams/issue-registration.md
 |---|---|---|---|
 | 1 | Read the input | Read the situation the user described, or the given markdown file and the documents it points to, to the end | You know what is wanted |
 | 2 | Survey | Read the "Read first" documents and the related code. Check whether it is already implemented and whether it overlaps open issues (`gh issue list --state open`) | You can explain how it works now and where this change reaches |
-| 3 | Play back | Play the request back in your own words as in "Play-back" below, and fill what is missing | What is made, for whom and why is confirmed in the user's words |
+| 3 | Play back | Play the request back in your own words as in "Play-back" below, and ask in rounds until no question is left open | What is made, for whom and why is confirmed in the user's words, and no question is left open: each one is answered by the user, or the user said to leave it open |
 | 4 | Epic draft | Write it in the epic template. Combine what is decided. Choose one milestone for the epic ("Milestones" in [README.md](README.md)) | The epic body exists and a milestone, or "no milestone", is chosen |
 | 5 | Sub-issue drafts | Cut by the rules above, and give each issue one category code, its blockers, and a start date and target date | There is a sub-issue list and each issue has a start date and target date |
 | 6 | Draft check | Run "Draft check" and then "Fresh eyes" below | What the two checks found is in the drafts |
@@ -67,8 +67,12 @@ First ask yourself: how much do I really know about what the user wants and why?
 
 1. **Play it back.** Write the request in your own words in about 200 characters: what is wanted, for whom, why it is needed. Only as far as the user said.
 2. **Add what you found.** How it works now, where this change reaches. If you found something that could change the request (a constraint, a conflict with the documents, a cheaper path), say it clearly.
-3. **If you do not know why, ask that first.** Even if you can guess, hear it in the user's words. Ask one open question without options, together with what the answer changes.
-4. **Ask only what changes what is made.** Ask, one at a time, when the answer changes what is made, neither the request nor the documents answer it, and it falls under the "User-only decisions" setting. Build each question on the user's last answer or a fact you found, so they can consider cases they might have missed.
+3. **If you do not know why, ask that first.** Even if you can guess, hear it in the user's words. Ask it alone, before any other question: one open question without options and without a recommended answer, together with what the answer changes. Among the questions of play-back, it is the only exception to the rule in `CLAUDE-snippet.md` to write a recommendation first when asking.
+4. **Ask only what changes what is made.** Ask when the answer changes what is made, neither the request nor the documents answer it, and it falls under the "User-only decisions" setting. Ask as in "Rounds" below. Build each question on the user's last answer or a fact you found, so they can consider cases they might have missed.
+   - After each answer, look for the decisions that answer opens (those that could not be asked before it) and ask them too.
+   - A boundary that a decision leaves unclear is asked with one concrete case (who does what, in which state, and what should happen then), not in general words.
+   - When the user describes how something works now and the code or the documents say otherwise, say so with the place where you found it, and ask which is meant.
+   - A fact you can find is not asked; find it. A fact that takes long to find does not hold up the questions that do not depend on it.
 5. **Decide the rest and say so.** Choose the implementation and details yourself, and say the choice, the reason and the rejected alternatives. A default the user never heard is one they never had the chance to refuse.
 6. **Say the size.** If there are several independent pieces of work, propose splitting the epic and set the order.
 
@@ -82,6 +86,17 @@ The ground to cover in conversation is below. Do not read it out as a question l
 - Details the user cares about
 
 If the input already has all of this, do only steps 1 and 2 and move on. For things that have to be seen to be decided, such as screens or flows, attach a sketch drawn in text.
+
+### Rounds
+
+Every question play-back puts to the user is asked in rounds, whatever it is about and whichever item above asks it. Only the why question of item 3 is asked alone.
+
+- **A request that leaves nothing to ask gets no question.** When the request itself says why and no decision that is the user's is left, like fixing a typo in a title, play-back is items 1 and 2 and no round is asked.
+- **A round has every question that can be asked now**: those whose answer does not depend on another open question. A question that depends on an open one waits for a later round. One question is a round of one.
+- **Number the questions.** Give each with a recommended answer and a one-line reason, and word it so that "yes" accepts the recommendation.
+- **Play-back ends when no question is left open**: each one is answered by the user, or the user said to leave it open. A decision left open goes into the drafts: in the epic's "Notes" with the sub-issue that will ask it in its brainstorming, and in that sub-issue's body as an open question.
+
+Example: for a request to export a list, the file format and who may export can both be asked now, so they are one round. If the answer "CSV, everyone" opens which columns go into the file, that question is the next round.
 
 ## Draft check
 
