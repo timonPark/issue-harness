@@ -131,7 +131,7 @@ flowchart LR
    ```markdown
    @CLAUDE-snippet.md
 
-   `/issue` 와 `/issue-new` 스킬은 `allowed-tools` 로 워크플로우가 실행하는 `git`, `gh`, `scripts/` 명령만 허용하므로, 커밋, 푸시, PR 에서 권한을 묻지 않는다. "실행과 검사" 설정의 명령은 프로젝트마다 달라 들어 있지 않으니, 원하면 저장소 자체의 권한 설정에서 허용한다. 스킬의 권한은 다음 메시지를 보내면 끝나므로, 멈춘 곳에는 명령 뒤에 답을 붙여 답한다: `/issue <번호> <답>` (피드백, 질문의 답, merge 승인), 확인한 초안을 등록할 때는 `/issue-new publish`, 하위 이슈 순서를 확인하거나 바꿀 때는 `/issue-new order <답>`.
+   `/issue` 와 `/issue-new` 스킬은 `allowed-tools` 로 워크플로우가 실행하는 `git`, `gh`, `scripts/` 명령만 허용하므로, 커밋, 푸시, PR 에서 권한을 묻지 않는다. "worktree 준비"와 "실행과 검사" 설정의 명령은 프로젝트마다 달라 들어 있지 않으니, 원하면 저장소 자체의 권한 설정에서 허용한다. 스킬의 권한은 다음 메시지를 보내면 끝나므로, 멈춘 곳에는 명령 뒤에 답을 붙여 답한다: `/issue <번호> <답>` (피드백, 질문의 답, merge 승인), 확인한 초안을 등록할 때는 `/issue-new publish`, 하위 이슈 순서를 확인하거나 바꿀 때는 `/issue-new order <답>`.
 
    ### 이슈 워크플로우 설정
 
@@ -164,7 +164,7 @@ flowchart LR
 
 1. 설치 1단계의 복사 명령을 다시 돌린다. `docs`, `scripts`, `.claude`, `CLAUDE-snippet.md`, `work_history/README.md` 가 새것으로 바뀐다. `CLAUDE.md` 와 `work_history/` 의 이슈 기록, 실수 문제집(`mistakes.md`)은 건드리지 않는다.
 2. 복사가 `scripts/project-status.sh` 를 덮어쓰므로, 맨 위의 `OWNER` 와 `PROJECT_NUMBER` 를 다시 채운다 (GitHub 프로젝트를 쓰지 않으면 건너뛴다).
-3. `git diff CLAUDE-snippet.md` 로 "이슈 워크플로우 설정" 표에 새 항목이 생겼는지 본다. 생겼으면 `CLAUDE.md` 의 표에 그 항목을 더해 채운다 (예: "그림 도구": 등록에서 하위 이슈 순서를 그리는 도구, 스크립트의 HTML 을 그대로 쓰면 `없음`).
+3. `git diff CLAUDE-snippet.md` 로 "이슈 워크플로우 설정" 표에 새 항목이 생겼는지 본다. 생겼으면 `CLAUDE.md` 의 표에 그 항목을 더해 채운다 (예: "worktree 준비": 새 worktree 를 준비하는 명령, 항목이 없으면 `없음` 으로 읽는다. "그림 도구": 등록에서 하위 이슈 순서를 그리는 도구, 스크립트의 HTML 을 그대로 쓰면 `없음`).
 4. `CLAUDE.md` 에 스니펫을 붙여 넣어 설치한 저장소는 한 번만 바꾼다: 붙여 넣은 규칙을 지우고 `@CLAUDE-snippet.md` 한 줄을 넣는다. 채운 설정 표는 남긴다.
 
 ## 쓰지 않아도 되는 것
