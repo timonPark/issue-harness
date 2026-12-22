@@ -2,7 +2,7 @@
 name: issue-new
 description: 상황 설명이나 마크다운 파일을 에픽 하나와 하위 이슈들로 GitHub 에 등록한다. 사용법 /issue-new <상황 또는 파일 경로>
 disable-model-invocation: true
-allowed-tools: Bash(gh issue view *) Bash(gh issue list *) Bash(gh issue create *) Bash(gh issue edit *) Bash(gh label list *) Bash(gh label create *) Bash(gh repo view *) Bash(scripts/project-status.sh *) Bash(scripts/issue-graph.sh *) Bash(open */issue-graph-*) Bash(xdg-open */issue-graph-*)
+allowed-tools: Bash(git fetch origin) Bash(git worktree list) Bash(git worktree add --track -B registration/doc-changes ../*-registration origin/*) Bash(git worktree remove ../*-registration) Bash(git -C ../*-registration add -A) Bash(git -C ../*-registration status --short) Bash(git -C ../*-registration diff --cached) Bash(git -C ../*-registration commit *) Bash(git -c push.default=upstream push origin registration/doc-changes) Bash(git -C ../*-registration pull --rebase) Bash(git -C ../*-registration -c core.editor=true rebase --continue) Bash(git branch --show-current) Bash(git status --short) Bash(git pull --ff-only) Bash(gh issue view *) Bash(gh issue list *) Bash(gh issue create *) Bash(gh issue edit *) Bash(gh label list *) Bash(gh label create *) Bash(gh repo view *) Bash(scripts/project-status.sh *) Bash(scripts/issue-graph.sh *) Bash(open */issue-graph-*) Bash(xdg-open */issue-graph-*)
 ---
 
 인자로 받은 상황 설명 또는 마크다운 파일을 에픽과 하위 이슈로 등록한다. 인자가 없으면 지금까지의 대화를 입력으로 쓴다. 인자가 `publish` 이면 처음부터 다시 하지 않고, 이 대화에서 사용자가 확인한 초안을 발행한다 (문서의 "발행" 절부터). 인자가 `order <답>` 이면 10단계의 순서 확인을 그 답으로 이어 간다 (막는 관계를 고치고 다시 그려 열거나, 사용자가 확인했으면 알린다). 다시 발행하지 않는다.
