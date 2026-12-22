@@ -6,7 +6,7 @@
 | Branch | issue/98-open-order-diagram |
 | Category | DOCS |
 | Started | 2026-12-22 09:44 |
-| Finished | |
+| Finished | 2026-12-22 09:49 |
 | PR | https://github.com/timonPark/issue-harness/pull/99 |
 
 ## Pauses
@@ -68,3 +68,13 @@ Play back: at registration step 10 the user gets only a file path and must find 
 ### 2026-12-22 09:48 after 3. PR review
 
 Said "no screen change", what changed and what was not checked (xdg-open on Linux, the permission prompt in a new /issue-new run). The user said to merge. No change to the PRs.
+
+### 2026-12-22 09:49 after 5. Retrospective
+
+Proposals: none here. The "Run and check" command that checks only the first script was found in this issue and is proposed in 0095-review-resume.md after 5.
+
+Not raised: none.
+
+### 2026-12-22 09:49 after 6. Final record
+
+Result: registration step 10 opens the order diagram in the default browser (`open` or `xdg-open`) and still gives the path; if it cannot be opened, it says so and goes on. Merged on main (#99) and ko (#100). Tests at after 1: 37 and 50 passed on main, 20 and 50 on ko. Not checked: `xdg-open` on Linux, the permission prompt in a new /issue-new run.
