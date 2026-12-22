@@ -132,5 +132,56 @@ check "new 는 여러 줄 제목과 빈칸·| 가 든 주소를 받지 않는다
 check "new 는 인자가 모자라면 사용법을 알린다" \
   'new_fails "사용법" 13 search-sort "제목"'
 
+# 단계마다 항목 하나: append 가 각 제목을 거부하고, 제목과 까닭을 알리고, 기록을 그대로 두는지 본다.
+joined_steps_fail() {
+  local title out
+  for title in "$@"; do
+    reset_record
+    if out=$("$SCRIPT" append 7 "$title" - <<<"본문." 2>&1) || [[ "$out" != *"$title"* || "$out" != *"단계마다 항목을 따로"* ]] \
+      || [[ "$(cat "$RECORD")" != "$ORIGINAL" ]]; then
+      echo "  거부되지 않았다: $title" >&2
+      return 1
+    fi
+  done
+}
+# append 가 각 제목을 받는지 본다: 항목이 기록의 맨 아래에 있다.
+titles_pass() {
+  local title
+  for title in "$@"; do
+    reset_record
+    if ! "$SCRIPT" append 7 "$title" - <<<"본문." || [[ "$(tail -3 "$RECORD")" != "### $TODAY "*" $title"$'\n\n본문.' ]]; then
+      echo "  받지 않았다: $title" >&2
+      return 1
+    fi
+  done
+}
+
+check "append 는 - 로 묶은 단계를 받지 않는다" 'joined_steps_fail "before 1-5. 받기와 읽기"'
+check "append 는 – 로 묶은 단계를 받지 않는다" 'joined_steps_fail "before 7–9. 카테고리, 과거 기록, 계획"'
+check "append 는 ~ 로 묶은 단계를 받지 않는다" 'joined_steps_fail "before 7~9. 카테고리, 과거 기록, 계획"'
+check "append 는 쉼표로 묶은 단계를 받지 않는다" 'joined_steps_fail "before 7, 8. 카테고리, 과거 기록"'
+check "append 는 and 로 묶은 단계를 받지 않는다" 'joined_steps_fail "before 7 and 8. 카테고리, 과거 기록"'
+check "append 는 과, 와, 및 으로 묶은 단계를 받지 않는다" \
+  'joined_steps_fail "before 7과 8. 카테고리" "before 2와 3. 읽기" "before 7 및 8. 카테고리" "DOCS 1과 after 1. 문서 작성"'
+check "append 는 구간이 다른 단계를 · 로 묶어도 받지 않는다" 'joined_steps_fail "DOCS 1 · after 1. 문서 작성 · 검사"'
+check "append 는 마침표가 없는 제목에서도 묶은 단계를 받지 않는다" 'joined_steps_fail "before 1-5 받기"'
+check "append 는 &, /, to 로 묶은 단계를 받지 않는다" \
+  'joined_steps_fail "before 7 & 8. 카테고리" "before 7/8. 카테고리" "before 7 to 9. 카테고리"'
+check "append 는 두 자리 번호, 다른 띄어쓰기와 대소문자, 여러 개를 묶은 것도 받지 않는다" \
+  'joined_steps_fail "before 9-10. 계획" "after 3 - 4. 리뷰" "After 3-4. 리뷰" "before 7, 8, and 9. 계획" "FEAT 5 and FEAT 6. 검증, 반영"'
+check "append 는 단계 번호가 하나인 제목을 받는다" \
+  'titles_pass "before 6. 브레인스토밍" "DOCS 1. 문서 작성" "after 2. 커밋 · 푸시 · PR"'
+check "append 는 단계 번호가 없는 제목을 받는다" \
+  'titles_pass "바로잡음" "2026-12-22 기록 바로잡음" "Notes after 2026-12-22" "#12, #13 과 충돌"'
+check "append 는 단계 번호 하나에 더 긴 숫자가 이어진 제목을 받는다" 'titles_pass "after 2 - 2026-12-22 다시"'
+check "append 는 첫 마침표 뒤의 - 와 숫자를 받는다" \
+  'titles_pass "after 6. 최종 기록 (바로잡음)" "after 2. 커밋 · 푸시 · PR - 재시도 2-3" "after 1. before 7-9 의 검사"'
+reset_record
+printf '\n### 2026-12-09 12:00 before 7-9. 카테고리, 과거 기록, 계획\n\n예전.\n' >>"$RECORD"
+OLD_TITLE_TEXT=$(cat "$RECORD")
+"$SCRIPT" append 7 "after 1. 테스트·검사 통과" - <<<"본문."
+check "append 는 여러 단계를 묶은 항목이 이미 있는 기록에도 덧붙인다" \
+  '[[ "$(cat "$RECORD")" == "$OLD_TITLE_TEXT"$'"'"'\n\n### '"'"'"$TODAY "*" after 1. 테스트·검사 통과"$'"'"'\n\n본문.'"'"' ]]'
+
 echo "$passed passed, $failed failed"
 ((failed == 0))
