@@ -13,7 +13,7 @@
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
-| 2026-12-22 16:33 | after 3. Waiting for PR review of #157 (main) and #158 (ko) | |
+| 2026-12-22 16:33 | after 3. Waiting for PR review of #157 (main) and #158 (ko) | 2026-12-22 16:34 |
 
 ## History
 
@@ -104,3 +104,7 @@ Brought in `origin/main` and `origin/ko` before the pull requests, because #152 
 ### 2026-12-22 16:33 after 3. PR review
 
 Both pull request urls given to the user, no screen change. No true point outside the scope was left.
+
+### 2026-12-22 16:34 after 4. More work or merge
+
+Both pull requests read first (state, reviews, comments). The user approved the merge of both in the conversation.
