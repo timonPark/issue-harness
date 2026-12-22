@@ -14,7 +14,7 @@
 | Paused at | Reason | Resumed at |
 |---|---|---|
 | 2026-12-22 16:01 | The user stopped the session that processed this issue, after before 9; the stop was before 16:00, the time the handover to a new session was checked (this row was written by the new session) | 2026-12-22 16:01 |
-| 2026-12-22 16:06 | PR review (#145, #146) | |
+| 2026-12-22 16:06 | PR review (#145, #146) | 2026-12-22 16:14 |
 
 ## History
 
@@ -155,3 +155,7 @@ Grading with the mistake book:
 main: https://github.com/timonPark/issue-harness/pull/145 (commit 483cea7).
 ko: https://github.com/timonPark/issue-harness/pull/146 (commit d32c1f7), from its own worktree `../issue-workflow-141-retro-one-pass-ko`, branch `issue/141-retro-one-pass-ko`. The same changes in Korean. Checks there: 20 and 50 tests passed, the three `bash -n` 0, 10 Mermaid diagrams parsed with 0 failed, `CLAUDE.md` with its import 114 lines. No cold read of the Korean text; it runs once per issue and ran on the English text.
 The edit script for ko stopped once on a sentence that occurs twice; the target was made longer, the three files it had already changed were restored, and it was run again.
+
+### 2026-12-22 16:14 after 3. PR review
+
+Told the user both PR urls, "no screen change", the new text of the command file, and that no point was left true and outside the scope. The user approved merging both.
