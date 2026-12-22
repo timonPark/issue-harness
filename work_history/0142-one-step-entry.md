@@ -7,7 +7,7 @@
 | Category | FEAT |
 | Started | 2026-12-22 15:56 |
 | Finished | |
-| PR | |
+| PR | https://github.com/timonPark/issue-harness/pull/143 |
 
 ## Pauses
 
@@ -125,3 +125,7 @@ Added the check "append accepts one step number joined to a longer number" ("aft
 Run now, the whole "Run and check" command: exit 0; work_history.test.sh 51 passed, 0 failed; issue-graph.test.sh 50 passed, 0 failed; no skipped tests.
 - Nothing deleted or renamed; the issue lists no outputs.
 - No workflow document or rule changed (a script and its description in work_history/README.md), so no grading and no cold read. No step or flow changed, so the diagrams, the READMEs and the snippet stay.
+
+### 2026-12-22 16:05 after 2. Commit · push · PR
+
+Committed as da037aa and pushed. PR to main: https://github.com/timonPark/issue-harness/pull/143. The Korean version follows in its own PR from `origin/ko`.
