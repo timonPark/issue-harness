@@ -6,7 +6,7 @@
 | Branch | issue/156-count-and-quote |
 | Category | DOCS |
 | Started | 2026-12-22 16:31 |
-| Finished | |
+| Finished | 2026-12-22 16:35 |
 | PR | https://github.com/timonPark/issue-harness/pull/157 |
 
 ## Pauses
@@ -108,3 +108,30 @@ Both pull request urls given to the user, no screen change. No true point outsid
 ### 2026-12-22 16:34 after 4. More work or merge
 
 Both pull requests read first (state, reviews, comments). The user approved the merge of both in the conversation.
+
+### 2026-12-22 16:35 after 5. Retrospective
+
+Merged: #157 (14305f9) and #158 (383a71e), each after reading MERGEABLE.
+
+What happened:
+- Pause at after 3, PR review: Not raised, planned stop
+- Corrections, complaints or repeated questions by the user: none
+- Cold read, raw findings or merged rows: Not raised, not valid
+- Cold read, a total stated by the reviewer: Not raised, not valid
+- Cold read, whether the pull request must give a count: Not raised, not valid
+- Cold read, a wrong count already in the record: Not raised, not valid
+- Cold read, what a second search with no hit proves: Not raised, not valid
+- #152 merged while this issue ran and changed the next line: fixed in this issue (brought in before the pull requests)
+- Used another Korean name for the mistake book: fixed in this issue, mistake book entry 51
+- Mistake book entry 50, written by #152 at the same time, judges the same two proposals not suitable (one sentence unlikely to change behaviour, one case already covered by "Shell"). Read only after the merge; the user is told: Not raised, retrospective issue
+
+Search of the mistake book for 51 (term, name, Korean, wording): entries 2, 5 and 13 are about Hangul in English records, none about a wrong term.
+
+Proposals: none
+
+Not raised:
+- The different judgement in entry 50: retrospective issue. Whether the two rules work is seen when a count or an unquoted pattern goes wrong again.
+
+### 2026-12-22 16:35 after 6. Final record
+
+Result: "Record" says how a count is obtained and "Shell" says to quote a file pattern meant for the command. Merged as #157 (main) and #158 (ko). Mistake book entry 51 and five "blocked" lines (38, 42, 46, 45, 49) added.

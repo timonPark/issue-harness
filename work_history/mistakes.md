@@ -418,3 +418,17 @@
 - 19 blocked: docs/issue-workflow/README.md after 2, "Rules for the whole workflow" → "Separate commands" (#152)
 - 41 blocked: docs/issue-workflow/README.md after 4 (#152)
 - 44 blocked: docs/issue-workflow/README.md after 2, after 4 (#152)
+
+## 51. Used a term of my own where the Korean edition already has one
+
+- Situation: #156 after 1, writing the count rule in the Korean workflow document
+- What was done: called the mistake book by another Korean name than the document uses everywhere else. Found by counting the term in the file, before the commit
+- What should have been done: look up the edition's own term before writing the sentence
+- Source: 0156-count-and-quote.md after 5
+- Rule that prevents it: none
+
+- 38 blocked: docs/issue-workflow/README.md "Rules for the whole workflow" → "Record" (#156)
+- 42 blocked: docs/issue-workflow/README.md "Rules for the whole workflow" → "Record" (#156)
+- 46 blocked: docs/issue-workflow/README.md "Rules for the whole workflow" → "Record" (#156)
+- 45 blocked: docs/issue-workflow/README.md "Rules for the whole workflow" → "Shell" (#156)
+- 49 blocked: docs/issue-workflow/README.md "Rules for the whole workflow" → "Shell" (#156)
