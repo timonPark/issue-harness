@@ -6,7 +6,7 @@
 | Branch | issue/96-merge-approval |
 | Category | DOCS |
 | Started | 2026-12-22 09:51 |
-| Finished | |
+| Finished | 2026-12-22 09:59 |
 | PR | https://github.com/timonPark/issue-harness/pull/103 |
 
 ## Pauses
@@ -90,3 +90,20 @@ Asked the user, with the plan:
 ### 2026-12-22 09:58 after 3. PR review
 
 Said "no screen change", what changed, that the no-reply rule covers only the two stops that need an approval, and what was not checked. The user approved with "Yes, please merge". Both pull requests were open, with no reviews or comments on GitHub. No change to them.
+
+### 2026-12-22 09:59 after 4. Merge
+
+Main 103 was UNKNOWN right after the push of the pause record, so the merge waited until a later check said MERGEABLE. 103 and 104 merged by squash, each in its own command; both states read as MERGED.
+
+### 2026-12-22 09:59 after 5. Retrospective
+
+Proposals: none.
+
+Not raised:
+- The first wording of the no-reply rule also covered FIX's bug reproduction, where the call itself is the signal: my mistake, found and narrowed while re-reading in DOCS 1, before the commit. It happened once.
+- "Run and check" checks the syntax of only the first script: already proposed in 0095-review-resume.md after 5.
+- The user could not open the pull request links from the terminal: caused by the user's terminal app together with a Claude Code update, not by this repository's working environment.
+
+### 2026-12-22 09:59 after 6. Final record
+
+Result: the workflow merges only on a clear approval in the conversation, DATA asks before an irreversible patch runs in the real environment, the documents list the same five places that wait for the user, and a commit, push or merge runs in its own command. Merged on main (#103) and ko (#104). Mistake book: one new entry, and entries 12, 16 and 19 blocked.

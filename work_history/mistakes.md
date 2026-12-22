@@ -159,3 +159,15 @@
 - What should have been done: add the FIX 1 entry before editing, and each later entry when its step ended
 - Source: 0095-review-resume.md FIX 1, FIX 2, FIX 3
 - Rule that prevents it: docs/issue-workflow/README.md "Rules for the whole workflow" → "Record"
+
+## 21. Wrote a rule wider than the issue asked, which would have broken another stop
+
+- Situation: #96 DOCS 1, writing what happens when an issue is called again without a reply
+- What was done: wrote that every stop stays closed without a reply; at FIX's bug reproduction the user only calls again after reproducing, so the issue would never have continued. Found while re-reading, before the commit
+- What should have been done: go through each of the stops with the new sentence before writing it as a general rule
+- Source: 0096-merge-approval.md DOCS 1
+- Rule that prevents it: none
+
+- 12 blocked: docs/issue-workflow/README.md "Rules for the whole workflow" → "Separate commands", after 4 (#96)
+- 16 blocked: docs/issue-workflow/README.md "Rules for the whole workflow" → "Separate commands" (#96)
+- 19 blocked: docs/issue-workflow/README.md "Rules for the whole workflow" → "Separate commands" (#96)
