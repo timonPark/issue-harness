@@ -41,8 +41,10 @@ When checking a screen in a browser, start it with the "Review server" setting's
 
 ## REFACTOR (Refactoring and improvement)
 
-1. **Refactor**: change as planned. Confirm the tests pass before starting.
-2. **Tests and checks pass**
+1. **Refactor**: record the result from before, then change as planned.
+   - Before changing any code, run the commands in the "Run and check" setting and write the result in the record: how many tests passed, failed and were skipped, as the commands report them. If they report no numbers, write which commands passed.
+   - If a test or check already fails, do not start: the result after the change could not be judged. Write what fails in the record, fill the pauses table, tell the user and stop. The failure is fixed outside this issue, for example in a `FIX` issue. When the issue is called again, bring the fix in with `git fetch origin && git merge origin/<default branch>` and run the commands again. Only when everything passes, write that result as the one from before, fill the resume time and continue. Otherwise leave the pause row open and stay stopped, whatever the user replies.
+2. **Tests and checks pass**: run the same commands and write the result in the record next to the one from before. If fewer tests passed or more were skipped (without numbers: if a command that passed before is missing or no longer passes), find out why. Restore a test that was lost by mistake; for an intended difference, write the reason. after 1 compares again in the same way, so changes made after this step are covered too.
 3. **Code review**
 4. **Verify the review**
 5. **Apply**

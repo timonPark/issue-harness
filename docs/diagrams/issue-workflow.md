@@ -27,7 +27,8 @@ flowchart TD
   FEAT -. "irreversible action" .-> REALW{{"Waiting before the real environment"}}
   REALW --> FEAT
   CAT -->|FIX| FIXW{{"Waiting for bug reproduction<br/>(not when a test reproduces it)"}} --> FIX["fix → checks → review → verify → apply"]
-  CAT -->|REFACTOR| REF["refactor → checks → review → verify → apply"]
+  CAT -->|REFACTOR| REF["record the test result → refactor<br/>→ checks, compare with before → review → verify → apply"]
+  REF -. "a test or check already fails before the start" .-> HALT
   CAT -->|DATA| DATA["Data patch"] --> DATAW{{"Waiting for completion check"}}
   DATA -. "irreversible action" .-> DREALW{{"Waiting before the real environment"}}
   DREALW --> DATA
@@ -42,7 +43,7 @@ flowchart TD
   CHORE -->|user did nothing| A1
 
   subgraph AFTER["after (common)"]
-    A1["1. Tests and checks pass"] --> A2["2. Commit · push · PR"] --> A3{{"3. Waiting for PR review"}}
+    A1["1. Tests and checks pass<br/>(REFACTOR: compare with before)"] --> A2["2. Commit · push · PR"] --> A3{{"3. Waiting for PR review"}}
     A3 -->|clear approval| A4["4. Merge"] --> A5["5. Retrospective"] --> A6["6. Final record"]
     A6 --> A7["7. Close the issue · mark done"] --> A8["8. Back to the original folder"] --> A9["9. Delete the worktree and the branch"]
   end
