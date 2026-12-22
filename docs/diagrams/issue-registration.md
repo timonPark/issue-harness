@@ -23,7 +23,9 @@ flowchart TD
   R5B --> R6["6. Draft check<br/>own check → fresh eyes (once)"]
   R6 --> R7{{"7. Waiting for user confirmation"}}
   R7 -->|feedback to fix| R4
-  R7 -->|may register| R8["8. Publish<br/>epic → sub-issues, blockers first"]
+  R7 -->|do not register| NOREG(["Remove the registration's worktree, if any<br/>nothing is committed"])
+  R7 -->|may register| R8["8. Publish<br/>commit and push the document changes, if any → epic → sub-issues, blockers first"]
+  R8 -. "the document changes cannot be pushed" .-> STOP8(["Stop before any issue is created<br/>say so with the output · keep the worktree"])
   R8 --> R9["9. Add to the project (todo)"] --> R10A["10. Numbers · urls"]
   R10A -. "two or more sub-issues" .-> R10G["Order diagram<br/>scripts/issue-graph.sh · Diagram tool<br/>opened in the browser"]
   R10G --> ORDER{{"Waiting for order confirmation<br/>boxes · blocker arrows · start groups"}}
