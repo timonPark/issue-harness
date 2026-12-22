@@ -6,7 +6,7 @@
 | Branch | issue/128-follow-glossary |
 | Category | DOCS |
 | Started | 2026-12-22 16:42 |
-| Finished | |
+| Finished | 2026-12-22 16:49 |
 | PR | https://github.com/timonPark/issue-harness/pull/159 |
 
 ## Pauses
@@ -138,3 +138,36 @@ Both pull request urls given to the user, no screen change. No true point outsid
 ### 2026-12-22 16:48 after 4. More work or merge
 
 Both pull requests read (`gh pr view --json state,reviews,comments`). The user approved the merge of both in the conversation. This issue adds no decision record, so there is no number to check.
+
+### 2026-12-22 16:48 after 5. Retrospective
+
+Merged: #159 (418d62a) and #160 (8e539dc), each after reading MERGEABLE.
+
+What happened:
+- Pause at after 3, PR review: Not raised, planned stop
+- Corrections, complaints or repeated questions by the user: none
+- Cold read, categories without a code review: Not raised, not valid
+- Cold read, existing names in the code: Not raised, not valid
+- Cold read, the rename is not stated outright: Not raised, not valid
+- Cold read, branch and record names made before brainstorming: Not raised, not valid
+- Cold read, a call without an answer at the brainstorming stop: Not raised, not valid
+- Cold read, "the drafts follow it": Not raised, not valid
+- Cold read, the offer to record may be an extra stop: Not raised, not valid
+- Cold read, what a rejection record looks like: Not raised, not valid
+- Cold read, the commit title when candidates were chosen: Not raised, not valid
+- Record entries passed as an argument failed and were run again, and the uncommitted record was created again: Not raised, my mistake; mistake book entry 52
+- The script for the Korean text stopped on one pattern and was run again: Not raised, my mistake; it checks each pattern before writing, so no file was changed
+- The entries of before 1 to 9 were written together: Not raised, already declined by the user; mistake book entry 53
+- Registration's cleanup would have dropped a recorded rejection, the skill's rules would not have lasted until the commit, and a number could be taken while the pull request waits (gaps found while working): fixed in this issue
+
+Search of the mistake book: for 52, "append", "body file", "standard input" and "usage" found no such mistake; for 53, entries 4, 20, 28, 34, 40, 43 and 47. For the pattern, no search beyond the headings; none names it.
+
+Proposals: none
+
+Not raised:
+- Entries passed as an argument: caused by me. work_history/README.md shows the form with `-`, and the script refused the wrong one.
+- Entries written together: it has come back often, but the user already declined a warning for it (retrospective of #127, mistake book entry 50), and nothing new here makes another check better than that one.
+
+### 2026-12-22 16:49 after 6. Final record
+
+Result: brainstorming, the code review and the structure review follow the glossary and the decision records. A different word is replaced without asking, going against a record is asked at the existing brainstorming stop, and new terms and lasting decisions are written in the issue's own change. The structure review does not propose again what a record decided and records a rejection when the user says yes. Merged as #159 (main) and #160 (ko). Mistake book entries 52 and 53 added; no "blocked" line. This was the last sub-issue of epic #123.

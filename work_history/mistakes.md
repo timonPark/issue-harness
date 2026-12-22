@@ -432,3 +432,19 @@
 - 46 blocked: docs/issue-workflow/README.md "Rules for the whole workflow" → "Record" (#156)
 - 45 blocked: docs/issue-workflow/README.md "Rules for the whole workflow" → "Shell" (#156)
 - 49 blocked: docs/issue-workflow/README.md "Rules for the whole workflow" → "Shell" (#156)
+
+## 52. Passed the text of record entries where the script takes a file or `-`
+
+- Situation: #128 before 1 to before 7, the first entries of the record
+- What was done: gave `scripts/work_history.sh append` the body as an argument, in several calls sent together; the calls for before 1 to 5 and before 7 failed, and only before 6, which used standard input, went in. The uncommitted record was deleted and created again to keep the order, so its start time is later than the real one
+- What should have been done: pass the body with `-` and a heredoc, and read the first call's result before sending the next
+- Source: 0128-follow-glossary.md before 5, after 5
+- Rule that prevents it: work_history/README.md "Commands that create and edit"
+
+## 53. Wrote the entries of several steps together after the work (recurrence of entries 4, 20, 28, 34, 40, 43 and 47)
+
+- Situation: #128 before 1 to before 9
+- What was done: one entry per step and one call per entry, but all sent together after the documents had been read and the brainstorming was done
+- What should have been done: add each entry when its step ends, before going on
+- Source: 0128-follow-glossary.md before 1 to before 9, after 5
+- Rule that prevents it: docs/issue-workflow/README.md "Rules for the whole workflow" → "Record"
