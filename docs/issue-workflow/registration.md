@@ -28,7 +28,11 @@ Diagram: [docs/diagrams/issue-registration.md](../diagrams/issue-registration.md
 2. **Verifiable on its own.** When that issue alone is done, there is behaviour the user can try or check.
 3. **Done in one go.** The size that can be finished in one new conversation. If the whole thing is that size, there is one sub-issue.
 4. **Pave the road first.** Cleanup that makes the implementation easier (`REFACTOR`), needed fact-finding (`RESEARCH`) and setup (`CHORE`) become separate sub-issues that block the implementation issues. An issue that depends on the "Unconfirmed facts" setting is blocked by a `RESEARCH` issue that confirms those facts.
-5. **Set the blockers.** Only issues that must be finished before starting, and sub-issues that will change the same files: one blocks the other so they run one after the other, because issues run at the same time in separate worktrees would conflict at merge.
+5. **Set the blockers.** A sub-issue blocks another only in these two cases:
+   - The other issue needs its result before it can start. This includes the blockers that rules 4 and 7 set.
+   - Both change the same part in different ways, keeping both needs a decision from the user, and the user left that decision open at registration. When you see such a conflict, ask the user at the sub-issue list confirmation (step 5), or at step 7 if you find it later. If the user decides, write the decision in the epic and set no blocker. If the user leaves it open, set the blocker and write the open question in the later issue's body; that issue asks it in its brainstorming.
+
+   Changing the same file is not a reason by itself. Write in the epic's "Implementation decisions" which part of the file each sub-issue handles; conflicts that still appear are resolved at merge ("Merge conflicts" in [README.md](README.md)).
 6. **One category code.** Each sub-issue gets one issue category as a label. If two are mixed, split it.
 7. **Cut irreversible actions separately.** An issue where something in the "Irreversible actions" setting really happens is split from an issue that checks the same action in a test environment, and that issue blocks it.
 
@@ -54,7 +58,7 @@ Diagram: [docs/diagrams/issue-registration.md](../diagrams/issue-registration.md
 - If step 2 finds the request already implemented or the same as an open issue, do not register; say so.
 - Steps 4 and 5 are done in the same conversation, one after the other. Do not publish the epic and read it back later to cut it.
 - When cutting sub-issues for an epic registered earlier without sub-issues, step 1's input is that epic. Step 4 does not write a new epic; it updates that epic's body to the current code and research, step 8 applies it with `gh issue edit <epic number> --body-file <file>` and creates the sub-issues under that epic. The epic's start and target dates are set again to match the sub-issues.
-- If step 5 has two or more sub-issues, show the list before writing bodies and confirm the cut. The list has, per issue, the title, category code, blockers, and start and target dates. This confirmation does not replace step 7's. Skip it if there is one sub-issue.
+- If step 5 has two or more sub-issues, show the list before writing bodies and confirm the cut. The list has, per issue, the title, category code, blockers, and start and target dates; ask here about conflicts between sub-issues (rule 5). This confirmation does not replace step 7's. Skip it if there is one sub-issue.
 - What the user said "good" to is only what was shown at that time. Step 7's confirmation comes after the finished drafts are shown.
 
 ## Play-back
@@ -174,6 +178,7 @@ Cover every side of the feature without omission. For work with nothing visible 
 
 - Modules to build or change and their interfaces
 - Decisions about structure, changes to storage, API promises
+- For each file that sub-issues not blocking each other will both change: which part each one handles
 - Who decided each one: the user, the documents, or the implementation side while registering
 
 ## Testing decisions
@@ -241,5 +246,5 @@ What this issue does not touch. Things that look related but belong to another i
 
 - **Write what cannot be decided alone.** The issue is processed by someone who did not see this conversation. Include the decisions they cannot make themselves (exact values from the documents, names and types passed between issues, what the user decided).
 - **Write behaviour.** Write what must happen and leave how to implement it to whoever processes it.
-- **Write to last.** An issue may be processed days later. Write interfaces, type names, the shape of settings, and behavioural promises. File paths, line numbers and code snippets go stale fast, so leave them out.
+- **Write to last.** An issue may be processed days later. Write interfaces, type names, the shape of settings, and behavioural promises. File paths, line numbers and code snippets go stale fast, so leave them out. The exception is the epic's line on which part of a shared file each sub-issue handles (rule 5), which names the file.
 - **Prototype snippets are the exception.** Snippets that hold a decision more exactly than prose, like a state machine or a type shape, are included cut down to the decision and marked as coming from a prototype.
