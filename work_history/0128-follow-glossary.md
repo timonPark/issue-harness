@@ -13,6 +13,7 @@
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
+| 2026-12-22 16:47 | after 3. Waiting for PR review of #159 (main) and #160 (ko) | 2026-12-22 16:48 |
 
 ## History
 
@@ -129,3 +130,11 @@ Cold read, once, by a new subagent with the three situations of "How to verify" 
 
 - main: https://github.com/timonPark/issue-harness/pull/159 (commit 5b2322e).
 - ko: https://github.com/timonPark/issue-harness/pull/160, from `origin/ko` as `issue/128-follow-glossary-ko` in `../issue-workflow-128-follow-glossary-ko` (commit 707fedd). The same change in Korean. Checks there: 35 and 50 tests passed, 0 failed, no skipped tests; `bash -n` exit 0 for the three scripts; `mermaid.parse` 8 diagrams, 0 failed; `CLAUDE.md` with its import 117 lines; the `allowed-tools` line of `/structure` equal to main's. Not checked: cold read of the Korean text.
+
+### 2026-12-22 16:47 after 3. PR review
+
+Both pull request urls given to the user, no screen change. No true point outside the scope was left unfixed.
+
+### 2026-12-22 16:48 after 4. More work or merge
+
+Both pull requests read (`gh pr view --json state,reviews,comments`). The user approved the merge of both in the conversation. This issue adds no decision record, so there is no number to check.
