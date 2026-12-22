@@ -28,7 +28,7 @@ flowchart TD
   R10A -. "하위 이슈가 둘 이상" .-> R10G["순서 그림<br/>scripts/issue-graph.sh · 그림 도구<br/>브라우저로 연다"]
   R10G --> ORDER{{"순서 확인 대기<br/>상자 · 막는 관계 화살표 · 시작 묶음"}}
   ORDER -->|순서 바뀜: 막는 관계 고침| R10G
-  ORDER -->|순서 확인| R10(["알림<br/>바로 시작할 이슈"])
+  ORDER -->|순서 확인| R10(["알림<br/>바로 시작할 이슈, 동시에"])
   R10A -->|하위 이슈가 하나| R10
 
   classDef wait fill:#fff3cd,stroke:#d39e00,color:#5c4400
