@@ -35,7 +35,7 @@ after (common)   tests and checks pass → commit · push · PR → the user's P
 When the user describes a situation or gives a markdown file and asks to register it as issues (`/issue-new`), split it into one **epic** and its **sub-issues** and register them on GitHub. The order, principles, templates and commands are in [docs/issue-workflow/registration.md](docs/issue-workflow/registration.md).
 
 ```
-read the input → survey (check existing implementation · overlap with open issues · earlier decision records) → play back (ask in rounds until no question is left; from here on, record decisions that are hard to undo) → epic draft → sub-issue drafts (confirm the list first if two or more) → draft check → user confirmation → publish (commit and push the changed documents first, if any) → add to the project → confirm the order on a diagram (if two or more) → notify
+read the input → survey (check existing implementation · overlap with open issues · earlier decision records) → play back (ask in rounds until no question is left; from here on, write settled terms into the glossary and record decisions that are hard to undo) → epic draft → sub-issue drafts (confirm the list first if two or more) → draft check → user confirmation → publish (commit and push the changed documents first, if any) → add to the project → confirm the order on a diagram (if two or more) → notify
 accepted retrospective proposals: the same order, registered together as one epic, without stopping at the list, user and order confirmations (the user confirmation stays when documents changed)
 ```
 
@@ -54,7 +54,7 @@ The workflow documents read every value that differs per project from this table
 |---|---|
 | Default branch | `main` |
 | Read first | <documents read in brainstorming and registration. Example: `README.md`, `docs/requirements.md`, `docs/design.md`> |
-| Glossary | <the document names follow. `none` if there is none> |
+| Glossary | <the documents that names follow. `none` if there is none yet: registration creates `GLOSSARY.md` with the first settled term and writes it here> |
 | Decision records | <the folder of the decision records. `none` while there is none: registration creates `docs/adr/` with the first record and writes it here> |
 | Unconfirmed facts | <where facts not yet confirmed are collected. `RESEARCH` updates it. `none` if there is none> |
 | Worktree setup | <commands that prepare a new worktree, which has only the files git tracks. They must be safe to run twice; `<original folder>` stands for the folder the issue was started from. Example: `npm ci && cp "<original folder>/.env" .env`. `none` if there are none> |

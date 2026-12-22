@@ -46,7 +46,7 @@ Diagram: [docs/diagrams/issue-registration.md](../diagrams/issue-registration.md
 | # | Step | What to do | Done when |
 |---|---|---|---|
 | 1 | Read the input | Read the situation the user described, or the given markdown file and the documents it points to, to the end | You know what is wanted |
-| 2 | Survey | Read the "Read first" documents, the related code, and the decision records of the area the request touches (the "Decision records" setting; skip if `none`). If the request goes against a record, play-back asks whether to reopen it ("Earlier records" in [decision-records.md](decision-records.md)). Check whether it is already implemented and whether it overlaps open issues (`gh issue list --state open`) | You can explain how it works now and where this change reaches |
+| 2 | Survey | Read the "Read first" documents, the glossary (the "Glossary" setting), the related code, and the decision records of the area the request touches (the "Decision records" setting; skip if `none`). If the request goes against a record, play-back asks whether to reopen it ("Earlier records" in [decision-records.md](decision-records.md)). Check whether it is already implemented and whether it overlaps open issues (`gh issue list --state open`) | You can explain how it works now and where this change reaches |
 | 3 | Play back | Play the request back in your own words as in "Play-back" below, and ask in rounds until no question is left | What is made, for whom and why is confirmed in the user's words, and no question is left: each one is answered by the user, or the user said to leave it open |
 | 4 | Epic draft | Write it in the epic template. Combine what is decided. Choose one milestone for the epic ("Milestones" in [README.md](README.md)) | The epic body exists and a milestone, or "no milestone", is chosen |
 | 5 | Sub-issue drafts | Cut by the rules above, and give each issue one category code, its blockers, and a start date and target date. With two or more, confirm the list (below the table), except as in "Retrospective proposals" below | There is a sub-issue list and each issue has a start date and target date |
@@ -56,7 +56,7 @@ Diagram: [docs/diagrams/issue-registration.md](../diagrams/issue-registration.md
 | 9 | Add to the project | Add the epic and each sub-issue to the GitHub project with `scripts/project-status.sh <number> todo <start date> <target date>`. Skip if the "GitHub project" setting is `none` | Every issue is Todo in the project with `Start date` and `Target date` filled |
 | 10 | Confirm the order · notify | Give the numbers and urls of the epic and sub-issues and the project url. If the epic has two or more sub-issues, draw the order and open it in the browser as in "Order diagram" below, give the user the file path, and stop until the user confirms the order (accepted retrospective proposals do not stop here). Then give the issues that can start now (start group 1 of the diagram). If there are two or more, say that they start at the same time, each in its own session, with the command for each | The user confirmed the order (two or more sub-issues, except accepted retrospective proposals) and knows which issues start now |
 
-- If step 2 finds the request already implemented or the same as an open issue, do not register; say so.
+- If step 2 finds the request already implemented or the same as an open issue, do not register; say so. If a document was already changed when registration ends this way, or in play-back because nothing of the request is left (for example a term was settled), the change is dropped: remove the worktree as in step 2 of "Commit the document changes" when the user says not to register, and say that too.
 - Steps 4 and 5 are done in the same conversation, one after the other. Do not publish the epic and read it back later to cut it.
 - When cutting sub-issues for an epic registered earlier without sub-issues, step 1's input is that epic. Step 4 does not write a new epic; it updates that epic's body to the current code and research, step 8 applies it with `gh issue edit <epic number> --body-file <file>` and creates the sub-issues under that epic. The epic's start and target dates are set again to match the sub-issues.
 - If step 5 has two or more sub-issues, show the list before writing bodies and confirm the cut. The list has, per issue, the title, category code, blockers, and start and target dates; ask here about conflicts between sub-issues (rule 5). This confirmation does not replace step 7's. Skip it if there is one sub-issue or if the input is accepted retrospective proposals.
@@ -87,6 +87,7 @@ First ask yourself: how much do I really know about what the user wants and why?
    - A fact you can find is not asked; find it. A fact that takes long to find does not hold up the questions that do not depend on it.
 5. **Decide the rest and say so.** Choose the implementation and details yourself, and say the choice, the reason and the rejected alternatives. A default the user never heard is one they never had the chance to refuse.
 6. **Say the size.** If there are several independent pieces of work, propose splitting the epic and set the order.
+7. **Settle the terms.** When a word particular to this project's domain can be read two ways, is used differently from the glossary, or is one of two words for one thing, ask which is meant and write the settled term into the glossary right then, as in [glossary.md](glossary.md). This holds from the survey to the drafts, and the drafts use the glossary's terms.
 
 The ground to cover in conversation is below. Do not read it out as a question list.
 
@@ -97,7 +98,7 @@ The ground to cover in conversation is below. Do not read it out as a question l
 - What exists now, what has been tried
 - Details the user cares about
 
-If the input already has all of this, do only items 1 and 2 and move on. For things that have to be seen to be decided, such as screens or flows, attach a sketch drawn in text.
+If the input already has all of this, do only items 1 and 2, and item 7 if a term is unclear, and move on. For things that have to be seen to be decided, such as screens or flows, attach a sketch drawn in text.
 
 ### Rounds
 
@@ -237,6 +238,8 @@ Cover every side of the feature without omission. For work with nothing visible 
 ## Constraints for all
 
 One line per value or rule that applies to every sub-issue. Copied exactly from the documents (settings values, limits, terms, things to keep).
+
+If terms were settled in this registration: which ones, and the glossary document they are written in.
 
 ## Easily missed cases
 

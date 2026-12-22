@@ -30,7 +30,7 @@ Progressus in uno fasciculo actorum per quaestionem in `work_history/` accumulat
 
 ```mermaid
 flowchart LR
-  IN(["situation or file"]) --> R1["Read the input"] --> R2["Survey"] --> R3["Play back<br/>ask in rounds until<br/>no question is left"]
+  IN(["situation or file"]) --> R1["Read the input"] --> R2["Survey"] --> R3["Play back<br/>ask in rounds until<br/>no question is left,<br/>settled terms into<br/>the glossary"]
   R3 --> R4["Epic draft"] --> R5["Sub-issue drafts"] --> R5L{{"List confirmation<br/>(two or more)"}} --> R6["Draft check"]
   R6 --> R7{{"User confirmation"}}
   R5 -. "accepted retrospective<br/>proposals: no stop" .-> R6
@@ -111,6 +111,7 @@ Quid quisque gradus faciat et quando perfectus sit, in [docs/issue-workflow/READ
 | `CLAUDE-snippet.md` | Regulae quas `CLAUDE.md` repositorii per `@CLAUDE-snippet.md` importat. Continet etiam formam **tabulae praeceptorum operis** |
 | `docs/issue-workflow/README.md` | Ordo tractationis (before → divisio → after), retrospectio |
 | `docs/issue-workflow/registration.md` | Ordo inscriptionis, repetitio (play-back), recognitio adumbrationum, formae epicae et subquaestionum |
+| `docs/issue-workflow/glossary.md` | Glossarium: forma vocis, quae non recipiantur, quando in inscriptione de vocabulo quaeratur et quando scribatur |
 | `docs/issue-workflow/decision-records.md` | Commentarii decretorum: quando decretum scribatur, forma, et quid fiat cum petitio decreto priori adversatur |
 | `docs/issue-workflow/brainstorming.md` | before 6: probatio num quaestio sicut scripta est geri possit |
 | `docs/issue-workflow/categories.md` | Gradus septem generum quaestionum |

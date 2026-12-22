@@ -30,7 +30,7 @@ Progress is kept in one record file per issue in `work_history/` (created and ed
 
 ```mermaid
 flowchart LR
-  IN(["situation or file"]) --> R1["Read the input"] --> R2["Survey"] --> R3["Play back<br/>ask in rounds until<br/>no question is left"]
+  IN(["situation or file"]) --> R1["Read the input"] --> R2["Survey"] --> R3["Play back<br/>ask in rounds until<br/>no question is left,<br/>settled terms into<br/>the glossary"]
   R3 --> R4["Epic draft"] --> R5["Sub-issue drafts"] --> R5L{{"List confirmation<br/>(two or more)"}} --> R6["Draft check"]
   R6 --> R7{{"User confirmation"}}
   R5 -. "accepted retrospective<br/>proposals: no stop" .-> R6
@@ -111,6 +111,7 @@ What each step does and when it is done are in [docs/issue-workflow/README.md](d
 | `CLAUDE-snippet.md` | The rules the repository's `CLAUDE.md` imports with `@CLAUDE-snippet.md`. Also has the **project settings table** template |
 | `docs/issue-workflow/README.md` | Issue processing order (before → branch → after), retrospective |
 | `docs/issue-workflow/registration.md` | Issue registration order, play-back, draft check, epic and sub-issue templates |
+| `docs/issue-workflow/glossary.md` | Glossary: the entry format, what does not go in, when registration asks about a term and writes it down |
 | `docs/issue-workflow/decision-records.md` | Decision records: when a decision gets a record, its format, and what happens when a request goes against an earlier one |
 | `docs/issue-workflow/brainstorming.md` | before 6: checking whether the issue can be done as written |
 | `docs/issue-workflow/categories.md` | Steps of the seven issue categories |

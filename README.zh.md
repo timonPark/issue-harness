@@ -30,7 +30,7 @@
 
 ```mermaid
 flowchart LR
-  IN(["situation or file"]) --> R1["Read the input"] --> R2["Survey"] --> R3["Play back<br/>ask in rounds until<br/>no question is left"]
+  IN(["situation or file"]) --> R1["Read the input"] --> R2["Survey"] --> R3["Play back<br/>ask in rounds until<br/>no question is left,<br/>settled terms into<br/>the glossary"]
   R3 --> R4["Epic draft"] --> R5["Sub-issue drafts"] --> R5L{{"List confirmation<br/>(two or more)"}} --> R6["Draft check"]
   R6 --> R7{{"User confirmation"}}
   R5 -. "accepted retrospective<br/>proposals: no stop" .-> R6
@@ -111,6 +111,7 @@ flowchart LR
 | `CLAUDE-snippet.md` | 仓库的 `CLAUDE.md` 用 `@CLAUDE-snippet.md` 引入的规则。也包含 **项目设置表** 的模板 |
 | `docs/issue-workflow/README.md` | 议题处理顺序（before → 分类处理 → after）、回顾 |
 | `docs/issue-workflow/registration.md` | 议题登记顺序、复述、草稿检查、Epic 与子议题模板 |
+| `docs/issue-workflow/glossary.md` | 术语表：条目格式、不收录的内容、登记时何时询问并写入术语 |
 | `docs/issue-workflow/decision-records.md` | 决策记录：何时记录、格式，以及请求与以前的决定冲突时的处理 |
 | `docs/issue-workflow/brainstorming.md` | before 第 6 步：检查议题能否按所写内容进行 |
 | `docs/issue-workflow/categories.md` | 七种议题分类的步骤 |
