@@ -129,3 +129,8 @@ Run now, the whole "Run and check" command: exit 0; work_history.test.sh 51 pass
 ### 2026-12-22 16:05 after 2. Commit · push · PR
 
 Committed as da037aa and pushed. PR to main: https://github.com/timonPark/issue-harness/pull/143. The Korean version follows in its own PR from `origin/ko`.
+
+### 2026-12-22 16:05 after 2. Commit · push · PR (ko)
+
+PR to ko: https://github.com/timonPark/issue-harness/pull/144, from `origin/ko` as issue/142-one-step-entry-ko in worktree ../issue-workflow-142-one-step-entry-ko. The same check with the three Korean joining words of the issue, the message, tests and README bullet in Korean.
+Run there: before the change work_history.test.sh 25 passed, 10 failed (the refusals); after, the whole "Run and check" command → exit 0, 35 and 50 passed, 0 failed. By hand in a temporary folder: a "before 1-5." title → exit 1, record unchanged.
