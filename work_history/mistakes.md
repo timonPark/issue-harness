@@ -404,3 +404,17 @@
 - What should have been done: quote the pattern
 - Source: 0126-glossary-terms.md after 5
 - Rule that prevents it: none
+
+## 50. Recommended retrospective proposals without weighing whether they would work (related to entry 26)
+
+- Situation: #127 after 9, telling the user the four proposals of its retrospective
+- What was done: recommended accepting all four because the same kinds of mistake had come back. When the user asked to mark each as suitable or not, three did not hold up: a warning that would show at almost every step, a sentence unlikely to change behaviour, and a case the "Shell" rule already covers
+- What should have been done: before recommending a proposal, check that it would have stopped what happened and what it costs when nothing is wrong
+- Source: 0152-separate-command-rows.md before 1, after 5
+- Rule that prevents it: docs/issue-workflow/README.md "Retrospective", the three filtering questions (only for a case already prevented)
+
+- 12 blocked: docs/issue-workflow/README.md after 4 (#152)
+- 16 blocked: docs/issue-workflow/README.md after 2, "Rules for the whole workflow" → "Separate commands" (#152)
+- 19 blocked: docs/issue-workflow/README.md after 2, "Rules for the whole workflow" → "Separate commands" (#152)
+- 41 blocked: docs/issue-workflow/README.md after 4 (#152)
+- 44 blocked: docs/issue-workflow/README.md after 2, after 4 (#152)

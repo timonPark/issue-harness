@@ -90,3 +90,7 @@ Cold read, once, by a new subagent with the two situations: both answers match t
 | 1 | What to do with a wrong count already in the record | not valid | work_history/README.md says to add a correction as a new entry |
 | 2 | "Run it again" does not say quoted | valid, applied | Now "run it again with the pattern quoted" |
 | 2 | What a second search with no hit proves | not valid | CLAUDE-snippet.md has the rule on saying what was checked |
+
+### 2026-12-22 16:33 after 1. Tests and checks pass
+
+Brought in `origin/main` and `origin/ko` before the pull requests, because #152 had merged. One conflict in each, in the lines "Separate commands" and "Shell": #152's first line and this issue's second are kept. Checks run again: main 51 and 50 passed, ko 35 and 50 passed, 0 failed, no skipped tests, `bash -n` exit 0 for the three scripts in both.
