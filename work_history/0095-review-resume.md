@@ -13,7 +13,7 @@
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
-| 2026-12-22 09:47 | after 3. Waiting for PR review (main 101, ko 102) | |
+| 2026-12-22 09:47 | after 3. Waiting for PR review (main 101, ko 102) | 2026-12-22 09:48 |
 
 ## History
 
@@ -107,3 +107,7 @@ This differs from the four steps written in the issue body: there, a worktree wi
 
 - PR (main): https://github.com/timonPark/issue-harness/pull/101
 - PR (ko): https://github.com/timonPark/issue-harness/pull/102, from origin/ko as issue/95-review-resume-ko in worktree ../issue-workflow-95-review-resume-ko. The same four files in Korean. Run now on ko: work_history tests 20 passed, issue-graph tests 50 passed, `bash -n` on each script exit 0.
+
+### 2026-12-22 09:48 after 3. PR review
+
+Said "no screen change", what changed, the difference from the issue body (the order for finding earlier work) and what was not checked. The user said to merge. No change to the PRs.
