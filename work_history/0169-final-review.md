@@ -114,3 +114,10 @@ First check of later changes (7f1b675 to 2e5612c on main, 8d6a567 to 92475e8 on 
 | Claude Code | `code-review.md` "Check of later changes" | The command given does not show the commits after the merge | valid, applied | `git diff <merge commit>` added |
 
 Run again after applying, both editions: 51, 50 and 107 passed on main, 35, 50 and 127 on ko, 0 failed, no skipped tests; `bash -n` passes. `docs/issue-workflow/` with `CLAUDE-snippet.md`: 123,344 bytes on main (before 123,362), 134,133 on ko (before 134,136). To make room, the reason after "do not chain the merge and the cleanup" and the sentence on the goal of the retrospective were cut. No diagram and no README changed since the Mermaid parse.
+
+### 2026-12-23 10:41 after 1. Tests, checks and review
+
+Second and last check of later changes (2e5612c to 1c22738 on main, 92475e8 to d6e2d6d on ko), one Claude Code subagent, Opus 5.6 as it reported. The five applied findings are fixed in both editions; no lost rule, no contradiction, no difference between the editions. Two findings, both on the wording of the entry above and listed at after 3 as the text says:
+
+- "No diagram and no README changed since the Mermaid parse": two README files without a diagram did change. No file with a Mermaid diagram changed.
+- The list of cuts leaves out "if there are several" in `code-review.md`.
