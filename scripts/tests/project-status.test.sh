@@ -105,7 +105,7 @@ repo a '| GitHub 프로젝트 | https://github.com/users/octo/projects/7 |'
 run a 12 todo 2026-01-01 2026-01-31
 check "todo: 0 으로 끝나고 마지막 줄을 출력한다" '[[ $CODE -eq 0 && "$OUT" == "#12 → Todo" ]]'
 check "todo: 준 프로젝트를 쓴다" 'uses octo 7'
-check "todo: 필드를 JSON 으로 읽는다" 'called "project field-list 7 --owner octo --format json "'
+check "todo: 필드를 100개까지 JSON 으로 읽는다" 'called "project field-list 7 --owner octo --limit 100 --format json "'
 check "todo: 이슈를 주소로 넣는다" 'called "issue view 12 --json url " && called "project item-add 7 --owner octo --url https://github.com/o/r/issues/12 "'
 check "todo: Status 가 Todo 가 된다" 'called "$EDIT F_status --single-select-option-id O_todo "'
 check "todo: 시작일과 마감일을 채운다" 'called "$EDIT F_start --date 2026-01-01 " && called "$EDIT F_target --date 2026-01-31 "'
@@ -130,7 +130,50 @@ check "done: Status 가 Done 이 된다" 'called "$EDIT F_status --single-select
 check "done: 실제 완료일을 오늘로 채운다" 'called "$EDIT F_actual_finish --date $TODAY "'
 check "done: 그 밖에는 적지도 읽지도 않는다" '[[ "$(calls "project item-edit")" == 2 && "$(calls "api graphql")" == 0 ]]'
 
-# B. 인자: 아무것도 바꾸지 않고 실패하는 경우.
+# B. 필드와 인자: 아무것도 바꾸지 않고 실패하는 경우.
+# without <파일> <필드 이름>...: 그 필드들이 없는 필드 목록을 만든다
+without() {
+  local out=$1; shift
+  jq 'del(.fields[] | select(.name as $n | any($ARGS.positional[]; . == $n)))' --args "$@" <"$TMP/fields.json" >"$TMP/$out"
+}
+# unchanged: 필드 목록을 읽은 것 말고는 gh 를 부르지 않았다 (프로젝트 id 도 이슈 주소도 읽기 전이다)
+unchanged() { [[ "$LOG" == "project field-list "* && "$LOG" != *$'\n'* ]]; }
+
+without no-finish.json "실제 완료일"
+FAKE_GH_FIELDS="$TMP/no-finish.json" run a 12 done
+check "필드: done 에 실제 완료일이 없으면 종료 코드 2 로 실패하고 그 필드를 알린다" '[[ $CODE -eq 2 && -z "$OUT" && "$ERR" == *"프로젝트에 필드가 없다: '"'"'실제 완료일'"'"'"* ]]'
+check "필드: done 에 실제 완료일이 없으면 프로젝트에 있는 필드를 알린다" '[[ "$ERR" == *"프로젝트에 있는 필드: Title, Status, 시작일, 마감일, 실제 시작일"* ]]'
+check "필드: done 에 실제 완료일이 없으면 설치 단계를 가리킨다" '[[ "$ERR" == *"README.md 의 설치 단계"* ]]'
+check "필드: done 에 실제 완료일이 없으면 이슈를 넣지도 값을 적지도 않는다" 'unchanged'
+FAKE_GH_FIELDS="$TMP/no-finish.json" run a 12 todo 2026-01-01 2026-01-31
+check "필드: 없는 필드가 필요하지 않은 명령은 그대로 된다" '[[ $CODE -eq 0 && "$OUT" == "#12 → Todo" ]]'
+
+without no-target.json "마감일"
+FAKE_GH_FIELDS="$TMP/no-target.json" run a 12 todo 2026-01-01 2026-01-31
+check "필드: todo 에 마감일이 없으면 종료 코드 2 로 실패하고 그 필드를 알린다" '[[ $CODE -eq 2 && "$ERR" == *"프로젝트에 필드가 없다: '"'"'마감일'"'"'"* ]]'
+check "필드: todo 에 마감일이 없으면 이슈를 넣지도 값을 적지도 않는다" 'unchanged'
+without no-planned.json "시작일" "마감일"
+FAKE_GH_FIELDS="$TMP/no-planned.json" run a 12 todo 2026-01-01 2026-01-31
+check "필드: 필드가 둘 없으면 둘 다 알린다" '[[ $CODE -eq 2 && "$ERR" == *"프로젝트에 필드가 없다: '"'"'시작일'"'"' '"'"'마감일'"'"'"* ]] && unchanged'
+
+without no-actual-start.json "실제 시작일"
+FAKE_GH_FIELDS="$TMP/no-actual-start.json" run a 12 in-progress
+check "필드: in-progress 에 실제 시작일이 없으면 종료 코드 2 로 실패하고 그 필드를 알린다" '[[ $CODE -eq 2 && "$ERR" == *"프로젝트에 필드가 없다: '"'"'실제 시작일'"'"'"* ]]'
+check "필드: in-progress 에 실제 시작일이 없으면 이슈를 넣지도 값을 적지도 읽지도 않는다" 'unchanged && [[ "$(calls "api graphql")" == 0 ]]'
+
+without no-status.json "Status"
+FAKE_GH_FIELDS="$TMP/no-status.json" run a 12 done
+check "필드: Status 필드가 없으면 종료 코드 2 로 실패하고 Status 를 알린다" '[[ $CODE -eq 2 && "$ERR" == *"프로젝트에 필드가 없다: '"'"'Status'"'"'"* ]]'
+check "필드: Status 필드가 없으면 이슈를 넣지도 값을 적지도 않는다" 'unchanged'
+
+jq '(.fields[] | select(.name == "Status") | .options) |= map(select(.name != "Done"))' "$TMP/fields.json" >"$TMP/no-done.json"
+FAKE_GH_FIELDS="$TMP/no-done.json" run a 12 done
+check "필드: Status 선택지가 없으면 종료 코드 2 로 실패하고 그 선택지를 알린다" '[[ $CODE -eq 2 && -z "$OUT" && "$ERR" == *"Status 선택지가 없다: '"'"'Done'"'"'"* ]]'
+check "필드: Status 선택지가 없으면 있는 선택지를 알린다" '[[ "$ERR" == *"프로젝트에 있는 Status 선택지: Todo, In Progress"* ]]'
+check "필드: Status 선택지가 없으면 이슈를 넣지도 값을 적지도 않는다" 'unchanged'
+FAKE_GH_FIELDS="$TMP/no-done.json" run a 12 in-progress
+check "필드: 없는 선택지가 필요하지 않은 명령은 그대로 된다" '[[ $CODE -eq 0 && "$OUT" == "#12 → In Progress" ]]'
+
 run a 12 closed
 check "인자: 모르는 상태는 종료 코드 2 로 실패하고 gh 를 부르지 않는다" '[[ $CODE -eq 2 && "$ERR" == *"todo, in-progress, done"* && -z "$LOG" ]]'
 run a 12 todo 2026-01-31 2026-01-01

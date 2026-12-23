@@ -161,7 +161,7 @@ flowchart LR
 
    그다음 `CLAUDE.md` 에 있는 설정의 "GitHub 프로젝트"에 프로젝트 주소를 적는다: `https://github.com/users/<소유자>/projects/<번호>`, 조직의 프로젝트면 `https://github.com/orgs/<소유자>/projects/<번호>`. `scripts/project-status.sh` 는 프로젝트를 여기서 읽는다: 저장소 루트의 `CLAUDE.md` 에서(`CLAUDE.md` 가 가져오는 파일에서는 읽지 않는다) 프로젝트 주소가 있는 첫 "GitHub 프로젝트" 행을 쓴다. 그래서 프로젝트는 다른 곳에 적지 않는다. 그런 행이 없으면, 설정이 `없음` 일 때도, 스크립트는 GitHub 을 부르기 전에 종료 코드 2 로 멈추고 설정에 무엇을 적는지 알린다. 칸반보드(상태로 묶기), WBS(로드맵 보기: 시작일·마감일), 대시보드(인사이트) 화면은 GitHub 웹에서 보기를 더해 만든다.
 
-4. **확인한다.** 아무 이슈 하나로 `scripts/project-status.sh <번호> todo 2026-01-01 2026-01-02` 를 돌려 프로젝트에 들어가는지 본다.
+4. **확인한다.** 아무 이슈 하나로 `scripts/project-status.sh <번호> todo 2026-01-01 2026-01-02` 를 돌려 프로젝트에 들어가는지 본다. 명령에 필요한 필드나 `Status` 선택지(Todo, In Progress, Done)가 프로젝트에 없으면, 스크립트는 찾지 못한 것과 프로젝트에 있는 것을 알리고 이슈를 프로젝트에 넣기 전에 멈춘다.
 
 ## 업데이트
 
