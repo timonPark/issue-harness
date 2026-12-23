@@ -105,3 +105,7 @@ Independent review of both editions (commits 19ca188 and 37eb10b), one Claude Co
 | Claude Code | situation 5 | A shell may have read-only variables | not valid | Intended: a principle is skipped only where the language lacks the thing |
 
 Run again after applying, both editions: 51, 50 and 107 passed on main, 35, 50 and 127 on ko, 0 failed, no skipped tests; `bash -n` passes; 122 and 117 lines. No README changed since the Mermaid parse.
+
+### 2026-12-23 11:11 after 1. Tests, checks and review
+
+Check of later changes (19ca188 to 7dbeb9b on main, 37eb10b to acc7fee on ko), one new Claude Code subagent, Opus 5.6 as it reported: no findings. All five applied findings are fixed in both editions, and it ran "Run and check" in both with the same numbers as above. The time it took was not noted.
