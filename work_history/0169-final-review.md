@@ -81,3 +81,22 @@ Before the review, both editions: "Run and check" passes, no skipped tests.
 | `CLAUDE.md` with its import | 122 lines | 117 lines |
 
 The issue's grep for the removed words finds nothing. No file or function was renamed; the step name of after 1 changed, and no document outside the records names the old one for after 1.
+
+### 2026-12-23 10:37 after 1. Tests, checks and review
+
+Independent review of both editions (commits 7f1b675 and 8d6a567), one Claude Code subagent, Opus 5.6 as it reported, 2 min 1 s. The five situations of the issue were answered as the issue states. Eight findings and two guesses; ten valid, ten applied, in both editions.
+
+| Tool | Place | Finding | Verdict | Checked / reason not valid |
+|---|---|---|---|---|
+| Claude Code | `code-review.md` "Applying" | Applied points escape the `REFACTOR` comparison, the numeric goal's after value, old names and skipped tests, which now come before the review | valid, applied | Read the order of after 1 and `categories.md` |
+| Claude Code | `code-review.md` "Check of later changes" | `git show <merge commit>` hides a conflict solved by dropping one side | valid, applied | Reproduced in a throwaway repository: 0 lines, `--remerge-diff` 11 lines |
+| Claude Code | `README.md` after 3 | A defect left by the second check could only become an issue, not be fixed before the merge | valid, applied | Read the row |
+| Claude Code | `README.md` question 2 | A mistake that came back although a rule covers it could never be proposed, against the issue | valid, applied | Read questions 1 and 2 |
+| Claude Code | `work_history/README.md:71` | The example has the old step name of after 1; the entry above says no document outside the records names it | valid, applied | `git grep`: true. That sentence of the entry above was wrong. The tests of `work_history.sh` use the old title as sample text and stay |
+| Claude Code | `code-review.md` template | The answer format leaves out the answers of part 1 and the model | valid, applied | They had been added by hand for this review |
+| Claude Code | `README.md` after 3 | It does not name everything `code-review.md` sends there | valid, applied | Rewritten with the finding above |
+| Claude Code | `structure-review.md:5`, `:65` | Still says "code review" | valid, applied | Wording |
+| Claude Code | situation 5 | A reviewer may raise a point the user declined | valid, applied | "Review verification" now says it is only written in the table |
+| Claude Code | situation 4 | Whether a repeated breach of a rule passes question 2 | valid, applied | The same as the fourth row |
+
+After applying, some sentences that said a thing twice were cut so that the documents stay below their size before.

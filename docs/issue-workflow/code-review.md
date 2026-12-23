@@ -1,10 +1,10 @@
 # Independent review, verification, applying
 
-Part of after 1, for every issue that changed something other than its record, whatever the category. Someone who did not make the change reads it when it is finished, and what changes after that is checked again. **Settings** means the "Issue workflow settings" table in `CLAUDE.md`.
+Part of after 1, for every issue that changed something other than its record. Someone who did not make the change reads it when it is finished, and what changes later is checked again. **Settings** means the "Issue workflow settings" table in `CLAUDE.md`.
 
 ## Review
 
-After the "Run and check" commands pass, commit the work and the record on the work branch, without pushing. The review reads this commit, and later changes are compared with it.
+After the "Run and check" commands pass, commit the work and the record, without pushing. The review reads this commit; later changes are compared with it.
 
 Each tool listed in the "Code review tools" setting reviews the whole change. When the issue has changes on more than one branch, the same review reads all of them, each compared with the remote branch its pull request goes into. An `explore/` branch is not reviewed. With two or more tools, run them at the same time without either knowing the other's result.
 
@@ -22,7 +22,7 @@ Please review the finished change of this repository (<repository name>). Do not
 Part 1. Before you open the issue or the record, read <the changed documents> in <worktree path>; you may read the documents they point to. For each situation below, say from the text alone what happens, quote the sentence that tells you, and say where the text leaves you guessing.
 <the situations, numbered>
 
-Part 2. Now review the whole change. From the root of <worktree path>, look at `git diff --merge-base origin/<branch the pull request goes into>` (one line per branch if there are several). Do not compare with a local branch: it may be old, and then other issues' changes show up. The issue is at `gh issue view <number>`; the brainstorming result, plan and progress are in <record file>. Project rules are in CLAUDE.md. The glossary is <the documents of the "Glossary" setting>. The decision records are in <the folder of the "Decision records" setting>; one with a "replaced by" status is not in force.
+Part 2. Now review the whole change. From the root of <worktree path>, look at `git diff --merge-base origin/<branch the pull request goes into>` (one line per branch if there are several). Do not compare with a local branch: it may be old. The issue is at `gh issue view <number>`; the brainstorming result, plan and progress are in <record file>. Project rules are in CLAUDE.md. The glossary is <the documents of the "Glossary" setting>. The decision records are in <the folder of the "Decision records" setting>; one with a "replaced by" status is not in force.
 
 Look for:
 1. Whether each done criterion is really met
@@ -35,7 +35,7 @@ Look for:
 8. Names that differ from the glossary: a word it lists under "Avoid", used for that entry's thing, or another word for a thing it has a term for
 9. Changes that go against a decision record in force
 
-Answer format: for each finding, `file:line`, severity (high · medium · low), and the finding. In English. If there are no findings, "no findings".
+Answer format: first the answers of part 1, then for each finding, `file:line`, severity (high · medium · low), and the finding. In English. If there are no findings, "no findings". At the end, which model you are.
 ```
 
 If a tool does not run, try once more. If it still does not, stop and tell the user. Go on only after every tool in the settings has reviewed.
@@ -53,13 +53,14 @@ Valid means all three:
 **True but outside the scope.** A point that meets 1 and 3 but not 2 is not dropped.
 
 - If it is small and in a file this issue already changes, fix it here and write it in the table as "outside the scope, fixed here". It counts as applied.
+- If the user declined it in brainstorming, write only that in the table.
 - Otherwise do not fix it. Write it in the table as "true, outside the scope" and list it in the PR review message of after 3, so the user sees it once and decides there whether it becomes an issue.
 
 **A decision only the user can make.** Write the finding in the table as valid and not applied, and ask at after 3.
 
 ## Applying
 
-Apply only findings judged valid, and the small points outside the scope that are fixed here. Then run the "Run and check" commands again. If an applied point changes what `FEAT`'s real check covered, run the real check again. An irreversible action is never repeated because of a finding: tell the user. If an applied point changes what the user confirmed at a completion check, say so at after 3.
+Apply only findings judged valid, and the small points outside the scope that are fixed here. Then do again what an applied point can have changed: the "Run and check" commands and the other checks of after 1 (the `REFACTOR` comparison, old names, skipped tests), the after value of a numeric goal, `FEAT`'s real check. An irreversible action is never repeated because of a finding. Say that at after 3, and also when an applied point changes what the user confirmed at a completion check.
 
 Tests added while applying were never seen failing first, so check for each test that it can fail.
 
@@ -74,16 +75,13 @@ Write the record of the review, verification and applying, and commit. If anythi
 
 > Please check a change made after a review. Do not change files; you may run the "Run and check" commands of CLAUDE.md. In <worktree path>, read `git diff <reviewed commit>` (one line per branch) and the review entries of <record file>. Say with `file:line`: which applied finding is not really fixed, what the change broke, which added test was not seen failing, and which number or claim is not true. If nothing, "no findings".
 
-Verify what it returns as above and fix what is valid. If that changed anything, commit and check once more, from the last checked commit. What this second check finds is not fixed any more but listed at after 3: so the pull request never has a change that only its author saw.
+Verify what it returns as above and fix what is valid. If that changed anything, commit and check once more, from the last checked commit. What this second check finds is listed at after 3 instead of fixed, so the pull request has no change that only its author saw.
 
-**When after 1 is entered again**, after a request for changes or a merge conflict, the whole review is not run again. Commit, and run this check, again at most twice, on what changed since the last checked commit. After a merge conflict that is the resolution (`git show <merge commit>`), not everything that came in.
+**When after 1 is entered again**, after a request for changes or a merge conflict, the whole review is not run again. Commit, and run this check, again at most twice, on what changed since the last checked commit. After a merge conflict that is the resolution and the commits after it, not everything that came in: `git show --remerge-diff <merge commit>` (git 2.35 or later; plain `git show` hides a conflict solved by dropping one side).
 
 ## Record
 
 - **Review**, and each check of later changes: the model used and the time taken, per tool.
-
-  | Tool | Model | Time |
-  |---|---|---|
 
 - **Review verification**: the tool that raised it, `file:line` or the situation, the finding, the verdict, and what was checked or why it is not valid.
 
