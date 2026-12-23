@@ -13,6 +13,7 @@
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
+| 2026-12-23 11:11 | after 3. Waiting for PR review of #174 (main) and #175 (ko) | 2026-12-23 11:36 |
 
 ## History
 
@@ -114,3 +115,11 @@ Check of later changes (19ca188 to 7dbeb9b on main, 37eb10b to acc7fee on ko), o
 
 - main: https://github.com/timonPark/issue-harness/pull/174 (branch at e0604fd).
 - ko: https://github.com/timonPark/issue-harness/pull/175 (branch at acc7fee).
+
+### 2026-12-23 11:36 after 3. PR review
+
+Both pull request urls given to the user, no screen change, with the points decided on the implementation side. Nothing left open by the review.
+
+### 2026-12-23 11:36 after 4. More work or merge
+
+Both pull requests OPEN. The user approved the merge of both in the conversation.
