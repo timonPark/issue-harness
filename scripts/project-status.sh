@@ -17,6 +17,12 @@ NONE="없음"
 SETTINGS_FILE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/CLAUDE.md"
 URL_FORM='https://github.com/users/<소유자>/projects/<번호> 또는 https://github.com/orgs/<소유자>/projects/<번호>'
 
+# 프로젝트의 날짜 필드 이름. README.md 의 설치 단계가 이 이름으로 만든다.
+START_FIELD="시작일"
+TARGET_FIELD="마감일"
+ACTUAL_START_FIELD="실제 시작일"
+ACTUAL_FINISH_FIELD="실제 완료일"
+
 no_project() {
   echo "$1" >&2
   echo "$SETTINGS_FILE 의 \"$SETTING\" 설정에는 프로젝트 주소를 적는다: $URL_FORM" >&2
@@ -63,6 +69,29 @@ field_id() {
   jq -r --arg name "$1" '.fields[] | select(.name == $name) | .id' <<<"$FIELDS"
 }
 
+# 명령에 필요한 필드가 없으면 아무것도 바꾸기 전에 실패하고, 프로젝트에 있는 필드를 알린다.
+require_fields() {
+  local name missing=()
+  for name in "$@"; do
+    [[ -n "$(field_id "$name")" ]] || missing+=("$name")
+  done
+  if ((${#missing[@]} > 0)); then
+    echo "프로젝트에 필드가 없다: $(printf "'%s' " "${missing[@]}")" >&2
+    echo "프로젝트에 있는 필드: $(jq -r '[.fields[].name] | join(", ")' <<<"$FIELDS")" >&2
+    echo "README.md 의 설치 단계대로 필드를 만들거나 이름을 바꾼다" >&2
+    exit 2
+  fi
+}
+
+# Status 필드에 이 이름의 선택지가 없으면 아무것도 바꾸기 전에 실패한다.
+require_status_option() {
+  if [[ -z "$(status_option_id "$1")" ]]; then
+    echo "Status 선택지가 없다: '$1'" >&2
+    echo "프로젝트에 있는 Status 선택지: $(jq -r '[.fields[] | select(.name == "Status") | .options[]?.name] | join(", ")' <<<"$FIELDS")" >&2
+    exit 2
+  fi
+}
+
 status_option_id() {
   jq -r --arg name "$1" '.fields[] | select(.name == "Status") | .options[] | select(.name == $name) | .id' <<<"$FIELDS"
 }
@@ -105,13 +134,19 @@ main() {
   local issue_number="$1" status
   status="$(status_name "$2")"
   if [[ "$2" == "todo" ]]; then require_planned_dates "${3:-}" "${4:-}"; fi
-  FIELDS="$(gh project field-list "$PROJECT_NUMBER" --owner "$OWNER" --format json)"
+  FIELDS="$(gh project field-list "$PROJECT_NUMBER" --owner "$OWNER" --limit 100 --format json)"
+  case "$2" in
+    todo) require_fields Status "$START_FIELD" "$TARGET_FIELD" ;;
+    in-progress) require_fields Status "$ACTUAL_START_FIELD" ;;
+    done) require_fields Status "$ACTUAL_FINISH_FIELD" ;;
+  esac
+  require_status_option "$status"
   PROJECT_ID="$(gh project view "$PROJECT_NUMBER" --owner "$OWNER" --format json --jq .id)"
   ITEM_ID="$(add_issue_to_project "$issue_number")"
   set_status "$status"
-  if [[ "$2" == "todo" ]]; then set_date 시작일 "$3"; set_date 마감일 "$4"; fi
-  if [[ "$2" == "in-progress" && -z "$(date_value '실제 시작일')" ]]; then set_date '실제 시작일' "$(today)"; fi
-  if [[ "$2" == "done" ]]; then set_date '실제 완료일' "$(today)"; fi
+  if [[ "$2" == "todo" ]]; then set_date "$START_FIELD" "$3"; set_date "$TARGET_FIELD" "$4"; fi
+  if [[ "$2" == "in-progress" && -z "$(date_value "$ACTUAL_START_FIELD")" ]]; then set_date "$ACTUAL_START_FIELD" "$(today)"; fi
+  if [[ "$2" == "done" ]]; then set_date "$ACTUAL_FINISH_FIELD" "$(today)"; fi
   echo "#$issue_number → $status"
 }
 
