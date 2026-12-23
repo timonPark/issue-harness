@@ -7,7 +7,7 @@
 | Category | DOCS |
 | Started | 2026-12-23 11:05 |
 | Finished | |
-| PR | |
+| PR | https://github.com/timonPark/issue-harness/pull/174 |
 
 ## Pauses
 
@@ -109,3 +109,8 @@ Run again after applying, both editions: 51, 50 and 107 passed on main, 35, 50 a
 ### 2026-12-23 11:11 after 1. Tests, checks and review
 
 Check of later changes (19ca188 to 7dbeb9b on main, 37eb10b to acc7fee on ko), one new Claude Code subagent, Opus 5.6 as it reported: no findings. All five applied findings are fixed in both editions, and it ran "Run and check" in both with the same numbers as above. The time it took was not noted.
+
+### 2026-12-23 11:11 after 2. Commit · push · PR
+
+- main: https://github.com/timonPark/issue-harness/pull/174 (branch at e0604fd).
+- ko: https://github.com/timonPark/issue-harness/pull/175 (branch at acc7fee).
