@@ -9,9 +9,9 @@
 
 - **사람은 정해진 곳에서만 결정한다**: 등록에서는 되짚기의 질문, 하위 이슈 목록, 초안, 이슈 순서 확인, 처리에서는 사용자만 정할 수 있는 질문, 버그 재현, 완료 확인, PR 확인, 구조 점검에서는 추천 후보 확인. 나머지는 하네스가 이어서 진행한다.
 - **모든 단계가 기록된다**: 이슈마다 `work_history/` 파일 하나에 한 일, 근거, 멈춘 시각이 쌓인다. 끊겨도 이어서 한다. 되돌리기 어려운 결정은 이유와 함께 짧은 결정 기록으로, 용어는 용어집에 남기고, 이후의 이슈와 구조 점검이 둘을 따른다.
-- **AI 의 리뷰도 검증한다**: 리뷰 지적은 사실인지 확인한 것만 반영하고, 더한 테스트는 실제로 실패할 수 있는지 본다. 워크플로 규칙을 바꾼 이슈는 PR 전에, 문서만 받은 에이전트가 한 번 읽어 본다.
+- **끝난 일은 다른 에이전트가 검토하고, 그 검토도 검증한다**: PR 전에, 변경을 만들지 않은 에이전트가 코드와 문서를 모두 검토한다. 사실인지 확인한 지적만 반영하고, 더한 테스트는 실제로 실패할 수 있는지 보며, 검토 뒤에 바뀐 것은 다시 확인한다.
 - **실제로 돌려 본다**: AI 나 외부 서비스처럼 바깥에 기대는 기능은 PR 전에 실제로 돌려 결과까지 본다. PR 을 확인받을 때 화면이 바뀌었는지와 어떻게 볼 수 있는지를 함께 알린다. "빠르게", "작게" 같은 수치 목표는 잴 방법부터 만들고, 같은 방법으로 잰 이전 값과 이후 값을 남긴다. 리팩토링은 전후의 테스트 결과를 기록하고 차이가 있으면 이유를 밝혀, 깨지거나 사라진 테스트를 놓치지 않는다.
-- **하네스가 스스로 나아진다**: 이슈마다 회고로 일하는 환경을 고치고, 마일스톤마다 구조 점검으로 코드 구조를 다듬는다. 에이전트가 한 실수는 실수 문제집에 쌓아, 되풀이되는지 보고 규칙을 고친 뒤 막히는지 채점한다. 회고는 있었던 일을 한 번에 모두 훑고, 회고 제안을 처리하는 이슈는 새 제안을 내지 않는다.
+- **하네스가 스스로 나아진다**: 이슈마다 회고로 일하는 환경을 고치고, 마일스톤마다 구조 점검으로 코드 구조를 다듬는다. 에이전트가 한 실수는 실수 문제집에 쌓아 되풀이되는지 본다. 회고는 있었던 일을 한 번에 모두 훑고, 다른 에이전트의 반박을 버틴 제안만 보여 주며, 그 제안을 처리하는 이슈는 새 제안을 내지 않는다.
 - **언어와 상관없다**: 마크다운 문서와 셸 스크립트뿐이다. 프로젝트마다 다른 값은 설정 표 하나에 채운다.
 
 문서, 스크립트, 이슈, PR, 기록은 영어다 (`docs/` 도 영어). 한국어 템플릿 전체는 [`ko` 브랜치](https://github.com/timonPark/issue-harness/tree/ko)에 있고, 바뀌는 내용은 영어판(`main`)에 먼저 넣고 그 한국어판을 `ko` 에 반영한다.
@@ -63,12 +63,11 @@ flowchart TD
   CAT --> DOCS["DOCS<br/>write the documents"]
   CAT --> CHORE["CHORE<br/>set up the environment"]
   CAT --> RES["RESEARCH<br/>research · exploration → completion check"]
-  FEAT & FIX & REF --> REVIEW["Code review → verify → apply"]
-  REVIEW & DATA & DOCS & CHORE & RES --> AFTER
+  FEAT & FIX & REF & DATA & DOCS & CHORE & RES --> AFTER
 
   subgraph AFTER["after (common)"]
     direction LR
-    A1["Tests and checks"] --> A2["Commit · PR"] --> A3{{"PR review"}} --> A4["Merge"] --> A5["Retrospective"] --> A6["Final record"] --> A7["Close the issue"] --> A8["Worktree · branch cleanup"]
+    A1["Tests and checks"] --> AR["Independent review<br/>→ verify → apply<br/>→ check of later changes"] --> A2["Commit · PR"] --> A3{{"PR review"}} --> A4["Merge"] --> A5["Retrospective"] --> A6["Final record"] --> A7["Close the issue"] --> A8["Worktree · branch cleanup"]
   end
   A4 -. "conflict: resolve · check again" .-> A1
 
@@ -115,7 +114,7 @@ flowchart LR
 | `docs/issue-workflow/decision-records.md` | 결정 기록: 언제 남기는지, 양식, 요청이 이전 결정과 어긋날 때 하는 일 |
 | `docs/issue-workflow/brainstorming.md` | before 6단계: 이슈대로 진행해도 되는지 검증 |
 | `docs/issue-workflow/categories.md` | 이슈 카테고리 일곱 개의 단계 |
-| `docs/issue-workflow/code-review.md` | 코드 리뷰, 리뷰 검증, 반영 |
+| `docs/issue-workflow/code-review.md` | 끝난 변경의 독립 검토, 검증, 반영, 그 뒤 바뀐 것의 확인 |
 | `docs/issue-workflow/structure-review.md` | 구조 점검 순서, 후보를 찾는 기준, 보고서 양식 |
 | `docs/diagrams/` | 처리, 등록, 구조 점검의 흐름 그림 (Mermaid. GitHub 과 대부분의 마크다운 편집기에서 그려진다) |
 | `work_history/README.md` | 기록 파일 양식과 공통코드, 실수 문제집(`mistakes.md`)의 양식 |

@@ -2,7 +2,7 @@
 
 The third process after issue registration and issue processing. Read through the whole code to find **candidates to deepen** and show them in a report. It does not change code. The user accepts or changes my recommendation, and the registration process turns them into `REFACTOR` issues.
 
-Code review looks at one issue's change only, and the retrospective looks at the working environment (documents, rules, tools). The structure review looks at the whole code after several issues have piled up.
+The independent review looks at one issue's change only, and the retrospective looks at the working environment (documents, rules, tools). The structure review looks at the whole code after several issues have piled up.
 
 In this document, **settings** means the "Issue workflow settings" table in `CLAUDE.md`.
 
@@ -62,7 +62,7 @@ Use only what is visible in the real code as grounds. Give `file:line` for each.
 - What a decision record in force decided, a recorded rejection included. Keep the candidate only when the friction seen in the code is real enough to reopen the decision, that is, new or larger than what the record's reason already weighed, and mark it in the report as going against that record.
 - Adding an abstraction where there is only one caller (abstract when there are two). Except where the documents decided from the start to have several implementations.
 - Extension points for features later than the current milestone.
-- What linters and code review catch, like function length, types and names. Duplication within one file is code review's job too.
+- What linters and the independent review catch, like function length, types and names. Duplication within one file is the review's job too.
 - What an open issue already covers (check with `gh issue list --state open`). If an open issue covers only part, keep the candidate and write in the grounds what that issue covers and what it does not.
 
 ## Recommendation strength

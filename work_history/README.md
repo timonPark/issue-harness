@@ -29,10 +29,10 @@ The issue category is written only with these codes: uppercase in records, lower
 
 ## Mistake book
 
-`work_history/mistakes.md` collects the mistakes the agent made. The retrospective adds to it; the retrospective and grading read it. When to write and the grading table are in the "Retrospective" section of [docs/issue-workflow/README.md](../docs/issue-workflow/README.md).
+`work_history/mistakes.md` collects the mistakes the agent made. The retrospective adds to it; the retrospective reads it. When to write is in the "Retrospective" section of [docs/issue-workflow/README.md](../docs/issue-workflow/README.md).
 
 - Like the issue records, it belongs to each repository. It is not copied on install or update. The retrospective creates it the first time it adds an entry.
-- **It accumulates.** New entries and "blocked" lines are added at the end. Earlier entries and lines are never changed. If something earlier was wrong, add a correcting line. When two sessions added entries with the same number, both are kept and the entries not yet on the default branch are renumbered before they are pushed (after 6 of the workflow).
+- **It accumulates.** New entries are added at the end. Earlier entries and lines (also the "blocked" lines of earlier versions, which are no longer written) are never changed. If something earlier was wrong, add a correcting line. When two sessions added entries with the same number, both are kept and the entries not yet on the default branch are renumbered before they are pushed (after 6 of the workflow).
 - Entries are added by hand, without a script. Before committing, check the file with `scripts/work_history.sh check work_history/mistakes.md` (see below).
 
 ```markdown
@@ -45,11 +45,9 @@ The issue category is written only with these codes: uppercase in records, lower
 - What should have been done: <the right action>
 - Source: <record file and history entry. Example: 0036-check-means.md after 5>
 - Rule that prevents it: <the document location that prevented this mistake when it was added. "none" if there was none>
-
-- <entry number> blocked: <document location> (#<issue number>)
 ```
 
-Numbers start at 1 and go up. A "blocked" line is added when grading finds "blocked", at the end of the file, not between entries.
+Numbers start at 1 and go up.
 
 ## Commands that create and edit
 
@@ -70,7 +68,7 @@ scripts/work_history.sh check  <file>...                                        
 - Each step gets its own entry. `append` fails without changing anything, and prints the title, when the title names more than one step: when the part before its first full stop (the whole title if it has none) has two step numbers joined by `-`, `–`, `~`, `,`, `·`, `&`, `/`, "and" or "to", such as `before 1-5.`, `before 7, 8.` or `DOCS 1 · after 1.`. A step number is a one- or two-digit number after a part name (`before`, `after` or a category code); the numbers joined to it count with or without their own part name. A title with one step number or none is accepted, and so is anything after the first full stop. Earlier entries are not read, so a record that already has such a title still takes new entries.
 - Records are in English. Every command that writes text (`new`'s issue title, `append`'s step name and body, `pause`'s reason, `set`'s value) fails without changing anything when the text contains Hangul (syllables, jamo or compatibility jamo), and shows the line that has it. Other non-ASCII characters such as `→`, `·`, `—` and `≤` are allowed. The check matches UTF-8 bytes, so it works the same on macOS and Linux and with any locale.
 - `check` runs the same test over whole files, for text written without the script (the mistake book, corrections made by hand). For each file with Hangul it prints `<file>:<line number>: <line>` for the first such line, and it fails if any file has Hangul or does not exist. It never changes a file. Earlier records written before this check may contain Hangul; they are not rewritten, so check only the files a commit changes.
-- A body of `-` is read from standard input: `scripts/work_history.sh append 7 "after 1. Tests and checks pass" - <<'EOF'`
+- A body of `-` is read from standard input: `scripts/work_history.sh append 7 "after 1. Tests, checks and review" - <<'EOF'`
 - A record in an older format (for example the earlier Korean headings) has no `## Pauses` section. `pause`, `resume` and `set` fail on it with "The record has no '## Pauses' section" and change nothing. `append` does not look at headings and still adds the entry at the end.
 
 ## Format

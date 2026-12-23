@@ -9,9 +9,9 @@ Etiam idem modulus (model), hoc instrumento indutus, semper eodem modo laborat, 
 
 - **Homines tantum certis locis decernunt**: in inscriptione quaestionibus repetitionis (play-back) respondent, indicem subquaestionum, adumbrationes (drafts) et ordinem quaestionum confirmant; in tractatione quaestionibus respondent quas solus usor (user) decernere potest, vitium (bug) iterant, perfectionem et petitionem (PR) probant; in recognitione structurae candidatos commendatos confirmant. Cetera instrumentum ipsum persequitur.
 - **Omnis gradus in acta refertur**: cuique quaestioni unus fasciculus (file) in `work_history/` est, ubi quid factum sit, qua ratione, et quando opus intermissum sit, accumulantur. Interruptum opus inde resumitur. Decretum quod difficile revocatur brevi commentario proprio cum ratione servatur, vocabula in glossarium referuntur, et quaestiones recognitionesque structurae posteriores utrumque sequuntur.
-- **Etiam recensiones machinae (AI) probantur**: monita recensionis tantum adhibentur si vera esse comprobata sunt, et probationes (tests) additae examinantur num re vera deficere possint. Quaestio quae regulas operis mutavit ante petitionem (PR) semel ab agente legitur qui sola documenta habet.
+- **Opus perfectum ab alio recensetur, et recensio ipsa probatur**: ante petitionem (PR) agens (agent) qui mutationem non fecit et codicem et documenta recenset. Monita tantum adhibentur si vera esse comprobata sunt, probationes (tests) additae examinantur num re vera deficere possint, et quae post recensionem mutata sunt iterum inspiciuntur.
 - **Res vere exercentur**: functiones quae ab externis pendent, ut machina (AI) vel servitia externa, ante petitionem (PR) vere exercentur et eventus inspiciuntur. Cum petitio probanda offertur, dicitur num aspectus (screen) mutatus sit et quomodo videri possit. Proposita numeralia, ut "celerius" vel "minus", a modo metiendi incipiunt, et valores ante et post eodem modo mensi servantur. In refectione eventus probationum ante et post notantur et omnis differentia explicatur, ne probationes fractae vel amissae lateant.
-- **Instrumentum se ipsum emendat**: post quamque quaestionem retrospectio ambitum laboris corrigit, et ad quemque terminum (milestone) recognitio structurae codicem componit. Errata agentis (agent) in librum erratorum referuntur, ut videatur num redeant et num mutatis regulis prohibeantur. Retrospectio omnia quae acciderunt semel percurrit, et quaestio quae proposita eius tractat nulla nova proponit.
+- **Instrumentum se ipsum emendat**: post quamque quaestionem retrospectio ambitum laboris corrigit, et ad quemque terminum (milestone) recognitio structurae codicem componit. Errata agentis (agent) in librum erratorum referuntur, ut videatur num redeant. Retrospectio omnia quae acciderunt semel percurrit, ea tantum proposita ostendit quae alius agens refellere non potuit, et quaestio quae ea tractat nulla nova proponit.
 - **A lingua non pendet**: tantum documenta Markdown et scripta testae (shell). Valores qui per opera differunt in una tabula praeceptorum (settings) scribuntur.
 
 Documenta, scripta, quaestiones, petitiones et acta Anglice scripta sunt (etiam `docs/`). Exemplar Coreanum totum in [ramo `ko`](https://github.com/timonPark/issue-harness/tree/ko) servatur; quaeque mutatio primum in editionem Anglicam (`main`) infertur, deinde eius versio Coreana in `ko` adhibetur.
@@ -63,12 +63,11 @@ flowchart TD
   CAT --> DOCS["DOCS<br/>write the documents"]
   CAT --> CHORE["CHORE<br/>set up the environment"]
   CAT --> RES["RESEARCH<br/>research · exploration → completion check"]
-  FEAT & FIX & REF --> REVIEW["Code review → verify → apply"]
-  REVIEW & DATA & DOCS & CHORE & RES --> AFTER
+  FEAT & FIX & REF & DATA & DOCS & CHORE & RES --> AFTER
 
   subgraph AFTER["after (common)"]
     direction LR
-    A1["Tests and checks"] --> A2["Commit · PR"] --> A3{{"PR review"}} --> A4["Merge"] --> A5["Retrospective"] --> A6["Final record"] --> A7["Close the issue"] --> A8["Worktree · branch cleanup"]
+    A1["Tests and checks"] --> AR["Independent review<br/>→ verify → apply<br/>→ check of later changes"] --> A2["Commit · PR"] --> A3{{"PR review"}} --> A4["Merge"] --> A5["Retrospective"] --> A6["Final record"] --> A7["Close the issue"] --> A8["Worktree · branch cleanup"]
   end
   A4 -. "conflict: resolve · check again" .-> A1
 
@@ -115,7 +114,7 @@ Quid quisque gradus faciat et quando perfectus sit, in [docs/issue-workflow/READ
 | `docs/issue-workflow/decision-records.md` | Commentarii decretorum: quando decretum scribatur, forma, et quid fiat cum petitio decreto priori adversatur |
 | `docs/issue-workflow/brainstorming.md` | before 6: probatio num quaestio sicut scripta est geri possit |
 | `docs/issue-workflow/categories.md` | Gradus septem generum quaestionum |
-| `docs/issue-workflow/code-review.md` | Recensio codicis, probatio recensionis, adhibitio |
+| `docs/issue-workflow/code-review.md` | Recensio mutationis perfectae ab alio facta, probatio, adhibitio, inspectio eorum quae postea mutata sunt |
 | `docs/issue-workflow/structure-review.md` | Ordo recognitionis structurae, regulae inveniendi candidatos, forma relationis |
 | `docs/diagrams/` | Figurae fluxus tractationis, inscriptionis, recognitionis (Mermaid; a GitHub et plerisque editoribus Markdown redduntur) |
 | `work_history/README.md` | Forma fasciculorum actorum, notae generum, et forma libri erratorum (`mistakes.md`) |
