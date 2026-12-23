@@ -13,7 +13,7 @@
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
-| 2026-12-23 10:41 | after 3. Waiting for PR review of #170 (main) and #171 (ko) | |
+| 2026-12-23 10:41 | after 3. Waiting for PR review of #170 (main) and #171 (ko) | 2026-12-23 10:43 |
 
 ## History
 
@@ -131,3 +131,7 @@ Second and last check of later changes (2e5612c to 1c22738 on main, 92475e8 to d
 ### 2026-12-23 10:41 after 3. PR review
 
 Both pull request urls given to the user, no screen change. Left for here: the two sentences of the record the last check found, already corrected in the entry after them. No point outside the scope.
+
+### 2026-12-23 10:43 after 4. More work or merge
+
+Both pull requests OPEN with no reviews and no comments. The user approved the merge of both in the conversation.
