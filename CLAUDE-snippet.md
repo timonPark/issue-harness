@@ -61,7 +61,7 @@ The workflow documents read every value that differs per project from this table
 | Worktree setup | <commands that prepare a new worktree, which has only the files git tracks. They must be safe to run twice; `<original folder>` stands for the folder the issue was started from. Example: `npm ci && cp "<original folder>/.env" .env`. `none` if there are none> |
 | Run and check | <commands that must all pass before saying the work is done. Example: `npm test && npm run lint && npm run build`> |
 | Review server | <commands to start and stop the server for checking screens in a browser. Example: `scripts/dev-servers.sh start` / `stop`. `none` if there is none> |
-| Code rules | `docs/issue-workflow/code-rules.md` <and where the repository's own rules are, which come first. Example: the "Code rules" section of this document> |
+| Code rules | `docs/issue-workflow/code-rules.md` <and where the repository's own rules are, which come first; delete this part if there are none. Example: the "Code rules" section of this document> |
 | User-only decisions | <areas where the answer changes what is made and only the user can answer. Example: cost, risk, how it is used> |
 | Riskiest failure | <what the review looks at especially. Example: data loss, leaked secrets, access beyond permissions> |
 | Irreversible actions | <actions to check in a test environment first, like production changes or outgoing requests. `none` if there are none> |

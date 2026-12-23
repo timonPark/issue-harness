@@ -89,3 +89,19 @@ Before the review, both editions: "Run and check" passes, no skipped tests.
 | `CLAUDE.md` with its import | 122 lines | 117 lines |
 
 No diagram was changed; the READMEs that hold them were. A diagram broken on purpose was reported as failed. Nothing in `scripts/` changed. A search of `code-rules.md` for language and tool names finds nothing. In `CLAUDE.md` only the "Code rules" row changed. No file or function was renamed or deleted, and the issue has no outputs.
+
+### 2026-12-23 11:10 after 1. Tests, checks and review
+
+Independent review of both editions (commits 19ca188 and 37eb10b), one Claude Code subagent, Opus 5.6 as it reported, 1 min 23 s. The seven situations were answered as the issue states, in both editions. Four findings and three small guesses: five valid and applied in both editions, two guesses not valid.
+
+| Tool | Place | Finding | Verdict | Checked / reason not valid |
+|---|---|---|---|---|
+| Claude Code | `code-rules.md` principle 5 | A failing test first conflicts with "Applying" in `code-review.md`, where added tests were never seen failing first | valid, applied | Read "Applying"; the principle now points to it |
+| Claude Code | `code-rules.md` "When the language lacks it", principle 8 | A language or library that requires a class for every function is not handled | valid, applied | Read both; such a class does not break principle 8 |
+| Claude Code | `code-rules.md` "A repository's own rules come first" | A rule an installed repository writes into this document is lost at the next update | valid, applied | Update step 1 of `README.md` replaces `docs` |
+| Claude Code | `CLAUDE-snippet.md:64` | Does not say what to write without own rules | valid, applied | "delete this part if there are none" |
+| Claude Code | situation 2 | That the old length is not reported is only inferred | valid, applied | Now said outright |
+| Claude Code | situation 1 | Whether the caller may read and write itself | not valid | Principle 4 covers it: a function that calls others in order has that order as its one job |
+| Claude Code | situation 5 | A shell may have read-only variables | not valid | Intended: a principle is skipped only where the language lacks the thing |
+
+Run again after applying, both editions: 51, 50 and 107 passed on main, 35, 50 and 127 on ko, 0 failed, no skipped tests; `bash -n` passes; 122 and 117 lines. No README changed since the Mermaid parse.
