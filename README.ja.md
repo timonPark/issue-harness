@@ -9,9 +9,9 @@
 
 - **人が決めるのは決まった場所だけ**：登録では復唱（play-back）での質問、サブ Issue の一覧、下書き、Issue の順序の確認；処理ではユーザーにしか決められない質問、バグの再現、完了確認、PR レビュー；構造点検では推薦された候補の確認。それ以外はハーネスが進める。
 - **すべての段階が記録される**：Issue ごとに `work_history/` のファイルひとつに、行ったこと、根拠、中断した時刻が積み重なる。途中で切れても続きから再開できる。元に戻しにくい決定は理由とともに短い決定記録として、用語は用語集に残し、その後の Issue と構造点検は両方に従う。
-- **AI のレビューも検証する**：レビューの指摘は事実と確認できたものだけを反映し、追加したテストは実際に失敗し得るかを確かめる。ワークフローのルールを変えた Issue は、PR の前に、ドキュメントだけを渡されたエージェントが一度読む。
+- **終わった作業は別のエージェントがレビューし、そのレビューも検証する**：PR の前に、変更を作っていないエージェントがコードも文書もレビューする。事実と確認できた指摘だけを反映し、追加したテストは実際に失敗し得るかを確かめ、レビューのあとに変わったところはもう一度確認する。
 - **実際に動かしてみる**：AI や外部サービスのように外部に依存する機能は、PR の前に実際に動かして結果まで確認する。PR レビューを依頼するときは、画面が変わったかとその見方も伝える。「速く」「小さく」のような数値目標は、まず測り方を作り、同じ方法で測った前後の値を残す。リファクタリングでは前後のテスト結果を記録し、差があれば理由を明らかにして、壊れたテストや消えたテストを見逃さない。
-- **ハーネスが自ら良くなる**：Issue ごとの振り返りで作業環境を直し、マイルストーンごとの構造点検でコード構造を整える。エージェントの間違いは間違い帳に記録し、繰り返されていないかを見て、ルールを直したあとに防げるかを採点する。振り返りは起きたことを一度ですべて見直し、その提案を処理する Issue は新しい提案を出さない。
+- **ハーネスが自ら良くなる**：Issue ごとの振り返りで作業環境を直し、マイルストーンごとの構造点検でコード構造を整える。エージェントの間違いは間違い帳に記録し、繰り返されていないかを見る。振り返りは起きたことを一度ですべて見直し、別のエージェントが反論しきれなかった提案だけを示し、その提案を処理する Issue は新しい提案を出さない。
 - **言語に依存しない**：Markdown 文書とシェルスクリプトだけ。プロジェクトごとに違う値は設定表ひとつに書く。
 
 文書、スクリプト、Issue、PR、記録は英語である（`docs/` も英語）。韓国語テンプレート全体は [`ko` ブランチ](https://github.com/timonPark/issue-harness/tree/ko) にあり、変更はまず英語版（`main`）に入れ、その韓国語版を `ko` に反映する。
@@ -63,12 +63,11 @@ flowchart TD
   CAT --> DOCS["DOCS<br/>write the documents"]
   CAT --> CHORE["CHORE<br/>set up the environment"]
   CAT --> RES["RESEARCH<br/>research · exploration → completion check"]
-  FEAT & FIX & REF --> REVIEW["Code review → verify → apply"]
-  REVIEW & DATA & DOCS & CHORE & RES --> AFTER
+  FEAT & FIX & REF & DATA & DOCS & CHORE & RES --> AFTER
 
   subgraph AFTER["after (common)"]
     direction LR
-    A1["Tests and checks"] --> A2["Commit · PR"] --> A3{{"PR review"}} --> A4["Merge"] --> A5["Retrospective"] --> A6["Final record"] --> A7["Close the issue"] --> A8["Worktree · branch cleanup"]
+    A1["Tests and checks"] --> AR["Independent review<br/>→ verify → apply<br/>→ check of later changes"] --> A2["Commit · PR"] --> A3{{"PR review"}} --> A4["Merge"] --> A5["Retrospective"] --> A6["Final record"] --> A7["Close the issue"] --> A8["Worktree · branch cleanup"]
   end
   A4 -. "conflict: resolve · check again" .-> A1
 
@@ -115,7 +114,7 @@ flowchart LR
 | `docs/issue-workflow/decision-records.md` | 決定記録：いつ残すか、書式、依頼が以前の決定と食い違うときにすること |
 | `docs/issue-workflow/brainstorming.md` | before 6：Issue に書かれた内容のまま実施できるかの確認 |
 | `docs/issue-workflow/categories.md` | 七つの Issue カテゴリの段階 |
-| `docs/issue-workflow/code-review.md` | コードレビュー、レビューの検証、反映 |
+| `docs/issue-workflow/code-review.md` | 終わった変更の独立レビュー、検証、反映、その後に変わったところの確認 |
 | `docs/issue-workflow/structure-review.md` | 構造点検の順序、候補を探す基準、報告書のひな形 |
 | `docs/diagrams/` | 処理、登録、構造点検の流れ図（Mermaid。GitHub と多くの Markdown エディタで描画される） |
 | `work_history/README.md` | 記録ファイルの形式、カテゴリコード、間違い帳（`mistakes.md`）の形式 |

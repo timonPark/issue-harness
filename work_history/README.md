@@ -29,10 +29,10 @@ The issue category is written only with these codes: uppercase in records, lower
 
 ## Mistake book
 
-`work_history/mistakes.md` collects the mistakes the agent made. The retrospective adds to it; the retrospective and grading read it. When to write and the grading table are in the "Retrospective" section of [docs/issue-workflow/README.md](../docs/issue-workflow/README.md).
+`work_history/mistakes.md` collects the mistakes the agent made. The retrospective adds to it; the retrospective reads it. When to write is in the "Retrospective" section of [docs/issue-workflow/README.md](../docs/issue-workflow/README.md).
 
 - Like the issue records, it belongs to each repository. It is not copied on install or update. The retrospective creates it the first time it adds an entry.
-- **It accumulates.** New entries and "blocked" lines are added at the end. Earlier entries and lines are never changed. If something earlier was wrong, add a correcting line. When two sessions added entries with the same number, both are kept and the entries not yet on the default branch are renumbered before they are pushed (after 6 of the workflow).
+- **It accumulates.** New entries are added at the end. Earlier entries and lines (also the "blocked" lines of earlier versions, which are no longer written) are never changed. If something earlier was wrong, add a correcting line. When two sessions added entries with the same number, both are kept and the entries not yet on the default branch are renumbered before they are pushed (after 6 of the workflow).
 - Entries are added by hand, without a script. Before committing, check the file with `scripts/work_history.sh check work_history/mistakes.md` (see below).
 
 ```markdown
@@ -45,11 +45,9 @@ The issue category is written only with these codes: uppercase in records, lower
 - What should have been done: <the right action>
 - Source: <record file and history entry. Example: 0036-check-means.md after 5>
 - Rule that prevents it: <the document location that prevented this mistake when it was added. "none" if there was none>
-
-- <entry number> blocked: <document location> (#<issue number>)
 ```
 
-Numbers start at 1 and go up. A "blocked" line is added when grading finds "blocked", at the end of the file, not between entries.
+Numbers start at 1 and go up.
 
 ## Commands that create and edit
 

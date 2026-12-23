@@ -2,7 +2,7 @@
 
 Do only the section of the category code confirmed in before 7. When the section ends, go to [after](README.md#after-common).
 
-"Tests and checks pass" means every command in the "Run and check" setting of the "Issue workflow settings" table in `CLAUDE.md` passes. Code review, review verification and applying follow [code-review.md](code-review.md). Steps that write code follow the "Code rules" setting.
+"Tests and checks pass" means every command in the "Run and check" setting of the "Issue workflow settings" table in `CLAUDE.md` passes. The independent review of the finished change is in after 1, for every category. Steps that write code follow the "Code rules" setting.
 
 **If there is a numeric goal, measure before changing.** If the done criteria of a `FEAT`, `FIX` or `REFACTOR` issue have a numeric goal (changing a time, size, count and so on to some value), do the following before the section's first step. Without a numeric goal, skip it.
 
@@ -24,9 +24,6 @@ If you cannot build the measurement yourself (a device or data only the user has
    - If the real check touches the "Irreversible actions" setting, follow that cell's rule: check in a test environment first, and ask the user before running in the real environment.
    - Clean up the accounts and data used for the real check when done. Do not use the user's accounts and data.
    - A feature without external dependencies skips this step and writes "no external dependency" in the record.
-4. **Code review**
-5. **Verify the review**
-6. **Apply**
 
 When checking a screen in a browser, start it with the "Review server" setting's command and stop it with the same command when done. Do not find and kill processes by name or port.
 
@@ -35,9 +32,6 @@ When checking a screen in a browser, start it with the "Review server" setting's
 1. **Wait for bug reproduction**: tell the user what reproduction needs (inputs, the state at the time, the screen or records) and stop. The user calls again after reproducing the bug. If the issue's check method reproduces the bug with a test (a bug that cannot be produced on screen), do not stop: write that test first, confirm it fails before the fix, and write its output in the record.
 2. **Fix the code**: find the cause from the reproduction and fix it. Fix or add the test case that missed the bug.
 3. **Tests and checks pass**
-4. **Code review**
-5. **Verify the review**
-6. **Apply**
 
 ## REFACTOR (Refactoring and improvement)
 
@@ -45,9 +39,6 @@ When checking a screen in a browser, start it with the "Review server" setting's
    - Before changing any code, run the commands in the "Run and check" setting and write the result in the record: how many tests passed, failed and were skipped, as the commands report them. If they report no numbers, write which commands passed.
    - If a test or check already fails, do not start: the result after the change could not be judged. Write what fails in the record, fill the pauses table, tell the user and stop. The failure is fixed outside this issue, for example in a `FIX` issue. When the issue is called again, bring the fix in with `git fetch origin && git merge origin/<default branch>` and run the commands again. Only when everything passes, write that result as the one from before, fill the resume time and continue. Otherwise leave the pause row open and stay stopped, whatever the user replies.
 2. **Tests and checks pass**: run the same commands and write the result in the record next to the one from before. If fewer tests passed or more were skipped (without numbers: if a command that passed before is missing or no longer passes), find out why. Restore a test that was lost by mistake; for an intended difference, write the reason. after 1 compares again in the same way, so changes made after this step are covered too.
-3. **Code review**
-4. **Verify the review**
-5. **Apply**
 
 ## DATA (Data patch)
 

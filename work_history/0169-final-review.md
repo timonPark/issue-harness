@@ -1,0 +1,83 @@
+# #169 Review the finished change independently, drop self-grading, and ask about a known same problem at the start
+
+| Item | Value |
+|---|---|
+| Issue | https://github.com/timonPark/issue-harness/issues/169 |
+| Branch | issue/169-final-review |
+| Category | DOCS |
+| Started | 2026-12-23 10:30 |
+| Finished | |
+| PR | |
+
+## Pauses
+
+| Paused at | Reason | Resumed at |
+|---|---|---|
+
+## History
+
+### 2026-12-23 10:30 before 1. Receive the issue identifier
+
+#169, registered in this conversation as the only sub-issue of epic #168: three changes the user saw marked suitable and told to go on with.
+
+### 2026-12-23 10:30 before 2. Read the issue
+
+Written in this conversation. Label DOCS, parent epic #168, no milestone, no blockers, no comments, OPEN.
+
+### 2026-12-23 10:30 before 3. Create the branch
+
+No worktree, branch or record for 169. Branch `issue/169-final-review` from `origin/main` (927d920) in `../issue-workflow-169-final-review`. Original folder: the repository folder, on main.
+
+### 2026-12-23 10:30 before 4. Go into the worktree
+
+Worktree setup setting: `none`.
+
+### 2026-12-23 10:30 before 5. Create the record · mark in progress
+
+Record created. GitHub project setting: `none`.
+
+### 2026-12-23 10:31 before 6. Brainstorming
+
+- Now: as the issue says; read in full before the registration: all documents of `docs/issue-workflow/`, the diagrams, the skills, `CLAUDE-snippet.md`, `README.md`, the mistake book and the records. In the translated READMEs only the lines this change touches were read.
+- What to make: the issue's three parts, in the documents that describe these steps. `code-review.md` keeps its file name (many places link to it) and becomes the document of the one review; the categories lose their review steps; "Cold read" and "Grading" go; after 1 is renamed "Tests, checks and review". The same on `ko`. Outputs: none.
+- What not to make: a script, fewer record entries, changes to registration, "Fresh eyes" or the structure review.
+- Done criteria: the twelve in the issue. Means of verification: the issue's greps and byte count, "Run and check", the Mermaid parse, and the new review itself, run on this issue as the new text says, with the five situations.
+- Mismatch: after 2 makes the first commit today, but the review needs a commit to compare with later. The first commit moves to after 1; it has the full message, later commits only a title.
+- The same problem elsewhere: none found beyond the Korean edition, which is part of the issue.
+- Category judged: DOCS.
+
+### 2026-12-23 10:31 before 7. Confirm the category
+
+DOCS, same as the label.
+
+### 2026-12-23 10:31 before 8. Check past records
+
+All records were read for the epic. Overlapping: 0132-cold-read.md, 0038-mistakes.md (grading), 0077-plan-size-judgement.md, 0141-retro-one-pass.md (the duty to propose), 0010-retro-questions.md, 0004-review-no-tests.md (why reviewers do not run tests).
+
+### 2026-12-23 10:31 before 9. Write the plan
+
+1. English documents: `code-review.md`, `categories.md`, the workflow `README.md`, `brainstorming.md`. Verify: the five situations read from the text.
+2. What describes them: diagrams, five READMEs, `CLAUDE-snippet.md`, `work_history/README.md`, `CLAUDE.md`. Verify: the issue's grep, sizes.
+3. The Korean version in its own worktree from `origin/ko`. Verify: its checks.
+4. after 1: commands, Mermaid parse, local commits, the review of both editions as the new text says, applying, the check of what changed after it.
+5. One pull request each; one stop for both.
+
+### 2026-12-23 10:32 DOCS 1. Write the documents
+
+English: `code-review.md` rewritten as the one independent review (review with two parts, verification, applying, check of later changes, record); `categories.md` without review steps; the workflow `README.md`: before 9 without the size judgement, after 1 "Tests, checks and review" with the local commit and the review, after 2, after 3 and the PR rules follow it, "Cold read", "Grading", "Blocked lines" and "A mistake that keeps coming back" removed, "Refute before showing" added; `brainstorming.md` step 3 "The same problem elsewhere"; the processing diagram, the five READMEs, `CLAUDE-snippet.md`, `work_history/README.md`, `CLAUDE.md` (the Korean version before the review). Then the same in Korean in `../issue-workflow-169-final-review-ko`, branch `issue/169-final-review-ko` from `origin/ko` (88931d3).
+
+### 2026-12-23 10:34 after 1. Tests, checks and review
+
+Before the review, both editions: "Run and check" passes, no skipped tests.
+
+| Command | main | ko |
+|---|---|---|
+| `scripts/tests/work_history.test.sh` | 51 passed, 0 failed | 35 passed, 0 failed |
+| `scripts/tests/issue-graph.test.sh` | 50 passed, 0 failed | 50 passed, 0 failed |
+| `scripts/tests/project-status.test.sh` | 107 passed, 0 failed | 127 passed, 0 failed |
+| `bash -n` on the three scripts | exit 0 | exit 0 |
+| Mermaid parse of the processing diagram and the READMEs | 19 diagrams, 0 failed | 7 diagrams, 0 failed |
+| `docs/issue-workflow/` with `CLAUDE-snippet.md` | 123,290 bytes (before: 123,362) | 134,081 bytes (before: 134,136) |
+| `CLAUDE.md` with its import | 122 lines | 117 lines |
+
+The issue's grep for the removed words finds nothing. No file or function was renamed; the step name of after 1 changed, and no document outside the records names the old one for after 1.

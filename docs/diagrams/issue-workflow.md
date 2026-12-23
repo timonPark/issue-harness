@@ -21,14 +21,15 @@ flowchart TD
   B4 -. "setup failed · left files in git status" .-> HALT
   B6 -. "user-only decision · awkward spot on screen<br/>against a decision record" .-> ASK{{"Waiting for an answer"}}
   ASK --> B6
+  B6 -. "the same problem elsewhere,<br/>not small or in another file" .-> ASK
   B6 -. "new term · decision hard to undo" .-> WRITE["Glossary entry · decision record<br/>in this issue's change"]
 
   B9 --> CAT{"Category code"}
-  CAT -->|FEAT| FEAT["TDD → checks → real check → review → verify → apply"]
+  CAT -->|FEAT| FEAT["TDD → checks → real check"]
   FEAT -. "irreversible action" .-> REALW{{"Waiting before the real environment"}}
   REALW --> FEAT
-  CAT -->|FIX| FIXW{{"Waiting for bug reproduction<br/>(not when a test reproduces it)"}} --> FIX["fix → checks → review → verify → apply"]
-  CAT -->|REFACTOR| REF["record the test result → refactor<br/>→ checks, compare with before → review → verify → apply"]
+  CAT -->|FIX| FIXW{{"Waiting for bug reproduction<br/>(not when a test reproduces it)"}} --> FIX["fix → checks"]
+  CAT -->|REFACTOR| REF["record the test result → refactor<br/>→ checks, compare with before"]
   REF -. "a test or check already fails before the start" .-> HALT
   CAT -->|DATA| DATA["Data patch"] --> DATAW{{"Waiting for completion check"}}
   DATA -. "irreversible action" .-> DREALW{{"Waiting before the real environment"}}
@@ -44,7 +45,7 @@ flowchart TD
   CHORE -->|user did nothing| A1
 
   subgraph AFTER["after (common)"]
-    A1["1. Tests and checks pass<br/>(REFACTOR: compare with before)"] --> A2["2. Commit · push · PR"] --> A3{{"3. Waiting for PR review"}}
+    A1["1. Tests, checks (REFACTOR: compare with before)<br/>independent review of the finished change<br/>→ verify → apply → check of later changes"] --> A2["2. Commit · push · PR"] --> A3{{"3. Waiting for PR review"}}
     A3 -->|clear approval| A4["4. Merge"] --> A5["5. Retrospective"] --> A6["6. Final record"]
     A6 --> A7["7. Close the issue · mark done"] --> A8["8. Back to the original folder"] --> A9["9. Delete the worktree and the branch"]
   end
@@ -52,11 +53,10 @@ flowchart TD
   A3 -->|"no reply · question"| A3
   A3 -. "already merged on GitHub" .-> A5
   A4 -. "CONFLICTING" .-> CONFLICT["Merge the default branch in<br/>resolve · record it in the record and PR"] --> A1
-  A1 -. "issue changed docs · rules" .-> GRADE["Grade with the mistake book<br/>blocked · not blocked in the record"]
-  A1 -. "issue changed docs · rules" .-> COLD["Cold read by a new subagent, once<br/>documents only · points verified and applied"]
   A1 -. "issue adds a decision record" .-> NUM["Check its number against the default branch<br/>renumber if taken (again before the merge)"]
   A5 -. "the agent made a mistake" .-> MISTAKES["Add to the mistake book<br/>work_history/mistakes.md"]
 
+  A5 -. "a proposal" .-> REFUTE["A new subagent tries to refute it<br/>only one that holds is shown, marked suitable"]
   A5 -. "issue from a retrospective" .-> NOPROP["Raises no proposal<br/>fixed in the issue, or Not raised"]
 
   A9 --> FINISH(["End: retrospective proposals · exploration proposals · milestones that can close"])
@@ -85,11 +85,11 @@ flowchart LR
   NONE -->|no| NEW["From before 1"]
 ```
 
-## Code review (FEAT · FIX · REFACTOR)
+## Independent review (every category, in after 1)
 
 ```mermaid
 flowchart LR
-  DIFF["Whole change on the work branch"] --> R1["Claude Code<br/>new subagent"]
+  DIFF["Finished change, committed<br/>every branch of the issue"] --> R1["Claude Code<br/>new subagent"]
   DIFF --> R2["Review tools<br/>added in settings"]
   R1 & R2 --> VERIFY{"Verify each finding<br/>true? · in scope? · fits the documents?"}
   VERIFY -->|valid| APPLY["Apply"]
@@ -97,9 +97,13 @@ flowchart LR
   VERIFY -->|"true, outside the scope"| SMALL{"Small, in a file<br/>this issue changes?"}
   SMALL -->|yes| APPLY
   SMALL -->|no| SHOW["List it at the PR review (after 3)"]
+  APPLY --> LATER{"Check of later changes<br/>one new subagent"}
+  LATER -->|"valid point, first time"| APPLY
+  LATER -->|"point left after the second check"| SHOW
+  LATER -->|nothing| PR(["Pull request"])
 ```
 
-With two or more review tools, they run at the same time without knowing each other's results.
+With two or more review tools, they run at the same time without knowing each other's results. After a request for changes or a merge conflict only the check of later changes runs.
 
 ## GitHub project status
 

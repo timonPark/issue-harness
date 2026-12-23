@@ -9,9 +9,9 @@ With this harness, the same model works the same way every time, and everything 
 
 - **People decide only at fixed points**: the questions of play-back, the sub-issue list, the drafts and the issue order in registration; questions only the user can answer, bug reproduction, completion checks and PR review in processing; confirming the recommended candidates in the structure review. The harness carries on through everything else.
 - **Every step is recorded**: each issue gets one file in `work_history/` with what was done, why, and when it paused. Work can be picked up where it stopped. A decision that is hard to undo gets a short record of its own with the reason, terms go into a glossary, and later issues and structure reviews keep to both.
-- **AI reviews are verified too**: only review findings confirmed as true are applied, and added tests are checked to be able to fail. An issue that changed the workflow rules is read once before the PR by an agent that has only the documents.
+- **Someone else checks the finished work, and that is verified too**: before the PR an agent that did not make the change reviews it, documents as well as code. Only findings confirmed as true are applied, added tests are checked to be able to fail, and what changed after the review is checked again.
 - **It runs things for real**: features that depend on the outside, like AI or external services, are run for real before the PR and their results checked. At PR review it says whether the screen changed and how to see it. Numeric goals like "faster" or "smaller" start with a way to measure, and the before and after values measured the same way are kept. A refactoring records its test results before and after and explains any difference, so tests that broke or disappeared are noticed.
-- **The harness improves itself**: a retrospective after each issue fixes the working environment, and a structure review at each milestone refines the code structure. The agent's mistakes go into a mistake book to see whether they recur and to grade whether rule changes block them. A retrospective goes through everything that happened once, and the issue that handles its proposals raises none.
+- **The harness improves itself**: a retrospective after each issue fixes the working environment, and a structure review at each milestone refines the code structure. The agent's mistakes go into a mistake book to see whether they recur. A retrospective goes through everything that happened once, shows only proposals that another agent could not refute, and the issue that handles them raises none.
 - **Language-agnostic**: only markdown documents and shell scripts. Values that differ per project go into one settings table.
 
 Documents, scripts, issues, PRs and records are in English. The Korean edition of the whole template is kept on the [`ko` branch](https://github.com/timonPark/issue-harness/tree/ko); each change is made here (`main`) first, then its Korean version is applied to `ko`.
@@ -63,12 +63,11 @@ flowchart TD
   CAT --> DOCS["DOCS<br/>write the documents"]
   CAT --> CHORE["CHORE<br/>set up the environment"]
   CAT --> RES["RESEARCH<br/>research · exploration → completion check"]
-  FEAT & FIX & REF --> REVIEW["Code review → verify → apply"]
-  REVIEW & DATA & DOCS & CHORE & RES --> AFTER
+  FEAT & FIX & REF & DATA & DOCS & CHORE & RES --> AFTER
 
   subgraph AFTER["after (common)"]
     direction LR
-    A1["Tests and checks"] --> A2["Commit · PR"] --> A3{{"PR review"}} --> A4["Merge"] --> A5["Retrospective"] --> A6["Final record"] --> A7["Close the issue"] --> A8["Worktree · branch cleanup"]
+    A1["Tests and checks"] --> AR["Independent review<br/>→ verify → apply<br/>→ check of later changes"] --> A2["Commit · PR"] --> A3{{"PR review"}} --> A4["Merge"] --> A5["Retrospective"] --> A6["Final record"] --> A7["Close the issue"] --> A8["Worktree · branch cleanup"]
   end
   A4 -. "conflict: resolve · check again" .-> A1
 
@@ -115,7 +114,7 @@ What each step does and when it is done are in [docs/issue-workflow/README.md](d
 | `docs/issue-workflow/decision-records.md` | Decision records: when a decision gets a record, its format, and what happens when a request goes against an earlier one |
 | `docs/issue-workflow/brainstorming.md` | before 6: checking whether the issue can be done as written |
 | `docs/issue-workflow/categories.md` | Steps of the seven issue categories |
-| `docs/issue-workflow/code-review.md` | Code review, review verification, applying |
+| `docs/issue-workflow/code-review.md` | Independent review of the finished change, verification, applying, check of later changes |
 | `docs/issue-workflow/structure-review.md` | Structure review order, how to find candidates, report template |
 | `docs/diagrams/` | Flow diagrams of processing, registration and structure review (Mermaid; rendered by GitHub and most markdown editors) |
 | `work_history/README.md` | Record file format, category codes, and the mistake book (`mistakes.md`) format |
