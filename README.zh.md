@@ -114,6 +114,7 @@ flowchart LR
 | `docs/issue-workflow/decision-records.md` | 决策记录：何时记录、格式，以及请求与以前的决定冲突时的处理 |
 | `docs/issue-workflow/brainstorming.md` | before 第 6 步：检查议题能否按所写内容进行 |
 | `docs/issue-workflow/categories.md` | 七种议题分类的步骤 |
+| `docs/issue-workflow/code-rules.md` | 代码规则：议题新写或修改的代码遵循的九条原则。"Code rules" 设置的默认值 |
 | `docs/issue-workflow/code-review.md` | 对完成的变更进行独立评审、核实、采纳，以及检查之后的改动 |
 | `docs/issue-workflow/structure-review.md` | 结构检查顺序、寻找候选项的标准、报告模板 |
 | `docs/diagrams/` | 处理、登记、结构检查的流程图（Mermaid，GitHub 和大多数 Markdown 编辑器都能渲染） |
@@ -174,7 +175,7 @@ flowchart LR
 
 1. 再次运行安装第 1 步的复制命令。`docs`、`scripts`、`.claude`、`CLAUDE-snippet.md` 和 `work_history/README.md` 会被替换。`CLAUDE.md`、`work_history/` 中的议题记录和错题本（`mistakes.md`）不受影响。
 2. 更新之后，关于 GitHub 项目不需要再填写任何内容：`scripts/project-status.sh` 顶部不再有需要填写的值，脚本按安装第 3 步所述从 "GitHub project" 设置读取项目。在所有者和编号还填写在那里的时期安装的仓库，请确认一次该设置中写的是项目的网址；如果写的是别的内容，就把网址写进去。不使用 GitHub 项目则跳过这一步。如果项目的日期字段是用早期的韩语名称（见 [README.ko.md](README.ko.md)）创建的，请在 GitHub 网页的项目设置中把它们分别改名为 `Start date`、`Target date`、`Actual start` 和 `Actual finish`。不改的话，脚本会列出找不到的字段和项目现有的字段，并在把议题加入项目之前停止。缺少 `Status` 选项（Todo、In Progress、Done）时也一样。
-3. 用 `git diff CLAUDE-snippet.md` 查看 "Issue workflow settings" 表是否有新条目。如有，把它们加到 `CLAUDE.md` 的表中并填写（例如 `Worktree setup`：准备新 worktree 的命令，缺少该条目时按 `none` 处理；`Decision records`：存放决策记录的文件夹，缺少该条目时按 `none` 处理；`Diagram tool`：登记时画子议题顺序的工具，直接使用脚本自带的 HTML 则写 `none`）。如果你的表中仍是早期的韩语条目名，请改为片段中的英文名（Default branch, Read first, Glossary, Unconfirmed facts, Run and check, Review server, Code rules, User-only decisions, Riskiest failure, Irreversible actions, Structure review scope, GitHub project, Milestones, Gates, Code review tools），并把表示"无"的旧写法改为 `none`。
+3. 用 `git diff CLAUDE-snippet.md` 查看 "Issue workflow settings" 表是否有新条目。如有，把它们加到 `CLAUDE.md` 的表中并填写（例如 `Worktree setup`：准备新 worktree 的命令，缺少该条目时按 `none` 处理；`Decision records`：存放决策记录的文件夹，缺少该条目时按 `none` 处理；`Diagram tool`：登记时画子议题顺序的工具，直接使用脚本自带的 HTML 则写 `none`）。如果你的表中仍是早期的韩语条目名，请改为片段中的英文名（Default branch, Read first, Glossary, Unconfirmed facts, Run and check, Review server, Code rules, User-only decisions, Riskiest failure, Irreversible actions, Structure review scope, GitHub project, Milestones, Gates, Code review tools），并把表示"无"的旧写法改为 `none`。"Code rules" 行不是新条目，但其默认值现在指向 `docs/issue-workflow/code-rules.md`：以前安装的仓库要把这份文档加到自己的 "Code rules" 设置中，与仓库自己的规则并列，仓库自己的规则优先。
 4. 以把片段粘贴进 `CLAUDE.md` 的方式安装的仓库，只需修改一次：删除粘贴的规则，加入一行 `@CLAUDE-snippet.md`。保留已填写的设置表。
 
 ## 可以不用的部分
