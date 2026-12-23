@@ -7,12 +7,13 @@
 | Category | DOCS |
 | Started | 2026-12-23 10:30 |
 | Finished | |
-| PR | |
+| PR | https://github.com/timonPark/issue-harness/pull/170 |
 
 ## Pauses
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
+| 2026-12-23 10:41 | after 3. Waiting for PR review of #170 (main) and #171 (ko) | |
 
 ## History
 
@@ -121,3 +122,12 @@ Second and last check of later changes (2e5612c to 1c22738 on main, 92475e8 to d
 
 - "No diagram and no README changed since the Mermaid parse": two README files without a diagram did change. No file with a Mermaid diagram changed.
 - The list of cuts leaves out "if there are several" in `code-review.md`.
+
+### 2026-12-23 10:41 after 2. Commit · push · PR
+
+- main: https://github.com/timonPark/issue-harness/pull/170 (branch at 7b7e089).
+- ko: https://github.com/timonPark/issue-harness/pull/171 (branch at d6e2d6d).
+
+### 2026-12-23 10:41 after 3. PR review
+
+Both pull request urls given to the user, no screen change. Left for here: the two sentences of the record the last check found, already corrected in the entry after them. No point outside the scope.
