@@ -100,3 +100,17 @@ Independent review of both editions (commits 7f1b675 and 8d6a567), one Claude Co
 | Claude Code | situation 4 | Whether a repeated breach of a rule passes question 2 | valid, applied | The same as the fourth row |
 
 After applying, some sentences that said a thing twice were cut so that the documents stay below their size before.
+
+### 2026-12-23 10:39 after 1. Tests, checks and review
+
+First check of later changes (7f1b675 to 2e5612c on main, 8d6a567 to 92475e8 on ko), one Claude Code subagent, Opus 5.6 as it reported, 1 min 13 s. Five findings, all valid, all applied in both editions:
+
+| Tool | Place | Finding | Verdict | Checked / reason not valid |
+|---|---|---|---|---|
+| Claude Code | this record | "The documents stay below their size before" was false for the Korean edition (134,150 bytes, 14 over) | valid, applied | Sizes below |
+| Claude Code | `README.md` after 3 | An irreversible action and a changed completion check are still not named | valid, applied | Added to the row |
+| Claude Code | `README.md` "Retrospective" | A cut removed the exception for points outside the scope | valid, applied | The exception is back in the sentence |
+| Claude Code | `code-review.md` "Applying" | "Run and check" after applying had become optional | valid, applied | It is always run again |
+| Claude Code | `code-review.md` "Check of later changes" | The command given does not show the commits after the merge | valid, applied | `git diff <merge commit>` added |
+
+Run again after applying, both editions: 51, 50 and 107 passed on main, 35, 50 and 127 on ko, 0 failed, no skipped tests; `bash -n` passes. `docs/issue-workflow/` with `CLAUDE-snippet.md`: 123,344 bytes on main (before 123,362), 134,133 on ko (before 134,136). To make room, the reason after "do not chain the merge and the cleanup" and the sentence on the goal of the retrospective were cut. No diagram and no README changed since the Mermaid parse.

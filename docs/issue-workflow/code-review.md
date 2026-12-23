@@ -22,7 +22,7 @@ Please review the finished change of this repository (<repository name>). Do not
 Part 1. Before you open the issue or the record, read <the changed documents> in <worktree path>; you may read the documents they point to. For each situation below, say from the text alone what happens, quote the sentence that tells you, and say where the text leaves you guessing.
 <the situations, numbered>
 
-Part 2. Now review the whole change. From the root of <worktree path>, look at `git diff --merge-base origin/<branch the pull request goes into>` (one line per branch if there are several). Do not compare with a local branch: it may be old. The issue is at `gh issue view <number>`; the brainstorming result, plan and progress are in <record file>. Project rules are in CLAUDE.md. The glossary is <the documents of the "Glossary" setting>. The decision records are in <the folder of the "Decision records" setting>; one with a "replaced by" status is not in force.
+Part 2. Now review the whole change. From the root of <worktree path>, look at `git diff --merge-base origin/<branch the pull request goes into>` (one line per branch). Do not compare with a local branch: it may be old. The issue is at `gh issue view <number>`; the brainstorming result, plan and progress are in <record file>. Project rules are in CLAUDE.md. The glossary is <the documents of the "Glossary" setting>. The decision records are in <the folder of the "Decision records" setting>; one with a "replaced by" status is not in force.
 
 Look for:
 1. Whether each done criterion is really met
@@ -60,7 +60,7 @@ Valid means all three:
 
 ## Applying
 
-Apply only findings judged valid, and the small points outside the scope that are fixed here. Then do again what an applied point can have changed: the "Run and check" commands and the other checks of after 1 (the `REFACTOR` comparison, old names, skipped tests), the after value of a numeric goal, `FEAT`'s real check. An irreversible action is never repeated because of a finding. Say that at after 3, and also when an applied point changes what the user confirmed at a completion check.
+Apply only findings judged valid, and the small points outside the scope that are fixed here. Then run the "Run and check" commands again, and do again what an applied point can have changed: the other checks of after 1 (the `REFACTOR` comparison, old names, skipped tests), the after value of a numeric goal, `FEAT`'s real check. An irreversible action is never repeated because of a finding. Say that at after 3, and also when an applied point changes what the user confirmed at a completion check.
 
 Tests added while applying were never seen failing first, so check for each test that it can fail.
 
@@ -77,7 +77,7 @@ Write the record of the review, verification and applying, and commit. If anythi
 
 Verify what it returns as above and fix what is valid. If that changed anything, commit and check once more, from the last checked commit. What this second check finds is listed at after 3 instead of fixed, so the pull request has no change that only its author saw.
 
-**When after 1 is entered again**, after a request for changes or a merge conflict, the whole review is not run again. Commit, and run this check, again at most twice, on what changed since the last checked commit. After a merge conflict that is the resolution and the commits after it, not everything that came in: `git show --remerge-diff <merge commit>` (git 2.35 or later; plain `git show` hides a conflict solved by dropping one side).
+**When after 1 is entered again**, after a request for changes or a merge conflict, the whole review is not run again. Commit, and run this check, again at most twice, on what changed since the last checked commit. After a merge conflict that is not everything that came in, but the resolution, `git show --remerge-diff <merge commit>` (git 2.35 or later; plain `git show` hides a conflict solved by dropping one side), and `git diff <merge commit>`.
 
 ## Record
 
