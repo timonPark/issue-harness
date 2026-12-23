@@ -114,6 +114,7 @@ flowchart LR
 | `docs/issue-workflow/decision-records.md` | 결정 기록: 언제 남기는지, 양식, 요청이 이전 결정과 어긋날 때 하는 일 |
 | `docs/issue-workflow/brainstorming.md` | before 6단계: 이슈대로 진행해도 되는지 검증 |
 | `docs/issue-workflow/categories.md` | 이슈 카테고리 일곱 개의 단계 |
+| `docs/issue-workflow/code-rules.md` | 코드 규칙: 이슈가 새로 쓰거나 고치는 코드가 따르는 아홉 원칙. "Code rules" 설정의 기본값 |
 | `docs/issue-workflow/code-review.md` | 끝난 변경의 독립 검토, 검증, 반영, 그 뒤 바뀐 것의 확인 |
 | `docs/issue-workflow/structure-review.md` | 구조 점검 순서, 후보를 찾는 기준, 보고서 양식 |
 | `docs/diagrams/` | 처리, 등록, 구조 점검의 흐름 그림 (Mermaid. GitHub 과 대부분의 마크다운 편집기에서 그려진다) |
@@ -174,7 +175,7 @@ flowchart LR
 
 1. 설치 1단계의 복사 명령을 다시 돌린다. `docs`, `scripts`, `.claude`, `CLAUDE-snippet.md`, `work_history/README.md` 가 새것으로 바뀐다. `CLAUDE.md` 와 `work_history/` 의 이슈 기록, 실수 문제집(`mistakes.md`)은 건드리지 않는다.
 2. 업데이트한 뒤에 GitHub 프로젝트에 관해 다시 채울 것은 없다: `scripts/project-status.sh` 맨 위에 채우던 값은 없어졌고, 스크립트는 설치 3단계대로 "GitHub project" 설정에서 프로젝트를 읽는다. 소유자와 번호를 거기에 채우던 때에 설치한 저장소는 설정에 프로젝트 주소가 적혀 있는지 한 번 확인하고, 다른 것이 적혀 있으면 주소를 적는다. GitHub 프로젝트를 쓰지 않으면 이 단계를 건너뛴다. 날짜 필드를 예전 한국어 이름(시작일, 마감일, 실제 시작일, 실제 완료일)으로 만든 프로젝트는, GitHub 웹의 프로젝트 설정에서 필드 이름을 각각 `Start date`, `Target date`, `Actual start`, `Actual finish` 로 바꾼다. 바꾸지 않으면 스크립트가 찾지 못한 필드와 프로젝트의 필드 목록을 알리고, 이슈를 프로젝트에 넣기 전에 멈춘다. `Status` 선택지(Todo, In Progress, Done)가 없을 때도 같다.
-3. `git diff CLAUDE-snippet.md` 로 "Issue workflow settings" 표에 새 항목이 생겼는지 본다. 생겼으면 `CLAUDE.md` 의 표에 그 항목을 더해 채운다 (예: `Worktree setup`: 새 worktree 를 준비하는 명령, 항목이 없으면 `none` 으로 읽는다. `Decision records`: 결정 기록을 두는 폴더, 항목이 없으면 `none` 으로 읽는다. `Diagram tool`: 등록에서 하위 이슈 순서를 그리는 도구, 스크립트의 HTML 을 그대로 쓰면 `none`). 표에 아직 예전 한국어 항목 이름이 있으면 스니펫의 영어 이름(Default branch, Read first, Glossary, Unconfirmed facts, Run and check, Review server, Code rules, User-only decisions, Riskiest failure, Irreversible actions, Structure review scope, GitHub project, Milestones, Gates, Code review tools)으로 바꾸고, "없음"은 `none` 으로 적는다.
+3. `git diff CLAUDE-snippet.md` 로 "Issue workflow settings" 표에 새 항목이 생겼는지 본다. 생겼으면 `CLAUDE.md` 의 표에 그 항목을 더해 채운다 (예: `Worktree setup`: 새 worktree 를 준비하는 명령, 항목이 없으면 `none` 으로 읽는다. `Decision records`: 결정 기록을 두는 폴더, 항목이 없으면 `none` 으로 읽는다. `Diagram tool`: 등록에서 하위 이슈 순서를 그리는 도구, 스크립트의 HTML 을 그대로 쓰면 `none`). 표에 아직 예전 한국어 항목 이름이 있으면 스니펫의 영어 이름(Default branch, Read first, Glossary, Unconfirmed facts, Run and check, Review server, Code rules, User-only decisions, Riskiest failure, Irreversible actions, Structure review scope, GitHub project, Milestones, Gates, Code review tools)으로 바꾸고, "없음"은 `none` 으로 적는다. "Code rules" 행은 새 항목이 아니지만 이제 기본값이 `docs/issue-workflow/code-rules.md` 를 가리킨다: 전에 설치한 저장소는 "Code rules" 설정에 자기 규칙과 나란히 이 문서를 더한다. 자기 규칙이 먼저다.
 4. `CLAUDE.md` 에 스니펫을 붙여 넣어 설치한 저장소는 한 번만 바꾼다: 붙여 넣은 규칙을 지우고 `@CLAUDE-snippet.md` 한 줄을 넣는다. 채운 설정 표는 남긴다.
 
 ## 쓰지 않아도 되는 것

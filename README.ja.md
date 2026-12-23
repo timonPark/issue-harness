@@ -114,6 +114,7 @@ flowchart LR
 | `docs/issue-workflow/decision-records.md` | 決定記録：いつ残すか、書式、依頼が以前の決定と食い違うときにすること |
 | `docs/issue-workflow/brainstorming.md` | before 6：Issue に書かれた内容のまま実施できるかの確認 |
 | `docs/issue-workflow/categories.md` | 七つの Issue カテゴリの段階 |
+| `docs/issue-workflow/code-rules.md` | コードのルール：Issue が新しく書く、または変えるコードが従う九つの原則。"Code rules" 設定の既定値 |
 | `docs/issue-workflow/code-review.md` | 終わった変更の独立レビュー、検証、反映、その後に変わったところの確認 |
 | `docs/issue-workflow/structure-review.md` | 構造点検の順序、候補を探す基準、報告書のひな形 |
 | `docs/diagrams/` | 処理、登録、構造点検の流れ図（Mermaid。GitHub と多くの Markdown エディタで描画される） |
@@ -174,7 +175,7 @@ flowchart LR
 
 1. インストール手順 1 のコピーコマンドをもう一度実行する。`docs`、`scripts`、`.claude`、`CLAUDE-snippet.md`、`work_history/README.md` が新しくなる。`CLAUDE.md`、`work_history/` の Issue 記録、間違い帳（`mistakes.md`）には触れない。
 2. 更新のあとに GitHub プロジェクトについて埋め直すものはない：`scripts/project-status.sh` の先頭に埋める値はなくなり、スクリプトはインストール手順 3 のとおり設定 "GitHub project" からプロジェクトを読む。所有者と番号をそこに埋めていた頃にインストールしたリポジトリは、設定にプロジェクトの URL が書かれているかを一度確かめ、ほかのものが書かれていれば URL を書く。GitHub プロジェクトを使わないならこの手順を飛ばす。日付フィールドを以前の韓国語の名前（[README.ko.md](README.ko.md) を参照）で作ったプロジェクトは、GitHub の Web のプロジェクト設定で、それぞれ `Start date`、`Target date`、`Actual start`、`Actual finish` に名前を変える。変えないと、スクリプトは見つからなかったフィールドとプロジェクトのフィールド一覧を知らせ、Issue をプロジェクトに入れる前に止まる。`Status` の選択肢（Todo、In Progress、Done）がないときも同じ。
-3. `git diff CLAUDE-snippet.md` で "Issue workflow settings" 表に新しい項目ができたか確認する。できていれば `CLAUDE.md` の表にその項目を足して埋める（例：`Worktree setup`：新しい worktree を準備するコマンド。項目がなければ `none` として読む。`Decision records`：決定記録を置くフォルダー。項目がなければ `none` として読む。`Diagram tool`：登録でサブ Issue の順序を描くツール。スクリプト自身の HTML を使うなら `none`）。表にまだ以前の韓国語の項目名があれば、スニペットの英語名（Default branch, Read first, Glossary, Unconfirmed facts, Run and check, Review server, Code rules, User-only decisions, Riskiest failure, Irreversible actions, Structure review scope, GitHub project, Milestones, Gates, Code review tools）に変え、「なし」を表す以前の書き方は `none` にする。
+3. `git diff CLAUDE-snippet.md` で "Issue workflow settings" 表に新しい項目ができたか確認する。できていれば `CLAUDE.md` の表にその項目を足して埋める（例：`Worktree setup`：新しい worktree を準備するコマンド。項目がなければ `none` として読む。`Decision records`：決定記録を置くフォルダー。項目がなければ `none` として読む。`Diagram tool`：登録でサブ Issue の順序を描くツール。スクリプト自身の HTML を使うなら `none`）。表にまだ以前の韓国語の項目名があれば、スニペットの英語名（Default branch, Read first, Glossary, Unconfirmed facts, Run and check, Review server, Code rules, User-only decisions, Riskiest failure, Irreversible actions, Structure review scope, GitHub project, Milestones, Gates, Code review tools）に変え、「なし」を表す以前の書き方は `none` にする。"Code rules" の行は新しい項目ではないが、既定値が `docs/issue-workflow/code-rules.md` を指すようになった。以前にインストールしたリポジトリは、"Code rules" 設定に自分のルールと並べてこの文書を足す。自分のルールが優先する。
 4. スニペットを `CLAUDE.md` に貼り付けてインストールしたリポジトリは、一度だけ変更する：貼り付けたルールを消し、`@CLAUDE-snippet.md` の一行を入れる。埋めた設定表は残す。
 
 ## 使わなくてもよいもの

@@ -15,7 +15,7 @@ If you cannot build the measurement yourself (a device or data only the user has
 ## FEAT (Feature)
 
 1. **TDD**: repeat for each behaviour in the plan:
-   1. Write a test that checks the behaviour and see it fail. Screen behaviour is checked with screen tests that find elements by what the user sees (text, role).
+   1. Write a test that checks the behaviour, see it fail and write the failure seen in the record. Screen behaviour is checked with screen tests that find elements by what the user sees (text, role).
    2. Write the smallest implementation that makes the test pass.
    3. Refactor while the test passes.
 2. **Tests and checks pass**

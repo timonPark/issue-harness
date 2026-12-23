@@ -30,7 +30,7 @@ The **settings** the workflow documents mean is this table.
 | Worktree setup | none |
 | Run and check | `scripts/tests/work_history.test.sh && scripts/tests/issue-graph.test.sh && scripts/tests/project-status.test.sh && bash -n scripts/work_history.sh && bash -n scripts/project-status.sh && bash -n scripts/issue-graph.sh` |
 | Review server | none |
-| Code rules | the "Code rules" section of this document |
+| Code rules | `docs/issue-workflow/code-rules.md` and the "Code rules" section of this document |
 | User-only decisions | where the workflow stops, what to ask the user and what not to ask, rules to put into or take out of the template |
 | Riskiest failure | a specific project's own values left in the template, documents drifting apart (README · CLAUDE-snippet · docs · diagrams), `work_history.sh` changing earlier history |
 | Irreversible actions | none |
