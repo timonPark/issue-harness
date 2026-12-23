@@ -6,7 +6,7 @@
 | Branch | issue/166-ko-field-check |
 | Category | FIX |
 | Started | 2026-12-23 09:15 |
-| Finished | |
+| Finished | 2026-12-23 09:32 |
 | PR | https://github.com/timonPark/issue-harness/pull/167 |
 
 ## Pauses
@@ -164,3 +164,42 @@ The pull request url given to the user, no screen change. Two true points outsid
 ### 2026-12-23 09:30 after 4. More work or merge
 
 The pull request read first: #167 is OPEN with no review and no comment. The user approved the merge in the conversation ("yes, please merge"). The user gave no answer on the two points outside the scope, so neither is registered as an issue.
+
+### 2026-12-23 09:32 after 5. Retrospective
+
+Merged: #167 (88931d3 on `ko`), after reading MERGEABLE. This worktree stays on the work branch instead of moving to `origin/main`: the record is only here, and `origin/main` is still 85e6240, the commit the branch was made from.
+
+User: asked, after the end message of #162 and before this issue existed, to show the retrospective proposal reviewed and marked as suitable or not suitable. (Said in Korean; given here in English.)
+
+What happened:
+- Pause at after 3, PR review: Not raised, planned stop
+- The user asked for the proposal of #162's retrospective to be marked suitable or not suitable; the end message had recommended accepting it, and on weighing it did not hold up: proposal 1, mistake book entry 58
+- Code review, the message points to a README that install does not copy: shown at the PR review
+- Code review, a Status field without options: shown at the PR review
+- Code review, a space at the end of a line of the message: Not raised, not valid
+- The done criterion "the failing output is in the record", written at registration in this conversation, could not be met as written, because the output's test names are Korean and a record takes no Hangul: fixed in this issue (the lines are in the record in English), mistake book entry 59
+- The commands of FIX 3 ran in the same call as the last check of FIX 2, and those of after 1 in the same call as FIX 6's check, so each pair of entries was added together: Not raised, already declined by the user; mistake book entry 60
+- The code review's time was not yet reported when its entry was written: fixed in this issue (given in the next entry)
+- "Fresh eyes" asked where the branch, the pull request and the record of an issue that changes only the Korean edition live: fixed in this issue (decided on the implementation side and written in epic #165)
+- Commands fixed and run again: none
+
+Search of the mistake book: for 58, entries 26 and 50 (a recommendation without weighing); for 59, "criterion" and "criteria" in the headings found none; for 60, entries 4, 20, 28, 34, 40, 43, 47, 53 and 56.
+
+Proposals:
+1. Workflow: a retrospective proposal is shown to the user with a verdict, suitable or not suitable, and its reason
+   - What happened: the end message of #162 recommended accepting its one proposal; when the user asked for a verdict, it was not suitable (a second sentence of a kind that had just failed to stop the mistake, covering one place of four). The user asked for the same marking after #127 (mistake book entry 50)
+   - Where to fix: `docs/issue-workflow/README.md`, "Retrospective" → "How to write it": each proposal gets a line "Suitable?: <suitable or not suitable. Would it have stopped what happened, and what does it cost when nothing is wrong>", and after 9's message gives each proposal with that verdict instead of a recommendation to accept
+   - Already prevented?: No. The three filtering questions ask whether to raise a thing, not whether the proposed fix would work; entry 50 names the check, and no document has it
+   - Caused by the environment?: Yes. The format of a proposal has no place for the weighing, so it is written and recommended without it
+   - Will it recur?: Yes. Mistake book entries 50 and 58, and the user asked for it in words twice
+   - Suitable?: suitable. With the line in the format, the proposal of #162 would have been marked not suitable before it was shown; the cost is one line per proposal
+
+Not raised:
+- The done criterion that could not be met: my mistake at registration. The draft check asks whether each criterion can be met within the issue; the record's rule on Hangul was known.
+- Entries added together: it has come back often, but the user already declined a warning for it (retrospective of #127, mistake book entry 50), and nothing new here makes another check better than that one.
+
+### 2026-12-23 09:32 after 6. Final record
+
+Result: on the Korean edition, `scripts/project-status.sh` checks the fields and the Status option a command needs before it changes anything, stops with exit code 2 and says what is missing and what the project has, and reads up to 100 fields. Its test file has 127 tests. Merged as #167 (ko). `main` gets only this record and the mistake book entries. No real GitHub project was used in any check.
+
+Mistake book entries 58 to 60 added; no "blocked" line. This was the only sub-issue of epic #165.

@@ -480,3 +480,27 @@
 - What should have been done: copy the form from the edition's own sentences before writing
 - Source: 0162-project-from-setting.md after 5
 - Rule that prevents it: none
+
+## 58. Recommended a retrospective proposal without weighing whether it would work (recurrence of entry 50)
+
+- Situation: #162 after 9, telling the user the one proposal of its retrospective
+- What was done: recommended accepting it because the same kind of mistake had come back. When the user asked to mark it as suitable or not, it did not hold up: a second sentence of the kind that had just failed to stop the mistake, covering one of the four places where it had happened
+- What should have been done: before recommending a proposal, check that it would have stopped what happened and what it costs when nothing is wrong, and show the verdict with it
+- Source: the conversation after 0162-project-from-setting.md after 9; 0166-ko-field-check.md after 5
+- Rule that prevents it: none
+
+## 59. Wrote a done criterion at registration that could not be met as written
+
+- Situation: registration of #166, the done criterion "the failing output is in the record"
+- What was done: asked for the output of the Korean edition's test file in the record, although a record takes no Hangul and that file's test names are Korean; the code review found the output missing
+- What should have been done: check each criterion against the rules of the place it writes to, and ask for the failing lines in English
+- Source: 0166-ko-field-check.md FIX 5, after 5
+- Rule that prevents it: docs/issue-workflow/registration.md "Draft check" 4
+
+## 60. Ran the next step's commands before adding the entry of the step just ended (recurrence of entries 4, 20, 28, 34, 40, 43, 47, 53 and 56)
+
+- Situation: #166 FIX 2 and FIX 3, FIX 6 and after 1
+- What was done: ran the commands of FIX 3 in the same call as the last check of FIX 2, and those of after 1 with FIX 6's, then added each pair of entries together
+- What should have been done: add each entry when its step ends, before the next step's commands
+- Source: 0166-ko-field-check.md FIX 2 to after 1, after 5
+- Rule that prevents it: docs/issue-workflow/README.md "Rules for the whole workflow" → "Record"
