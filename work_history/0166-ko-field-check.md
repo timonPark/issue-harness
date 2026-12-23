@@ -13,6 +13,7 @@
 
 | Paused at | Reason | Resumed at |
 |---|---|---|
+| 2026-12-23 09:23 | after 3. Waiting for PR review of #167 (ko) | 2026-12-23 09:30 |
 
 ## History
 
@@ -155,3 +156,11 @@ The Korean edition's "Run and check", run in the `ko` worktree after the last ed
 
 - ko: https://github.com/timonPark/issue-harness/pull/167, branch `issue/166-ko-field-check-ko` (262dcd1), into `ko`.
 - main: no pull request. This record is committed on `issue/166-ko-field-check` and pushed there; it reaches `main` with the final record.
+
+### 2026-12-23 09:23 after 3. PR review
+
+The pull request url given to the user, no screen change. Two true points outside the scope listed for the user to decide whether they become issues, both in both editions: the script's message points to the install step of `README.md`, which install step 1 does not copy into the repository; a field named Status without options makes jq print an error before the script's own message.
+
+### 2026-12-23 09:30 after 4. More work or merge
+
+The pull request read first: #167 is OPEN with no review and no comment. The user approved the merge in the conversation ("yes, please merge"). The user gave no answer on the two points outside the scope, so neither is registered as an issue.
