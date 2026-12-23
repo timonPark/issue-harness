@@ -6,7 +6,7 @@
 | Branch | issue/173-code-rules |
 | Category | DOCS |
 | Started | 2026-12-23 11:05 |
-| Finished | |
+| Finished | 2026-12-23 11:37 |
 | PR | https://github.com/timonPark/issue-harness/pull/174 |
 
 ## Pauses
@@ -123,3 +123,31 @@ Both pull request urls given to the user, no screen change, with the points deci
 ### 2026-12-23 11:36 after 4. More work or merge
 
 Both pull requests OPEN. The user approved the merge of both in the conversation.
+
+### 2026-12-23 11:37 after 5. Retrospective
+
+Merged: #174 (dbd64aa) and #175 (145b912), each after reading MERGEABLE.
+
+Correction to the last entry of after 1: the check of later changes took 46 s, as its completion notice said.
+
+What happened:
+- Pause at after 3, PR review: Not raised, planned stop
+- User corrections, complaints or repeated requests: none
+- Two review points not applied (situations 1 and 5): Not raised, not valid
+- The entries of before 1 to 5 and 7 were first given to `append` as an argument instead of on standard input, failed, and were added again after the uncommitted history was emptied: mistake book entry 63
+- The first message to the user showed a guessed issue address with a wrong owner and repository; the right one followed in the next message: mistake book entry 64
+- Entries of several steps were added in one call (before 1 to 7, before 8 and 9 together with the start of DOCS 1), and the two commits, pushes and pull request creations of the two editions were sent in pairs without reading the first result: Not raised, see below; mistake book entry 65
+- The test suites of both editions first ran one after another, which was slow; later runs were parallel with the same results: Not raised, happened once
+
+Search of the mistake book: for 63, "append", "body", "usage", "standard input": no entry of the same mistake; for 64, "guess", "url", "address", and entries 17, 18, 22 and 61 (a claim without checking); for 65, entries 60 and 62 and those they name.
+
+Proposals: none
+
+Not raised:
+- Entry 63: question 2, my mistake; `work_history/README.md` shows the call with `-`.
+- Entry 64: question 2, my mistake; the rule on what a claim is based on covers it.
+- Entry 65: a written rule covers it and it came back, but no remedy was found that would have stopped it. Another sentence of the same kind has failed before (entry 58), and a check on the time between entries would also stop short steps that are recorded correctly.
+
+### 2026-12-23 11:37 after 6. Final record
+
+Result: `docs/issue-workflow/code-rules.md` holds the nine principles, the "Code rules" setting names it, and the TDD step of `FEAT` writes the failure seen in the record. Merged as #174 (main) and #175 (ko). Not checked: whether a new session follows the principles. Mistake book entries 63 to 65 added. This was the only sub-issue of epic #172.

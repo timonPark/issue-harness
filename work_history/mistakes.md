@@ -520,3 +520,27 @@
 - What should have been done: read each result before sending the next command, and add each entry when its step ends
 - Source: 0169-final-review.md after 5
 - Rule that prevents it: docs/issue-workflow/README.md "Rules for the whole workflow" → "Separate commands" and "Record"
+
+## 63. Called a script with a form of arguments it does not take, without reading its usage
+
+- Situation: #173 before 1 to before 7, adding the first entries of the record
+- What was done: gave the text of the entry to `scripts/work_history.sh append` as an argument; it takes a file or `-`. Six entries failed while the one between them went in, so the uncommitted history was emptied and written again
+- What should have been done: read the command's usage first, and add one entry and read its result before the next
+- Source: 0173-code-rules.md after 5
+- Rule that prevents it: work_history/README.md "Commands that create and edit"
+
+## 64. Showed the user a guessed address (related to entries 17, 18, 22 and 61)
+
+- Situation: #173, the first message, before anything was read
+- What was done: wrote an issue address with a guessed owner and repository, saying it would be checked later. It was wrong
+- What should have been done: read the address with a command first, or leave it out until then
+- Source: the conversation of #173; 0173-code-rules.md after 5
+- Rule that prevents it: CLAUDE-snippet.md "Issue processing", what a claim is based on
+
+## 65. Wrote the entries of several steps together and sent commands of two editions in pairs (recurrence of entries 60 and 62)
+
+- Situation: #173 before 1 to DOCS 1, after 1 and after 2
+- What was done: added the entries of several steps in one call, and sent the commits, pushes and pull request creations of both editions in pairs, without reading the first result before the second. Nothing went wrong
+- What should have been done: add each entry when its step ends, and read each result before the next command
+- Source: 0173-code-rules.md after 5
+- Rule that prevents it: docs/issue-workflow/README.md "Rules for the whole workflow" → "Separate commands" and "Record"
