@@ -504,3 +504,19 @@
 - What should have been done: add each entry when its step ends, before the next step's commands
 - Source: 0166-ko-field-check.md FIX 2 to after 1, after 5
 - Rule that prevents it: docs/issue-workflow/README.md "Rules for the whole workflow" → "Record"
+
+## 61. Wrote two claims into the record without checking them (related to entries 17, 18 and 22)
+
+- Situation: #169 after 1, the entries before and after the review
+- What was done: wrote that no document outside the records names the old step name, and that the documents of both editions are smaller than before; `work_history/README.md` had the old name, and the Korean edition was 14 bytes over
+- What should have been done: run the search and the count, and write what they print
+- Source: 0169-final-review.md after 1
+- Rule that prevents it: docs/issue-workflow/code-review.md "Look for" 5 (found by the review, not prevented)
+
+## 62. Sent a merge and pushes before reading the result of the command in front of them, and wrote entries together (recurrence of entries 41, 44, 48 and 60)
+
+- Situation: #169 before 1 to before 9, after 2 and after 4
+- What was done: sent the commands as separate calls but in one go, so the merge of the Korean pull request did not wait for the result of the first; added the entries of several steps in one call. Nothing went wrong
+- What should have been done: read each result before sending the next command, and add each entry when its step ends
+- Source: 0169-final-review.md after 5
+- Rule that prevents it: docs/issue-workflow/README.md "Rules for the whole workflow" → "Separate commands" and "Record"

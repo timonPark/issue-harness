@@ -6,7 +6,7 @@
 | Branch | issue/169-final-review |
 | Category | DOCS |
 | Started | 2026-12-23 10:30 |
-| Finished | |
+| Finished | 2026-12-23 10:43 |
 | PR | https://github.com/timonPark/issue-harness/pull/170 |
 
 ## Pauses
@@ -135,3 +135,27 @@ Both pull request urls given to the user, no screen change. Left for here: the t
 ### 2026-12-23 10:43 after 4. More work or merge
 
 Both pull requests OPEN with no reviews and no comments. The user approved the merge of both in the conversation.
+
+### 2026-12-23 10:43 after 5. Retrospective
+
+Merged: #170 (2f35b0a) and #171 (744ed17), each after reading MERGEABLE.
+
+What happened:
+- Pause at after 3, PR review: Not raised, planned stop
+- User: asked whether the points had not been judged suitable or not suitable, because the verdicts were missing from the message (before the registration): fixed in this issue (a proposal is shown with its verdict)
+- Review points not applied: none. The two sentences left by the last check are corrected in the record
+- The record said twice something that was not true (no document names the old step name; both editions are smaller than before), found by the review and by the check: mistake book entry 61
+- The merge of #171, and earlier some pushes, were sent before the result of the command in front of them was read: mistake book entry 62
+- The entries of before 1 to 5 and of before 6 to 9 were added together: mistake book entry 62
+- Commands fixed and run again: none
+
+Search of the mistake book: for 61, entries 17, 18 and 22 (a claim without checking); for 62, entries 41, 44 and 48, and 4 to 60 for the entries.
+
+Proposals: none
+
+Not raised:
+- Entries 61 and 62: retrospective issue. The review of the finished change caught 61 before the pull request, as this issue wants.
+
+### 2026-12-23 10:43 after 6. Final record
+
+Result: one independent review of the finished change for every category, with a check of what changes after it; no self-grading and no duty to propose; the same problem elsewhere is asked about in brainstorming. Merged as #170 (main) and #171 (ko). Not checked: whether a new session follows the rules. Mistake book entries 61 and 62 added. This was the only sub-issue of epic #168.
