@@ -30,7 +30,7 @@
 | worktree 준비 | 없음 |
 | 실행과 검사 | `scripts/tests/work_history.test.sh && scripts/tests/issue-graph.test.sh && scripts/tests/project-status.test.sh && bash -n scripts/work_history.sh && bash -n scripts/project-status.sh && bash -n scripts/issue-graph.sh` |
 | 확인용 서버 | 없음 |
-| 코드 규칙 | 이 문서의 "코드 규칙" 절 |
+| 코드 규칙 | `docs/issue-workflow/code-rules.md` 와 이 문서의 "코드 규칙" 절 |
 | 사용자만 정하는 것 | 워크플로우에서 멈추는 곳, 사용자에게 묻는 것과 묻지 않는 것, 템플릿에 넣을 규칙과 뺄 규칙 |
 | 가장 위험한 실패 | 템플릿에 특정 프로젝트의 고유 값이 남는 것, 문서끼리(README · CLAUDE-snippet · docs · 그림) 어긋나는 것, `work_history.sh` 가 앞의 이력을 바꾸는 것 |
 | 되돌릴 수 없는 동작 | 없음 |
